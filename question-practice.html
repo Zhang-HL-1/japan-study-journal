@@ -5,12 +5,13 @@
   <title>逐题练习 · 留日手记</title>
   <meta name="description" content="按已接入的过去问逐题练习：直接阅读日文原题，保留公式、配图和出处。">
   <meta name="theme-color" content="#faf9f5">
-  <link rel="stylesheet" href="question-practice.css?v=20261124-topic-links">
+  <link rel="stylesheet" href="question-practice.css?v=20261129-difficulty">
   <link rel="stylesheet" href="theme.css?v=20261125-search">
   <script src="question-bank.js?v=20261030-year-direction" defer></script>
   <script src="resume.js?v=20261125-dismiss" defer></script>
-  <script src="topics-core.js?v=20261125-trends" defer></script>
-  <script src="question-practice.js?v=20261124-topic-links" defer></script>
+  <script src="topics-core.js?v=20261129-difficulty" defer></script>
+  <script src="question-difficulty.js?v=20261129-difficulty" defer></script>
+  <script src="question-practice.js?v=20261129-difficulty" defer></script>
   <script src="text-normalize.js?v=20261125-search" defer></script><script src="site-search.js?v=20261125-search" defer></script>
 </head>
 <body>
@@ -18,7 +19,7 @@
   <header class="site-top"><a class="brand" href="index.html"><i></i>留日手记</a><nav aria-label="页面导航"><a href="drill.html">刷题练习</a><a href="past-papers.html">过去问</a><a href="https://github.com/Zhang-HL-1/japan-study-journal/blob/main/docs/question-bank-rollout.md">制作流程 ↗</a></nav></header>
   <nav class="practice-return" aria-label="返回上级页面"><a id="back-to-practice" href="drill.html#question-card">← 返回刷题目录</a><a href="question-practice.html">更换试卷</a></nav>
   <main>
-    <div class="intro"><div><p class="eyebrow">QUESTION PRACTICE <span>逐题练习</span></p><h1 id="paper-heading">已接入的过去问，<em>逐题练习。</em></h1><p id="paper-source">正在读取试卷…</p></div><div class="intro-note">日文原题 · 高清裁图<br>公式与配图保留原貌</div></div>
+    <div class="intro"><div><p class="eyebrow">QUESTION PRACTICE <span>逐题练习</span></p><h1 id="paper-heading">已接入的过去问，<em>逐题练习。</em></h1><p id="paper-source">正在读取试卷…</p><details id="paper-difficulty" class="difficulty-details" hidden></details></div><div class="intro-note">日文原题 · 高清裁图<br>公式与配图保留原貌</div></div>
     <div id="chooser" class="chooser" hidden><h2>选择一份逐题练习</h2><p class="muted">这些卷已经按大题拆好。也可以回到刷题练习，按学校、研究科／专攻、年份和科目筛选后进入。</p><nav id="paper-chooser" aria-label="已接入的逐题卷"></nav></div>
     <div id="load-status" class="message" role="status">正在加载题目…</div>
     <div id="app" class="layout" hidden>
@@ -34,6 +35,7 @@
         <div class="workspace-bar"><span id="position"></span><div class="workspace-actions"><button id="show-shortcuts" class="shortcut-button" type="button" aria-haspopup="dialog" title="键盘快捷键（?）">快捷键 <kbd>?</kbd></button><button id="focus-mode" type="button" aria-pressed="false">专注模式</button></div></div>
         <article id="question" class="question-card" tabindex="-1">
           <div class="question-head"><div><p id="question-number" class="eyebrow"></p><h2 id="question-title"></h2></div><button id="bookmark" type="button" aria-pressed="false">☆ 收藏</button></div>
+          <details id="question-difficulty" class="difficulty-details" hidden></details>
           <div id="topics" class="topics"></div>
           <nav id="topic-links" class="topic-links" aria-label="本题所属知识点" hidden></nav>
           <div class="source-line"><span id="question-source"></span><a id="original-link" target="_blank" rel="noopener">查看原卷 ↗</a></div>

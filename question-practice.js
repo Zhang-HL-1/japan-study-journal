@@ -2,6 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   let topicMode = null, topicIndexPromise = null, topicIndexData = null, topicRows = null, paper, index = 0, records = {}, recordState = { writable: true, keepFormal: false, keepLegacy: false }, storageWritable = true, focused = false, zoom = 100;
+  let ratings = {}, paperRating;
   const idPattern = /^[a-z0-9][a-z0-9-]{0,120}$/;
   const assetPattern = /^assets\/question-bank\/[a-z0-9-]+\/[a-z0-9-]+\.png$/;
   const pdfPattern = /^https:\/\/zhang-hl-1\.github\.io\/japan-study-journal-papers-[12]\/(?:tohoku|tus|science-tokyo|kyushu|hokkaido|keio|uec|sophia|osaka|utokyo|nagoya|kobe|waseda)\/[a-f0-9]{64}\.pdf$/;
@@ -51,12 +52,27 @@
     const count = paper.questions.filter(q => record(q).completed).length;
     $('completed-count').textContent = `${count} / ${paper.questions.length}`;
     $('paper-progress').max = paper.questions.length; $('paper-progress').value = count;
-    $('question-directory').replaceChildren(...paper.questions.map((q, i) => {
+    const buttons = paper.questions.map((q, i) => {
       const button = document.createElement('button'); button.type = 'button'; button.className = 'directory-button';
       button.setAttribute('aria-current', String(index === i));
       button.append(text('span', q.number + (record(q).completed ? '  ✓ 已练习' : '') + (record(q).bookmarked ? '  ★' : ''), record(q).completed ? 'done' : ''), text('strong', q.title));
+      const score = paperRating?.questions[q.id]?.score;
+      if (Number.isFinite(score)) button.append(text('span', '难度 ' + window.QuestionDifficulty.format(score), 'directory-difficulty'));
       button.addEventListener('click', () => navigate(i)); return button;
-    }));
+    });
+    const directory = $('question-directory');
+    if (paperRating) {
+      const nodes = paperRating.subjects.flatMap(subject => [
+        text('h3', subject.label + ' · ' + (subject.required ? '必答' : '选答') +
+          (Number.isFinite(subject.score) ? ' · ' + window.QuestionDifficulty.format(subject.score) : ''), 'directory-subject'),
+        ...buttons.filter((_button, i) => paperRating.questions[paper.questions[i].id]?.subject === subject.id)
+      ]);
+      const remaining = buttons.filter((_button, i) => !paperRating.questions[paper.questions[i].id]);
+      if (remaining.length) nodes.push(text('h3', '其他题目', 'directory-subject'), ...remaining);
+      directory.replaceChildren(...nodes);
+    } else {
+      directory.replaceChildren(...buttons);
+    }
     const r = record();
     $('bookmark').textContent = r.bookmarked ? '★ 已收藏' : '☆ 收藏'; $('bookmark').setAttribute('aria-pressed', String(Boolean(r.bookmarked)));
     $('complete').textContent = r.completed ? '取消已练习标记' : '标记本题已练习';
@@ -120,11 +136,49 @@
     }, { passive: true });
     area.addEventListener('touchcancel', () => { start = null; }, { passive: true });
   }
+  function renderPaperDifficulty() {
+    const panel = $('paper-difficulty');
+    if (!panel || !paperRating) return;
+    const format = window.QuestionDifficulty.format;
+    const { routes, score, minutes } = paperRating;
+    const heading = Number.isFinite(score) ? '整卷难度 ' + format(score) : '已评科目难度';
+    panel.replaceChildren(text('summary', heading + ' · 估计'));
+    if (routes.length) {
+      const list = document.createElement('ul');
+      for (const route of routes) list.append(text('li', route.label + ' · ' + format(route.score)));
+      const values = routes.map(route => route.score);
+      if (routes.length > 1 && format(Math.min(...values)) !== format(Math.max(...values))) {
+        panel.append(text('p', '按选考组合 ' + format(Math.min(...values)) + ' ～ ' + format(Math.max(...values))));
+      }
+      panel.append(list);
+    }
+    const coverage = Number.isFinite(score) ? '' : '当前收录范围内已评分的科目。';
+    const timing = minutes ? '原卷限时 ' + minutes + ' 分钟。' : '';
+    panel.append(text('p', coverage + timing + '评分以学完本科对应课程、正在备考修考的考生为基准。5 分为常规推导，7 分通常需要自行选方法或综合知识。'));
+    panel.append(text('p', '有明确配分时按配分加权，其余等权。整卷分为各合法作答组合的平均。'));
+    panel.hidden = false;
+  }
+
+  function renderQuestionDifficulty(question) {
+    const panel = $('question-difficulty');
+    if (!panel) return;
+    const rating = paperRating?.questions[question.id];
+    panel.hidden = !rating;
+    if (!rating) return;
+    const format = window.QuestionDifficulty.format;
+    const list = document.createElement('ul');
+    for (const [label, score, reason] of rating.parts) {
+      list.append(text('li', '小问 ' + label + ' · ' + format(score) + '　' + reason));
+    }
+    panel.replaceChildren(text('summary', '大题难度 ' + format(rating.score) + ' · 查看小问评分'), list);
+  }
+
   function render() {
     const q = current(), r = record();
     $('position').textContent = `本卷第 ${index+1} 题 / 共 ${paper.questions.length} 道大题`;
     $('nav-position').textContent = `${index+1} / ${paper.questions.length}`;
     $('question-number').textContent = q.number; $('question-title').textContent = q.title;
+    renderQuestionDifficulty(q);
     $('topics').replaceChildren(...q.topics.map(t => text('span', t)));
     const pages = [...new Set(q.parts.map(part => part.page))];
     const file = window.QuestionBank.sourceForQuestion(paper,q);
@@ -222,7 +276,7 @@
       const opts = window.TopicIndex.normalizeOptions(topicIndex, { topic, school: params.get('school') || '', sort: params.get('sort') || '' });
       const info = window.TopicIndex.findTopic(topicIndex, opts.topic);
       if (!info) return;
-      topicMode = { index: topicIndex, opts, rows: window.TopicIndex.queue(topicIndex, opts), label: info.kind === 'subject' ? info.name + ' · 全部' : info.name, listURL: window.TopicIndex.topicsURL(opts) };
+      topicMode = { index: topicIndex, opts, rows: window.TopicIndex.queue(topicIndex, opts, ratings), label: info.kind === 'subject' ? info.name + ' · 全部' : info.name, listURL: window.TopicIndex.topicsURL(opts) };
       $('back-to-practice').href = topicMode.listURL; $('back-to-practice').textContent = '← 返回知识点列表';
       updateTopicBar(); renderTopicLinks(); saveResume();
     } catch { /* 知识点索引读不到时照常按整卷练习 */ }
@@ -326,6 +380,9 @@
       records = recordState.records; storageWritable = recordState.writable;
       if (!storageWritable) storageWarning();
     } catch { storageWritable = false; recordState.writable = false; storageWarning(); }
+    ratings = await window.QuestionDifficulty?.load() || {};
+    paperRating = ratings[paper.id];
+    renderPaperDifficulty();
     $('paper-source').textContent = `${paper.source.school} / ${paper.source.graduate} / ${paper.source.major} · ${yearPhrase(paper.source)}`;
     const emphasis = document.createElement('em');
     emphasis.textContent = '逐题练习。';

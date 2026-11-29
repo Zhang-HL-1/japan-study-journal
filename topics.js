@@ -2,7 +2,7 @@
   'use strict';
   const T = window.TopicIndex;
   const $ = id => document.getElementById(id);
-  let index = null, records = {}, state = {};
+  let index = null, records = {}, state = {}, ratings = {};
   const narrow = matchMedia('(max-width: 860px)');
   // 同类题对比：最多勾选 3 题，存在本标签页的会话里，换筛选或从对比页返回时保留。
   const COMPARE_KEY = 'japan-study-journal:compare-pick', COMPARE_MAX = 3;
@@ -195,6 +195,8 @@
     const main = el('span', 'row-main');
     main.append(el('span', 'row-number', row.n), el('strong', 'row-title', row.t));
     const badges = el('span', 'row-badges');
+    const score = ratings[row.p]?.questions[row.q]?.score;
+    if (Number.isFinite(score)) badges.append(el('span', 'badge badge--difficulty', '难度 ' + window.QuestionDifficulty.format(score)));
     if (s.completed) badges.append(el('span', 'badge badge--done', '✓ 已练'));
     if (s.bookmarked) badges.append(el('span', 'badge badge--star', '★ 收藏'));
     if (s.note) badges.append(el('span', 'badge', '笔记'));
@@ -235,9 +237,9 @@
 
   function renderTopic(current) {
     const wrap = el('div', 'topic-detail');
-    const all = T.queue(index, state);
+    const all = T.queue(index, state, ratings);
     const done = all.filter(row => T.statusOf(row, records).completed).length;
-    const rows = T.list(index, state, records);
+    const rows = T.list(index, state, records, ratings);
 
     const head = el('header', 'topic-head');
     const crumbs = el('p', 'topic-crumbs');
@@ -282,7 +284,7 @@
     const sortLabel = el('label', 'filter-field');
     const sort = el('select');
     sort.id = 'topic-sort';
-    sort.append(new Option('年份新→旧', 'year'), new Option('按学校', 'school'));
+    sort.append(new Option('年份新→旧', 'year'), new Option('按学校', 'school'), new Option('难度低→高', 'difficulty-asc'), new Option('难度高→低', 'difficulty-desc'));
     sort.value = state.sort;
     sort.addEventListener('change', () => go({ sort: sort.value }, 'replaceState'));
     sortLabel.append(el('span', '', '排序'), sort);
@@ -295,7 +297,11 @@
     empty.hidden = rows.length > 0;
     const count = el('p', 'topic-count', rows.length === all.length ? `共 ${rows.length} 题` : `显示 ${rows.length} / ${all.length} 题`);
     count.setAttribute('aria-live', 'polite');
-    wrap.append(head, filters, count, listNode, empty);
+    wrap.append(head, filters, count);
+    if (state.sort === 'difficulty-asc' || state.sort === 'difficulty-desc') {
+      wrap.append(el('p', 'topic-note', '按大题难度排序，未评分的题排在后面。'));
+    }
+    wrap.append(listNode, empty);
     return wrap;
   }
 
@@ -318,6 +324,7 @@
       $('topics-panel').replaceChildren(el('p', 'topic-empty', error.message + '，请刷新重试。'));
       return;
     }
+    ratings = await window.QuestionDifficulty?.load() || {};
     readRecords();
     readState();
     const placed = index.questions.filter(row => row.k.length).length;
