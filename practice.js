@@ -307,10 +307,17 @@
   }
   function renderQuestionSet(q) {
     const difficulty = difficultyRatings[q.id];
+    const splitPaper = Boolean(difficulty?.paperIds);
     const stored = readQuestionRecordMap();
     const done = q.questions.filter(item => stored[item.id]?.completed).length;
-    $('question-set-meta').textContent = `本卷 ${q.questions.length} 道大题 · ${q.provenance.label || q.subject} · 按原题裁图练习，不嵌入 PDF，不自动判分。`;
-    appendQuestionSetDifficulty($('question-set-meta'), '整卷难度', difficulty?.score);
+    const meta = $('question-set-meta');
+    meta.textContent = `${splitPaper ? '本科目' : '本卷'} ${q.questions.length} 道大题 · ${q.provenance.label || q.subject} · 按原题裁图练习，不嵌入 PDF，不自动判分。`;
+    if (splitPaper) {
+      const subjectId = difficulty.questions[q.questions[0]?.id]?.subject;
+      const subject = difficulty.subjects.find(item => item.id === subjectId);
+      appendQuestionSetDifficulty(meta, '科目难度', subject?.score);
+    }
+    appendQuestionSetDifficulty(meta, splitPaper ? '年度整卷难度' : '整卷难度', difficulty?.score);
     const open = document.createElement('a'); open.className = 'primary-button'; open.href = window.QuestionBank.practiceURL(q.id); open.textContent = '进入逐题练习 →';
     const catalog = document.createElement('a'); catalog.className = 'plain-button'; catalog.href = 'past-papers.html?' + new URLSearchParams({ school: q.paper.schoolId, paper: q.paper.catalogId }); catalog.textContent = '查看过去问目录 ↗';
     $('question-set-links').replaceChildren(open, catalog);

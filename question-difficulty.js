@@ -1,6 +1,6 @@
 (function (root) {
   'use strict';
-  const path = 'data/difficulty/ratings.json?v=3';
+  const path = 'data/difficulty/ratings.json?v=4';
   let pending;
 
   function average(items) {
@@ -31,7 +31,10 @@
       if (!response.ok) throw new Error('难度数据加载失败');
       return response.json();
     }).then(data => data.schemaVersion === 1 ? Object.fromEntries(
-      Object.entries(data.papers).map(([id, paper]) => [id, summarize(paper)])
+      Object.entries(data.papers).flatMap(([id, paper]) => {
+        const rating = summarize(paper);
+        return (paper.paperIds || [id]).map(paperId => [paperId, rating]);
+      })
     ) : {}).catch(() => ({}));
     return pending;
   }

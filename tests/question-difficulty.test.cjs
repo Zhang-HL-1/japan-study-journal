@@ -5,8 +5,13 @@ const topic = require('../topics-core.js');
 const index = require('../data/topics/topic-index.json');
 const paper = require('../assets/question-bank/science-tokyo-ee-2023/paper.json');
 const ratings = require('../data/difficulty/ratings.json').papers;
+const catalog = require('../past-papers-data.js').papers;
 
 for (const [year, counts, expected] of [
+  [2014, [4, 2, 3, 4, 5, 4, 3, 4, 5], '4.7/10'],
+  [2015, [4, 4, 3, 4, 5, 5, 5, 6, 5], '4.3/10'],
+  [2016, [4, 3, 5, 6, 6, 3, 4, 4, 6, 6], '4.5/10'],
+  [2017, [5, 4, 6, 6, 6, 15, 7, 5, 13, 6], '3.9/10'],
   [2018, [2, 4, 5, 6, 8, 8, 7, 7, 9, 7], '4.4/10'],
   [2019, [10, 7, 5, 11, 7, 7, 14, 6], '3.9/10'],
   [2021, [5, 4, 6, 8, 9, 8, 9, 8], '4.5/10'],
@@ -16,10 +21,11 @@ for (const [year, counts, expected] of [
   [2025, [5, 7, 9, 8, 10, 7, 7, 5], '4.3/10'],
 ]) {
   test(`ratings for ${year} cover the original paper and respect legal routes and printed marks`, () => {
-    const source = require(`../assets/question-bank/science-tokyo-ee-${year}/paper.json`);
-    const raw = ratings[source.id];
+    const id = `science-tokyo-ee-${year}`;
+    const raw = ratings[id];
+    const papers = (raw.paperIds || [id]).map(paperId => require(`../assets/question-bank/${paperId}/paper.json`));
     const rating = difficulty.summarize(raw);
-    assert.deepEqual(Object.keys(raw.questions), source.questions.map(question => question.id));
+    assert.deepEqual(Object.keys(raw.questions), papers.flatMap(source => source.questions.map(question => question.id)));
     assert.deepEqual(Object.values(raw.questions).map(question => question.parts.length), counts);
     for (const question of Object.values(raw.questions)) {
       const labels = new Set();
@@ -31,10 +37,19 @@ for (const [year, counts, expected] of [
       }
     }
     const [math, electromagnetism, circuit, quantum] = rating.subjects.map(subject => subject.score);
-    if (year === 2018) {
+    if (year <= 2018) assert.ok(Object.values(raw.questions).every(question => !Object.hasOwn(question, 'points')));
+    if (year <= 2015) {
+      const entry = catalog.find(item => item.id === id);
+      assert.equal(entry.completeness, 'complete');
+      assert.deepEqual(new Set(papers.map(paper => paper.source.pdf)), new Set(entry.files.filter(file => file.kind === 'question').map(file => file.url)));
+      assert.deepEqual(raw.sessionMinutes, [90, 90, 90]);
+      assert.equal(raw.minutes, 270);
+      assert.deepEqual(raw.routes, [['math', 'circuit', 'em']]);
+      assert.ok(raw.subjects.every(subject => subject.required));
+      assert.equal(rating.routes[0].score, (math + electromagnetism + circuit) / 3);
+    } else if (year <= 2018) {
       assert.deepEqual(raw.sessionMinutes, [90, 90, 60]);
       assert.equal(raw.minutes, 240);
-      assert.ok(Object.values(raw.questions).every(question => !Object.hasOwn(question, 'points')));
       assert.equal(rating.routes[0].score, (math + electromagnetism + circuit) / 3);
       assert.equal(rating.routes[1].score, (math + electromagnetism + quantum) / 3);
     } else {

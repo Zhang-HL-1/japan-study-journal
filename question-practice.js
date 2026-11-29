@@ -63,11 +63,13 @@
     const directory = $('question-directory');
     if (paperRating) {
       const nodes = paperRating.subjects.flatMap(subject => {
+        const subjectButtons = buttons.filter((_button, i) => paperRating.questions[paper.questions[i].id]?.subject === subject.id);
+        if (!subjectButtons.length) return [];
         const heading = text('h3', subject.label + ' · ' + (subject.required ? '必答' : '选答'), 'directory-subject');
         if (Number.isFinite(subject.score)) {
           heading.append(' · ', text('span', window.QuestionDifficulty.format(subject.score), 'directory-difficulty'));
         }
-        return [heading, ...buttons.filter((_button, i) => paperRating.questions[paper.questions[i].id]?.subject === subject.id)];
+        return [heading, ...subjectButtons];
       });
       const remaining = buttons.filter((_button, i) => !paperRating.questions[paper.questions[i].id]);
       if (remaining.length) nodes.push(text('h3', '其他题目', 'directory-subject'), ...remaining);
@@ -142,12 +144,13 @@
     const panel = $('paper-difficulty');
     if (!panel || !paperRating) return;
     const format = window.QuestionDifficulty.format;
-    const { routes, score, minutes, sessionMinutes } = paperRating;
-    const heading = Number.isFinite(score) ? '整卷难度 ' + format(score) : '已评科目难度';
+    const { routes, score, minutes, sessionMinutes, paperIds, subjects } = paperRating;
+    const title = paperIds ? '年度整卷难度' : '整卷难度';
+    const heading = Number.isFinite(score) ? title + ' ' + format(score) : '已评科目难度';
     panel.replaceChildren(text('summary', heading + ' · 估计'));
     if (routes.length) {
       const list = document.createElement('ul');
-      for (const route of routes) list.append(text('li', route.label + ' · ' + format(route.score)));
+      for (const item of paperIds ? subjects : routes) list.append(text('li', item.label + ' · ' + format(item.score)));
       const values = routes.map(route => route.score);
       if (routes.length > 1 && format(Math.min(...values)) !== format(Math.max(...values))) {
         panel.append(text('p', '按选考组合 ' + format(Math.min(...values)) + ' ～ ' + format(Math.max(...values))));
