@@ -5,7 +5,7 @@
   const INDEX_PATH = 'data/topics/topic-index.json';
   const topicPattern = /^[a-z]+(?:\.[a-z]+)?$/;
   const schoolPattern = /^[a-z][a-z-]{0,40}$/;
-  const SORTS = ['year', 'school'];
+  const SORTS = ['year', 'school', 'difficulty-asc', 'difficulty-desc'];
   const STATUSES = ['all', 'todo', 'done', 'starred'];
 
   function findTopic(index, id) {
@@ -39,8 +39,13 @@
   }
 
   // 年份新的在前；同年按学校、卷子、题目原顺序。没有年份的排最后。
-  function compareRows(index, sort, order) {
+  function compareRows(index, sort, order, ratings) {
     return (a, b) => {
+      if (sort === 'difficulty-asc' || sort === 'difficulty-desc') {
+        const sa = ratings[a.p]?.questions[a.q]?.score, sb = ratings[b.p]?.questions[b.q]?.score;
+        if (Number.isFinite(sa) !== Number.isFinite(sb)) return Number.isFinite(sa) ? -1 : 1;
+        if (Number.isFinite(sa) && sa !== sb) return sort === 'difficulty-asc' ? sa - sb : sb - sa;
+      }
       const pa = index.papers[a.p], pb = index.papers[b.p];
       const ya = Number.isInteger(pa.year) ? pa.year : -1, yb = Number.isInteger(pb.year) ? pb.year : -1;
       const bySchool = (pa.school || '').localeCompare(pb.school || '', 'ja');
@@ -50,13 +55,13 @@
   }
 
   // 题目队列：只看知识点、学校和排序，不按练习状态过滤，做完一题时队列不会跳动。
-  function queue(index, options) {
+  function queue(index, options, ratings = {}) {
     const opts = normalizeOptions(index, options);
     if (!opts.topic) return [];
     const order = new Map(index.questions.map((row, i) => [row, i]));
     return index.questions
       .filter(row => inTopic(row, opts.topic) && (!opts.school || index.papers[row.p].schoolId === opts.school))
-      .sort(compareRows(index, opts.sort, order));
+      .sort(compareRows(index, opts.sort, order, ratings));
   }
 
   function statusOf(row, records) {
@@ -64,9 +69,9 @@
     return { completed: r.completed === true, bookmarked: r.bookmarked === true, note: typeof r.note === 'string' && r.note.trim() !== '' };
   }
 
-  function list(index, options, records) {
+  function list(index, options, records, ratings) {
     const opts = normalizeOptions(index, options);
-    return queue(index, opts).filter(row => {
+    return queue(index, opts, ratings).filter(row => {
       const s = statusOf(row, records);
       return opts.status === 'todo' ? !s.completed : opts.status === 'done' ? s.completed : opts.status === 'starred' ? s.bookmarked : true;
     });

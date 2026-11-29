@@ -158,3 +158,8 @@ a.button.primary:hover { background: var(--clay-ink); transform: translateY(-1px
 .compare-go { padding: .45rem 1rem; border-radius: var(--radius-sm); background: var(--clay); color: #fff; text-decoration: none; font-weight: 600; }
 .compare-go[aria-disabled="true"] { opacity: .45; }
 @media (max-width: 860px) { .row-pick { width: 2.6rem; } .compare-bar { bottom: .6rem; } }
+
+.badge--difficulty {
+  background: var(--clay-wash);
+  color: var(--clay-ink);
+}

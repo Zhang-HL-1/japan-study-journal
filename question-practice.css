@@ -32,3 +32,31 @@
 .topic-links a:hover { background: #f6ebe3; border-color: #d97757; }
 .topic-links a[aria-current="true"] { background: #f6ebe3; border-color: transparent; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .topic-links a { transition: none; } }
+
+.difficulty-details {
+  margin: 10px 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.difficulty-details summary,
+.directory-button .directory-difficulty {
+  color: var(--clay-ink);
+}
+
+.difficulty-details ul {
+  padding-inline-start: 1.3em;
+  margin: .5em 0;
+}
+
+.difficulty-details p {
+  margin: .5em 0;
+}
+
+.directory-subject {
+  grid-column: 1 / -1;
+  margin: .5em 4px 0;
+  font-size: 12px;
+  font-weight: 600;
+}
