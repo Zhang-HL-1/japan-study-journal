@@ -41,7 +41,8 @@
 }
 
 .difficulty-details summary,
-.directory-button .directory-difficulty {
+.directory-button .directory-difficulty,
+.directory-subject .directory-difficulty {
   color: var(--clay-ink);
 }
 

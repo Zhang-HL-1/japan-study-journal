@@ -5,6 +5,42 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;let browser;
  try{
   browser=await chromium.launch({executablePath:process.env.STUDY_ROOM_BROWSER||undefined,headless:true,args:['--no-sandbox']});
+  const ratingsPage = await browser.newPage({ viewport: { width: 390, height: 1000 }, reducedMotion: 'reduce' });
+  await ratingsPage.goto(origin + '/drill.html?mode=questions');
+  await ratingsPage.waitForFunction(() => document.documentElement.dataset.questionBank === 'ready');
+  await ratingsPage.locator('.filter-summary').click();
+  await ratingsPage.selectOption('#practiceMode', 'questions');
+  await ratingsPage.selectOption('#school', '東京科学大学');
+  await ratingsPage.selectOption('#major', JSON.stringify(['東京科学大学', '工学院', '電気電子系']));
+  await ratingsPage.selectOption('#paperYear', '2023');
+  const sampleLink = ratingsPage.locator('#question-set-items a[href*="q=science-tokyo-ee-2023-math-1"]');
+  assert.equal(await ratingsPage.locator('#question-set-meta .question-set-difficulty').textContent(), '整卷难度 4.4/10');
+  assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), 8);
+  assert.equal(await sampleLink.locator('.question-set-difficulty').textContent(), '难度 4.6/10');
+  const color = await sampleLink.locator('.question-set-difficulty').evaluate(el => getComputedStyle(el).color);
+  assert.ok(await ratingsPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const ratingScreenshot = async (selector, filename) => {
+   if (!process.env.STUDY_ROOM_SCREENSHOTS) return;
+   fs.mkdirSync(process.env.STUDY_ROOM_SCREENSHOTS, { recursive: true });
+   await ratingsPage.locator(selector).screenshot({ path: path.join(process.env.STUDY_ROOM_SCREENSHOTS, filename) });
+  };
+  await ratingScreenshot('#question-set-practice', 'drill-difficulty-390.png');
+  for (const [year, overall] of [['2022', '4/10'], ['2024', '4.1/10']]) {
+   await ratingsPage.selectOption('#paperYear', year);
+   assert.equal(await ratingsPage.locator('#question-set-meta .question-set-difficulty').textContent(), '整卷难度 ' + overall);
+   assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), 8);
+  }
+  await ratingsPage.selectOption('#paperYear', '2021');
+  assert.equal(await ratingsPage.locator('.question-set-difficulty').count(), 0);
+  await ratingsPage.selectOption('#paperYear', '2023');
+  await sampleLink.click();
+  await ratingsPage.locator('#app').waitFor();
+  const courseScore = ratingsPage.locator('.directory-subject', { hasText: '数学' }).locator('.directory-difficulty');
+  assert.equal(await courseScore.textContent(), '4.8/10');
+  assert.equal(await courseScore.evaluate(el => getComputedStyle(el).color), color);
+  assert.equal(await ratingsPage.locator('.directory-button .directory-difficulty').first().evaluate(el => getComputedStyle(el).color), color);
+  await ratingScreenshot('#question-directory', 'question-directory-difficulty-390.png');
+  await ratingsPage.close();
   for(const width of [390,800,1440]){
    const page=await browser.newPage({viewport:{width,height:1000},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(String(e)));
    await page.addInitScript(()=>localStorage.setItem('japan-study-journal:practice:v1',JSON.stringify({sentinel:'existing-paper-records'})));

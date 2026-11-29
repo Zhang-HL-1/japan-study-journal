@@ -62,11 +62,13 @@
     });
     const directory = $('question-directory');
     if (paperRating) {
-      const nodes = paperRating.subjects.flatMap(subject => [
-        text('h3', subject.label + ' · ' + (subject.required ? '必答' : '选答') +
-          (Number.isFinite(subject.score) ? ' · ' + window.QuestionDifficulty.format(subject.score) : ''), 'directory-subject'),
-        ...buttons.filter((_button, i) => paperRating.questions[paper.questions[i].id]?.subject === subject.id)
-      ]);
+      const nodes = paperRating.subjects.flatMap(subject => {
+        const heading = text('h3', subject.label + ' · ' + (subject.required ? '必答' : '选答'), 'directory-subject');
+        if (Number.isFinite(subject.score)) {
+          heading.append(' · ', text('span', window.QuestionDifficulty.format(subject.score), 'directory-difficulty'));
+        }
+        return [heading, ...buttons.filter((_button, i) => paperRating.questions[paper.questions[i].id]?.subject === subject.id)];
+      });
       const remaining = buttons.filter((_button, i) => !paperRating.questions[paper.questions[i].id]);
       if (remaining.length) nodes.push(text('h3', '其他题目', 'directory-subject'), ...remaining);
       directory.replaceChildren(...nodes);
