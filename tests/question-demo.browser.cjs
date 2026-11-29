@@ -25,12 +25,15 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
    await ratingsPage.locator(selector).screenshot({ path: path.join(process.env.STUDY_ROOM_SCREENSHOTS, filename) });
   };
   await ratingScreenshot('#question-set-practice', 'drill-difficulty-390.png');
-  for (const [year, overall] of [['2022', '4/10'], ['2024', '4.1/10']]) {
+  for (const [year, overall, questions] of [
+   ['2018', '4.4/10', 10], ['2019', '3.9/10', 8], ['2021', '4.5/10', 8],
+   ['2022', '4/10', 8], ['2024', '4.1/10', 8], ['2025', '4.3/10', 8]
+  ]) {
    await ratingsPage.selectOption('#paperYear', year);
    assert.equal(await ratingsPage.locator('#question-set-meta .question-set-difficulty').textContent(), '整卷难度 ' + overall);
-   assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), 8);
+   assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), questions);
   }
-  await ratingsPage.selectOption('#paperYear', '2021');
+  await ratingsPage.selectOption('#paperYear', '2017');
   assert.equal(await ratingsPage.locator('.question-set-difficulty').count(), 0);
   await ratingsPage.selectOption('#paperYear', '2023');
   await sampleLink.click();
@@ -40,6 +43,10 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   assert.equal(await courseScore.evaluate(el => getComputedStyle(el).color), color);
   assert.equal(await ratingsPage.locator('.directory-button .directory-difficulty').first().evaluate(el => getComputedStyle(el).color), color);
   await ratingScreenshot('#question-directory', 'question-directory-difficulty-390.png');
+  await ratingsPage.goto(origin + '/question-practice.html?paper=science-tokyo-ee-2018');
+  await ratingsPage.locator('#paper-difficulty summary').click();
+  assert.match(await ratingsPage.locator('#paper-difficulty').innerText(), /各场限时 90、90、60 分钟/);
+  assert.equal(await ratingsPage.locator('#question-directory .directory-button').count(), 10);
   await ratingsPage.close();
   for(const width of [390,800,1440]){
    const page=await browser.newPage({viewport:{width,height:1000},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(String(e)));

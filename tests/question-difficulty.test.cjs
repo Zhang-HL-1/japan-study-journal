@@ -7,11 +7,15 @@ const paper = require('../assets/question-bank/science-tokyo-ee-2023/paper.json'
 const ratings = require('../data/difficulty/ratings.json').papers;
 
 for (const [year, counts, expected] of [
+  [2018, [2, 4, 5, 6, 8, 8, 7, 7, 9, 7], '4.4/10'],
+  [2019, [10, 7, 5, 11, 7, 7, 14, 6], '3.9/10'],
+  [2021, [5, 4, 6, 8, 9, 8, 9, 8], '4.5/10'],
   [2022, [8, 5, 5, 12, 6, 7, 6, 6], '4/10'],
   [2023, [4, 5, 12, 7, 6, 6, 6, 11], '4.4/10'],
   [2024, [5, 8, 9, 10, 6, 6, 14, 7], '4.1/10'],
+  [2025, [5, 7, 9, 8, 10, 7, 7, 5], '4.3/10'],
 ]) {
-  test(`ratings for ${year} cover the original paper and weight legal routes by printed marks`, () => {
+  test(`ratings for ${year} cover the original paper and respect legal routes and printed marks`, () => {
     const source = require(`../assets/question-bank/science-tokyo-ee-${year}/paper.json`);
     const raw = ratings[source.id];
     const rating = difficulty.summarize(raw);
@@ -26,10 +30,19 @@ for (const [year, counts, expected] of [
         assert.ok(reason.trim());
       }
     }
-    assert.deepEqual(rating.subjects.map(subject => subject.points), [300, 300, 200, 200]);
     const [math, electromagnetism, circuit, quantum] = rating.subjects.map(subject => subject.score);
-    assert.equal(rating.routes[0].score, (math * 300 + electromagnetism * 300 + circuit * 200) / 800);
-    assert.equal(rating.routes[1].score, (math * 300 + electromagnetism * 300 + quantum * 200) / 800);
+    if (year === 2018) {
+      assert.deepEqual(raw.sessionMinutes, [90, 90, 60]);
+      assert.equal(raw.minutes, 240);
+      assert.ok(Object.values(raw.questions).every(question => !Object.hasOwn(question, 'points')));
+      assert.equal(rating.routes[0].score, (math + electromagnetism + circuit) / 3);
+      assert.equal(rating.routes[1].score, (math + electromagnetism + quantum) / 3);
+    } else {
+      assert.equal(raw.minutes, 160);
+      assert.deepEqual(rating.subjects.map(subject => subject.points), [300, 300, 200, 200]);
+      assert.equal(rating.routes[0].score, (math * 300 + electromagnetism * 300 + circuit * 200) / 800);
+      assert.equal(rating.routes[1].score, (math * 300 + electromagnetism * 300 + quantum * 200) / 800);
+    }
     assert.equal(difficulty.format(rating.score), expected);
   });
 }
