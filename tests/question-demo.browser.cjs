@@ -25,7 +25,12 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
    await ratingsPage.locator(selector).screenshot({ path: path.join(process.env.STUDY_ROOM_SCREENSHOTS, filename) });
   };
   await ratingScreenshot('#question-set-practice', 'drill-difficulty-390.png');
-  await ratingsPage.selectOption('#paperYear', '2024');
+  for (const [year, overall] of [['2022', '4/10'], ['2024', '4.1/10']]) {
+   await ratingsPage.selectOption('#paperYear', year);
+   assert.equal(await ratingsPage.locator('#question-set-meta .question-set-difficulty').textContent(), '整卷难度 ' + overall);
+   assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), 8);
+  }
+  await ratingsPage.selectOption('#paperYear', '2021');
   assert.equal(await ratingsPage.locator('.question-set-difficulty').count(), 0);
   await ratingsPage.selectOption('#paperYear', '2023');
   await sampleLink.click();

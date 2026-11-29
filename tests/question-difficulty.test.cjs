@@ -6,26 +6,33 @@ const index = require('../data/topics/topic-index.json');
 const paper = require('../assets/question-bank/science-tokyo-ee-2023/paper.json');
 const ratings = require('../data/difficulty/ratings.json').papers;
 
-test('pilot ratings cover the original paper and weight each legal route by printed marks', () => {
-  const raw = ratings[paper.id];
-  const rating = difficulty.summarize(raw);
-  assert.deepEqual(Object.keys(raw.questions), paper.questions.map(question => question.id));
-  assert.deepEqual(Object.values(raw.questions).map(question => question.parts.length), [4, 5, 12, 7, 6, 6, 6, 11]);
-  for (const question of Object.values(raw.questions)) {
-    const labels = new Set();
-    for (const [label, score, reason] of question.parts) {
-      assert.ok(label && !labels.has(label));
-      labels.add(label);
-      assert.ok(score >= 1 && score <= 10 && Number.isInteger(score * 2));
-      assert.ok(reason.trim());
+for (const [year, counts, expected] of [
+  [2022, [8, 5, 5, 12, 6, 7, 6, 6], '4/10'],
+  [2023, [4, 5, 12, 7, 6, 6, 6, 11], '4.4/10'],
+  [2024, [5, 8, 9, 10, 6, 6, 14, 7], '4.1/10'],
+]) {
+  test(`ratings for ${year} cover the original paper and weight legal routes by printed marks`, () => {
+    const source = require(`../assets/question-bank/science-tokyo-ee-${year}/paper.json`);
+    const raw = ratings[source.id];
+    const rating = difficulty.summarize(raw);
+    assert.deepEqual(Object.keys(raw.questions), source.questions.map(question => question.id));
+    assert.deepEqual(Object.values(raw.questions).map(question => question.parts.length), counts);
+    for (const question of Object.values(raw.questions)) {
+      const labels = new Set();
+      for (const [label, score, reason] of question.parts) {
+        assert.ok(label && !labels.has(label));
+        labels.add(label);
+        assert.ok(score >= 1 && score <= 10 && Number.isInteger(score * 2));
+        assert.ok(reason.trim());
+      }
     }
-  }
-  assert.deepEqual(rating.subjects.map(subject => subject.points), [300, 300, 200, 200]);
-  const [math, electromagnetism, circuit, quantum] = rating.subjects.map(subject => subject.score);
-  assert.equal(rating.routes[0].score, (math * 300 + electromagnetism * 300 + circuit * 200) / 800);
-  assert.equal(rating.routes[1].score, (math * 300 + electromagnetism * 300 + quantum * 200) / 800);
-  assert.equal(difficulty.format(rating.score), '4.4/10');
-});
+    assert.deepEqual(rating.subjects.map(subject => subject.points), [300, 300, 200, 200]);
+    const [math, electromagnetism, circuit, quantum] = rating.subjects.map(subject => subject.score);
+    assert.equal(rating.routes[0].score, (math * 300 + electromagnetism * 300 + circuit * 200) / 800);
+    assert.equal(rating.routes[1].score, (math * 300 + electromagnetism * 300 + quantum * 200) / 800);
+    assert.equal(difficulty.format(rating.score), expected);
+  });
+}
 
 test('difficulty sorting shares the practice queue and places unrated questions last', () => {
   const data = { [paper.id]: difficulty.summarize(ratings[paper.id]) };
