@@ -26,15 +26,24 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   };
   await ratingScreenshot('#question-set-practice', 'drill-difficulty-390.png');
   for (const [year, overall, questions] of [
-   ['2018', '4.4/10', 10], ['2019', '3.9/10', 8], ['2021', '4.5/10', 8],
+   ['2016', '4.5/10', 10], ['2017', '3.9/10', 10], ['2018', '4.4/10', 10], ['2019', '3.9/10', 8], ['2021', '4.5/10', 8],
    ['2022', '4/10', 8], ['2024', '4.1/10', 8], ['2025', '4.3/10', 8]
   ]) {
    await ratingsPage.selectOption('#paperYear', year);
    assert.equal(await ratingsPage.locator('#question-set-meta .question-set-difficulty').textContent(), '整卷难度 ' + overall);
    assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), questions);
   }
-  await ratingsPage.selectOption('#paperYear', '2017');
+  await ratingsPage.selectOption('#major', JSON.stringify(['東京科学大学', '理工学研究科', '電気電子工学専攻・電子物理工学専攻']));
+  await ratingsPage.selectOption('#paperYear', '2013');
   assert.equal(await ratingsPage.locator('.question-set-difficulty').count(), 0);
+  for (const [year, overall] of [['2014', '4.7/10'], ['2015', '4.3/10']]) {
+   await ratingsPage.selectOption('#paperYear', year);
+   assert.match(await ratingsPage.locator('#question-set-meta').textContent(), /本科目 3 道大题/);
+   assert.equal(await ratingsPage.locator('#question-set-meta .question-set-difficulty').last().textContent(), '年度整卷难度 ' + overall);
+   assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), 3);
+  }
+  await ratingScreenshot('#question-set-practice', 'drill-split-paper-difficulty-390.png');
+  await ratingsPage.selectOption('#major', JSON.stringify(['東京科学大学', '工学院', '電気電子系']));
   await ratingsPage.selectOption('#paperYear', '2023');
   await sampleLink.click();
   await ratingsPage.locator('#app').waitFor();
@@ -47,6 +56,15 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   await ratingsPage.locator('#paper-difficulty summary').click();
   assert.match(await ratingsPage.locator('#paper-difficulty').innerText(), /各场限时 90、90、60 分钟/);
   assert.equal(await ratingsPage.locator('#question-directory .directory-button').count(), 10);
+  await ratingsPage.goto(origin + '/question-practice.html?paper=science-tokyo-ee-2014-kairo');
+  await ratingsPage.locator('#paper-difficulty summary').click();
+  assert.match(await ratingsPage.locator('#paper-difficulty summary').innerText(), /年度整卷难度 4\.7\/10/);
+  assert.match(await ratingsPage.locator('#paper-difficulty').innerText(), /各场限时 90、90、90 分钟/);
+  assert.equal(await ratingsPage.locator('#paper-difficulty li').count(), 3);
+  assert.deepEqual(await ratingsPage.locator('.directory-subject').allTextContents(), ['电气回路 · 必答 · 4.4/10']);
+  assert.equal(await ratingsPage.locator('#question-directory .directory-button').count(), 3);
+  assert.ok(await ratingsPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await ratingScreenshot('#paper-difficulty', 'split-paper-annual-difficulty-390.png');
   await ratingsPage.close();
   for(const width of [390,800,1440]){
    const page=await browser.newPage({viewport:{width,height:1000},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(String(e)));
