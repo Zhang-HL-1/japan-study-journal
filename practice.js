@@ -312,19 +312,24 @@
     const done = q.questions.filter(item => stored[item.id]?.completed).length;
     const entries = q.questions.length;
     const ratings = q.questions.map(item => difficulty?.questions[item.id]);
-    const originalCount = new Set(q.questions.flatMap((item, i) =>
-      ratings[i]?.sections?.map(section => section.originalQuestion) ?? [ratings[i]?.originalQuestion ?? item.id]
-    )).size;
+    const originalCount = new Set(q.questions.flatMap((item, i) => {
+      const rating = ratings[i];
+      return (rating?.sections || [rating]).map(section =>
+        section?.originalQuestion ? rating.subject + ':' + section.originalQuestion : item.id
+      );
+    })).size;
     const splitQuestions = originalCount !== entries || ratings.some(rating => rating?.sections);
     const count = originalCount + ' 道大题' + (splitQuestions ? ' · ' + entries + ' 个练习条目' : '');
+    const subjectIds = new Set(ratings.map(rating => rating?.subject));
+    const subjects = splitPaper ? difficulty.subjects.filter(subject => subjectIds.has(subject.id)) : [];
+    const scope = subjects.length > 1 ? '本场' : splitPaper ? '本科目' : '本卷';
     const meta = $('question-set-meta');
-    meta.textContent = `${splitPaper ? '本科目' : '本卷'} ${count} · ${q.provenance.label || q.subject} · 按原题裁图练习，不嵌入 PDF，不自动判分。`;
+    meta.textContent = `${scope} ${count} · ${q.provenance.label || q.subject} · 按原题裁图练习，不嵌入 PDF，不自动判分。`;
     if (difficulty) {
       const { format } = window.QuestionDifficulty;
-      if (splitPaper) {
-        const subjectId = ratings[0]?.subject;
-        const subject = difficulty.subjects.find(item => item.id === subjectId);
-        if (Number.isFinite(subject?.score)) appendQuestionSetDifficulty(meta, '科目难度 ' + format(subject.score));
+      for (const subject of subjects) {
+        const label = subjects.length === 1 ? '科目难度 ' : subject.label + '难度 ';
+        if (Number.isFinite(subject.score)) appendQuestionSetDifficulty(meta, label + format(subject.score));
       }
       if (Number.isFinite(difficulty.score)) {
         appendQuestionSetDifficulty(meta, (splitPaper ? '年度整卷难度 ' : '整卷难度 ') + format(difficulty.score));

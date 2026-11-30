@@ -145,10 +145,11 @@
     const panel = $('paper-difficulty');
     if (!panel || !paperRating) return;
     const format = window.QuestionDifficulty.format;
-    const { routes, score, minutes, sessionMinutes, paperIds, subjects } = paperRating;
+    const { routes, score, minutes, sessionMinutes, paperIds, subjects, selection } = paperRating;
     const title = paperIds ? '年度整卷难度' : '整卷难度';
     const heading = Number.isFinite(score) ? title + ' ' + format(score) : '已评科目难度';
     panel.replaceChildren(text('summary', heading + ' · 估计'));
+    if (selection) panel.append(text('p', selection));
     if (routes.length) {
       const list = document.createElement('ul');
       for (const item of paperIds ? subjects : routes) list.append(text('li', item.label + ' · ' + format(item.score)));
