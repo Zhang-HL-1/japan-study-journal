@@ -177,12 +177,16 @@
     for (const [label, score, reason] of rating.parts) {
       list.append(text('li', '小问 ' + label + ' · ' + format(score) + '　' + reason));
     }
-    panel.replaceChildren(text('summary', '大题难度 ' + format(rating.score) + ' · 查看小问评分'), list);
+    const label = rating.originalQuestion ? '原卷第 ' + rating.originalQuestion + ' 大题难度' : '大题难度';
+    panel.replaceChildren(text('summary', label + ' ' + format(rating.score) + ' · 查看小问评分'), list);
   }
 
   function render() {
     const q = current(), r = record();
-    $('position').textContent = `本卷第 ${index+1} 题 / 共 ${paper.questions.length} 道大题`;
+    const originalQuestion = paperRating?.questions[q.id]?.originalQuestion;
+    $('position').textContent = originalQuestion
+      ? `练习条目 ${index+1} / ${paper.questions.length}`
+      : `本卷第 ${index+1} 题 / 共 ${paper.questions.length} 道大题`;
     $('nav-position').textContent = `${index+1} / ${paper.questions.length}`;
     $('question-number').textContent = q.number; $('question-title').textContent = q.title;
     renderQuestionDifficulty(q);

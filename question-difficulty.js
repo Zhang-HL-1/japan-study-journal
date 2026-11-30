@@ -1,6 +1,6 @@
 (function (root) {
   'use strict';
-  const path = 'data/difficulty/ratings.json?v=4';
+  const path = 'data/difficulty/ratings.json?v=5';
   let pending;
 
   function average(items) {
@@ -11,11 +11,24 @@
   }
 
   function summarize(paper) {
-    const questions = Object.fromEntries(Object.entries(paper.questions).map(([id, question]) => [
-      id, { ...question, score: average(question.parts.map(([, score, , points]) => ({ score, points }))) }
-    ]));
+    const questions = Object.fromEntries(Object.entries(paper.questions).map(([id, question]) => [id, { ...question }]));
     const subjects = paper.subjects.map(subject => {
-      const items = Object.values(questions).filter(question => question.subject === subject.id);
+      const groups = new Map();
+      for (const [id, question] of Object.entries(questions)) {
+        if (question.subject !== subject.id) continue;
+        const key = question.originalQuestion ?? id;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(question);
+      }
+      const items = Array.from(groups.values(), group => {
+        const parts = group.flatMap(question => question.parts);
+        const score = average(parts.map(([, score, , points]) => ({ score, points })));
+        const points = group.every(question => question.points > 0)
+          ? group.reduce((sum, question) => sum + question.points, 0)
+          : undefined;
+        for (const question of group) question.score = score;
+        return { score, points };
+      });
       const points = items.every(item => item.points > 0) ? items.reduce((sum, item) => sum + item.points, 0) : undefined;
       return { ...subject, points, score: average(items) };
     });

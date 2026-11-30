@@ -34,15 +34,20 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
    assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), questions);
   }
   await ratingsPage.selectOption('#major', JSON.stringify(['東京科学大学', '理工学研究科', '電気電子工学専攻・電子物理工学専攻']));
-  await ratingsPage.selectOption('#paperYear', '2013');
+  await ratingsPage.selectOption('#paperYear', '2009');
   assert.equal(await ratingsPage.locator('.question-set-difficulty').count(), 0);
-  for (const [year, overall] of [['2014', '4.7/10'], ['2015', '4.3/10']]) {
+  await ratingsPage.selectOption('#subject', '电气回路');
+  for (const [year, overall, questions, entries = questions] of [
+   ['2010', '4.5/10', 2, 4], ['2011', '4.3/10', 2], ['2012', '4.5/10', 4],
+   ['2013', '4.7/10', 4], ['2014', '4.7/10', 3], ['2015', '4.3/10', 3]
+  ]) {
    await ratingsPage.selectOption('#paperYear', year);
-   assert.match(await ratingsPage.locator('#question-set-meta').textContent(), /本科目 3 道大题/);
+   assert.ok((await ratingsPage.locator('#question-set-meta').textContent()).includes('本科目 ' + questions + ' 道大题'));
    assert.equal(await ratingsPage.locator('#question-set-meta .question-set-difficulty').last().textContent(), '年度整卷难度 ' + overall);
-   assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), 3);
+   assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), entries);
   }
   await ratingScreenshot('#question-set-practice', 'drill-split-paper-difficulty-390.png');
+  await ratingsPage.selectOption('#subject', 'all');
   await ratingsPage.selectOption('#major', JSON.stringify(['東京科学大学', '工学院', '電気電子系']));
   await ratingsPage.selectOption('#paperYear', '2023');
   await sampleLink.click();
@@ -65,6 +70,27 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   assert.equal(await ratingsPage.locator('#question-directory .directory-button').count(), 3);
   assert.ok(await ratingsPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await ratingScreenshot('#paper-difficulty', 'split-paper-annual-difficulty-390.png');
+  await ratingsPage.goto(origin + '/question-practice.html?paper=science-tokyo-ee-2010-kairo');
+  await ratingsPage.locator('#paper-difficulty summary').click();
+  assert.match(await ratingsPage.locator('#paper-difficulty').innerText(), /各场限时 90、90 分钟/);
+  assert.equal(await ratingsPage.locator('#paper-difficulty li').count(), 2);
+  assert.deepEqual(await ratingsPage.locator('.directory-subject').allTextContents(), ['电气回路 · 必答 · 4.1/10']);
+  assert.equal(await ratingsPage.locator('#question-directory .directory-button').count(), 4);
+  await ratingsPage.locator('#next').click();
+  const continuation = ratingsPage.locator('#question-difficulty');
+  await continuation.locator('summary').click();
+  assert.match(await continuation.innerText(), /原卷第 1 大题难度 4\.7\/10/);
+  assert.match(await continuation.locator('li').first().innerText(), /小问 3 · 6\/10/);
+  assert.equal(await continuation.locator('li').count(), 3);
+  assert.equal(await ratingsPage.locator('#position').textContent(), '练习条目 2 / 4');
+  assert.ok(await ratingsPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await ratingScreenshot('#question-difficulty', '2010-continuation-difficulty-390.png');
+  await ratingsPage.goto(origin + '/topics.html?topic=circuit.line&school=science-tokyo&sort=difficulty-desc');
+  const lineQuestion = ratingsPage.locator('.topic-row[href*="q=science-tokyo-ee-2013-kairo-q1"]');
+  assert.equal(await lineQuestion.locator('.badge--difficulty').textContent(), '难度 5.5/10');
+  await lineQuestion.click();
+  await ratingsPage.locator('#topic-bar:not([hidden])').waitFor();
+  assert.match(await ratingsPage.locator('#question-difficulty summary').textContent(), /大题难度 5\.5\/10/);
   await ratingsPage.close();
   for(const width of [390,800,1440]){
    const page=await browser.newPage({viewport:{width,height:1000},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(String(e)));

@@ -8,6 +8,10 @@ const ratings = require('../data/difficulty/ratings.json').papers;
 const catalog = require('../past-papers-data.js').papers;
 
 for (const [year, counts, expected] of [
+  [2010, [2, 3, 6, 6, 5, 3, 6], '4.5/10'],
+  [2011, [7, 7, 8, 9], '4.3/10'],
+  [2012, [4, 3, 3, 4, 7, 2, 5, 5, 5], '4.5/10'],
+  [2013, [3, 3, 2, 2, 3, 3, 4, 4, 7, 8], '4.7/10'],
   [2014, [4, 2, 3, 4, 5, 4, 3, 4, 5], '4.7/10'],
   [2015, [4, 4, 3, 4, 5, 5, 5, 6, 5], '4.3/10'],
   [2016, [4, 3, 5, 6, 6, 3, 4, 4, 6, 6], '4.5/10'],
@@ -42,11 +46,12 @@ for (const [year, counts, expected] of [
       const entry = catalog.find(item => item.id === id);
       assert.equal(entry.completeness, 'complete');
       assert.deepEqual(new Set(papers.map(paper => paper.source.pdf)), new Set(entry.files.filter(file => file.kind === 'question').map(file => file.url)));
-      assert.deepEqual(raw.sessionMinutes, [90, 90, 90]);
-      assert.equal(raw.minutes, 270);
-      assert.deepEqual(raw.routes, [['math', 'circuit', 'em']]);
+      const required = year <= 2011 ? ['circuit', 'em'] : ['math', 'circuit', 'em'];
+      assert.deepEqual(raw.sessionMinutes, required.map(() => 90));
+      assert.equal(raw.minutes, 90 * required.length);
+      assert.deepEqual(raw.routes, [required]);
       assert.ok(raw.subjects.every(subject => subject.required));
-      assert.equal(rating.routes[0].score, (math + electromagnetism + circuit) / 3);
+      assert.equal(rating.routes[0].score, rating.subjects.reduce((sum, subject) => sum + subject.score, 0) / required.length);
     } else if (year <= 2018) {
       assert.deepEqual(raw.sessionMinutes, [90, 90, 60]);
       assert.equal(raw.minutes, 240);
@@ -61,6 +66,16 @@ for (const [year, counts, expected] of [
     assert.equal(difficulty.format(rating.score), expected);
   });
 }
+
+test('2010 continuation pages share a score and count only once toward the subject', () => {
+  const { questions, subjects } = difficulty.summarize(ratings['science-tokyo-ee-2010']);
+  const circuit = Object.values(questions).filter(question => question.subject === 'circuit');
+  const em = Object.values(questions).filter(question => question.subject === 'em');
+  assert.deepEqual(circuit.map(question => question.score), [23.5 / 5, 23.5 / 5, 42 / 12, 42 / 12]);
+  assert.deepEqual(em.map(question => question.score), [42 / 8, 42 / 8, 27 / 6]);
+  assert.equal(subjects[0].score, (23.5 / 5 + 42 / 12) / 2);
+  assert.equal(subjects[1].score, (42 / 8 + 27 / 6) / 2);
+});
 
 test('difficulty sorting shares the practice queue and places unrated questions last', () => {
   const data = { [paper.id]: difficulty.summarize(ratings[paper.id]) };
