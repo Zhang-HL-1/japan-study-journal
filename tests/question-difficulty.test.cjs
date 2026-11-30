@@ -8,6 +8,10 @@ const ratings = require('../data/difficulty/ratings.json').papers;
 const catalog = require('../past-papers-data.js').papers;
 
 for (const [year, counts, expected] of [
+  [1998, [4, 7, 4], '4.6/10'],
+  [1999, [6, 6], null],
+  [2000, [8, 8], null],
+  [2001, [10, 9, 13, 10, 10, 12, 10], '4.5/10'],
   [2002, [6, 13, 12, 13, 13, 16, 11], '4.3/10'],
   [2003, [11, 5, 3, 4, 7, 5, 4, 4, 7, 4, 7, 12, 2, 7], '4/10'],
   [2004, [6, 4, 1, 3, 3, 4, 9, 11, 5, 5, 4, 7, 6, 10, 14, 8, 9], '4.1/10'],
@@ -53,9 +57,27 @@ for (const [year, counts, expected] of [
     if (year <= 2018) assert.ok(sections.every(question => !Object.hasOwn(question, 'points')));
     if (year <= 2015) {
       const entry = catalog.find(item => item.id === id);
-      assert.equal(entry.completeness, 'complete');
+      const partial = year < 2001;
+      assert.equal(entry.completeness, partial ? 'partial' : 'complete');
+      assert.equal(Boolean(raw.partial), partial);
       assert.deepEqual(new Set(papers.map(paper => paper.source.pdf)), new Set(entry.files.filter(file => file.kind === 'question').map(file => file.url)));
-      if (year <= 2004) {
+      if (year === 1998) {
+        assert.equal(raw.minutes, 90);
+        assert.deepEqual(raw.sessionMinutes, [90]);
+        assert.equal(raw.session, '上午卷');
+        assert.deepEqual(raw.routes, [['math', 'circuit'], ['math', 'em'], ['circuit', 'em']]);
+        assert.ok(raw.subjects.every(subject => subject.required === false));
+        const scores = Object.fromEntries(rating.subjects.map(subject => [subject.id, subject.score]));
+        assert.deepEqual(rating.routes.map(route => route.score), raw.routes.map(([first, second]) =>
+          (scores[first] + scores[second]) / 2
+        ));
+      } else if (partial) {
+        assert.deepEqual(raw.routes, []);
+        assert.equal(raw.minutes, undefined);
+        assert.equal(raw.sessionMinutes, undefined);
+        assert.ok(raw.subjects.every(subject => subject.required === undefined));
+        assert.ok(rating.subjects.every(subject => Number.isFinite(subject.score)));
+      } else if (year <= 2004) {
         const morning = [['math', 'circuit'], ['math', 'em'], ['circuit', 'em']];
         const afternoon = ['power', 'comm', 'materials', 'devices'];
         assert.deepEqual(raw.sessionMinutes, [90, 90]);
@@ -87,7 +109,8 @@ for (const [year, counts, expected] of [
       assert.equal(rating.routes[0].score, (math * 300 + electromagnetism * 300 + circuit * 200) / 800);
       assert.equal(rating.routes[1].score, (math * 300 + electromagnetism * 300 + quantum * 200) / 800);
     }
-    assert.equal(difficulty.format(rating.score), expected);
+    if (expected === null) assert.ok(!Number.isFinite(rating.score));
+    else assert.equal(difficulty.format(rating.score), expected);
   });
 }
 

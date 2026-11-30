@@ -308,6 +308,7 @@
   function renderQuestionSet(q) {
     const difficulty = difficultyRatings[q.id];
     const splitPaper = Boolean(difficulty?.paperIds);
+    const partial = difficulty?.partial;
     const stored = readQuestionRecordMap();
     const done = q.questions.filter(item => stored[item.id]?.completed).length;
     const entries = q.questions.length;
@@ -321,18 +322,20 @@
     const splitQuestions = originalCount !== entries || ratings.some(rating => rating?.sections);
     const count = originalCount + ' 道大题' + (splitQuestions ? ' · ' + entries + ' 个练习条目' : '');
     const subjectIds = new Set(ratings.map(rating => rating?.subject));
-    const subjects = splitPaper ? difficulty.subjects.filter(subject => subjectIds.has(subject.id)) : [];
-    const scope = subjects.length > 1 ? '本场' : splitPaper ? '本科目' : '本卷';
+    const subjects = splitPaper || partial ? difficulty.subjects.filter(subject => subjectIds.has(subject.id)) : [];
+    const scope = partial ? '已收录' : subjects.length > 1 ? '本场' : splitPaper ? '本科目' : '本卷';
+    const coverage = partial ? ' · 当前年度资料不全' : '';
     const meta = $('question-set-meta');
-    meta.textContent = `${scope} ${count} · ${q.provenance.label || q.subject} · 按原题裁图练习，不嵌入 PDF，不自动判分。`;
+    meta.textContent = `${scope} ${count}${coverage} · ${q.provenance.label || q.subject} · 按原题裁图练习，不嵌入 PDF，不自动判分。`;
     if (difficulty) {
       const { format } = window.QuestionDifficulty;
       for (const subject of subjects) {
-        const label = subjects.length === 1 ? '科目难度 ' : subject.label + '难度 ';
+        const label = subjects.length === 1 && !partial ? '科目难度 ' : subject.label + '难度 ';
         if (Number.isFinite(subject.score)) appendQuestionSetDifficulty(meta, label + format(subject.score));
       }
       if (Number.isFinite(difficulty.score)) {
-        appendQuestionSetDifficulty(meta, (splitPaper ? '年度整卷难度 ' : '整卷难度 ') + format(difficulty.score));
+        const label = difficulty.session ? difficulty.session + '难度 ' : splitPaper ? '年度整卷难度 ' : '整卷难度 ';
+        appendQuestionSetDifficulty(meta, label + format(difficulty.score));
       }
     }
     const open = document.createElement('a'); open.className = 'primary-button'; open.href = window.QuestionBank.practiceURL(q.id); open.textContent = '进入逐题练习 →';

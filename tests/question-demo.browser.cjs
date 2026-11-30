@@ -34,8 +34,22 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
    assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), questions);
   }
   await ratingsPage.selectOption('#major', JSON.stringify(['東京科学大学', '理工学研究科', '電気電子工学専攻・電子物理工学専攻']));
-  await ratingsPage.selectOption('#paperYear', '2001');
+  await ratingsPage.selectOption('#paperYear', '1997');
   assert.equal(await ratingsPage.locator('.question-set-difficulty').count(), 0);
+  await ratingsPage.selectOption('#paperYear', '1998');
+  assert.deepEqual(await ratingsPage.locator('#question-set-meta .question-set-difficulty').allTextContents(),
+   ['电气数学难度 5.1/10', '电气回路难度 4.4/10', '电磁气学难度 4.4/10', '上午卷难度 4.6/10']);
+  assert.match(await ratingsPage.locator('#question-set-meta').textContent(), /当前年度资料不全/);
+  assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), 3);
+  await ratingsPage.selectOption('#paperYear', '2000');
+  await ratingsPage.selectOption('#subject', '电气回路');
+  assert.deepEqual(await ratingsPage.locator('#question-set-meta .question-set-difficulty').allTextContents(), ['电气回路难度 4/10']);
+  assert.match(await ratingsPage.locator('#question-set-meta').textContent(), /当前年度资料不全/);
+  await ratingScreenshot('#question-set-practice', '2000-excerpt-drill-390.png');
+  await ratingsPage.selectOption('#paperYear', '2001');
+  await ratingsPage.selectOption('#subject', '上午基础领域');
+  assert.deepEqual(await ratingsPage.locator('#question-set-meta .question-set-difficulty').allTextContents(),
+   ['电气数学难度 4.7/10', '电气回路难度 4.2/10', '电磁气学难度 3.8/10', '年度整卷难度 4.5/10']);
   await ratingsPage.selectOption('#paperYear', '2002');
   await ratingsPage.selectOption('#subject', '上午基础领域');
   assert.deepEqual(await ratingsPage.locator('#question-set-meta .question-set-difficulty').allTextContents(),
@@ -118,6 +132,18 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   assert.deepEqual(await ratingsPage.locator('.directory-subject').allTextContents(),
    ['电气数学 · 选答 · 5.1/10', '电气回路 · 选答 · 3.9/10', '电磁气学 · 选答 · 4.2/10']);
   await ratingScreenshot('#paper-difficulty', '2002-elective-difficulty-390.png');
+  await ratingsPage.goto(origin + '/question-practice.html?paper=science-tokyo-ee-1998');
+  await ratingsPage.locator('#paper-difficulty summary').click();
+  assert.match(await ratingsPage.locator('#paper-difficulty summary').textContent(), /上午卷难度 4\.6\/10/);
+  assert.match(await ratingsPage.locator('#paper-difficulty').innerText(), /上午专业科目三选二。.*上午卷限时 90 分钟/s);
+  assert.equal(await ratingsPage.locator('#paper-difficulty li').count(), 3);
+  await ratingScreenshot('#paper-difficulty', '1998-morning-difficulty-390.png');
+  await ratingsPage.goto(origin + '/question-practice.html?paper=science-tokyo-ee-1999-denjiki');
+  await ratingsPage.locator('#paper-difficulty summary').click();
+  assert.match(await ratingsPage.locator('#paper-difficulty summary').textContent(), /已收录题目难度/);
+  assert.match(await ratingsPage.locator('#paper-difficulty').innerText(), /当前年度资料不全/);
+  assert.deepEqual(await ratingsPage.locator('.directory-subject').allTextContents(), ['电磁气学 · 4.8/10']);
+  assert.match(await ratingsPage.locator('#question-difficulty summary').textContent(), /原卷第 3 大题难度 4\.8\/10/);
   await ratingsPage.goto(origin + '/topics.html?topic=circuit.line&school=science-tokyo&sort=difficulty-desc');
   const olderLineQuestion = ratingsPage.locator('.topic-row[href*="q=science-tokyo-ee-2007-kairo-q2"]');
   assert.equal(await olderLineQuestion.locator('.badge--difficulty').textContent(), '难度 3.8/10');

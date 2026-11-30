@@ -66,7 +66,8 @@
       const nodes = paperRating.subjects.flatMap(subject => {
         const subjectButtons = buttons.filter((_button, i) => paperRating.questions[paper.questions[i].id]?.subject === subject.id);
         if (!subjectButtons.length) return [];
-        const heading = text('h3', subject.label + ' · ' + (subject.required ? '必答' : '选答'), 'directory-subject');
+        const requirement = typeof subject.required === 'boolean' ? (subject.required ? ' · 必答' : ' · 选答') : '';
+        const heading = text('h3', subject.label + requirement, 'directory-subject');
         if (Number.isFinite(subject.score)) {
           heading.append(' · ', text('span', window.QuestionDifficulty.format(subject.score), 'directory-difficulty'));
         }
@@ -145,26 +146,28 @@
     const panel = $('paper-difficulty');
     if (!panel || !paperRating) return;
     const format = window.QuestionDifficulty.format;
-    const { routes, score, minutes, sessionMinutes, paperIds, subjects, selection } = paperRating;
-    const title = paperIds ? '年度整卷难度' : '整卷难度';
-    const heading = Number.isFinite(score) ? title + ' ' + format(score) : '已评科目难度';
+    const { routes, score, minutes, sessionMinutes, paperIds, subjects, selection, partial, session } = paperRating;
+    const title = session ? session + '难度' : paperIds ? '年度整卷难度' : '整卷难度';
+    const heading = Number.isFinite(score) ? title + ' ' + format(score) : '已收录题目难度';
     panel.replaceChildren(text('summary', heading + ' · 估计'));
     if (selection) panel.append(text('p', selection));
-    if (routes.length) {
+    const scores = paperIds || partial ? subjects : routes;
+    if (scores.length) {
       const list = document.createElement('ul');
-      for (const item of paperIds ? subjects : routes) list.append(text('li', item.label + ' · ' + format(item.score)));
+      for (const item of scores) list.append(text('li', item.label + ' · ' + format(item.score)));
       const values = routes.map(route => route.score);
       if (routes.length > 1 && format(Math.min(...values)) !== format(Math.max(...values))) {
         panel.append(text('p', '按选考组合 ' + format(Math.min(...values)) + ' ～ ' + format(Math.max(...values))));
       }
       panel.append(list);
     }
-    const coverage = Number.isFinite(score) ? '' : '当前收录范围内已评分的科目。';
-    const timing = sessionMinutes?.length
+    const coverage = partial ? '当前年度资料不全，所列分数仅覆盖已收录题目。' : '';
+    const timing = session && minutes ? session + '限时 ' + minutes + ' 分钟。' : sessionMinutes?.length
       ? '原卷分 ' + sessionMinutes.length + ' 场，各场限时 ' + sessionMinutes.join('、') + ' 分钟。'
       : minutes ? '原卷限时 ' + minutes + ' 分钟。' : '';
     panel.append(text('p', coverage + timing + '评分以学完本科对应课程、正在备考修考的考生为基准。5 分为常规推导，7 分通常需要自行选方法或综合知识。'));
-    panel.append(text('p', '有明确配分时按配分加权，其余等权。整卷分为各合法作答组合的平均。'));
+    const aggregation = routes.length ? (session || '整卷') + '难度取各合法作答组合的平均值。' : '';
+    panel.append(text('p', '有明确配分时按配分加权，其余等权。' + aggregation));
     panel.hidden = false;
   }
 
