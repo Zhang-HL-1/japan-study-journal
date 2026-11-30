@@ -1,6 +1,6 @@
 (function (root) {
   'use strict';
-  const path = 'data/difficulty/ratings.json?v=5';
+  const path = 'data/difficulty/ratings.json?v=6';
   let pending;
 
   function average(items) {
@@ -11,14 +11,18 @@
   }
 
   function summarize(paper) {
-    const questions = Object.fromEntries(Object.entries(paper.questions).map(([id, question]) => [id, { ...question }]));
+    const questions = Object.fromEntries(Object.entries(paper.questions).map(([id, question]) => [
+      id, question.sections ? { ...question, sections: question.sections.map(section => ({ ...section })) } : { ...question }
+    ]));
     const subjects = paper.subjects.map(subject => {
       const groups = new Map();
       for (const [id, question] of Object.entries(questions)) {
         if (question.subject !== subject.id) continue;
-        const key = question.originalQuestion ?? id;
-        if (!groups.has(key)) groups.set(key, []);
-        groups.get(key).push(question);
+        for (const section of question.sections || [question]) {
+          const key = section.originalQuestion ?? id;
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(section);
+        }
       }
       const items = Array.from(groups.values(), group => {
         const parts = group.flatMap(question => question.parts);
@@ -32,6 +36,9 @@
       const points = items.every(item => item.points > 0) ? items.reduce((sum, item) => sum + item.points, 0) : undefined;
       return { ...subject, points, score: average(items) };
     });
+    for (const question of Object.values(questions)) {
+      if (question.sections) question.score = average(question.sections);
+    }
     const routes = (paper.routes || []).map(ids => {
       const selected = ids.map(id => subjects.find(subject => subject.id === id));
       return { label: selected.map(subject => subject.label).join(' + '), score: average(selected) };
@@ -56,7 +63,15 @@
     return Number(score.toFixed(1)) + '/10';
   }
 
-  const api = { load, format, summarize };
+  function questionLabels(rating, label = '难度') {
+    if (!rating || !Number.isFinite(rating.score)) return [];
+    return (rating.sections || [rating]).map(section => {
+      const heading = section.originalQuestion ? '原卷第 ' + section.originalQuestion + ' 大题难度' : label;
+      return heading + ' ' + format(section.score);
+    });
+  }
+
+  const api = { load, format, questionLabels, summarize };
   root.QuestionDifficulty = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

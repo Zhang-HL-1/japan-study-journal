@@ -34,17 +34,18 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
    assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), questions);
   }
   await ratingsPage.selectOption('#major', JSON.stringify(['東京科学大学', '理工学研究科', '電気電子工学専攻・電子物理工学専攻']));
-  await ratingsPage.selectOption('#paperYear', '2009');
+  await ratingsPage.selectOption('#paperYear', '2005');
   assert.equal(await ratingsPage.locator('.question-set-difficulty').count(), 0);
   await ratingsPage.selectOption('#subject', '电气回路');
-  for (const [year, overall, questions, entries = questions] of [
+  for (const [year, overall, questions, badges = questions] of [
+   ['2006', '4/10', 4], ['2007', '4.5/10', 3], ['2008', '4/10', 3, 4], ['2009', '4.4/10', 2],
    ['2010', '4.5/10', 2, 4], ['2011', '4.3/10', 2], ['2012', '4.5/10', 4],
    ['2013', '4.7/10', 4], ['2014', '4.7/10', 3], ['2015', '4.3/10', 3]
   ]) {
    await ratingsPage.selectOption('#paperYear', year);
    assert.ok((await ratingsPage.locator('#question-set-meta').textContent()).includes('本科目 ' + questions + ' 道大题'));
    assert.equal(await ratingsPage.locator('#question-set-meta .question-set-difficulty').last().textContent(), '年度整卷难度 ' + overall);
-   assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), entries);
+   assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), badges);
   }
   await ratingScreenshot('#question-set-practice', 'drill-split-paper-difficulty-390.png');
   await ratingsPage.selectOption('#subject', 'all');
@@ -85,7 +86,20 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   assert.equal(await ratingsPage.locator('#position').textContent(), '练习条目 2 / 4');
   assert.ok(await ratingsPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await ratingScreenshot('#question-difficulty', '2010-continuation-difficulty-390.png');
+  await ratingsPage.goto(origin + '/question-practice.html?paper=science-tokyo-ee-2008-kairo&q=science-tokyo-ee-2008-kairo-q3');
+  const combinedDifficulty = ratingsPage.locator('#question-difficulty');
+  await combinedDifficulty.locator('summary').click();
+  const combinedLabels = ['原卷第 2 大题难度 3.8/10', '原卷第 3 大题难度 3.3/10'];
+  assert.equal(await combinedDifficulty.locator('summary').textContent(), combinedLabels.join(' · ') + ' · 查看小问评分');
+  assert.deepEqual(await combinedDifficulty.locator('p').allTextContents(), ['原卷第 2 大题', '原卷第 3 大题']);
+  assert.equal(await combinedDifficulty.locator('ul').nth(0).locator('li').count(), 4);
+  assert.equal(await combinedDifficulty.locator('ul').nth(1).locator('li').count(), 5);
+  assert.deepEqual(await ratingsPage.locator('.directory-button[aria-current="true"] .directory-difficulty').allTextContents(), combinedLabels);
+  assert.ok(await ratingsPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await ratingScreenshot('#question-difficulty', '2008-combined-difficulty-390.png');
   await ratingsPage.goto(origin + '/topics.html?topic=circuit.line&school=science-tokyo&sort=difficulty-desc');
+  const olderLineQuestion = ratingsPage.locator('.topic-row[href*="q=science-tokyo-ee-2007-kairo-q2"]');
+  assert.equal(await olderLineQuestion.locator('.badge--difficulty').textContent(), '难度 3.8/10');
   const lineQuestion = ratingsPage.locator('.topic-row[href*="q=science-tokyo-ee-2013-kairo-q1"]');
   assert.equal(await lineQuestion.locator('.badge--difficulty').textContent(), '难度 5.5/10');
   await lineQuestion.click();

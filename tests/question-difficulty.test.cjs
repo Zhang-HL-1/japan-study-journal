@@ -8,6 +8,10 @@ const ratings = require('../data/difficulty/ratings.json').papers;
 const catalog = require('../past-papers-data.js').papers;
 
 for (const [year, counts, expected] of [
+  [2006, [3, 3, 4, 6, 8, 6], '4/10'],
+  [2007, [2, 5, 7, 5, 6], '4.5/10'],
+  [2008, [2, 3, 4, 5, 7, 9], '4/10'],
+  [2009, [8, 6, 8, 9], '4.4/10'],
   [2010, [2, 3, 6, 6, 5, 3, 6], '4.5/10'],
   [2011, [7, 7, 8, 9], '4.3/10'],
   [2012, [4, 3, 3, 4, 7, 2, 5, 5, 5], '4.5/10'],
@@ -30,8 +34,9 @@ for (const [year, counts, expected] of [
     const papers = (raw.paperIds || [id]).map(paperId => require(`../assets/question-bank/${paperId}/paper.json`));
     const rating = difficulty.summarize(raw);
     assert.deepEqual(Object.keys(raw.questions), papers.flatMap(source => source.questions.map(question => question.id)));
-    assert.deepEqual(Object.values(raw.questions).map(question => question.parts.length), counts);
-    for (const question of Object.values(raw.questions)) {
+    const sections = Object.values(raw.questions).flatMap(question => question.sections || [question]);
+    assert.deepEqual(sections.map(section => section.parts.length), counts);
+    for (const question of sections) {
       const labels = new Set();
       for (const [label, score, reason] of question.parts) {
         assert.ok(label && !labels.has(label));
@@ -41,7 +46,7 @@ for (const [year, counts, expected] of [
       }
     }
     const [math, electromagnetism, circuit, quantum] = rating.subjects.map(subject => subject.score);
-    if (year <= 2018) assert.ok(Object.values(raw.questions).every(question => !Object.hasOwn(question, 'points')));
+    if (year <= 2018) assert.ok(sections.every(question => !Object.hasOwn(question, 'points')));
     if (year <= 2015) {
       const entry = catalog.find(item => item.id === id);
       assert.equal(entry.completeness, 'complete');
@@ -75,6 +80,18 @@ test('2010 continuation pages share a score and count only once toward the subje
   assert.deepEqual(em.map(question => question.score), [42 / 8, 42 / 8, 27 / 6]);
   assert.equal(subjects[0].score, (23.5 / 5 + 42 / 12) / 2);
   assert.equal(subjects[1].score, (42 / 8 + 27 / 6) / 2);
+});
+
+test('2008 circuit scores follow the original questions across the practice entries', () => {
+  const { questions, subjects } = difficulty.summarize(ratings['science-tokyo-ee-2008']);
+  const [start, continuation, combined] = Object.values(questions).filter(question => question.subject === 'circuit');
+  assert.equal(start.score, 4.7);
+  assert.equal(continuation.score, start.score);
+  assert.deepEqual(continuation.parts.map(part => part[0]), ['3', '4', '5']);
+  assert.deepEqual(combined.sections.map(section => [section.originalQuestion, section.score]), [[2, 3.75], [3, 3.3]]);
+  assert.equal(combined.score, (3.75 + 3.3) / 2);
+  assert.equal(subjects[0].score, (4.7 + 3.75 + 3.3) / 3);
+  assert.deepEqual(difficulty.questionLabels(combined), ['原卷第 2 大题难度 3.8/10', '原卷第 3 大题难度 3.3/10']);
 });
 
 test('difficulty sorting shares the practice queue and places unrated questions last', () => {

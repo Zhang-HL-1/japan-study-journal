@@ -298,11 +298,11 @@
     $('paper-completion').textContent = r.completed ? '本套已练习 ✓（不计入正确率）' : '尚未标记完成';
     if (files.length) { const preferred = Math.max(0, files.findIndex(f => f.subjects?.includes(state.filters.subject))); showFile(files[preferred],preferred); }
   }
-  function appendQuestionSetDifficulty(element, label, score) {
-    if (!Number.isFinite(score)) return;
+  function appendQuestionSetDifficulty(element, label) {
+    if (!label) return;
     const badge = document.createElement('span');
     badge.className = 'question-set-difficulty';
-    badge.textContent = label + ' ' + window.QuestionDifficulty.format(score);
+    badge.textContent = label;
     element.append(' ', badge);
   }
   function renderQuestionSet(q) {
@@ -311,29 +311,37 @@
     const stored = readQuestionRecordMap();
     const done = q.questions.filter(item => stored[item.id]?.completed).length;
     const entries = q.questions.length;
-    const originalCount = new Set(q.questions.map(item => difficulty?.questions[item.id]?.originalQuestion ?? item.id)).size;
-    const splitQuestions = originalCount < entries;
+    const ratings = q.questions.map(item => difficulty?.questions[item.id]);
+    const originalCount = new Set(q.questions.flatMap((item, i) =>
+      ratings[i]?.sections?.map(section => section.originalQuestion) ?? [ratings[i]?.originalQuestion ?? item.id]
+    )).size;
+    const splitQuestions = originalCount !== entries || ratings.some(rating => rating?.sections);
     const count = originalCount + ' 道大题' + (splitQuestions ? ' · ' + entries + ' 个练习条目' : '');
     const meta = $('question-set-meta');
     meta.textContent = `${splitPaper ? '本科目' : '本卷'} ${count} · ${q.provenance.label || q.subject} · 按原题裁图练习，不嵌入 PDF，不自动判分。`;
-    if (splitPaper) {
-      const subjectId = difficulty.questions[q.questions[0]?.id]?.subject;
-      const subject = difficulty.subjects.find(item => item.id === subjectId);
-      appendQuestionSetDifficulty(meta, '科目难度', subject?.score);
+    if (difficulty) {
+      const { format } = window.QuestionDifficulty;
+      if (splitPaper) {
+        const subjectId = ratings[0]?.subject;
+        const subject = difficulty.subjects.find(item => item.id === subjectId);
+        if (Number.isFinite(subject?.score)) appendQuestionSetDifficulty(meta, '科目难度 ' + format(subject.score));
+      }
+      if (Number.isFinite(difficulty.score)) {
+        appendQuestionSetDifficulty(meta, (splitPaper ? '年度整卷难度 ' : '整卷难度 ') + format(difficulty.score));
+      }
     }
-    appendQuestionSetDifficulty(meta, splitPaper ? '年度整卷难度' : '整卷难度', difficulty?.score);
     const open = document.createElement('a'); open.className = 'primary-button'; open.href = window.QuestionBank.practiceURL(q.id); open.textContent = '进入逐题练习 →';
     const catalog = document.createElement('a'); catalog.className = 'plain-button'; catalog.href = 'past-papers.html?' + new URLSearchParams({ school: q.paper.schoolId, paper: q.paper.catalogId }); catalog.textContent = '查看过去问目录 ↗';
     $('question-set-links').replaceChildren(open, catalog);
-    $('question-set-items').replaceChildren(...q.questions.map(item => {
+    $('question-set-items').replaceChildren(...q.questions.map((item, i) => {
       const li = document.createElement('li');
       const link = document.createElement('a');
       link.href = window.QuestionBank.practiceURL(q.id, item.id);
       const mark = stored[item.id]?.completed ? '已练习' : '未练习';
       link.textContent = `${item.number} · ${item.title} · ${mark}${stored[item.id]?.bookmarked ? ' · 已收藏' : ''}`;
-      const rating = difficulty?.questions[item.id];
-      const label = rating?.originalQuestion ? '原卷第 ' + rating.originalQuestion + ' 大题难度' : '难度';
-      appendQuestionSetDifficulty(link, label, rating?.score);
+      for (const label of window.QuestionDifficulty?.questionLabels(ratings[i]) || []) {
+        appendQuestionSetDifficulty(link, label);
+      }
       li.append(link); return li;
     }));
     $('question-set-progress').textContent = `本卷已练习 ${done} / ${entries} ${splitQuestions ? '个练习条目' : '道大题'}。逐题记录与整卷记录分开保存；做完这些题不会把整卷标成已完成。`;

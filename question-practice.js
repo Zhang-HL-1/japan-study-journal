@@ -56,8 +56,9 @@
       const button = document.createElement('button'); button.type = 'button'; button.className = 'directory-button';
       button.setAttribute('aria-current', String(index === i));
       button.append(text('span', q.number + (record(q).completed ? '  ✓ 已练习' : '') + (record(q).bookmarked ? '  ★' : ''), record(q).completed ? 'done' : ''), text('strong', q.title));
-      const score = paperRating?.questions[q.id]?.score;
-      if (Number.isFinite(score)) button.append(text('span', '难度 ' + window.QuestionDifficulty.format(score), 'directory-difficulty'));
+      for (const label of window.QuestionDifficulty?.questionLabels(paperRating?.questions[q.id]) || []) {
+        button.append(text('span', label, 'directory-difficulty'));
+      }
       button.addEventListener('click', () => navigate(i)); return button;
     });
     const directory = $('question-directory');
@@ -172,19 +173,24 @@
     const rating = paperRating?.questions[question.id];
     panel.hidden = !rating;
     if (!rating) return;
-    const format = window.QuestionDifficulty.format;
-    const list = document.createElement('ul');
-    for (const [label, score, reason] of rating.parts) {
-      list.append(text('li', '小问 ' + label + ' · ' + format(score) + '　' + reason));
+    const { format, questionLabels } = window.QuestionDifficulty;
+    const sections = rating.sections || [rating];
+    const labels = questionLabels(rating, '大题难度');
+    panel.replaceChildren(text('summary', labels.join(' · ') + ' · 查看小问评分'));
+    for (const section of sections) {
+      if (rating.sections) panel.append(text('p', '原卷第 ' + section.originalQuestion + ' 大题'));
+      const list = document.createElement('ul');
+      for (const [label, score, reason] of section.parts) {
+        list.append(text('li', '小问 ' + label + ' · ' + format(score) + '　' + reason));
+      }
+      panel.append(list);
     }
-    const label = rating.originalQuestion ? '原卷第 ' + rating.originalQuestion + ' 大题难度' : '大题难度';
-    panel.replaceChildren(text('summary', label + ' ' + format(rating.score) + ' · 查看小问评分'), list);
   }
 
   function render() {
     const q = current(), r = record();
-    const originalQuestion = paperRating?.questions[q.id]?.originalQuestion;
-    $('position').textContent = originalQuestion
+    const rating = paperRating?.questions[q.id];
+    $('position').textContent = rating?.originalQuestion || rating?.sections
       ? `练习条目 ${index+1} / ${paper.questions.length}`
       : `本卷第 ${index+1} 题 / 共 ${paper.questions.length} 道大题`;
     $('nav-position').textContent = `${index+1} / ${paper.questions.length}`;
