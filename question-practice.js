@@ -203,7 +203,12 @@
     $('topics').replaceChildren(...q.topics.map(t => text('span', t)));
     const pages = [...new Set(q.parts.map(part => part.page))];
     const file = window.QuestionBank.sourceForQuestion(paper,q);
-    $('common-content').replaceChildren(...window.QuestionBank.commonPartsForQuestion(paper,q).map(crop));
+    const commonParts = window.QuestionBank.commonPartsForQuestion(paper,q);
+    const common = $('common');
+    // 不记住展开状态：每次进入一道题都从折叠开始，只在本题里点开。没有共用条件时不显示这块。
+    common.hidden = commonParts.length === 0;
+    common.open = false;
+    $('common-content').replaceChildren(...commonParts.map(crop));
     $('question-source').textContent = `${paper.source.school} · ${yearPhrase(paper.source)} · ${file.displaySubject || file.originalSubject} · 原卷第 ${pages.join('、')} 页`;
     $('original-link').href = file.pdf + '#page=' + pages[0];
     $('question-content').replaceChildren(...questionParts(q));

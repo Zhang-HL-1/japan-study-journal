@@ -61,3 +61,29 @@
   font-size: 12px;
   font-weight: 600;
 }
+
+/* 全卷共用条件默认折叠。标题和提示始终可见；点开后的裁图仍由 .common img / button 排版。 */
+.common summary {
+  color: var(--ink);
+  font-weight: 600;
+  min-height: 44px;
+  padding: 8px 2px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.common .common-hint {
+  margin-left: 8px;
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .common,
+  .common summary,
+  .common #common-content {
+    transition: none;
+    animation: none;
+  }
+}

@@ -304,6 +304,53 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
     await page.close();
    }
   }
-  console.log('Question demo browser checks passed: 390/800/1440, real PNGs, no embedded PDF, zoom/focus, deep links/history, isolated records, export, and failure states.');
+  const paperWithCommon = JSON.parse(fs.readFileSync(path.join(root, 'assets/question-bank/kobe-ee-2026-denjiki/paper.json'), 'utf8'));
+  for (const width of [390, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce' });
+    await page.goto(origin + '/question-practice.html?paper=kobe-ee-2026-denjiki');
+    await page.locator('#app').waitFor();
+    const common = page.locator('#common');
+    assert.equal(await common.evaluate(el => el.open), false, 'shared conditions start collapsed at ' + width);
+    assert.equal(await common.isVisible(), true);
+    assert.match(await common.locator('summary').innerText(), /全卷共用条件/);
+    assert.match(await common.locator('summary').innerText(), /整卷各题都要用/);
+    assert.equal(await page.locator('#common-content').isVisible(), false);
+    assert.equal(await page.locator('#common-content img').count(), paperWithCommon.commonParts.length);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'no horizontal scroll while collapsed at ' + width);
+    const motion = await common.evaluate(el => {
+      const style = getComputedStyle(el);
+      return [style.animationDuration, style.transitionDuration].map(value => Math.max(...value.split(',').map(part => parseFloat(part))));
+    });
+    assert.ok(motion.every(seconds => seconds < 0.05), 'shared conditions do not animate when reduced motion is requested');
+    const keysBefore = await page.evaluate(() => Object.keys(localStorage).sort());
+    await common.locator('summary').click();
+    assert.equal(await common.evaluate(el => el.open), true);
+    assert.equal(await page.locator('#common-content').isVisible(), true);
+    await page.waitForFunction(() => [...document.querySelectorAll('#common-content img')].every(img => img.complete && img.naturalWidth > 0));
+    assert.deepEqual(await page.locator('#common-content img').evaluateAll(els => els.map(el => el.getAttribute('src'))), paperWithCommon.commonParts.map(part => part.src));
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'no horizontal scroll while expanded at ' + width);
+    await common.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await common.evaluate(el => el.open), false);
+    assert.equal(await page.locator('#common-content').isVisible(), false);
+    await page.keyboard.press('Space');
+    assert.equal(await common.evaluate(el => el.open), true);
+    await page.locator('#next').click();
+    assert.match(page.url(), /q=kobe-ee-2026-denjiki-q2/);
+    assert.equal(await common.evaluate(el => el.open), false, 'next question starts collapsed');
+    assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).sort()), keysBefore);
+    await page.reload();
+    await page.locator('#app').waitFor();
+    assert.equal(await page.locator('#common').evaluate(el => el.open), false, 'reload does not restore the expanded state');
+    await page.close();
+  }
+  const pageWithoutCommon = await browser.newPage({ viewport: { width: 390, height: 900 }, reducedMotion: 'reduce' });
+  await pageWithoutCommon.goto(origin + '/question-practice.html?paper=tus-electrical-1997-general');
+  await pageWithoutCommon.locator('#app').waitFor();
+  assert.equal(await pageWithoutCommon.locator('#common-content img').count(), 0);
+  assert.equal(await pageWithoutCommon.locator('#common').isHidden(), true);
+  assert.equal(await pageWithoutCommon.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await pageWithoutCommon.close();
+  console.log('Question demo browser checks passed: 390/800/1440, real PNGs, no embedded PDF, zoom/focus, deep links/history, isolated records, export, failure states, and shared conditions collapsed until opened.');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1;});
