@@ -298,11 +298,11 @@
     $('paper-completion').textContent = r.completed ? '本套已练习 ✓（不计入正确率）' : '尚未标记完成';
     if (files.length) { const preferred = Math.max(0, files.findIndex(f => f.subjects?.includes(state.filters.subject))); showFile(files[preferred],preferred); }
   }
-  function appendQuestionSetDifficulty(element, label, score) {
-    if (!Number.isFinite(score)) return;
+  function appendQuestionSetDifficulty(element, label) {
+    if (!label) return;
     const badge = document.createElement('span');
     badge.className = 'question-set-difficulty';
-    badge.textContent = label + ' ' + window.QuestionDifficulty.format(score);
+    badge.textContent = label;
     element.append(' ', badge);
   }
   function renderQuestionSet(q) {
@@ -310,27 +310,46 @@
     const splitPaper = Boolean(difficulty?.paperIds);
     const stored = readQuestionRecordMap();
     const done = q.questions.filter(item => stored[item.id]?.completed).length;
+    const entries = q.questions.length;
+    const ratings = q.questions.map(item => difficulty?.questions[item.id]);
+    const originalCount = new Set(q.questions.flatMap((item, i) => {
+      const rating = ratings[i];
+      return (rating?.sections || [rating]).map(section =>
+        section?.originalQuestion ? rating.subject + ':' + section.originalQuestion : item.id
+      );
+    })).size;
+    const splitQuestions = originalCount !== entries || ratings.some(rating => rating?.sections);
+    const count = originalCount + ' 道大题' + (splitQuestions ? ' · ' + entries + ' 个练习条目' : '');
+    const subjectIds = new Set(ratings.map(rating => rating?.subject));
+    const subjects = splitPaper ? difficulty.subjects.filter(subject => subjectIds.has(subject.id)) : [];
+    const scope = subjects.length > 1 ? '本场' : splitPaper ? '本科目' : '本卷';
     const meta = $('question-set-meta');
-    meta.textContent = `${splitPaper ? '本科目' : '本卷'} ${q.questions.length} 道大题 · ${q.provenance.label || q.subject} · 按原题裁图练习，不嵌入 PDF，不自动判分。`;
-    if (splitPaper) {
-      const subjectId = difficulty.questions[q.questions[0]?.id]?.subject;
-      const subject = difficulty.subjects.find(item => item.id === subjectId);
-      appendQuestionSetDifficulty(meta, '科目难度', subject?.score);
+    meta.textContent = `${scope} ${count} · ${q.provenance.label || q.subject} · 按原题裁图练习，不嵌入 PDF，不自动判分。`;
+    if (difficulty) {
+      const { format } = window.QuestionDifficulty;
+      for (const subject of subjects) {
+        const label = subjects.length === 1 ? '科目难度 ' : subject.label + '难度 ';
+        if (Number.isFinite(subject.score)) appendQuestionSetDifficulty(meta, label + format(subject.score));
+      }
+      if (Number.isFinite(difficulty.score)) {
+        appendQuestionSetDifficulty(meta, (splitPaper ? '年度整卷难度 ' : '整卷难度 ') + format(difficulty.score));
+      }
     }
-    appendQuestionSetDifficulty(meta, splitPaper ? '年度整卷难度' : '整卷难度', difficulty?.score);
     const open = document.createElement('a'); open.className = 'primary-button'; open.href = window.QuestionBank.practiceURL(q.id); open.textContent = '进入逐题练习 →';
     const catalog = document.createElement('a'); catalog.className = 'plain-button'; catalog.href = 'past-papers.html?' + new URLSearchParams({ school: q.paper.schoolId, paper: q.paper.catalogId }); catalog.textContent = '查看过去问目录 ↗';
     $('question-set-links').replaceChildren(open, catalog);
-    $('question-set-items').replaceChildren(...q.questions.map(item => {
+    $('question-set-items').replaceChildren(...q.questions.map((item, i) => {
       const li = document.createElement('li');
       const link = document.createElement('a');
       link.href = window.QuestionBank.practiceURL(q.id, item.id);
       const mark = stored[item.id]?.completed ? '已练习' : '未练习';
       link.textContent = `${item.number} · ${item.title} · ${mark}${stored[item.id]?.bookmarked ? ' · 已收藏' : ''}`;
-      appendQuestionSetDifficulty(link, '难度', difficulty?.questions[item.id]?.score);
+      for (const label of window.QuestionDifficulty?.questionLabels(ratings[i]) || []) {
+        appendQuestionSetDifficulty(link, label);
+      }
       li.append(link); return li;
     }));
-    $('question-set-progress').textContent = `本卷已练习 ${done} / ${q.questions.length} 道大题。逐题记录与整卷记录分开保存；做完这些题不会把整卷标成已完成。`;
+    $('question-set-progress').textContent = `本卷已练习 ${done} / ${entries} ${splitQuestions ? '个练习条目' : '道大题'}。逐题记录与整卷记录分开保存；做完这些题不会把整卷标成已完成。`;
   }
   function render(fresh = false) {
     const q = current();

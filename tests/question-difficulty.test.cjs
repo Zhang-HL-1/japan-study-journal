@@ -8,6 +8,18 @@ const ratings = require('../data/difficulty/ratings.json').papers;
 const catalog = require('../past-papers-data.js').papers;
 
 for (const [year, counts, expected] of [
+  [2002, [6, 13, 12, 13, 13, 16, 11], '4.3/10'],
+  [2003, [11, 5, 3, 4, 7, 5, 4, 4, 7, 4, 7, 12, 2, 7], '4/10'],
+  [2004, [6, 4, 1, 3, 3, 4, 9, 11, 5, 5, 4, 7, 6, 10, 14, 8, 9], '4.1/10'],
+  [2005, [6, 8, 6, 4, 5], '4.1/10'],
+  [2006, [3, 3, 4, 6, 8, 6], '4/10'],
+  [2007, [2, 5, 7, 5, 6], '4.5/10'],
+  [2008, [2, 3, 4, 5, 7, 9], '4/10'],
+  [2009, [8, 6, 8, 9], '4.4/10'],
+  [2010, [2, 3, 6, 6, 5, 3, 6], '4.5/10'],
+  [2011, [7, 7, 8, 9], '4.3/10'],
+  [2012, [4, 3, 3, 4, 7, 2, 5, 5, 5], '4.5/10'],
+  [2013, [3, 3, 2, 2, 3, 3, 4, 4, 7, 8], '4.7/10'],
   [2014, [4, 2, 3, 4, 5, 4, 3, 4, 5], '4.7/10'],
   [2015, [4, 4, 3, 4, 5, 5, 5, 6, 5], '4.3/10'],
   [2016, [4, 3, 5, 6, 6, 3, 4, 4, 6, 6], '4.5/10'],
@@ -26,8 +38,9 @@ for (const [year, counts, expected] of [
     const papers = (raw.paperIds || [id]).map(paperId => require(`../assets/question-bank/${paperId}/paper.json`));
     const rating = difficulty.summarize(raw);
     assert.deepEqual(Object.keys(raw.questions), papers.flatMap(source => source.questions.map(question => question.id)));
-    assert.deepEqual(Object.values(raw.questions).map(question => question.parts.length), counts);
-    for (const question of Object.values(raw.questions)) {
+    const sections = Object.values(raw.questions).flatMap(question => question.sections || [question]);
+    assert.deepEqual(sections.map(section => section.parts.length), counts);
+    for (const question of sections) {
       const labels = new Set();
       for (const [label, score, reason] of question.parts) {
         assert.ok(label && !labels.has(label));
@@ -37,16 +50,32 @@ for (const [year, counts, expected] of [
       }
     }
     const [math, electromagnetism, circuit, quantum] = rating.subjects.map(subject => subject.score);
-    if (year <= 2018) assert.ok(Object.values(raw.questions).every(question => !Object.hasOwn(question, 'points')));
+    if (year <= 2018) assert.ok(sections.every(question => !Object.hasOwn(question, 'points')));
     if (year <= 2015) {
       const entry = catalog.find(item => item.id === id);
       assert.equal(entry.completeness, 'complete');
       assert.deepEqual(new Set(papers.map(paper => paper.source.pdf)), new Set(entry.files.filter(file => file.kind === 'question').map(file => file.url)));
-      assert.deepEqual(raw.sessionMinutes, [90, 90, 90]);
-      assert.equal(raw.minutes, 270);
-      assert.deepEqual(raw.routes, [['math', 'circuit', 'em']]);
-      assert.ok(raw.subjects.every(subject => subject.required));
-      assert.equal(rating.routes[0].score, (math + electromagnetism + circuit) / 3);
+      if (year <= 2004) {
+        const morning = [['math', 'circuit'], ['math', 'em'], ['circuit', 'em']];
+        const afternoon = ['power', 'comm', 'materials', 'devices'];
+        assert.deepEqual(raw.sessionMinutes, [90, 90]);
+        assert.equal(raw.minutes, 180);
+        assert.deepEqual(raw.routes, morning.flatMap(pair => afternoon.map(subject => [...pair, subject])));
+        assert.ok(raw.subjects.every(subject => !subject.required));
+        assert.equal(raw.selection, '上午基础领域三选二，下午专业领域四选一。');
+        const scores = Object.fromEntries(rating.subjects.map(subject => [subject.id, subject.score]));
+        assert.deepEqual(rating.routes.map(route => route.score), raw.routes.map(route =>
+          route.reduce((sum, subject) => sum + scores[subject], 0) / 3
+        ));
+        assert.equal(rating.score, rating.routes.reduce((sum, route) => sum + route.score, 0) / 12);
+      } else {
+        const required = year <= 2011 ? ['circuit', 'em'] : ['math', 'circuit', 'em'];
+        assert.deepEqual(raw.sessionMinutes, required.map(() => 90));
+        assert.equal(raw.minutes, 90 * required.length);
+        assert.deepEqual(raw.routes, [required]);
+        assert.ok(raw.subjects.every(subject => subject.required));
+        assert.equal(rating.routes[0].score, rating.subjects.reduce((sum, subject) => sum + subject.score, 0) / required.length);
+      }
     } else if (year <= 2018) {
       assert.deepEqual(raw.sessionMinutes, [90, 90, 60]);
       assert.equal(raw.minutes, 240);
@@ -61,6 +90,28 @@ for (const [year, counts, expected] of [
     assert.equal(difficulty.format(rating.score), expected);
   });
 }
+
+test('2010 continuation pages share a score and count only once toward the subject', () => {
+  const { questions, subjects } = difficulty.summarize(ratings['science-tokyo-ee-2010']);
+  const circuit = Object.values(questions).filter(question => question.subject === 'circuit');
+  const em = Object.values(questions).filter(question => question.subject === 'em');
+  assert.deepEqual(circuit.map(question => question.score), [23.5 / 5, 23.5 / 5, 42 / 12, 42 / 12]);
+  assert.deepEqual(em.map(question => question.score), [42 / 8, 42 / 8, 27 / 6]);
+  assert.equal(subjects[0].score, (23.5 / 5 + 42 / 12) / 2);
+  assert.equal(subjects[1].score, (42 / 8 + 27 / 6) / 2);
+});
+
+test('2008 circuit scores follow the original questions across the practice entries', () => {
+  const { questions, subjects } = difficulty.summarize(ratings['science-tokyo-ee-2008']);
+  const [start, continuation, combined] = Object.values(questions).filter(question => question.subject === 'circuit');
+  assert.equal(start.score, 4.7);
+  assert.equal(continuation.score, start.score);
+  assert.deepEqual(continuation.parts.map(part => part[0]), ['3', '4', '5']);
+  assert.deepEqual(combined.sections.map(section => [section.originalQuestion, section.score]), [[2, 3.75], [3, 3.3]]);
+  assert.equal(combined.score, (3.75 + 3.3) / 2);
+  assert.equal(subjects[0].score, (4.7 + 3.75 + 3.3) / 3);
+  assert.deepEqual(difficulty.questionLabels(combined), ['原卷第 2 大题难度 3.8/10', '原卷第 3 大题难度 3.3/10']);
+});
 
 test('difficulty sorting shares the practice queue and places unrated questions last', () => {
   const data = { [paper.id]: difficulty.summarize(ratings[paper.id]) };

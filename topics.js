@@ -195,8 +195,9 @@
     const main = el('span', 'row-main');
     main.append(el('span', 'row-number', row.n), el('strong', 'row-title', row.t));
     const badges = el('span', 'row-badges');
-    const score = ratings[row.p]?.questions[row.q]?.score;
-    if (Number.isFinite(score)) badges.append(el('span', 'badge badge--difficulty', '难度 ' + window.QuestionDifficulty.format(score)));
+    for (const label of window.QuestionDifficulty?.questionLabels(ratings[row.p]?.questions[row.q]) || []) {
+      badges.append(el('span', 'badge badge--difficulty', label));
+    }
     if (s.completed) badges.append(el('span', 'badge badge--done', '✓ 已练'));
     if (s.bookmarked) badges.append(el('span', 'badge badge--star', '★ 收藏'));
     if (s.note) badges.append(el('span', 'badge', '笔记'));
@@ -299,7 +300,9 @@
     count.setAttribute('aria-live', 'polite');
     wrap.append(head, filters, count);
     if (state.sort === 'difficulty-asc' || state.sort === 'difficulty-desc') {
-      wrap.append(el('p', 'topic-note', '按大题难度排序，未评分的题排在后面。'));
+      const combined = rows.some(row => ratings[row.p]?.questions[row.q]?.sections);
+      const note = combined ? '包含多道大题的练习条目按平均难度排序。' : '';
+      wrap.append(el('p', 'topic-note', '按大题难度排序，未评分的题排在后面。' + note));
     }
     wrap.append(listNode, empty);
     return wrap;
