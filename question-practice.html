@@ -5,13 +5,13 @@
   <title>逐题练习 · 留日手记</title>
   <meta name="description" content="按已接入的过去问逐题练习：直接阅读日文原题，保留公式、配图和出处。">
   <meta name="theme-color" content="#faf9f5">
-  <link rel="stylesheet" href="question-practice.css?v=20261129-difficulty-display">
+  <link rel="stylesheet" href="question-practice.css?v=20261130-common-collapsed">
   <link rel="stylesheet" href="theme.css?v=20261125-search">
   <script src="question-bank.js?v=20261030-year-direction" defer></script>
   <script src="resume.js?v=20261125-dismiss" defer></script>
   <script src="topics-core.js?v=20261129-difficulty" defer></script>
   <script src="question-difficulty.js?v=20261130-1998-2001" defer></script>
-  <script src="question-practice.js?v=20261130-1998-2001" defer></script>
+  <script src="question-practice.js?v=20261130-common-collapsed" defer></script>
   <script src="text-normalize.js?v=20261125-search" defer></script><script src="site-search.js?v=20261125-search" defer></script>
 </head>
 <body>
@@ -39,7 +39,7 @@
           <div id="topics" class="topics"></div>
           <nav id="topic-links" class="topic-links" aria-label="本题所属知识点" hidden></nav>
           <div class="source-line"><span id="question-source"></span><a id="original-link" target="_blank" rel="noopener">查看原卷 ↗</a></div>
-          <details class="common" open><summary>全卷共用条件</summary><div id="common-content"></div></details>
+          <details class="common" id="common"><summary>全卷共用条件<span class="common-hint">整卷各题都要用</span></summary><div id="common-content"></div></details>
           <div class="reading-tools"><span>原题正文</span><button id="enlarge" type="button">放大阅读 ↗</button></div>
           <div id="question-content" class="question-content"></div>
           <p class="image-help">点击任一题图可放大。所有题干、公式和配图均裁自原卷。<span class="swipe-hint">在手机上左右滑动可切换题目。</span></p>
