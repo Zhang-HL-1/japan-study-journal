@@ -8,6 +8,12 @@ const ratings = require('../data/difficulty/ratings.json').papers;
 const catalog = require('../past-papers-data.js').papers;
 
 for (const [year, counts, expected] of [
+  [1990, [3, 5, 5], null],
+  [1993, [3, 4, 4, 5, 3], '4.5/10'],
+  [1994, [5, 3, 4], null],
+  [1995, [6, 5, 1], null],
+  [1996, [5, 4, 4, 7], '4.1/10'],
+  [1997, [10, 4, 5, 6], '4.4/10'],
   [1998, [4, 7, 4], '4.6/10'],
   [1999, [6, 6], null],
   [2000, [8, 8], null],
@@ -61,7 +67,25 @@ for (const [year, counts, expected] of [
       assert.equal(entry.completeness, partial ? 'partial' : 'complete');
       assert.equal(Boolean(raw.partial), partial);
       assert.deepEqual(new Set(papers.map(paper => paper.source.pdf)), new Set(entry.files.filter(file => file.kind === 'question').map(file => file.url)));
-      if (year === 1998) {
+      if (year < 1998) {
+        assert.equal(raw.session, '上午卷');
+        assert.equal(raw.minutes, 90);
+        assert.deepEqual(raw.sessionMinutes, [90]);
+        assert.ok(raw.subjects.every(subject => subject.required === false));
+        const expectedRoutes = expected === null ? [] : [
+          ['circuit', 'em'], ['circuit', 'math-a'], ['circuit', 'math-b'],
+          ['em', 'math-a'], ['em', 'math-b'],
+        ];
+        if (year === 1993) {
+          expectedRoutes.push(...['math-a', 'math-b', 'circuit', 'em'].map(subject => [subject, 'info']));
+        }
+        const normalize = routes => routes.map(ids => [...ids].sort().join('+')).sort();
+        assert.deepEqual(normalize(raw.routes), normalize(expectedRoutes));
+        const scores = Object.fromEntries(rating.subjects.map(subject => [subject.id, subject.score]));
+        assert.deepEqual(rating.routes.map(route => route.score), raw.routes.map(([first, second]) =>
+          (scores[first] + scores[second]) / 2
+        ));
+      } else if (year === 1998) {
         assert.equal(raw.minutes, 90);
         assert.deepEqual(raw.sessionMinutes, [90]);
         assert.equal(raw.session, '上午卷');
