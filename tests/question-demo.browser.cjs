@@ -35,8 +35,16 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   }
   await ratingsPage.selectOption('#school', '東京理科大学');
   await ratingsPage.selectOption('#major', JSON.stringify(['東京理科大学', '工学研究科', '電気工学専攻']));
-  await ratingsPage.selectOption('#paperYear', '2002');
+  await ratingsPage.selectOption('#paperYear', '1998');
   assert.equal(await ratingsPage.locator('.question-set-difficulty').count(), 0);
+  await ratingsPage.selectOption('#paperYear', '2002');
+  assert.match(await ratingsPage.locator('#question-set-meta').textContent(), /当前年度资料不全/);
+  assert.equal(await ratingsPage.locator('#question-set-meta .question-set-difficulty').count(), 3);
+  assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), 9);
+  await ratingScreenshot('#question-set-practice', 'tus-2002-collected-difficulty-390.png');
+  await ratingsPage.selectOption('#paperYear', '2000');
+  assert.equal(await ratingsPage.locator('#question-set-meta .question-set-difficulty').textContent(), '三科综合难度 4/10');
+  assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), 9);
   await ratingsPage.selectOption('#paperYear', '2008');
   assert.equal(await ratingsPage.locator('#question-set-meta .question-set-difficulty').textContent(), '四科综合难度 3.3/10');
   assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), 8);

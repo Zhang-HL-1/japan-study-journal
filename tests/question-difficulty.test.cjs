@@ -181,6 +181,10 @@ for (const [year, counts, expected] of [
 }
 
 for (const [exam, counts] of [
+  ['1999-general', [2, 4, 1, 3]],
+  ['2000-general', [4, 2, 2, 4, 1, 1, 2, 1, 1]],
+  ['2001-general', [1, 1, 3, 3, 2, 1, 3, 1, 2, 1, 1]],
+  ['2002-general', [10, 7, 2, 2, 1, 1, 3, 1, 1]],
   ['2004-general', [4, 8, 1, 1, 1, 4, 2, 3]],
   ['2005-general', [7, 5, 3, 3, 2, 1]],
   ['2007-general', [5, 7, 2, 3, 1, 4, 3, 3]],
@@ -230,7 +234,7 @@ for (const [exam, counts] of [
       assert.equal(raw.minutes, 240);
     }
     if (source.source.year >= 2016) assert.match(raw.selection, /各限时 60 分钟/);
-    const partial = ['2004-general', '2007-general'].includes(exam);
+    const partial = ['1999-general', '2001-general', '2002-general', '2004-general', '2007-general'].includes(exam);
     assert.equal(Boolean(raw.partial), partial);
     if (partial) {
       assert.deepEqual(raw.routes, []);
