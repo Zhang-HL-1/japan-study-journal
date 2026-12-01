@@ -166,7 +166,7 @@
       ? '原卷分 ' + sessionMinutes.length + ' 场，各场限时 ' + sessionMinutes.join('、') + ' 分钟。'
       : minutes ? '原卷限时 ' + minutes + ' 分钟。' : '';
     panel.append(text('p', coverage + timing + '评分以学完本科对应课程、正在备考修考的考生为基准。5 分为常规推导，7 分通常需要自行选方法或综合知识。'));
-    const aggregation = routes.length ? (session || '整卷') + '难度取各合法作答组合的平均值。' : '';
+    const aggregation = routes.length > 1 ? (session || '整卷') + '难度取各合法作答组合的平均值。' : '';
     panel.append(text('p', '有明确配分时按配分加权，其余等权。' + aggregation));
     panel.hidden = false;
   }

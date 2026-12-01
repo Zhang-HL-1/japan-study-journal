@@ -138,6 +138,48 @@ for (const [year, counts, expected] of [
   });
 }
 
+for (const [year, counts, expected] of [
+  [2014, [4, 5, 3, 4, 6, 6, 2, 2, 1, 4], '3.9/10'],
+  [2015, [8, 1, 3, 1, 2, 2, 6, 2, 2, 3, 5], '4.1/10'],
+  [2016, [7, 1, 3, 1, 2, 5, 3, 8, 4, 6, 5, 5], '3.9/10'],
+  [2017, [5, 4, 1, 3, 4, 2, 5, 5, 6, 2, 2, 2, 4], '4/10'],
+  [2018, [7, 4, 4, 7, 6, 4, 2, 1, 5], '4/10'],
+  [2019, [3, 5, 2, 5, 3, 1, 4, 7, 5, 6], '4/10'],
+  [2021, [3, 5, 4, 3, 2, 2, 4, 3, 7, 6], '4/10'],
+  [2022, [6, 4, 5, 1, 1, 4, 5, 6, 5], '4.1/10'],
+  [2023, [4, 3, 2, 3, 4, 4, 3, 4, 5, 5], '4.3/10'],
+  [2024, [7, 2, 5, 5, 2, 2, 4, 4, 6, 6], '4.1/10'],
+  [2025, [5, 1, 4, 4, 4, 3, 3, 4, 4, 7, 6], '4.2/10'],
+]) {
+  test(`Waseda EPS ${year} rates every question and reports the scope of its overall score`, () => {
+    const id = `waseda-eps-${year}`;
+    const source = require(`../assets/question-bank/${id}/paper.json`);
+    const raw = ratings[id];
+    const rating = difficulty.summarize(raw);
+    assert.deepEqual(Object.keys(raw.questions), source.questions.map(question => question.id));
+    assert.deepEqual(Object.values(raw.questions).map(question => question.parts.length), counts);
+    for (const question of Object.values(raw.questions)) {
+      assert.equal(question.points, undefined);
+      const labels = new Set();
+      for (const [label, score, reason, points] of question.parts) {
+        assert.ok(label && !labels.has(label));
+        labels.add(label);
+        assert.ok(score >= 1 && score <= 10 && Number.isInteger(score * 2));
+        assert.ok(reason.trim());
+        assert.equal(points, undefined);
+      }
+    }
+    assert.equal(raw.minutes, undefined);
+    const allSubjects = ['physics', 'em', 'circuit'];
+    const combinations = [['physics', 'em'], ['physics', 'circuit'], ['em', 'circuit']];
+    assert.deepEqual(raw.routes, year <= 2017 ? combinations : [allSubjects]);
+    assert.ok(raw.subjects.every(subject => subject.required === (year <= 2019 ? year >= 2018 : undefined)));
+    assert.equal(raw.session, year >= 2021 ? '三科综合' : undefined);
+    if (year >= 2021) assert.match(raw.selection, /按所附三科全部作答估算/);
+    assert.equal(difficulty.format(rating.score), expected);
+  });
+}
+
 test('2010 continuation pages share a score and count only once toward the subject', () => {
   const { questions, subjects } = difficulty.summarize(ratings['science-tokyo-ee-2010']);
   const circuit = Object.values(questions).filter(question => question.subject === 'circuit');
