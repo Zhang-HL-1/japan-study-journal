@@ -175,7 +175,12 @@
     const panel = $('question-difficulty');
     if (!panel) return;
     const rating = paperRating?.questions[question.id];
-    panel.hidden = !rating;
+    const reason = paperRating?.unratedQuestions?.[question.id];
+    panel.hidden = !rating && !reason;
+    if (reason) {
+      panel.replaceChildren(text('summary', '暂未评分 · 题面缺损'), text('p', reason));
+      return;
+    }
     if (!rating) return;
     const { format, questionLabels } = window.QuestionDifficulty;
     const sections = rating.sections || [rating];
