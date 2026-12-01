@@ -35,8 +35,12 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   }
   await ratingsPage.selectOption('#school', '東京理科大学');
   await ratingsPage.selectOption('#major', JSON.stringify(['東京理科大学', '工学研究科', '電気工学専攻']));
-  await ratingsPage.selectOption('#paperYear', '2012');
+  await ratingsPage.selectOption('#paperYear', '2002');
   assert.equal(await ratingsPage.locator('.question-set-difficulty').count(), 0);
+  await ratingsPage.selectOption('#paperYear', '2008');
+  assert.equal(await ratingsPage.locator('#question-set-meta .question-set-difficulty').textContent(), '四科综合难度 3.3/10');
+  assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), 8);
+  await ratingScreenshot('#question-set-practice', 'tus-2008-difficulty-390.png');
   await ratingsPage.selectOption('#paperYear', '2024');
   for (const [admission, count, score] of [['一般入试', 11, '3.8/10'], ['留学生入试', 10, '3.4/10']]) {
    const option = ratingsPage.locator('#practice-picker option').filter({ hasText: admission });
@@ -51,6 +55,12 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   assert.deepEqual(await ratingsPage.locator('.directory-subject').allTextContents(),
    ['电子回路 · 4.1/10', '电气回路 · 3.1/10', '电磁气学 · 3.1/10']);
   assert.equal(await ratingsPage.locator('#question-difficulty li').count(), 2);
+  await ratingsPage.goto(origin + '/question-practice.html?paper=tus-electrical-2007-general&q=tus-electrical-2007-general-denjiki-q2');
+  await ratingsPage.locator('#paper-difficulty summary').click();
+  assert.match(await ratingsPage.locator('#paper-difficulty summary').textContent(), /已收录题目难度/);
+  assert.match(await ratingsPage.locator('#paper-difficulty').innerText(), /第 3 题尚未接入逐题练习/);
+  assert.deepEqual(await ratingsPage.locator('.directory-subject .directory-difficulty').allTextContents(), ['3.7/10', '4.7/10', '4.3/10', '2.4/10']);
+  assert.equal(await ratingsPage.locator('#question-difficulty li').filter({ hasText: '任选' }).count(), 3);
   await ratingsPage.goto(origin + '/topics.html?topic=circuit.line&school=tus&sort=difficulty-desc');
   const tusLine = ratingsPage.locator('.topic-row[href*="q=tus-electrical-2024-general-kairo-q4"]');
   const tusBadge = await tusLine.locator('.badge--difficulty').textContent();

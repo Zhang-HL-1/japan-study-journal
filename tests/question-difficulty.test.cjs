@@ -181,6 +181,14 @@ for (const [year, counts, expected] of [
 }
 
 for (const [exam, counts] of [
+  ['2004-general', [4, 8, 1, 1, 1, 4, 2, 3]],
+  ['2005-general', [7, 5, 3, 3, 2, 1]],
+  ['2007-general', [5, 7, 2, 3, 1, 4, 3, 3]],
+  ['2008-general', [2, 3, 3, 3, 3, 3, 3, 10]],
+  ['2009-general', [2, 2, 4, 3, 4, 4, 3, 10]],
+  ['2010-general', [2, 3, 2, 3, 3, 3, 1, 3, 10]],
+  ['2011-general', [2, 2, 1, 3, 3, 4, 1, 2]],
+  ['2012-general', [2, 3, 3, 4, 3, 4, 1, 2]],
   ['2013-general', [2, 3, 4, 3, 6, 4, 2]],
   ['2014-general', [3, 2, 2, 3, 3, 3, 3, 2]],
   ['2015-general', [2, 2, 3, 3, 3, 5, 5, 2]],
@@ -192,14 +200,14 @@ for (const [exam, counts] of [
   ['2025-general', [3, 2, 4, 4, 3, 3, 2, 2, 1, 1]],
   ['2025-intl', [3, 2, 3, 4, 4, 2, 3, 2, 3]],
 ]) {
-  test(`TUS electrical ${exam} rates the three collected subject papers`, () => {
+  test(`TUS electrical ${exam} rates the collected subject papers`, () => {
     const id = `tus-electrical-${exam}`;
     const source = require(`../assets/question-bank/${id}/paper.json`);
     const raw = ratings[id];
     const rating = difficulty.summarize(raw);
     assert.deepEqual(Object.keys(raw.questions), source.questions.map(question => question.id));
     assert.deepEqual(Object.values(raw.questions).map(question => question.parts.length), counts);
-    const subjectIds = { denshi: 'electronics', kairo: 'circuit', denjiki: 'em' };
+    const subjectIds = { denshi: 'electronics', kairo: 'circuit', denjiki: 'em', english: 'english', tsushin: 'communications' };
     for (const question of source.questions) {
       const scored = raw.questions[question.id];
       assert.equal(scored.subject, subjectIds[question.sourceFileId.split('-').at(-1)]);
@@ -213,15 +221,42 @@ for (const [exam, counts] of [
         assert.equal(points, undefined);
       }
     }
-    assert.equal(raw.session, '三科综合');
-    assert.match(raw.selection, /按所附三科全部作答估算/);
-    if (source.source.year >= 2016) assert.match(raw.selection, /各限时 60 分钟/);
-    assert.deepEqual(raw.routes, [['electronics', 'circuit', 'em']]);
     assert.ok(raw.subjects.every(subject => subject.required === undefined));
     assert.ok(rating.subjects.every(subject => Number.isFinite(subject.score)));
-    assert.equal(rating.score, rating.subjects.reduce((sum, subject) => sum + subject.score, 0) / 3);
+    const ids = source.source.files.map(file => subjectIds[file.id.split('-').at(-1)]);
+    assert.deepEqual(raw.subjects.map(subject => subject.id), ids);
+    if (source.source.year === 2008) {
+      assert.deepEqual(raw.sessionMinutes, [60, 60, 60, 60]);
+      assert.equal(raw.minutes, 240);
+    }
+    if (source.source.year >= 2016) assert.match(raw.selection, /各限时 60 分钟/);
+    const partial = ['2004-general', '2007-general'].includes(exam);
+    assert.equal(Boolean(raw.partial), partial);
+    if (partial) {
+      assert.deepEqual(raw.routes, []);
+      assert.ok(!Number.isFinite(rating.score));
+    } else {
+      const scope = ids.length === 4 ? '四科' : '三科';
+      assert.equal(raw.session, scope + '综合');
+      assert.ok(raw.selection.includes('按所附' + scope + '全部作答估算'));
+      assert.deepEqual(raw.routes, [ids]);
+      assert.equal(rating.score, rating.subjects.reduce((sum, subject) => sum + subject.score, 0) / ids.length);
+    }
   });
 }
+
+test('2007 electromagnetism scores one of the three examples alongside the shared prompt', () => {
+  const raw = structuredClone(ratings['tus-electrical-2007-general']);
+  const id = 'tus-electrical-2007-general-denjiki-q2';
+  const question = raw.questions[id];
+  assert.deepEqual(question.chooseOne, ['①（任选）', '②（任选）', '③（任选）']);
+  assert.deepEqual(question.parts.slice(1).map(([label]) => label), question.chooseOne);
+  question.parts[0][1] = 3;
+  question.parts[1][1] = 5;
+  question.parts[2][1] = 6;
+  question.parts[3][1] = 7;
+  assert.equal(difficulty.summarize(raw).questions[id].score, 4.5);
+});
 
 test('2010 continuation pages share a score and count only once toward the subject', () => {
   const { questions, subjects } = difficulty.summarize(ratings['science-tokyo-ee-2010']);
