@@ -1,6 +1,6 @@
 (function (root) {
   'use strict';
-  const path = 'data/difficulty/ratings.json?v=11';
+  const path = 'data/difficulty/ratings.json?v=12';
   let pending;
 
   function average(items) {
@@ -8,6 +8,16 @@
     const weight = item => weighted ? item.points : 1;
     return items.reduce((total, item) => total + item.score * weight(item), 0) /
       items.reduce((total, item) => total + weight(item), 0);
+  }
+
+  function scoredParts(question) {
+    const parts = question.parts.map(([label, score, , points]) => ({ label, score, points }));
+    if (!question.chooseOne) return parts;
+    const alternatives = new Set(question.chooseOne);
+    return [
+      ...parts.filter(part => !alternatives.has(part.label)),
+      { score: average(parts.filter(part => alternatives.has(part.label))) }
+    ];
   }
 
   function summarize(paper) {
@@ -25,8 +35,7 @@
         }
       }
       const items = Array.from(groups.values(), group => {
-        const parts = group.flatMap(question => question.parts);
-        const score = average(parts.map(([, score, , points]) => ({ score, points })));
+        const score = average(group.flatMap(scoredParts));
         const points = group.every(question => question.points > 0)
           ? group.reduce((sum, question) => sum + question.points, 0)
           : undefined;
