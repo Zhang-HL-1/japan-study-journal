@@ -249,6 +249,41 @@ for (const [exam, counts] of [
   });
 }
 
+test('1997 and 1998 TUS electronic circuit fragments disclose rating coverage', () => {
+  for (const [year, count] of [[1997, 5], [1998, 7]]) {
+    const id = `tus-electrical-${year}-general`;
+    const source = require(`../assets/question-bank/${id}/paper.json`);
+    const raw = ratings[id];
+    assert.deepEqual([...Object.keys(raw.questions), ...Object.keys(raw.unratedQuestions || {})],
+      source.questions.map(question => question.id));
+    assert.ok(raw.partial);
+    assert.deepEqual(raw.routes, []);
+    assert.equal(Object.values(raw.questions)[0].parts.length, count);
+    assert.ok(!Number.isFinite(difficulty.summarize(raw).score));
+  }
+  const blocked = ratings['tus-electrical-1997-general'].unratedQuestions;
+  assert.match(blocked['tus-electrical-1997-general-denshi-logic-fragment'], /卡诺图表体缺损/);
+});
+
+test('TUS electrical and electronic information 2025 keeps general and international scores separate', () => {
+  const general = ratings['tus-ee-2025-general'];
+  const intl = ratings['tus-ee-2025-intl'];
+  const expectedSources = general.paperIds.map(id => require(`../assets/question-bank/${id}/paper.json`));
+  assert.deepEqual(Object.keys(general.questions), expectedSources.flatMap(paper => paper.questions.map(question => question.id)));
+  assert.deepEqual(Object.values(general.questions).map(question => question.parts.length), [3, 4, 3, 4, 2, 3, 4, 9, 5, 6, 5, 2, 3, 4]);
+  assert.match(general.selection, /各限时 70 分钟.*四选三/);
+  assert.deepEqual(general.routes, [['math', 'em', 'circuit', 'electronics']]);
+  const rating = difficulty.summarize(general);
+  const math = Object.values(rating.questions).filter(question => question.subject === 'math');
+  const combinations = math.map((_, omitted) => math.filter((_, i) => i !== omitted).reduce((sum, question) => sum + question.score, 0) / 3);
+  assert.ok(Math.abs(rating.subjects[0].score - combinations.reduce((sum, score) => sum + score, 0) / 4) < 1e-12);
+  assert.equal(difficulty.format(rating.score), '4.1/10');
+  assert.equal(intl.minutes, 60);
+  assert.deepEqual(Object.keys(intl.questions), ['tus-ee-2025-intl-q1']);
+  assert.equal(intl.questions['tus-ee-2025-intl-q1'].parts.length, 12);
+  assert.equal(difficulty.format(difficulty.summarize(intl).score), '3.5/10');
+});
+
 test('2007 electromagnetism scores one of the three examples alongside the shared prompt', () => {
   const raw = structuredClone(ratings['tus-electrical-2007-general']);
   const id = 'tus-electrical-2007-general-denjiki-q2';
