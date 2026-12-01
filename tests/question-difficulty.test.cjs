@@ -180,6 +180,49 @@ for (const [year, counts, expected] of [
   });
 }
 
+for (const [exam, counts] of [
+  ['2013-general', [2, 3, 4, 3, 6, 4, 2]],
+  ['2014-general', [3, 2, 2, 3, 3, 3, 3, 2]],
+  ['2015-general', [2, 2, 3, 3, 3, 5, 5, 2]],
+  ['2016-general', [5, 4, 4, 3, 4, 2, 2, 4]],
+  ['2021-general', [3, 2, 2, 3, 2, 3, 3, 3, 5, 3, 1]],
+  ['2023-general', [1, 1, 3, 5, 3, 3, 5, 3, 3, 5, 1]],
+  ['2024-general', [2, 2, 5, 3, 3, 3, 9, 3, 3, 4, 3]],
+  ['2024-intl', [2, 2, 3, 2, 3, 3, 4, 5, 2, 1]],
+  ['2025-general', [3, 2, 4, 4, 3, 3, 2, 2, 1, 1]],
+  ['2025-intl', [3, 2, 3, 4, 4, 2, 3, 2, 3]],
+]) {
+  test(`TUS electrical ${exam} rates the three collected subject papers`, () => {
+    const id = `tus-electrical-${exam}`;
+    const source = require(`../assets/question-bank/${id}/paper.json`);
+    const raw = ratings[id];
+    const rating = difficulty.summarize(raw);
+    assert.deepEqual(Object.keys(raw.questions), source.questions.map(question => question.id));
+    assert.deepEqual(Object.values(raw.questions).map(question => question.parts.length), counts);
+    const subjectIds = { denshi: 'electronics', kairo: 'circuit', denjiki: 'em' };
+    for (const question of source.questions) {
+      const scored = raw.questions[question.id];
+      assert.equal(scored.subject, subjectIds[question.sourceFileId.split('-').at(-1)]);
+      assert.equal(scored.points, undefined);
+      const labels = new Set();
+      for (const [label, score, reason, points] of scored.parts) {
+        assert.ok(label && !labels.has(label));
+        labels.add(label);
+        assert.ok(score >= 1 && score <= 10 && Number.isInteger(score * 2));
+        assert.ok(reason.trim());
+        assert.equal(points, undefined);
+      }
+    }
+    assert.equal(raw.session, '三科综合');
+    assert.match(raw.selection, /按所附三科全部作答估算/);
+    if (source.source.year >= 2016) assert.match(raw.selection, /各限时 60 分钟/);
+    assert.deepEqual(raw.routes, [['electronics', 'circuit', 'em']]);
+    assert.ok(raw.subjects.every(subject => subject.required === undefined));
+    assert.ok(rating.subjects.every(subject => Number.isFinite(subject.score)));
+    assert.equal(rating.score, rating.subjects.reduce((sum, subject) => sum + subject.score, 0) / 3);
+  });
+}
+
 test('2010 continuation pages share a score and count only once toward the subject', () => {
   const { questions, subjects } = difficulty.summarize(ratings['science-tokyo-ee-2010']);
   const circuit = Object.values(questions).filter(question => question.subject === 'circuit');

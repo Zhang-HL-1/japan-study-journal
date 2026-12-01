@@ -35,8 +35,33 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   }
   await ratingsPage.selectOption('#school', '東京理科大学');
   await ratingsPage.selectOption('#major', JSON.stringify(['東京理科大学', '工学研究科', '電気工学専攻']));
-  await ratingsPage.selectOption('#paperYear', '2025');
+  await ratingsPage.selectOption('#paperYear', '2012');
   assert.equal(await ratingsPage.locator('.question-set-difficulty').count(), 0);
+  await ratingsPage.selectOption('#paperYear', '2024');
+  for (const [admission, count, score] of [['一般入试', 11, '3.8/10'], ['留学生入试', 10, '3.4/10']]) {
+   const option = ratingsPage.locator('#practice-picker option').filter({ hasText: admission });
+   await ratingsPage.selectOption('#practice-picker', await option.getAttribute('value'));
+   assert.equal(await ratingsPage.locator('#question-set-meta .question-set-difficulty').textContent(), '三科综合难度 ' + score);
+   assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), count);
+  }
+  await ratingScreenshot('#question-set-practice', 'tus-2024-intl-difficulty-390.png');
+  await ratingsPage.locator('#question-set-links a').first().click();
+  await ratingsPage.locator('#paper-difficulty summary').click();
+  assert.match(await ratingsPage.locator('#paper-difficulty').innerText(), /按所附三科全部作答估算/);
+  assert.deepEqual(await ratingsPage.locator('.directory-subject').allTextContents(),
+   ['电子回路 · 4.1/10', '电气回路 · 3.1/10', '电磁气学 · 3.1/10']);
+  assert.equal(await ratingsPage.locator('#question-difficulty li').count(), 2);
+  await ratingsPage.goto(origin + '/topics.html?topic=circuit.line&school=tus&sort=difficulty-desc');
+  const tusLine = ratingsPage.locator('.topic-row[href*="q=tus-electrical-2024-general-kairo-q4"]');
+  const tusBadge = await tusLine.locator('.badge--difficulty').textContent();
+  assert.match(tusBadge, /^难度 [\d.]+\/10$/);
+  await tusLine.click();
+  await ratingsPage.locator('#topic-bar:not([hidden])').waitFor();
+  assert.ok((await ratingsPage.locator('#question-difficulty summary').textContent()).includes(tusBadge));
+  await ratingsPage.goto(origin + '/drill.html?mode=questions');
+  await ratingsPage.waitForFunction(() => document.documentElement.dataset.questionBank === 'ready');
+  await ratingsPage.locator('.filter-summary').click();
+  await ratingsPage.selectOption('#practiceMode', 'questions');
   await ratingsPage.selectOption('#school', '東京科学大学');
   await ratingsPage.selectOption('#major', JSON.stringify(['東京科学大学', '理工学研究科', '電気電子工学専攻・電子物理工学専攻']));
   await ratingsPage.selectOption('#paperYear', '1997');
@@ -261,6 +286,7 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   await aliasPage.goto(origin+'/question-practice.html?paper='+oldId+'&q='+oldQuestion);await aliasPage.locator('#app').waitFor();
   assert.equal(new URL(aliasPage.url()).searchParams.get('paper'),'tus-electrical-2025-general');assert.equal(new URL(aliasPage.url()).searchParams.get('q'),oldQuestion);
   assert.equal(await aliasPage.locator('#question-note').inputValue(),'合卷前笔记');assert.equal(await aliasPage.locator('#bookmark').getAttribute('aria-pressed'),'true');assert.equal(await aliasPage.locator('#completed-count').textContent(),'1 / 10');
+  assert.match(await aliasPage.locator('#question-difficulty summary').textContent(), /^大题难度 [\d.]+\/10/);
   assert.match(await aliasPage.locator('#question-title').innerText(),/^电气回路：/);await aliasPage.close();
   const scienceTokyoPapers=[['science-tokyo-ee-1990',3],['science-tokyo-ee-1993',5],['science-tokyo-ee-1994',3],['science-tokyo-ee-1995',3],['science-tokyo-ee-1996',4],['science-tokyo-ee-1997',4],['science-tokyo-ee-1998',3],['science-tokyo-ee-1999-kairo',1],['science-tokyo-ee-1999-denjiki',1],['science-tokyo-ee-2000-kairo',1],['science-tokyo-ee-2000-denjiki',1],['science-tokyo-ee-2001-am',3],['science-tokyo-ee-2001-pm',4],['science-tokyo-ee-2002-am',3],['science-tokyo-ee-2002-pm',4],['science-tokyo-ee-2003-am',5],['science-tokyo-ee-2003-pm',9],['science-tokyo-ee-2004-am',8],['science-tokyo-ee-2004-pm',9],['science-tokyo-ee-2005-kairo',2],['science-tokyo-ee-2005-denjiki',3],['science-tokyo-ee-2006-kairo',4],['science-tokyo-ee-2006-denjiki',2],['science-tokyo-ee-2007-kairo',3],['science-tokyo-ee-2007-denjiki',2],['science-tokyo-ee-2008-kairo',3],['science-tokyo-ee-2008-denjiki',2],['science-tokyo-ee-2009-kairo',2],['science-tokyo-ee-2009-denjiki',2],['science-tokyo-ee-2010-kairo',4],['science-tokyo-ee-2010-denjiki',3],['science-tokyo-ee-2011-kairo',2],['science-tokyo-ee-2011-denjiki',2],['science-tokyo-ee-2012-sugaku',3],['science-tokyo-ee-2012-kairo',4],['science-tokyo-ee-2012-denjiki',2],['science-tokyo-ee-2013-sugaku',4],['science-tokyo-ee-2013-kairo',4],['science-tokyo-ee-2013-denjiki',2],['science-tokyo-ee-2014-sugaku',3],['science-tokyo-ee-2014-kairo',3],['science-tokyo-ee-2014-denjiki',3],['science-tokyo-ee-2015-sugaku',3],['science-tokyo-ee-2015-kairo',3],['science-tokyo-ee-2015-denjiki',3],['science-tokyo-ee-2016',10],['science-tokyo-ee-2017',10],['science-tokyo-ee-2018',10],['science-tokyo-ee-2019',8],['science-tokyo-ee-2021',8],['science-tokyo-ee-2022',8],['science-tokyo-ee-2023',8],['science-tokyo-ee-2024',8],['science-tokyo-ee-2025',8]];
   for(const width of [390,800,1440]){
