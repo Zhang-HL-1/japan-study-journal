@@ -249,6 +249,42 @@ for (const [exam, counts] of [
   });
 }
 
+for (const [year, counts] of [
+  [2021, [10, 11, 9, 10, 12, 12]],
+  [2022, [10, 12, 11, 13, 13, 10]],
+  [2023, [12, 10, 11, 10, 10, 14]],
+  [2024, [12, 13, 10, 12, 15, 10]],
+  [2025, [13, 13, 9, 13, 15, 10]],
+]) {
+  test(`University of Tokyo electrical ${year} rates every original question and identifies the overall estimate`, () => {
+    const id = `utokyo-ee-${year}`;
+    const source = require(`../assets/question-bank/${id}/paper.json`);
+    const raw = ratings[id];
+    const rating = difficulty.summarize(raw);
+    assert.deepEqual(Object.keys(raw.questions), source.questions.map(question => question.id));
+    assert.deepEqual(Object.values(raw.questions).map(question => question.parts.length), counts);
+    const subjects = ['em', 'circuit', 'info1', 'info2', 'solid', 'control'];
+    assert.deepEqual(Object.values(raw.questions).map(question => question.subject), subjects);
+    assert.deepEqual(raw.routes, [subjects]);
+    assert.ok(raw.subjects.every(subject => subject.required === undefined));
+    assert.equal(raw.minutes, undefined);
+    assert.equal(raw.session, '专业科目综合');
+    assert.match(raw.selection, /按六道大题等权估算/);
+    for (const question of Object.values(raw.questions)) {
+      assert.equal(question.points, undefined);
+      const labels = new Set();
+      for (const [label, score, reason, points] of question.parts) {
+        assert.ok(label && !labels.has(label));
+        labels.add(label);
+        assert.ok(score >= 1 && score <= 10 && Number.isInteger(score * 2));
+        assert.ok(reason.trim());
+        assert.equal(points, undefined);
+      }
+    }
+    assert.equal(rating.score, rating.subjects.reduce((sum, subject) => sum + subject.score, 0) / 6);
+  });
+}
+
 test('1997 and 1998 TUS electronic circuit fragments disclose rating coverage', () => {
   for (const [year, count] of [[1997, 5], [1998, 7]]) {
     const id = `tus-electrical-${year}-general`;
