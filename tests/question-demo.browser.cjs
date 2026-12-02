@@ -251,18 +251,18 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   await ratingsPage.selectOption('#practiceMode', 'questions');
   await ratingsPage.selectOption('#school', '東京大学');
   await ratingsPage.selectOption('#major', JSON.stringify(['東京大学', '工学系研究科', '電気系工学専攻']));
-  for (const year of ['2016', '2017', '2018', '2019', '2021', '2022', '2023', '2024', '2025']) {
+  for (const year of ['2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2021', '2022', '2023', '2024', '2025']) {
    await ratingsPage.selectOption('#paperYear', year);
    assert.match(await ratingsPage.locator('#question-set-meta .question-set-difficulty').textContent(), /^专业科目综合难度 [\d.]+\/10$/);
    assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), year < '2020' ? 10 : 6);
-   if (year === '2019') await ratingScreenshot('#question-set-practice', 'utokyo-2019-difficulty-390.png');
+   if (year === '2015' || year === '2019') await ratingScreenshot('#question-set-practice', `utokyo-${year}-difficulty-390.png`);
   }
   await ratingScreenshot('#question-set-practice', 'utokyo-2025-difficulty-390.png');
   await ratingsPage.locator('#question-set-links a').first().click();
   await ratingsPage.locator('#paper-difficulty summary').click();
   assert.match(await ratingsPage.locator('#paper-difficulty').innerText(), /按六道大题等权估算/);
   assert.equal(await ratingsPage.locator('.directory-subject .directory-difficulty').count(), 6);
-  for (const year of ['2025', '2019']) {
+  for (const year of ['2025', '2019', '2015']) {
    await ratingsPage.goto(origin + '/topics.html?topic=signal.info&school=utokyo&sort=difficulty-desc');
    const utokyoInfo = ratingsPage.locator(`.topic-row[href*="q=utokyo-ee-${year}-q3"]`);
    const utokyoBadge = await utokyoInfo.locator('.badge--difficulty').textContent();
@@ -274,6 +274,10 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   await ratingsPage.locator('#paper-difficulty summary').click();
   assert.match(await ratingsPage.locator('#paper-difficulty').innerText(), /按十道大题等权估算/);
   assert.equal(await ratingsPage.locator('.directory-subject .directory-difficulty').count(), 10);
+  await ratingsPage.locator('#question-difficulty summary').click();
+  const utokyoSubquestions = ratingsPage.locator('#question-difficulty li');
+  assert.equal(await utokyoSubquestions.count(), 6);
+  assert.match(await utokyoSubquestions.first().innerText(), /^小问 \(1\) · [\d.]+\/10　.+/);
   await ratingsPage.close();
   for(const width of [390,800,1440]){
    const page=await browser.newPage({viewport:{width,height:1000},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(String(e)));

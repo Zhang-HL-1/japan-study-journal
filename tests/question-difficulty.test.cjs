@@ -250,6 +250,10 @@ for (const [exam, counts] of [
 }
 
 for (const [year, counts] of [
+  [2012, [6, 7, 6, 6, 5, 6, 7, 8, 9, 4]],
+  [2013, [7, 5, 6, 9, 6, 6, 7, 6, 4, 5]],
+  [2014, [6, 6, 5, 5, 6, 5, 9, 7, 4, 7]],
+  [2015, [5, 7, 6, 5, 5, 7, 11, 11, 4, 5]],
   [2016, [7, 6, 7, 6, 11, 7, 9, 7, 7, 6]],
   [2017, [6, 7, 7, 11, 5, 7, 6, 8, 6, 5]],
   [2018, [7, 6, 7, 5, 7, 9, 6, 7, 5, 6]],
@@ -267,8 +271,9 @@ for (const [year, counts] of [
     const rating = difficulty.summarize(raw);
     assert.deepEqual(Object.keys(raw.questions), source.questions.map(question => question.id));
     assert.deepEqual(Object.values(raw.questions).map(question => question.parts.length), counts);
+    const communications = {2012: 'network', 2013: 'network', 2014: 'cryptography', 2015: 'network', 2016: 'network'};
     const subjects = year < 2020
-      ? ['em', 'circuit', 'info', 'algorithm', 'digital', year === 2016 ? 'network' : 'signal',
+      ? ['em', 'circuit', 'info', 'algorithm', 'digital', communications[year] ?? 'signal',
         'solid', 'device', year === 2019 ? 'machines' : 'control', 'power']
       : ['em', 'circuit', 'info1', 'info2', 'solid', 'control'];
     assert.deepEqual(raw.subjects.map(subject => subject.id), subjects);
