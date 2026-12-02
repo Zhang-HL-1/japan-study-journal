@@ -251,6 +251,23 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   await ratingsPage.selectOption('#practiceMode', 'questions');
   await ratingsPage.selectOption('#school', '東京大学');
   await ratingsPage.selectOption('#major', JSON.stringify(['東京大学', '工学系研究科', '電気系工学専攻']));
+  const utokyoMeta = ratingsPage.locator('#question-set-meta');
+  for (const [year, count] of [['2007', 12], ['2008', 17]]) {
+   await ratingsPage.selectOption('#paperYear', year);
+   const badges = await utokyoMeta.locator('.question-set-difficulty').allTextContents();
+   assert.match(badges[0], /^(数学|物理・信息)难度 [\d.]+\/10$/);
+   assert.match(badges[1], /^(数学|物理)难度 [\d.]+\/10$/);
+   assert.match(badges[2], /^两科综合难度 [\d.]+\/10$/);
+   assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), count);
+  }
+  await ratingScreenshot('#question-set-practice', 'utokyo-2008-difficulty-390.png');
+  await ratingsPage.selectOption('#paperYear', '2011');
+  assert.match(await utokyoMeta.textContent(), /当前年度资料不全/);
+  const availableRatings = await utokyoMeta.locator('.question-set-difficulty').allTextContents();
+  assert.equal(availableRatings.length, 1);
+  assert.match(availableRatings[0], /^数学难度 [\d.]+\/10$/);
+  assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), 6);
+  await ratingScreenshot('#question-set-practice', 'utokyo-2011-math-difficulty-390.png');
   for (const year of ['2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2021', '2022', '2023', '2024', '2025']) {
    await ratingsPage.selectOption('#paperYear', year);
    assert.match(await ratingsPage.locator('#question-set-meta .question-set-difficulty').textContent(), /^专业科目综合难度 [\d.]+\/10$/);
@@ -278,6 +295,22 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   const utokyoSubquestions = ratingsPage.locator('#question-difficulty li');
   assert.equal(await utokyoSubquestions.count(), 6);
   assert.match(await utokyoSubquestions.first().innerText(), /^小问 \(1\) · [\d.]+\/10　.+/);
+  await ratingsPage.goto(origin + '/question-practice.html?paper=utokyo-ee-2008&q=utokyo-ee-2008-math-q3');
+  await ratingsPage.locator('#paper-difficulty summary').click();
+  assert.match(await ratingsPage.locator('#paper-difficulty').innerText(), /物理・信息十二选四，数学五选二/);
+  assert.deepEqual(await ratingsPage.locator('.directory-subject .directory-difficulty').allTextContents(), ['4.2/10', '3.6/10']);
+  assert.equal(await ratingsPage.locator('.directory-button .directory-difficulty').count(), 17);
+  assert.match(await ratingsPage.locator('.directory-button[aria-current="true"]').innerText(), /复积分与高斯型积分/);
+  await ratingsPage.goto(origin + '/topics.html?topic=math.complex&school=utokyo&sort=difficulty-desc');
+  const utokyoMath = ratingsPage.locator('.topic-row[href*="q=utokyo-ee-2011-math-q3"]');
+  const utokyoMathBadge = await utokyoMath.locator('.badge--difficulty').textContent();
+  assert.match(utokyoMathBadge, /^难度 [\d.]+\/10$/);
+  await utokyoMath.click();
+  await ratingsPage.locator('#topic-bar:not([hidden])').waitFor();
+  assert.ok((await ratingsPage.locator('#question-difficulty summary').textContent()).includes(utokyoMathBadge));
+  await ratingsPage.locator('#paper-difficulty summary').click();
+  assert.match(await ratingsPage.locator('#paper-difficulty').innerText(), /六选三.*数学限时 150 分钟/s);
+  assert.match(await ratingsPage.locator('#paper-difficulty summary').textContent(), /已收录题目难度/);
   await ratingsPage.close();
   for(const width of [390,800,1440]){
    const page=await browser.newPage({viewport:{width,height:1000},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(String(e)));

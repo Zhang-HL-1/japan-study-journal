@@ -298,6 +298,56 @@ for (const [year, counts] of [
   });
 }
 
+test('University of Tokyo electrical ratings cover all indexed question sets', () => {
+  const index = require('../question-bank-index.json');
+  const entries = index.papers.filter(entry => entry.id.startsWith('utokyo-ee-'));
+  assert.equal(entries.length, 16);
+  for (const { id } of entries) {
+    const source = require(`../assets/question-bank/${id}/paper.json`);
+    assert.deepEqual(Object.keys(ratings[id].questions), source.questions.map(question => question.id), id);
+  }
+});
+
+for (const [year, sources, counts, expected, selection, combined] of [
+  [2007, [['math', 'math', 120, '3.5/10'], ['phys', 'physics', 180, '4.3/10']],
+    [3, 4, 5, 5, 5, 5, 3, 8, 6, 7, 4, 6], '3.9/10', /数学四选二，物理八选四/, '数学 + 物理'],
+  [2008, [['phys-info', 'physics-info', 180, '4.2/10'], ['math', 'math', 120, '3.6/10']],
+    [6, 5, 6, 5, 3, 6, 5, 5, 4, 5, 5, 4, 4, 5, 5, 6, 9], '3.9/10', /物理・信息十二选四，数学五选二/, '物理・信息 + 数学'],
+]) {
+  test(`University of Tokyo electrical ${year} covers both sessions and labels the equal-subject estimate`, () => {
+    const id = `utokyo-ee-${year}`;
+    const raw = ratings[id];
+    const rating = difficulty.summarize(raw);
+    assert.deepEqual(raw.paperIds, [id]);
+    assert.deepEqual(raw.sessionMinutes, sources.map(source => source[2]));
+    assert.match(raw.selection, selection);
+    assert.match(raw.selection, /合法选答组合的等权平均.*两科等权估算/);
+    assert.deepEqual(Object.values(raw.questions).map(question => question.parts.length), counts);
+    for (const [suffix, subject, , score] of sources) {
+      const paper = require(`../assets/question-bank/${id}-${suffix}/paper.json`);
+      assert.deepEqual(paper.questions.map(question => question.id), Object.keys(raw.questions).filter(key => raw.questions[key].subject === subject));
+      const section = rating.subjects.find(item => item.id === subject);
+      assert.equal(section.required, undefined);
+      assert.equal(difficulty.format(section.score), score);
+    }
+    assert.deepEqual(rating.routes, [{ label: combined, score: (rating.subjects[0].score + rating.subjects[1].score) / 2 }]);
+    assert.equal(difficulty.format(rating.score), expected);
+  });
+}
+
+test('University of Tokyo electrical 2011 publishes a math score with the printed choices and no annual score', () => {
+  const raw = ratings['utokyo-ee-2011-math'];
+  const rating = difficulty.summarize(raw);
+  assert.equal(raw.partial, true);
+  assert.equal(raw.session, '数学');
+  assert.equal(raw.minutes, 150);
+  assert.match(raw.selection, /六选三.*年度整卷难度暂缺/);
+  assert.deepEqual(Object.values(raw.questions).map(question => question.parts.length), [5, 5, 3, 4, 4, 6]);
+  assert.deepEqual(raw.routes, []);
+  assert.ok(!Number.isFinite(rating.score));
+  assert.equal(difficulty.format(rating.subjects[0].score), '4.8/10');
+});
+
 test('1997 and 1998 TUS electronic circuit fragments disclose rating coverage', () => {
   for (const [year, count] of [[1997, 5], [1998, 7]]) {
     const id = `tus-electrical-${year}-general`;
