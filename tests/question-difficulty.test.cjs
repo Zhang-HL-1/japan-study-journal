@@ -250,6 +250,10 @@ for (const [exam, counts] of [
 }
 
 for (const [year, counts] of [
+  [2016, [7, 6, 7, 6, 11, 7, 9, 7, 7, 6]],
+  [2017, [6, 7, 7, 11, 5, 7, 6, 8, 6, 5]],
+  [2018, [7, 6, 7, 5, 7, 9, 6, 7, 5, 6]],
+  [2019, [7, 10, 7, 6, 12, 9, 8, 12, 8, 4]],
   [2021, [10, 11, 9, 10, 12, 12]],
   [2022, [10, 12, 11, 13, 13, 10]],
   [2023, [12, 10, 11, 10, 10, 14]],
@@ -263,13 +267,17 @@ for (const [year, counts] of [
     const rating = difficulty.summarize(raw);
     assert.deepEqual(Object.keys(raw.questions), source.questions.map(question => question.id));
     assert.deepEqual(Object.values(raw.questions).map(question => question.parts.length), counts);
-    const subjects = ['em', 'circuit', 'info1', 'info2', 'solid', 'control'];
+    const subjects = year < 2020
+      ? ['em', 'circuit', 'info', 'algorithm', 'digital', year === 2016 ? 'network' : 'signal',
+        'solid', 'device', year === 2019 ? 'machines' : 'control', 'power']
+      : ['em', 'circuit', 'info1', 'info2', 'solid', 'control'];
+    assert.deepEqual(raw.subjects.map(subject => subject.id), subjects);
     assert.deepEqual(Object.values(raw.questions).map(question => question.subject), subjects);
     assert.deepEqual(raw.routes, [subjects]);
     assert.ok(raw.subjects.every(subject => subject.required === undefined));
     assert.equal(raw.minutes, undefined);
     assert.equal(raw.session, '专业科目综合');
-    assert.match(raw.selection, /按六道大题等权估算/);
+    assert.match(raw.selection, year < 2020 ? /按十道大题等权估算/ : /按六道大题等权估算/);
     for (const question of Object.values(raw.questions)) {
       assert.equal(question.points, undefined);
       const labels = new Set();
@@ -281,7 +289,7 @@ for (const [year, counts] of [
         assert.equal(points, undefined);
       }
     }
-    assert.equal(rating.score, rating.subjects.reduce((sum, subject) => sum + subject.score, 0) / 6);
+    assert.equal(rating.score, rating.subjects.reduce((sum, subject) => sum + subject.score, 0) / subjects.length);
   });
 }
 
