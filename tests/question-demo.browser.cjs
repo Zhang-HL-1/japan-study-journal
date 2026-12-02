@@ -245,6 +245,29 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   await wasedaQuestion.click();
   await ratingsPage.locator('#topic-bar:not([hidden])').waitFor();
   assert.ok((await ratingsPage.locator('#question-difficulty summary').textContent()).includes(wasedaBadge));
+  await ratingsPage.goto(origin + '/drill.html?mode=questions');
+  await ratingsPage.waitForFunction(() => document.documentElement.dataset.questionBank === 'ready');
+  await ratingsPage.locator('.filter-summary').click();
+  await ratingsPage.selectOption('#practiceMode', 'questions');
+  await ratingsPage.selectOption('#school', '東京大学');
+  await ratingsPage.selectOption('#major', JSON.stringify(['東京大学', '工学系研究科', '電気系工学専攻']));
+  for (const year of ['2021', '2022', '2023', '2024', '2025']) {
+   await ratingsPage.selectOption('#paperYear', year);
+   assert.match(await ratingsPage.locator('#question-set-meta .question-set-difficulty').textContent(), /^专业科目综合难度 [\d.]+\/10$/);
+   assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), 6);
+  }
+  await ratingScreenshot('#question-set-practice', 'utokyo-2025-difficulty-390.png');
+  await ratingsPage.locator('#question-set-links a').first().click();
+  await ratingsPage.locator('#paper-difficulty summary').click();
+  assert.match(await ratingsPage.locator('#paper-difficulty').innerText(), /按六道大题等权估算/);
+  assert.equal(await ratingsPage.locator('.directory-subject .directory-difficulty').count(), 6);
+  await ratingsPage.goto(origin + '/topics.html?topic=signal.info&school=utokyo&sort=difficulty-desc');
+  const utokyoInfo = ratingsPage.locator('.topic-row[href*="q=utokyo-ee-2025-q3"]');
+  const utokyoBadge = await utokyoInfo.locator('.badge--difficulty').textContent();
+  assert.match(utokyoBadge, /^难度 [\d.]+\/10$/);
+  await utokyoInfo.click();
+  await ratingsPage.locator('#topic-bar:not([hidden])').waitFor();
+  assert.ok((await ratingsPage.locator('#question-difficulty summary').textContent()).includes(utokyoBadge));
   await ratingsPage.close();
   for(const width of [390,800,1440]){
    const page=await browser.newPage({viewport:{width,height:1000},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(String(e)));
