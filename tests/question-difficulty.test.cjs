@@ -309,6 +309,14 @@ test('University of Tokyo electrical ratings cover all indexed question sets', (
 });
 
 for (const [year, fieldSizes, specialistRouteCount, expected] of [
+  [2011, [2, 1, 1, 1, 1], 16, '4.1/10'],
+  [2012, [2, 1, 1, 1, 1], 16, '3.7/10'],
+  [2013, [2, 1, 1, 1, 1], 16, '3.9/10'],
+  [2014, [2, 1, 1, 1, 1], 16, '4/10'],
+  [2015, [2, 1, 1, 1, 1], 16, '3.8/10'],
+  [2016, [1, 1, 2, 4, 1], 80, '3.5/10'],
+  [2017, [1, 1, 2, 4, 1], 80, '3.7/10'],
+  [2018, [1, 1, 2, 4, 1], 80, '3.5/10'],
   [2019, [1, 1, 2, 4, 1], 80, '3.6/10'],
   [2020, [1, 1, 2, 4, 1], 80, '3.7/10'],
   [2021, [1, 1, 4, 1], 31, '3.7/10'],
@@ -349,11 +357,14 @@ for (const [year, fieldSizes, specialistRouteCount, expected] of [
       const [basics, specialist] = sourceQuestions;
       assert.deepEqual(raw.sessionMinutes, [180, 120]);
       assert.deepEqual(raw.routes, [['kiso', 'electrical']]);
-      assert.match(raw.selection, /数学五选三.*四选二.*至少跨两个领域/);
+      assert.match(raw.selection, /数学五选三.*四选二/);
+      assert.match(raw.selection, year <= 2015 ? /六选三，至少包含一道控制工学题/ : /至少跨两个领域/);
       const basicsScores = routeScores(basics, route => route.length === 5 && route.filter(question => basics.indexOf(question) < 5).length === 3);
       const fields = fieldSizes.flatMap((size, field) => Array(size).fill(field));
-      const specializedScores = routeScores(specialist, route => route.length === 3 &&
-        new Set(route.map(question => fields[specialist.indexOf(question)])).size >= 2);
+      const specializedScores = routeScores(specialist, route => {
+        const chosenFields = new Set(route.map(question => fields[specialist.indexOf(question)]));
+        return route.length === 3 && (year <= 2015 ? chosenFields.has(0) : chosenFields.size >= 2);
+      });
       assert.equal(basicsScores.length, 60);
       assert.equal(specializedScores.length, specialistRouteCount);
       const means = [mean(basicsScores), mean(specializedScores)];
