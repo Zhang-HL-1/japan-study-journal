@@ -308,6 +308,62 @@ test('University of Tokyo electrical ratings cover all indexed question sets', (
   }
 });
 
+for (const [year, fieldSizes, specialistRouteCount, expected] of [
+  [2019, [1, 1, 2, 4, 1], 80, '3.6/10'],
+  [2020, [1, 1, 2, 4, 1], 80, '3.7/10'],
+  [2021, [1, 1, 4, 1], 31, '3.7/10'],
+  [2022, [1, 1, 3, 1], 19, '3.8/10'],
+  [2023, [1, 1, 3, 1], 19, '4.1/10'],
+  [2024, [1, 1, 3, 1], 19, '3.9/10'],
+  [2025, [1, 1, 3, 1], 19, '4/10'],
+  [2026, null, null, '3.7/10'],
+]) {
+  test(`Osaka electrical ${year} covers the indexed questions and averages the legal answer combinations`, () => {
+    const id = `osaka-ee-${year}`;
+    const sources = year === 2026 ? [`${id}-electrical`] : [`${id}-kiso`, `${id}-electrical`];
+    const raw = ratings[year === 2026 ? sources[0] : id];
+    const rating = difficulty.summarize(raw);
+    assert.deepEqual(raw.paperIds, sources);
+    const sourceQuestions = sources.map(source => require(`../assets/question-bank/${source}/paper.json`).questions);
+    assert.deepEqual(Object.keys(raw.questions), sourceQuestions.flat().map(question => question.id));
+    for (const question of Object.values(raw.questions)) {
+      assert.equal(question.points, undefined);
+      assert.ok(question.parts.length);
+      assert.equal(new Set(question.parts.map(([label]) => label)).size, question.parts.length);
+      assert.ok(question.parts.every(([label, score, reason, points]) => label && score >= 1 && score <= 10 &&
+        Number.isInteger(score * 2) && reason.trim() && points === undefined));
+    }
+    const mean = items => items.reduce((sum, item) => sum + item, 0) / items.length;
+    const routeScores = (items, accepts) => Array.from({ length: 2 ** items.length }, (_, mask) =>
+      items.filter((_, index) => (mask & (1 << index)) !== 0)
+    ).filter(accepts).map(route => mean(route.map(question => rating.questions[question.id].score)));
+    if (year === 2026) {
+      const [items] = sourceQuestions;
+      assert.equal(raw.minutes, 180);
+      assert.deepEqual(raw.subjects.map(subject => [subject.id, subject.required]), [['math', true], ['em', false], ['circuit', false]]);
+      assert.match(raw.selection, /数学三题必答.*四选二/);
+      const scores = routeScores(items, route => route.length === 5 && items.slice(0, 3).every(question => route.includes(question)));
+      assert.equal(scores.length, 6);
+      assert.ok(Math.abs(rating.score - mean(scores)) < 1e-12);
+    } else {
+      const [basics, specialist] = sourceQuestions;
+      assert.deepEqual(raw.sessionMinutes, [180, 120]);
+      assert.deepEqual(raw.routes, [['kiso', 'electrical']]);
+      assert.match(raw.selection, /数学五选三.*四选二.*至少跨两个领域/);
+      const basicsScores = routeScores(basics, route => route.length === 5 && route.filter(question => basics.indexOf(question) < 5).length === 3);
+      const fields = fieldSizes.flatMap((size, field) => Array(size).fill(field));
+      const specializedScores = routeScores(specialist, route => route.length === 3 &&
+        new Set(route.map(question => fields[specialist.indexOf(question)])).size >= 2);
+      assert.equal(basicsScores.length, 60);
+      assert.equal(specializedScores.length, specialistRouteCount);
+      const means = [mean(basicsScores), mean(specializedScores)];
+      rating.subjects.forEach((subject, index) => assert.ok(Math.abs(subject.score - means[index]) < 1e-12));
+      assert.ok(Math.abs(rating.score - mean(means)) < 1e-12);
+    }
+    assert.equal(difficulty.format(rating.score), expected);
+  });
+}
+
 for (const [year, sources, counts, expected, selection, combined] of [
   [2007, [['math', 'math', 120, '3.5/10'], ['phys', 'physics', 180, '4.3/10']],
     [3, 4, 5, 5, 5, 5, 3, 8, 6, 7, 4, 6], '3.9/10', /数学四选二，物理八选四/, '数学 + 物理'],

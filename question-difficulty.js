@@ -1,6 +1,6 @@
 (function (root) {
   'use strict';
-  const path = 'data/difficulty/ratings.json?v=19';
+  const path = 'data/difficulty/ratings.json?v=20';
   let pending;
 
   function average(items) {
@@ -20,10 +20,31 @@
     ];
   }
 
+  function questionCombinations(items, count) {
+    if (count === 0) return [[]];
+    if (count > items.length) return [];
+    return items.flatMap((item, index) => questionCombinations(items.slice(index + 1), count - 1)
+      .map(rest => [item, ...rest]));
+  }
+
+  function selectedQuestionScore(items, selection) {
+    if (!selection) return average(items);
+    const combinations = selection.groupCounts
+      ? Object.entries(selection.groupCounts).reduce((routes, [group, count]) => {
+        const choices = questionCombinations(items.filter(item => item.choiceGroup === group), count);
+        return routes.flatMap(route => choices.map(choice => [...route, ...choice]));
+      }, [[]])
+      : questionCombinations(items, selection.count).filter(route =>
+        new Set(route.map(item => item.choiceGroup)).size >= selection.minGroups
+      );
+    return average(combinations.map(route => ({ score: average(route) })));
+  }
+
   function summarize(paper) {
     const questions = Object.fromEntries(Object.entries(paper.questions).map(([id, question]) => [
       id, question.sections ? { ...question, sections: question.sections.map(section => ({ ...section })) } : { ...question }
     ]));
+    const paperItems = [];
     const subjects = paper.subjects.map(subject => {
       const groups = new Map();
       for (const [id, question] of Object.entries(questions)) {
@@ -40,10 +61,12 @@
           ? group.reduce((sum, question) => sum + question.points, 0)
           : undefined;
         for (const question of group) question.score = score;
-        return { score, points };
+        return { score, points, choiceGroup: group[0].choiceGroup };
       });
-      const points = items.every(item => item.points > 0) ? items.reduce((sum, item) => sum + item.points, 0) : undefined;
-      return { ...subject, points, score: average(items) };
+      paperItems.push(...items);
+      const points = !subject.questionSelection && items.every(item => item.points > 0)
+        ? items.reduce((sum, item) => sum + item.points, 0) : undefined;
+      return { ...subject, points, score: selectedQuestionScore(items, subject.questionSelection) };
     });
     for (const question of Object.values(questions)) {
       if (question.sections) question.score = average(question.sections);
@@ -52,7 +75,8 @@
       const selected = ids.map(id => subjects.find(subject => subject.id === id));
       return { label: selected.map(subject => subject.label).join(' + '), score: average(selected) };
     });
-    return { ...paper, questions, subjects, routes, score: average(routes) };
+    const score = paper.questionSelection ? selectedQuestionScore(paperItems, paper.questionSelection) : average(routes);
+    return { ...paper, questions, subjects, routes, score };
   }
 
   function load() {
