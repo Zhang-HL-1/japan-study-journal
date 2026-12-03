@@ -1,6 +1,6 @@
 (function (root) {
   'use strict';
-  const path = 'data/difficulty/ratings.json?v=20';
+  const path = 'data/difficulty/ratings.json?v=21';
   let pending;
 
   function average(items) {
@@ -34,9 +34,10 @@
         const choices = questionCombinations(items.filter(item => item.choiceGroup === group), count);
         return routes.flatMap(route => choices.map(choice => [...route, ...choice]));
       }, [[]])
-      : questionCombinations(items, selection.count).filter(route =>
-        new Set(route.map(item => item.choiceGroup)).size >= selection.minGroups
-      );
+      : questionCombinations(items, selection.count).filter(route => {
+        const groups = new Set(route.map(item => item.choiceGroup));
+        return selection.requiredGroup ? groups.has(selection.requiredGroup) : groups.size >= selection.minGroups;
+      });
     return average(combinations.map(route => ({ score: average(route) })));
   }
 
