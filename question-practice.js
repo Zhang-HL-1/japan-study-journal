@@ -146,18 +146,25 @@
     const panel = $('paper-difficulty');
     if (!panel || !paperRating) return;
     const format = window.QuestionDifficulty.format;
-    const { routes, score, minutes, sessionMinutes, paperIds, subjects, selection, partial, session } = paperRating;
+    const { routes, score, minutes, sessionMinutes, paperIds, subjects, selection, partial, session, equalSubjectWeights } = paperRating;
     const title = session ? session + '难度' : paperIds ? '年度整卷难度' : '整卷难度';
     const heading = Number.isFinite(score) ? title + ' ' + format(score) : '已收录题目难度';
     panel.replaceChildren(text('summary', heading + ' · 估计'));
     if (selection) panel.append(text('p', selection));
+    const subjectId = paperRating.questions[paper.questions[0].id]?.subject;
+    const subject = subjects.find(item => item.id === subjectId);
+    if (subject?.selection) {
+      const timing = subject.minutes ? '限时 ' + subject.minutes + ' 分钟。' : '。';
+      panel.append(text('p', subject.label + timing + subject.selection));
+    }
     const scores = paperIds || partial ? subjects : routes;
     if (scores.length) {
       const list = document.createElement('ul');
       for (const item of scores) list.append(text('li', item.label + ' · ' + format(item.score)));
       const values = routes.map(route => route.score);
       if (routes.length > 1 && format(Math.min(...values)) !== format(Math.max(...values))) {
-        panel.append(text('p', '按选考组合 ' + format(Math.min(...values)) + ' ～ ' + format(Math.max(...values))));
+        const rangeLabel = equalSubjectWeights ? '按科目组合估算 ' : '按选考组合 ';
+        panel.append(text('p', rangeLabel + format(Math.min(...values)) + ' ～ ' + format(Math.max(...values))));
       }
       panel.append(list);
     }
@@ -166,8 +173,9 @@
       ? '原卷分 ' + sessionMinutes.length + ' 场，各场限时 ' + sessionMinutes.join('、') + ' 分钟。'
       : minutes ? '原卷限时 ' + minutes + ' 分钟。' : '';
     panel.append(text('p', coverage + timing + '评分以学完本科对应课程、正在备考修考的考生为基准。5 分为常规推导，7 分通常需要自行选方法或综合知识。'));
-    const aggregation = routes.length > 1 ? (session || '整卷') + '难度取各合法作答组合的平均值。' : '';
-    panel.append(text('p', '有明确配分时按配分加权，其余等权。' + aggregation));
+    const aggregation = routes.length > 1 && !equalSubjectWeights ? (session || '整卷') + '难度取各合法作答组合的平均值。' : '';
+    const weighting = equalSubjectWeights ? '科目内有完整配分时按配分加权，其余等权。' : '有明确配分时按配分加权，其余等权。';
+    panel.append(text('p', weighting + aggregation));
     panel.hidden = false;
   }
 

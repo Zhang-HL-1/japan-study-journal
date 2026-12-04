@@ -308,6 +308,81 @@ test('University of Tokyo electrical ratings cover all indexed question sets', (
   }
 });
 
+for (const [year, energyRequired, energyOptional, energyRoutes] of [
+  [2005, 0, 4, 5], [2006, 0, 4, 5], [2007, 1, 2, 10],
+  [2008, 0, 3, 10], [2009, 1, 2, 6], [2010, 1, 2, 6],
+]) {
+  test(`Osaka legacy electrical ${year} follows each booklet and estimates four subject combinations`, () => {
+    const id = `osaka-ee-${year}`;
+    const raw = ratings[id];
+    const rating = difficulty.summarize(raw);
+    const foundation = ['math', 'denjiki', 'kairo'];
+    const specialist = ['denjien', 'seigyo', 'joho', 'ryoushi'];
+    const subjects = [...foundation, ...specialist];
+    assert.deepEqual(raw.paperIds, subjects.map(subject => `${id}-${subject}`));
+    assert.deepEqual(raw.routes, specialist.map(subject => [...foundation, subject]));
+    assert.equal(raw.equalSubjectWeights, true);
+    assert.match(raw.selection, /跨科报考规则和年度权重资料不全.*每个组合四科等权/);
+    const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
+    const rules = {
+      denjien: [energyRequired, energyOptional, energyRoutes],
+      seigyo: [2, 2, 10],
+      joho: [3, 2, 6],
+    };
+    const averaged = new Map();
+    const questionIds = [];
+    for (const [index, subject] of subjects.entries()) {
+      const source = require(`../assets/question-bank/${id}-${subject}/paper.json`);
+      const ids = source.questions.map(question => question.id);
+      questionIds.push(...ids);
+      const stored = ids.map(key => raw.questions[key]);
+      if (foundation.includes(subject)) {
+        assert.equal(rating.subjects[index].minutes, 120);
+        assert.ok(stored.every(question => question.points === 100 / ids.length), `${id}-${subject}`);
+      }
+      const scores = stored.map((question, position) => {
+        assert.equal(question.subject, subject);
+        const { parts, chooseOne } = question;
+        assert.ok(parts.length);
+        assert.equal(new Set(parts.map(([label]) => label)).size, parts.length);
+        assert.ok(parts.every(([label, score, reason]) => label && score >= 1 && score <= 10 && Number.isInteger(score * 2) && reason.trim()));
+        const alternatives = parts.filter(([label]) => chooseOne?.includes(label));
+        const items = parts.filter(([label]) => !chooseOne?.includes(label));
+        if (chooseOne) {
+          assert.equal(alternatives.length, chooseOne.length);
+          items.push(['选答', mean(alternatives.map(part => part[1]))]);
+        }
+        const hasMarks = items.every(part => part[3] > 0);
+        const points = items.reduce((sum, part) => sum + (hasMarks ? part[3] : 1), 0);
+        const expected = items.reduce((sum, part) => sum + part[1] * (hasMarks ? part[3] : 1), 0) / points;
+        assert.ok(Math.abs(rating.questions[ids[position]].score - expected) < 1e-12, ids[position]);
+        return expected;
+      });
+      const usePoints = stored.every(question => question.points > 0);
+      const weight = position => usePoints ? stored[position].points : 1;
+      const routeScore = route => route.reduce((sum, position) => sum + weight(position) * scores[position], 0) /
+        route.reduce((sum, position) => sum + weight(position), 0);
+      const positions = ids.map((_, position) => position);
+      let expected = routeScore(positions);
+      if (rules[subject]) {
+        const [requiredCount, optionalCount, routeCount] = rules[subject];
+        const valid = Array.from({ length: 2 ** ids.length }, (_, mask) => positions.filter(position => mask & (1 << position)))
+          .filter(route => route.length === requiredCount + optionalCount && positions.slice(0, requiredCount).every(position => route.includes(position)));
+        assert.equal(valid.length, routeCount);
+        expected = mean(valid.map(routeScore));
+      }
+      assert.equal(rating.subjects[index].id, subject);
+      assert.ok(Math.abs(rating.subjects[index].score - expected) < 1e-12, subject);
+      averaged.set(subject, expected);
+    }
+    assert.deepEqual(Object.keys(raw.questions), questionIds);
+    for (const number of [5, 6, 7]) {
+      assert.deepEqual(raw.questions[`${id}-joho-q${number}`].parts, raw.questions[`${id}-seigyo-q${number}`].parts);
+    }
+    assert.ok(Math.abs(rating.score - mean(raw.routes.map(route => mean(route.map(subject => averaged.get(subject)))))) < 1e-12);
+  });
+}
+
 for (const [year, fieldSizes, specialistRouteCount, expected] of [
   [2011, [2, 1, 1, 1, 1], 16, '4.1/10'],
   [2012, [2, 1, 1, 1, 1], 16, '3.7/10'],
