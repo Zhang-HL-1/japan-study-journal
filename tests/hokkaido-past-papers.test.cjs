@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const data=require('../past-papers-data.js'),manifest=require('../assets/past-papers/hokkaido-import-manifest.json'),core=require('../past-papers-core.js'),catalog=require('../campus-map-data.js');
-const papers=data.papers.filter(p=>p.universityId==='hokkaido'&&p.sourceBatch!=='hokkaido-joele-archive-20261114'),root=path.join(__dirname,'..');
+const papers=data.papers.filter(p=>p.universityId==='hokkaido'&&p.sourceBatch!=='hokkaido-joele-archive-20261114'&&p.sourceBatch!=='waseda-eps-archive-20261204'),root=path.join(__dirname,'..');
 const prior=papers.filter(p=>!p.id.startsWith('hokkaido-env-')&&!p.id.startsWith('hokkaido-nat-')&&!p.id.startsWith('hokkaido-sci-cmp-'));
 const added=papers.filter(p=>!prior.includes(p));
 const find=id=>papers.find(p=>p.id===id);
@@ -15,9 +15,9 @@ test('Hokkaido keeps the original 16 groups and adds 40 cover-dated PDFs',()=>{
  for(const p of papers){assert.ok(core.validPaper(p,catalog.universities));assert.equal(p.yearBasis,'academic');for(const f of p.files){assert.ok(f.startPage<=f.pages);assert.notEqual(f.kind,'answer');assert.match(core.fileURL(f),new RegExp('#page='+f.startPage+'$'));}}
  for(const p of prior){assert.equal(p.paperYear,p.examYear+1);for(const f of p.files)if(f.kind==='other'){assert.equal(f.pages,1);assert.equal(p.paperYear,2026);assert.match(f.label,/出题意图.*非解答/);}}
  for(const p of added){assert.equal(p.yearEvidence,'cover');assert.ok(!/grad_H21|p200[2-6]/.test(JSON.stringify(p.files)));}
- assert.equal(crypto.createHash('sha256').update(JSON.stringify(data.papers.filter(p=>p.sourceBatch!=='kobe-ee-backfill-20261101'&&p.sourceBatch!=='sophia-ee-archive-20261101'&&p.sourceBatch!=='science-tokyo-drive-20261018'&&p.universityId!=='hokkaido'&&p.universityId!=='osaka'&&p.universityId!=='uec'&&p.universityId!=='nagoya'&&p.universityId!=='kyushu'&&p.universityId!=='tohoku'&&p.universityId!=='keio'&&!p.id.startsWith('tus-bf-')&&p.universityId!=='utokyo'))).digest('hex'),'18f6b79243d595de88f24ca3bc6d86a27e38ebaf286955a8530f365e472c8bb3');
+ assert.equal(crypto.createHash('sha256').update(JSON.stringify(data.papers.filter(p=>p.sourceBatch!=='kobe-ee-backfill-20261101'&&p.sourceBatch!=='sophia-ee-archive-20261101'&&p.sourceBatch!=='science-tokyo-drive-20261018'&&p.sourceBatch!=='waseda-eps-archive-20261204'&&p.universityId!=='hokkaido'&&p.universityId!=='osaka'&&p.universityId!=='uec'&&p.universityId!=='nagoya'&&p.universityId!=='kyushu'&&p.universityId!=='tohoku'&&p.universityId!=='keio'&&!p.id.startsWith('tus-bf-')&&p.universityId!=='utokyo'))).digest('hex'),'18f6b79243d595de88f24ca3bc6d86a27e38ebaf286955a8530f365e472c8bb3');
  assert.match(data.schoolNotes.hokkaido.text,/43组／69个唯一PDF、669页/);assert.match(data.schoolNotes.hokkaido.text,/16组／29个PDF、241页/);assert.match(data.schoolNotes.hokkaido.text,/新增27组、40个唯一PDF、428页/);assert.match(data.schoolNotes.hokkaido.text,/量子理学専攻・宇宙理学専攻/);assert.match(data.schoolNotes.hokkaido.text,/不入库/);assert.doesNotMatch(data.schoolNotes.hokkaido.text,/按既定范围排除/);
- assert.match(fs.readFileSync(path.join(root,'past-papers.html'),'utf8'),/past-papers-data\.js\?v=20261114-hokkaido-joele/);
+ assert.match(fs.readFileSync(path.join(root,'past-papers.html'),'utf8'),/past-papers-data\.js\?v=20261204-waseda-2026/);
 });
 test('Hokkaido separates academic years from actual dates without inventing dates on undated CSIT covers',()=>{
  for(const p of prior){if(p.graduateSchool==='工学院'){assert.deepEqual(p.examDates,[p.paperYear===2025?'2024-08-20':'2025-08-19']);if(!p.id.includes('mechanical'))assert.deepEqual(p.admissionYears,[p.paperYear-1,p.paperYear]);}else if(p.id.includes('-csit-')){assert.equal(p.examDates,undefined);assert.match(p.sourceNote,/未印具体考试日期/);}else assert.deepEqual(p.examDates,[p.paperYear===2025?'2024-08-27':'2025-08-25']);}

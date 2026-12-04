@@ -424,6 +424,15 @@
       "pages": 15,
       "originalName": "53_M_butsuri_2025_September2026_April_ippan_senmon.pdf",
       "sourcePath": "早稻田大学/先进理工/物理学及应用物理/53_M_butsuri_2025_September2026_April_ippan_senmon.pdf"
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/waseda/7cbc70047872acce7d786df603e839c18ea4eaac9ebd4b17c31e0b7d43e6ed80.pdf",
+      "sha256": "7cbc70047872acce7d786df603e839c18ea4eaac9ebd4b17c31e0b7d43e6ed80",
+      "blobSha": "d7ba19b8018beb12940aa6b3d797023ab5bec3af",
+      "byteSize": 5531269,
+      "pages": 13,
+      "originalName": "51_M_denshibutsuri_2026_September2027_April_ippan_senmon.pdf",
+      "sourcePath": "早稻田大学/基干理工/电子物理系统/51_M_denshibutsuri_2026_September2027_April_ippan_senmon.pdf"
     }
   ],
   "excluded": [
@@ -442,9 +451,9 @@
       "byteSize": 184550
     }
   ],
-  "groups": 41,
-  "uniquePDFs": 47,
-  "totalPages": 584,
+  "groups": 42,
+  "uniquePDFs": 48,
+  "totalPages": 597,
   "yearBasis": "academic",
   "backfill": {
     "addedAt": "2026-10-18",
@@ -460,5 +469,16 @@
     "priorPages": 484,
     "skippedNotExam": 2,
     "note": "补录原先排除的基幹理工学研究科数学応用数理専攻専門科目3份、先進理工学研究科物理学及応用物理学専攻専門科目3份。yearBasis为academic：封面「YYYY年9月・(YYYY+1)年4月入学試験」的paperYear为YYYY，admissionYears为[YYYY, YYYY+1]；右上角戳记不是paperYear。物理2024册首页为订正通知，整册保留。2份ippan_kou口述試験说明留在excluded，不入库、不建入口。"
+  },
+  "update20261204": {
+    "addedAt": "2026-12-04",
+    "addedGroups": 1,
+    "addedUniquePDFs": 1,
+    "addedPages": 13,
+    "priorGroups": 41,
+    "priorUniquePDFs": 47,
+    "priorPages": 584,
+    "catalogId": "waseda-9dfa2a9cc1dc28c5",
+    "note": "用户直接上传的基幹理工学研究科電子物理システム学専攻2026年9月・2027年4月入学専門科目（一般入试）。扫描件无文字层，按封面「2026年9月・2027年4月入学試験」定paperYear=2026、admissionYears=[2026,2027]；右上角「2026.09.04_o_e」为文档标记。catalogId为sha256(\"waseda|基幹理工学研究科|電子物理システム学専攻|2026|修士課程・一般入試\")前16位。"
   }
 }

@@ -1,0 +1,491 @@
+{
+ "schemaVersion": 1,
+ "id": "waseda-eps-2026",
+ "title": "早稻田大学 · 基幹理工学研究科電子物理システム学専攻 · 2026年9月・2027年4月入学 · 专门科目",
+ "source": {
+  "kind": "exam",
+  "catalogId": "waseda-9dfa2a9cc1dc28c5",
+  "schoolId": "waseda",
+  "school": "早稲田大学",
+  "graduate": "基幹理工学研究科",
+  "major": "電子物理システム学専攻",
+  "year": 2026,
+  "yearBasis": "academic",
+  "yearEvidence": "cover",
+  "originalYear": "2026年9月・2027年4月入学試験",
+  "admissionYears": [
+   2026,
+   2027
+  ],
+  "subject": "専門科目",
+  "originalSubject": "力学・電磁気学・回路理論",
+  "originalName": "51_M_denshibutsuri_2026_September2027_April_ippan_senmon.pdf",
+  "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/waseda/7cbc70047872acce7d786df603e839c18ea4eaac9ebd4b17c31e0b7d43e6ed80.pdf",
+  "sha256": "7cbc70047872acce7d786df603e839c18ea4eaac9ebd4b17c31e0b7d43e6ed80",
+  "pageCount": 13,
+  "note": "2026年9月・2027年4月入学合并原卷，目录按9月入学年2026索引。封面右上「2026.09.04_o_e」为文档标记，不作为实施日。第1页封面；第2–7页题面：力学その1（問1–2）、力学その2（問1–3）、電磁気学その1（問1–2）、電磁気学その2（問1–2）、回路理論その1、その2各一道，共11道完整大题；問題番号栏为解答纸编号。第8–13页空白解答用纸已逐页看图排除。扫描件无文字层，renderScale4=288DPI无损PNG。"
+ },
+ "renderScale": 4,
+ "commonRegions": [
+  {
+   "page": 1,
+   "box": [
+    50,
+    30,
+    560,
+    268
+   ],
+   "label": "双入学期、专攻与问题用纸6页及解答用纸6张说明"
+  }
+ ],
+ "questions": [
+  {
+   "id": "waseda-eps-2026-mechanics-1-q1",
+   "number": "力学（その1） 問1",
+   "title": "抛物线约束质点的拉格朗日量与运动方程",
+   "titleKind": "editorial",
+   "topics": [
+    "力学",
+    "拉格朗日方程"
+   ],
+   "summary": "本大题全部关联小问、条件、公式和配图完整保留；中文标题仅为导航，作答以日文原题为准。",
+   "regions": [
+    {
+     "page": 2,
+     "box": [
+      38,
+      176,
+      572,
+      421
+     ],
+     "label": "力学（その1）問1完整题面及图1"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review：完整13页原卷逐页查看；逐张查看draft预览PNG并对照原页，检查首末行、全部关联小问、公式上下标、图表与图号。",
+    "date": "2026-12-04",
+    "notes": "3个关联小问与图1完整保留。"
+   }
+  },
+  {
+   "id": "waseda-eps-2026-mechanics-1-q2",
+   "number": "力学（その1） 問2",
+   "title": "逆圆锥面上质点的哈密顿正则方程与泊松括号",
+   "titleKind": "editorial",
+   "topics": [
+    "力学",
+    "哈密顿正则方程",
+    "泊松括号"
+   ],
+   "summary": "本大题全部关联小问、条件、公式和配图完整保留；中文标题仅为导航，作答以日文原题为准。",
+   "regions": [
+    {
+     "page": 2,
+     "box": [
+      38,
+      421,
+      572,
+      730
+     ],
+     "label": "力学（その1）問2完整题面及图2"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review：完整13页原卷逐页查看；逐张查看draft预览PNG并对照原页，检查首末行、全部关联小问、公式上下标、图表与图号。",
+    "date": "2026-12-04",
+    "notes": "6个关联小问、弹簧条件段落与图2完整保留。"
+   }
+  },
+  {
+   "id": "waseda-eps-2026-mechanics-2-q1",
+   "number": "力学（その2） 問1",
+   "title": "含时薛定谔方程的变量分离与自由粒子",
+   "titleKind": "editorial",
+   "topics": [
+    "量子力学",
+    "薛定谔方程"
+   ],
+   "summary": "本大题全部关联小问、条件、公式和配图完整保留；中文标题仅为导航，作答以日文原题为准。",
+   "regions": [
+    {
+     "page": 3,
+     "box": [
+      38,
+      172,
+      572,
+      268
+     ],
+     "label": "力学（その2）問1完整题面"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review：完整13页原卷逐页查看；逐张查看draft预览PNG并对照原页，检查首末行、全部关联小问、公式上下标、图表与图号。",
+    "date": "2026-12-04",
+    "notes": "2个关联小问完整保留，顶部偏导符号完整。"
+   }
+  },
+  {
+   "id": "waseda-eps-2026-mechanics-2-q2",
+   "number": "力学（その2） 問2",
+   "title": "对易关系与不确定性关系的证明",
+   "titleKind": "editorial",
+   "topics": [
+    "量子力学",
+    "对易关系",
+    "不确定性关系"
+   ],
+   "summary": "本大题全部关联小问、条件、公式和配图完整保留；中文标题仅为导航，作答以日文原题为准。",
+   "regions": [
+    {
+     "page": 3,
+     "box": [
+      38,
+      268,
+      572,
+      535
+     ],
+     "label": "力学（その2）問2完整题面"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review：完整13页原卷逐页查看；逐张查看draft预览PNG并对照原页，检查首末行、全部关联小问、公式上下标、图表与图号。",
+    "date": "2026-12-04",
+    "notes": "4个关联小问及全部公式完整保留。"
+   }
+  },
+  {
+   "id": "waseda-eps-2026-mechanics-2-q3",
+   "number": "力学（その2） 問3",
+   "title": "阶梯势的反射与透射概率流",
+   "titleKind": "editorial",
+   "topics": [
+    "量子力学",
+    "势垒",
+    "概率流"
+   ],
+   "summary": "本大题全部关联小问、条件、公式和配图完整保留；中文标题仅为导航，作答以日文原题为准。",
+   "regions": [
+    {
+     "page": 3,
+     "box": [
+      38,
+      535,
+      572,
+      798
+     ],
+     "label": "力学（その2）問3完整题面及势能图"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review：完整13页原卷逐页查看；逐张查看draft预览PNG并对照原页，检查首末行、全部关联小问、公式上下标、图表与图号。",
+    "date": "2026-12-04",
+    "notes": "5个关联小问、势能定义与右侧图完整保留。"
+   }
+  },
+  {
+   "id": "waseda-eps-2026-em-1-q1",
+   "number": "電磁気学（その1） 問1",
+   "title": "不等量点电荷对的电场与远场近似",
+   "titleKind": "editorial",
+   "topics": [
+    "电磁学",
+    "电场"
+   ],
+   "summary": "本大题全部关联小问、条件、公式和配图完整保留；中文标题仅为导航，作答以日文原题为准。",
+   "regions": [
+    {
+     "page": 4,
+     "box": [
+      38,
+      166,
+      572,
+      394
+     ],
+     "label": "電磁気学（その1）問1完整题面及图1"
+    },
+    {
+     "page": 4,
+     "box": [
+      440,
+      394,
+      572,
+      410
+     ],
+     "label": "图1图号"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review：完整13页原卷逐页查看；逐张查看draft预览PNG并对照原页，检查首末行、全部关联小问、公式上下标、图表与图号。",
+    "date": "2026-12-04",
+    "notes": "2个关联小问及图1完整保留；图号与左侧問2标题同高，单独裁出图号块。"
+   }
+  },
+  {
+   "id": "waseda-eps-2026-em-1-q2",
+   "number": "電磁気学（その1） 問2",
+   "title": "矢量场的散度与旋度",
+   "titleKind": "editorial",
+   "topics": [
+    "电磁学",
+    "矢量分析",
+    "散度",
+    "旋度"
+   ],
+   "summary": "本大题全部关联小问、条件、公式和配图完整保留；中文标题仅为导航，作答以日文原题为准。",
+   "regions": [
+    {
+     "page": 4,
+     "box": [
+      38,
+      401,
+      390,
+      512
+     ],
+     "label": "電磁気学（その1）問2完整题面"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review：完整13页原卷逐页查看；逐张查看draft预览PNG并对照原页，检查首末行、全部关联小问、公式上下标、图表与图号。",
+    "date": "2026-12-04",
+    "notes": "3个关联小问与矢量场公式完整保留；右侧图1图号不在裁框内。"
+   }
+  },
+  {
+   "id": "waseda-eps-2026-em-2-q1",
+   "number": "電磁気学（その2） 問1",
+   "title": "匀强磁场中旋转线圈的感应电动势与电荷量",
+   "titleKind": "editorial",
+   "topics": [
+    "电磁学",
+    "电磁感应"
+   ],
+   "summary": "本大题全部关联小问、条件、公式和配图完整保留；中文标题仅为导航，作答以日文原题为准。",
+   "regions": [
+    {
+     "page": 5,
+     "box": [
+      38,
+      166,
+      572,
+      400
+     ],
+     "label": "電磁気学（その2）問1完整题面及图1"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review：完整13页原卷逐页查看；逐张查看draft预览PNG并对照原页，检查首末行、全部关联小问、公式上下标、图表与图号。",
+    "date": "2026-12-04",
+    "notes": "4个关联小问及图1完整保留。"
+   }
+  },
+  {
+   "id": "waseda-eps-2026-em-2-q2",
+   "number": "電磁気学（その2） 問2",
+   "title": "电容器的位移电流与麦克斯韦方程",
+   "titleKind": "editorial",
+   "topics": [
+    "电磁学",
+    "位移电流",
+    "麦克斯韦方程"
+   ],
+   "summary": "本大题全部关联小问、条件、公式和配图完整保留；中文标题仅为导航，作答以日文原题为准。",
+   "regions": [
+    {
+     "page": 5,
+     "box": [
+      38,
+      400,
+      572,
+      514
+     ],
+     "label": "電磁気学（その2）問2完整题面"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review：完整13页原卷逐页查看；逐张查看draft预览PNG并对照原页，检查首末行、全部关联小问、公式上下标、图表与图号。",
+    "date": "2026-12-04",
+    "notes": "3个关联小问完整保留。"
+   }
+  },
+  {
+   "id": "waseda-eps-2026-circuits-q1",
+   "number": "回路理論（その1）",
+   "title": "RL与C并联电路的导纳轨迹、力率与谐振",
+   "titleKind": "editorial",
+   "topics": [
+    "回路理論",
+    "交流电路",
+    "谐振",
+    "导纳轨迹"
+   ],
+   "summary": "本大题全部关联小问、条件、公式和配图完整保留；中文标题仅为导航，作答以日文原题为准。",
+   "regions": [
+    {
+     "page": 6,
+     "box": [
+      38,
+      182,
+      572,
+      750
+     ],
+     "label": "回路理論（その1）完整题面及图1"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review：完整13页原卷逐页查看；逐张查看draft预览PNG并对照原页，检查首末行、全部关联小问、公式上下标、图表与图号。",
+    "date": "2026-12-04",
+    "notes": "9个关联小问及图1完整保留；回路理論每页一道大题，无問号。"
+   }
+  },
+  {
+   "id": "waseda-eps-2026-circuits-q2",
+   "number": "回路理論（その2）",
+   "title": "二端口阻抗与导纳参数、阶跃暂态",
+   "titleKind": "editorial",
+   "topics": [
+    "回路理論",
+    "二端口网络",
+    "暂态"
+   ],
+   "summary": "本大题全部关联小问、条件、公式和配图完整保留；中文标题仅为导航，作答以日文原题为准。",
+   "regions": [
+    {
+     "page": 7,
+     "box": [
+      38,
+      172,
+      572,
+      775
+     ],
+     "label": "回路理論（その2）完整题面及图1(a)(b)(c)"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review：完整13页原卷逐页查看；逐张查看draft预览PNG并对照原页，检查首末行、全部关联小问、公式上下标、图表与图号。",
+    "date": "2026-12-04",
+    "notes": "6个关联小问、式①②及图1(a)(b)(c)完整保留。"
+   }
+  }
+ ],
+ "coverage": [
+  {
+   "page": 1,
+   "questionIds": [],
+   "common": true,
+   "excluded": "封面：双入学期、专攻与问题用纸6页、解答用纸6张说明，保留为公共材料，不计题。",
+   "reviewed": true
+  },
+  {
+   "page": 2,
+   "questionIds": [
+    "waseda-eps-2026-mechanics-1-q1",
+    "waseda-eps-2026-mechanics-1-q2"
+   ],
+   "common": false,
+   "excluded": "已检查全部题面；页眉、No.编号与問題番号框为解答纸组织信息，不计题。",
+   "reviewed": true
+  },
+  {
+   "page": 3,
+   "questionIds": [
+    "waseda-eps-2026-mechanics-2-q1",
+    "waseda-eps-2026-mechanics-2-q2",
+    "waseda-eps-2026-mechanics-2-q3"
+   ],
+   "common": false,
+   "excluded": "已检查全部题面；页眉、No.编号与問題番号框为解答纸组织信息，不计题。",
+   "reviewed": true
+  },
+  {
+   "page": 4,
+   "questionIds": [
+    "waseda-eps-2026-em-1-q1",
+    "waseda-eps-2026-em-1-q2"
+   ],
+   "common": false,
+   "excluded": "已检查全部题面；页眉、No.编号与問題番号框为解答纸组织信息，不计题。",
+   "reviewed": true
+  },
+  {
+   "page": 5,
+   "questionIds": [
+    "waseda-eps-2026-em-2-q1",
+    "waseda-eps-2026-em-2-q2"
+   ],
+   "common": false,
+   "excluded": "已检查全部题面；页眉、No.编号与問題番号框为解答纸组织信息，不计题。",
+   "reviewed": true
+  },
+  {
+   "page": 6,
+   "questionIds": [
+    "waseda-eps-2026-circuits-q1"
+   ],
+   "common": false,
+   "excluded": "已检查全部题面；页眉、No.编号与問題番号框为解答纸组织信息，不计题。",
+   "reviewed": true
+  },
+  {
+   "page": 7,
+   "questionIds": [
+    "waseda-eps-2026-circuits-q2"
+   ],
+   "common": false,
+   "excluded": "已检查全部题面；页眉、No.编号与問題番号框为解答纸组织信息，不计题。",
+   "reviewed": true
+  },
+  {
+   "page": 8,
+   "questionIds": [],
+   "common": false,
+   "excluded": "空白解答用纸，仅含受験番号・氏名栏、采点栏与科目名，无题面，排除。",
+   "reviewed": true
+  },
+  {
+   "page": 9,
+   "questionIds": [],
+   "common": false,
+   "excluded": "空白解答用纸，仅含受験番号・氏名栏、采点栏与科目名，无题面，排除。",
+   "reviewed": true
+  },
+  {
+   "page": 10,
+   "questionIds": [],
+   "common": false,
+   "excluded": "空白解答用纸，仅含受験番号・氏名栏、采点栏与科目名，无题面，排除。",
+   "reviewed": true
+  },
+  {
+   "page": 11,
+   "questionIds": [],
+   "common": false,
+   "excluded": "空白解答用纸，仅含受験番号・氏名栏、采点栏与科目名，无题面，排除。",
+   "reviewed": true
+  },
+  {
+   "page": 12,
+   "questionIds": [],
+   "common": false,
+   "excluded": "空白解答用纸，仅含受験番号・氏名栏、采点栏与科目名，无题面，排除。",
+   "reviewed": true
+  },
+  {
+   "page": 13,
+   "questionIds": [],
+   "common": false,
+   "excluded": "空白解答用纸，仅含受験番号・氏名栏、采点栏与科目名，无题面，排除。",
+   "reviewed": true
+  }
+ ]
+}

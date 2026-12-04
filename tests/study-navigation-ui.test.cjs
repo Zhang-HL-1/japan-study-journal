@@ -61,7 +61,7 @@ test('mobile school selection accepts aliases through the search and clears depe
  const a=boot('?school=keio');a.ids['paper-school-query'].value='早稻田';await a.ids['paper-school-query'].fire('input');
  assert.ok(a.ids['paper-school-select'].options.some(e=>e.value==='waseda'));
  a.ids['paper-school-select'].value='waseda';await a.ids['paper-school-select'].fire('change');
- assert.equal(a.ids['paper-results'].children.length,41);assert.equal(a.win.location.searchParams.get('school'),'waseda');
+ assert.equal(a.ids['paper-results'].children.length,42);assert.equal(a.win.location.searchParams.get('school'),'waseda');
 });
 
 
@@ -71,6 +71,6 @@ test('school shortcuts and the sidebar select stay in sync and reset dependent f
  await schoolButton('keio').click();assert.equal(a.ids['paper-school-select'].value,'keio');assert.equal(a.ids['paper-year'].value,'all');assert.equal(a.win.location.searchParams.get('school'),'keio');
  a.ids['paper-school-query'].value='no-such-school';await a.ids['paper-school-query'].fire('input');
  assert.equal(a.ids['paper-school-select'].options.length,24);assert.equal(a.ids['paper-school-select'].value,'keio');
- a.ids['paper-school-select'].value='waseda';await a.ids['paper-school-select'].fire('change');assert.equal(a.ids['paper-results'].children.length,41);
+ a.ids['paper-school-select'].value='waseda';await a.ids['paper-school-select'].fire('change');assert.equal(a.ids['paper-results'].children.length,42);
  await a.ids['paper-reset'].click();assert.equal(a.ids['paper-school-query'].value,'');assert.equal(a.ids['paper-school-select'].value,'all');assert.equal(a.ids['paper-schools'].children.length,24);
 });
