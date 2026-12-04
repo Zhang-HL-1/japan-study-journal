@@ -561,11 +561,11 @@ test('2008 circuit scores follow the original questions across the practice entr
 });
 
 test('Kyushu ratings cover every question and follow the two exam structures', () => {
-  const partCounts = [70, 81, 77, 57, 64, 55, 50, 51];
+  const partCounts = [71, 93, 87, 81, 85, 81, 76, 70, 70, 81, 77, 57, 64, 55, 50, 51];
   const average = values => values.reduce((sum, value) => sum + value, 0) / values.length;
   const closeTo = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-12, `${actual} != ${expected}`);
   for (const [index, partCount] of partCounts.entries()) {
-    const year = 2019 + index;
+    const year = 2011 + index;
     const id = `kyushu-isee-ee-${year}`;
     const source = require(`../assets/question-bank/${id}/paper.json`);
     const raw = ratings[id];

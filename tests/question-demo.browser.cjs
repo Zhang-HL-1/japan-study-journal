@@ -379,13 +379,17 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   await ratingsPage.selectOption('#school', '九州大学');
   await ratingsPage.selectOption('#major', JSON.stringify(['九州大学', 'システム情報科学府', '電気電子工学専攻']));
   const kyushuMeta = ratingsPage.locator('#question-set-meta .question-set-difficulty');
-  for (const [year, questions, subjects, score] of [['2019', 24, 7, '4.9/10'], ['2026', 15, 6, '4.4/10']]) {
+  for (const [year, questions, subjects, score] of [
+   ['2011', 26, 7, '4.9/10'], ['2016', 25, 7, '5.2/10'], ['2018', 25, 7, '4.7/10'],
+   ['2019', 24, 7, '4.9/10'], ['2026', 15, 6, '4.4/10']
+  ]) {
    await ratingsPage.selectOption('#paperYear', year);
    const badges = await kyushuMeta.allTextContents();
    assert.equal(badges.length, subjects + 1);
    assert.match(badges[0], /^数学难度 [\d.]+\/10$/);
    assert.equal(badges.at(-1), '年度整卷难度 ' + score);
    assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), questions);
+   if (year === '2018') await ratingScreenshot('#question-set-practice', 'kyushu-2018-difficulty-390.png');
   }
   await ratingScreenshot('#question-set-practice', 'kyushu-2026-difficulty-390.png');
   await ratingsPage.goto(origin + '/topics.html?topic=math.linalg&school=kyushu&sort=difficulty-desc');
@@ -398,6 +402,17 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   assert.equal(await ratingsPage.locator('.directory-subject .directory-difficulty').count(), 6);
   await ratingsPage.locator('#question-difficulty summary').click();
   assert.equal(await ratingsPage.locator('#question-difficulty li').count(), 3);
+  await ratingsPage.goto(origin + '/topics.html?topic=math.complex&school=kyushu&sort=difficulty-desc');
+  const kyushuComplex = ratingsPage.locator('.topic-row[href*="q=kyushu-isee-ee-2018-m4"]');
+  assert.equal(await kyushuComplex.locator('.badge--difficulty').textContent(), '难度 6.8/10');
+  await kyushuComplex.click();
+  await ratingsPage.locator('#topic-bar:not([hidden])').waitFor();
+  await ratingsPage.locator('#paper-difficulty summary').click();
+  assert.match(await ratingsPage.locator('#paper-difficulty').innerText(), /数学六选三.*专业Ⅰ.*专业Ⅱ.*电气回路四选三/);
+  assert.equal(await ratingsPage.locator('.directory-subject .directory-difficulty').count(), 7);
+  await ratingsPage.locator('#question-difficulty summary').click();
+  assert.equal(await ratingsPage.locator('#question-difficulty li').count(), 2);
+  assert.match(await ratingsPage.locator('#question-difficulty li').last().innerText(), /7\.5\/10/);
   await ratingsPage.close();
   for(const width of [390,800,1440]){
    const page=await browser.newPage({viewport:{width,height:1000},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(String(e)));
