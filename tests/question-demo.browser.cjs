@@ -372,6 +372,32 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   assert.match(await legacyOsakaDetails.innerText(), /跨科报考规则和年度权重资料不全.*电磁能源工学限时 180 分钟/s);
   assert.equal(await legacyOsakaDetails.locator('li').count(), 7);
   assert.equal(await ratingsPage.locator('.directory-subject .directory-difficulty').count(), 1);
+  await ratingsPage.goto(origin + '/drill.html?mode=questions');
+  await ratingsPage.waitForFunction(() => document.documentElement.dataset.questionBank === 'ready');
+  await ratingsPage.locator('.filter-summary').click();
+  await ratingsPage.selectOption('#practiceMode', 'questions');
+  await ratingsPage.selectOption('#school', '九州大学');
+  await ratingsPage.selectOption('#major', JSON.stringify(['九州大学', 'システム情報科学府', '電気電子工学専攻']));
+  const kyushuMeta = ratingsPage.locator('#question-set-meta .question-set-difficulty');
+  for (const [year, questions, subjects, score] of [['2019', 24, 7, '4.9/10'], ['2026', 15, 6, '4.4/10']]) {
+   await ratingsPage.selectOption('#paperYear', year);
+   const badges = await kyushuMeta.allTextContents();
+   assert.equal(badges.length, subjects + 1);
+   assert.match(badges[0], /^数学难度 [\d.]+\/10$/);
+   assert.equal(badges.at(-1), '年度整卷难度 ' + score);
+   assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), questions);
+  }
+  await ratingScreenshot('#question-set-practice', 'kyushu-2026-difficulty-390.png');
+  await ratingsPage.goto(origin + '/topics.html?topic=math.linalg&school=kyushu&sort=difficulty-desc');
+  const kyushuMath = ratingsPage.locator('.topic-row[href*="q=kyushu-isee-ee-2026-m1"]');
+  assert.equal(await kyushuMath.locator('.badge--difficulty').textContent(), '难度 4.2/10');
+  await kyushuMath.click();
+  await ratingsPage.locator('#topic-bar:not([hidden])').waitFor();
+  await ratingsPage.locator('#paper-difficulty summary').click();
+  assert.match(await ratingsPage.locator('#paper-difficulty').innerText(), /五选二.*数学与专业笔试各占一半/);
+  assert.equal(await ratingsPage.locator('.directory-subject .directory-difficulty').count(), 6);
+  await ratingsPage.locator('#question-difficulty summary').click();
+  assert.equal(await ratingsPage.locator('#question-difficulty li').count(), 3);
   await ratingsPage.close();
   for(const width of [390,800,1440]){
    const page=await browser.newPage({viewport:{width,height:1000},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(String(e)));

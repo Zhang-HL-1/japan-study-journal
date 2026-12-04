@@ -1,6 +1,6 @@
 (function (root) {
   'use strict';
-  const path = 'data/difficulty/ratings.json?v=22';
+  const path = 'data/difficulty/ratings.json?v=23';
   let pending;
 
   function average(items, usePoints = true) {
@@ -75,7 +75,10 @@
     }
     const routes = (paper.routes || []).map(ids => {
       const selected = ids.map(id => subjects.find(subject => subject.id === id));
-      return { label: selected.map(subject => subject.label).join(' + '), score: average(selected, !paper.equalSubjectWeights) };
+      const items = paper.subjectWeights
+        ? selected.map(subject => ({ score: subject.score, points: paper.subjectWeights[subject.id] ?? 1 }))
+        : selected;
+      return { label: selected.map(subject => subject.label).join(' + '), score: average(items, !paper.equalSubjectWeights) };
     });
     const score = paper.questionSelection ? selectedQuestionScore(paperItems, paper.questionSelection) : average(routes);
     return { ...paper, questions, subjects, routes, score };

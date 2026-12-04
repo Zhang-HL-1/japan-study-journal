@@ -560,6 +560,42 @@ test('2008 circuit scores follow the original questions across the practice entr
   assert.deepEqual(difficulty.questionLabels(combined), ['原卷第 2 大题难度 3.8/10', '原卷第 3 大题难度 3.3/10']);
 });
 
+test('Kyushu ratings cover every question and follow the two exam structures', () => {
+  const partCounts = [70, 81, 77, 57, 64, 55, 50, 51];
+  const average = values => values.reduce((sum, value) => sum + value, 0) / values.length;
+  const closeTo = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-12, `${actual} != ${expected}`);
+  for (const [index, partCount] of partCounts.entries()) {
+    const year = 2019 + index;
+    const id = `kyushu-isee-ee-${year}`;
+    const source = require(`../assets/question-bank/${id}/paper.json`);
+    const raw = ratings[id];
+    const { questions, subjects, routes, score } = difficulty.summarize(raw);
+    assert.deepEqual(raw.paperIds, [id]);
+    assert.deepEqual(Object.keys(questions), source.questions.map(question => question.id));
+    assert.equal(Object.values(questions).flatMap(question => question.parts).length, partCount);
+    const subjectScores = Object.fromEntries(subjects.map(subject => [subject.id, subject.score]));
+    const [m1, m2, m3, m4] = Object.values(questions).filter(question => question.subject === 'math');
+    if (year < 2022) {
+      assert.deepEqual(raw.subjects[0].questionSelection.groupCounts, { elective: 3 });
+      assert.deepEqual(raw.routes, ['a', 'b', 'c'].flatMap(first => ['d', 'e', 'f'].map(second => ['math', first, second])));
+    } else {
+      assert.deepEqual(raw.subjects[0].questionSelection.groupCounts, { required: 2, elective: 1 });
+      assert.deepEqual(raw.routes, ['a', 'b', 'c', 'd', 'e'].flatMap((first, position, fields) =>
+        fields.slice(position + 1).map(second => ['math', first, second])));
+      closeTo(subjectScores.math, average([m1.score, m2.score, average([m3.score, m4.score])]));
+    }
+    assert.deepEqual(raw.subjects[1].questionSelection?.groupCounts, year <= 2023 ? { elective: 3 } : undefined);
+    for (const [routeIndex, [math, first, second]] of raw.routes.entries()) {
+      const specialty = average([subjectScores[first], subjectScores[second]]);
+      const expected = year < 2022
+        ? average([subjectScores[math], subjectScores[first], subjectScores[second]])
+        : average([subjectScores[math], specialty]);
+      closeTo(routes[routeIndex].score, expected);
+    }
+    closeTo(score, average(routes.map(route => route.score)));
+  }
+});
+
 test('difficulty sorting shares the practice queue and places unrated questions last', () => {
   const data = { [paper.id]: difficulty.summarize(ratings[paper.id]) };
   const config = { topic: 'em', sort: 'difficulty-desc' };

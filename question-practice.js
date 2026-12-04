@@ -146,7 +146,7 @@
     const panel = $('paper-difficulty');
     if (!panel || !paperRating) return;
     const format = window.QuestionDifficulty.format;
-    const { routes, score, minutes, sessionMinutes, paperIds, subjects, selection, partial, session, equalSubjectWeights } = paperRating;
+    const { routes, score, minutes, sessionMinutes, paperIds, subjects, selection, partial, session, equalSubjectWeights, subjectWeights } = paperRating;
     const title = session ? session + '难度' : paperIds ? '年度整卷难度' : '整卷难度';
     const heading = Number.isFinite(score) ? title + ' ' + format(score) : '已收录题目难度';
     panel.replaceChildren(text('summary', heading + ' · 估计'));
@@ -174,7 +174,7 @@
       : minutes ? '原卷限时 ' + minutes + ' 分钟。' : '';
     panel.append(text('p', coverage + timing + '评分以学完本科对应课程、正在备考修考的考生为基准。5 分为常规推导，7 分通常需要自行选方法或综合知识。'));
     const aggregation = routes.length > 1 && !equalSubjectWeights ? (session || '整卷') + '难度取各合法作答组合的平均值。' : '';
-    const weighting = equalSubjectWeights ? '科目内有完整配分时按配分加权，其余等权。' : '有明确配分时按配分加权，其余等权。';
+    const weighting = equalSubjectWeights || subjectWeights ? '科目内有完整配分时按配分加权，其余等权。' : '有明确配分时按配分加权，其余等权。';
     panel.append(text('p', weighting + aggregation));
     panel.hidden = false;
   }
