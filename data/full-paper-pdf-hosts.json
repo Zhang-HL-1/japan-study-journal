@@ -64,9 +64,9 @@
     "ee2377adc9e4a2bc5471dae22f7d8588bc7bf372f09e7643848e214d1ec1af05"
   ],
   "counts": {
-    "uniquePdfs": 1473,
+    "uniquePdfs": 1474,
     "papers1": 725,
-    "papers2": 748,
+    "papers2": 749,
     "bySchool": {
       "keio": 46,
       "tus": 219,
@@ -80,7 +80,7 @@
       "kobe": 157,
       "nagoya": 165,
       "utokyo": 47,
-      "waseda": 47
+      "waseda": 48
     }
   },
   "files": {
@@ -13343,6 +13343,15 @@
       "byteSize": 2589375,
       "referencedBy": [
         "hokkaido"
+      ]
+    },
+    "7cbc70047872acce7d786df603e839c18ea4eaac9ebd4b17c31e0b7d43e6ed80": {
+      "school": "waseda",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/waseda/7cbc70047872acce7d786df603e839c18ea4eaac9ebd4b17c31e0b7d43e6ed80.pdf",
+      "byteSize": 5531269,
+      "referencedBy": [
+        "waseda"
       ]
     }
   }

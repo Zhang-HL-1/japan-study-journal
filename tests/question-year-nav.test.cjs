@@ -53,7 +53,8 @@ test('published papers switch years inside one program and do not cross schools'
   assert.deepEqual(neighbor(all, 'science-tokyo-ee-2012-sugaku'), { previous: 'science-tokyo-ee-2013-sugaku', next: 'science-tokyo-ee-2011-kairo' });
   assert.deepEqual(neighbor(all, 'waseda-eps-2019'), { previous: 'waseda-eps-2021', next: 'waseda-eps-2018' });
   assert.deepEqual(neighbor(all, 'waseda-eps-2014'), { previous: 'waseda-eps-2015', next: null });
-  assert.deepEqual(neighbor(all, 'waseda-eps-2025'), { previous: null, next: 'waseda-eps-2024' });
+  assert.deepEqual(neighbor(all, 'waseda-eps-2026'), { previous: null, next: 'waseda-eps-2025' });
+  assert.deepEqual(neighbor(all, 'waseda-eps-2025'), { previous: 'waseda-eps-2026', next: 'waseda-eps-2024' });
   assert.deepEqual(neighbor(all, 'tus-electrical-2016-general'), { previous: 'tus-electrical-2021-general', next: 'tus-electrical-2015-general' });
   assert.deepEqual(neighbor(all, 'tus-electrical-2021-general'), { previous: 'tus-electrical-2023-general', next: 'tus-electrical-2016-general' });
   assert.deepEqual(neighbor(all, 'tus-electrical-2002-general'), { previous: 'tus-electrical-2004-general', next: 'tus-electrical-2001-general' });

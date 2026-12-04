@@ -67,7 +67,7 @@ const root=path.join(__dirname,'..');
   await page.locator('#paper-school-select').waitFor();
   assert.equal(await page.locator('#paper-schools').isHidden(),true);
   await page.locator('#paper-school-shortcuts summary').click();await page.fill('#paper-school-query','早稻田');await page.selectOption('#paper-school-select','waseda');
-  assert.equal(await page.locator('.paper-result').count(),41);
+  assert.equal(await page.locator('.paper-result').count(),42);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await shot('papers-navigation-mobile');
   await page.goto(shared);await page.locator('#scope-detail').waitFor();
