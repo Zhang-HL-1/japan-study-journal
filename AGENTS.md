@@ -53,6 +53,11 @@ node --test tests/*.test.cjs
 - 自动归类规则在 `scripts/topic-classify.cjs`；逐题人工修正写在 `data/topics/overrides.json`，每条必须有 `note` 说明题目考什么。看图判断，不凭大题名推测。
 - 改完运行 `node scripts/build-topic-index.cjs`，一起提交生成的索引和核对表。
 
+## 真题难度评分
+
+- 新增或复核评分前，先读[真题难度评分准则](docs/difficulty-rubric.md)，用已有试题盲评校准。按原卷逐小问评分，保留真实选答规则和配分证据。
+- 评分数据写入 `data/difficulty/ratings.json`。PR 记录题目覆盖、评分抽查结果和分歧处理，并说明暂缺整卷分的场次。
+
 ## 视觉与交互
 
 - 主题是象牙白 + 陶土橙（类 Claude 风格），颜色、字体等统一用 `theme.css` 里的变量（`--paper`、`--clay`、`--ink` 等）。**不做深色模式**。
