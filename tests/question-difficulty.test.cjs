@@ -671,6 +671,28 @@ test('Tohoku ratings use the engineering paper choices for each exam month', () 
   }
 });
 
+test('Tohoku archives without covers give two booklet ratings and leave the whole-exam score unset', () => {
+  const dates = ['2013-03', '2013-08', '2014-03', '2014-08', '2015-03', '2015-08', '2016-03', '2016-08'];
+  const partCounts = [58, 65, 59, 63, 56, 58, 64, 66];
+  for (const [index, date] of dates.entries()) {
+    const id = `tohoku-ee-${date}`;
+    const paper = ratings[id];
+    const rating = difficulty.summarize(paper);
+    assert.equal(paper.partial, true);
+    assert.match(paper.selection, /未见原卷封面.*整卷难度暂缺/);
+    assert.deepEqual(paper.paperIds, [id + '-kiso', id + '-senmon']);
+    assert.deepEqual(paper.routes, []);
+    assert.equal(Number.isFinite(rating.score), false);
+    assert.equal(Object.values(rating.questions).flatMap(question => question.parts).length, partCounts[index]);
+    for (const [subjectIndex, subject] of rating.subjects.entries()) {
+      const source = require(`../assets/question-bank/${paper.paperIds[subjectIndex]}/paper.json`);
+      const items = Object.entries(rating.questions).filter(([, question]) => question.subject === subject.id);
+      assert.deepEqual(items.map(([id]) => id), source.questions.map(question => question.id));
+      assert.equal(subject.score, items.reduce((total, [, question]) => total + question.score, 0) / items.length);
+    }
+  }
+});
+
 test('difficulty sorting shares the practice queue and places unrated questions last', () => {
   const data = { [paper.id]: difficulty.summarize(ratings[paper.id]) };
   const config = { topic: 'em', sort: 'difficulty-desc' };
