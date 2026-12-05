@@ -380,6 +380,7 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   await ratingsPage.selectOption('#major', JSON.stringify(['九州大学', 'システム情報科学府', '電気電子工学専攻']));
   const kyushuMeta = ratingsPage.locator('#question-set-meta .question-set-difficulty');
   for (const [year, questions, subjects, score] of [
+   ['2009', 28, 7, '4.6/10'], ['2010', 26, 7, '5.1/10'],
    ['2011', 26, 7, '4.9/10'], ['2016', 25, 7, '5.2/10'], ['2018', 25, 7, '4.7/10'],
    ['2019', 24, 7, '4.9/10'], ['2026', 15, 6, '4.4/10']
   ]) {
@@ -392,6 +393,21 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
    if (year === '2018') await ratingScreenshot('#question-set-practice', 'kyushu-2018-difficulty-390.png');
   }
   await ratingScreenshot('#question-set-practice', 'kyushu-2026-difficulty-390.png');
+  await ratingsPage.selectOption('#major', JSON.stringify(['九州大学', 'システム情報科学府', '電気電子システム工学専攻・電子デバイス工学専攻']));
+  await ratingsPage.selectOption('#paperYear', '2008');
+  assert.equal(await kyushuMeta.count(), 9);
+  assert.equal(await ratingsPage.locator('#question-set-items .question-set-difficulty').count(), 33);
+  assert.doesNotMatch((await kyushuMeta.allTextContents()).join(' '), /年度整卷难度/);
+  await ratingScreenshot('#question-set-practice', 'kyushu-2008-difficulty-390.png');
+  await ratingsPage.goto(origin + '/topics.html?topic=circuit.ac&school=kyushu&sort=difficulty-desc');
+  const kyushuCircuit = ratingsPage.locator('.topic-row[href*="q=kyushu-isee-ee-2008-a4"]');
+  assert.equal(await kyushuCircuit.locator('.badge--difficulty').textContent(), '难度 5.5/10');
+  await kyushuCircuit.click();
+  await ratingsPage.locator('#topic-bar:not([hidden])').waitFor();
+  await ratingsPage.locator('#paper-difficulty summary').click();
+  assert.match(await ratingsPage.locator('#paper-difficulty').innerText(), /第 4 题二选一.*年度整卷难度暂缺/);
+  await ratingsPage.locator('#question-difficulty summary').click();
+  assert.equal(await ratingsPage.locator('#question-difficulty li').count(), 2);
   await ratingsPage.goto(origin + '/topics.html?topic=math.linalg&school=kyushu&sort=difficulty-desc');
   const kyushuMath = ratingsPage.locator('.topic-row[href*="q=kyushu-isee-ee-2026-m1"]');
   assert.equal(await kyushuMath.locator('.badge--difficulty').textContent(), '难度 4.2/10');
