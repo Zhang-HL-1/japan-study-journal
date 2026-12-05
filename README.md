@@ -95,6 +95,8 @@
 
 学校／专攻、跨校同科与真题／练习册混合练习已接入，逐题来源与后续录入格式见 [逐题题库规范](docs/question-bank.md)。
 
+真题难度按小问、科目和整卷录入。评分基准、校准样本及复核流程见 [真题难度评分准则](docs/difficulty-rubric.md)。
+
 ## 扩充题库
 
 原卷练习由 `scripts/build-paper-practice.cjs` 从过去问目录生成至 `paper-practice-data.js`，通过 `questions.js` 加载。已校对的逐题卷登记在 `question-bank-index.json`，由刷题页分开列出。以后的选择题、数值题和解答题仍加在 `questions.js` 的 `individualQuestions`。这些题目包含稳定的 `id`、`subject`、`chapter`、`difficulty`、`type`、`title`、`prompt`、`answerText`、`explanation`（步骤数组）及 `hint`。
