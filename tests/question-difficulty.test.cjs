@@ -632,6 +632,45 @@ test('Kyushu ratings cover every question and follow the two exam structures', (
   }
 });
 
+test('Tohoku ratings use the engineering paper choices for each exam month', () => {
+  const papers = [['2023-08', 56], ['2024-02', 58], ['2024-08', 30], ['2025-03', 34], ['2025-08', 35], ['2026-03', 43]];
+  const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
+  const closeTo = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-12, `${actual} != ${expected}`);
+  for (const [date, partCount] of papers) {
+    const id = `tohoku-ee-${date}`;
+    const raw = ratings[id];
+    const { score, questions, subjects, routes } = difficulty.summarize(raw);
+    const split = date < '2024-08';
+    const ids = split ? [id + '-kiso', id + '-senmon'] : [id];
+    assert.deepEqual(raw.paperIds, ids);
+    const sourceQuestions = ids.flatMap(paper => require(`../assets/question-bank/${paper}/paper.json`).questions);
+    assert.deepEqual(Object.keys(questions), sourceQuestions.map(question => question.id));
+    assert.equal(Object.values(questions).flatMap(question => question.parts).length, partCount);
+    assert.ok(raw.session.includes(`${date.slice(0, 4)} 年 ${Number(date.slice(5))} 月`));
+    if (split) {
+      assert.equal(routes.length, 1);
+      assert.match(raw.selection, /各六选二.*60 分钟/);
+      for (const subject of subjects) {
+        assert.deepEqual(subject.questionSelection.groupCounts, { elective: 2 });
+        const items = Object.values(questions).filter(question => question.subject === subject.id);
+        assert.equal(items.length, 6);
+        const pairs = items.flatMap((first, index) => items.slice(index + 1).map(second => mean([first.score, second.score])));
+        closeTo(subject.score, mean(pairs));
+      }
+      closeTo(score, mean(subjects.map(subject => subject.score)));
+    } else {
+      assert.equal(raw.minutes, 150);
+      assert.deepEqual(raw.questionSelection.groupCounts, { elective: 3 });
+      assert.deepEqual(subjects.map(subject => subject.label), sourceQuestions.map(question => question.title));
+      const values = Object.values(questions).map(question => question.score);
+      const triplets = values.flatMap((first, index) => values.slice(index + 1).flatMap((second, offset) =>
+        values.slice(index + offset + 2).map(third => mean([first, second, third]))));
+      assert.equal(triplets.length, 20);
+      closeTo(score, mean(triplets));
+    }
+  }
+});
+
 test('difficulty sorting shares the practice queue and places unrated questions last', () => {
   const data = { [paper.id]: difficulty.summarize(ratings[paper.id]) };
   const config = { topic: 'em', sort: 'difficulty-desc' };
