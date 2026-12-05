@@ -560,6 +560,42 @@ test('2008 circuit scores follow the original questions across the practice entr
   assert.deepEqual(difficulty.questionLabels(combined), ['原卷第 2 大题难度 3.8/10', '原卷第 3 大题难度 3.3/10']);
 });
 
+test('Kyushu ratings preserve the early exam choices and printed points', () => {
+  const routes = ['a', 'b', 'c'].flatMap(first => ['d', 'e', 'f'].map(second => ['math', first, second]));
+  for (const [year, partCount, choices, weights] of [
+    [2008, 115, { math: 4, f: 4 }, [25, 25, 20, 30]],
+    [2009, 79, { math: 3, a: 2, f: 3 }, [25, 20, 25, 30]],
+    [2010, 74, { math: 3, a: 3 }, [30, 20, 20, 30]]
+  ]) {
+    const id = `kyushu-isee-ee-${year}`;
+    const source = require(`../assets/question-bank/${id}/paper.json`);
+    const raw = ratings[id];
+    const { questions, subjects, score } = difficulty.summarize(raw);
+    assert.deepEqual(Object.keys(questions), source.questions.map(question => question.id));
+    assert.equal(Object.values(questions).flatMap(question => question.parts).length, partCount);
+    assert.deepEqual(Object.fromEntries(subjects.filter(subject => subject.questionSelection).map(subject =>
+      [subject.id, subject.questionSelection.groupCounts.elective])), choices);
+    const devices = Object.values(questions).filter(question => question.subject === 'e');
+    assert.deepEqual(devices.map(question => question.points), weights);
+    const weighted = devices.reduce((sum, question) => sum + question.score * question.points, 0) / 100;
+    assert.equal(subjects.find(subject => subject.id === 'e').score, weighted);
+    if (year === 2008) {
+      assert.equal(raw.partial, true);
+      assert.deepEqual(raw.routes, []);
+      assert.equal(Number.isFinite(score), false);
+      assert.equal(subjects.length, 9);
+      const circuit = questions[id + '-a4'];
+      assert.deepEqual(circuit.chooseOne, ['[4a]', '[4b]']);
+      assert.equal(circuit.score, 5.5);
+    } else {
+      assert.deepEqual(raw.routes, routes);
+      assert.equal(difficulty.format(score), year === 2009 ? '4.6/10' : '5.1/10');
+    }
+  }
+  assert.ok(Object.values(ratings['kyushu-isee-ee-2009'].questions)
+    .filter(question => question.subject === 'math').every(question => question.points === 100 / 3));
+});
+
 test('Kyushu ratings cover every question and follow the two exam structures', () => {
   const partCounts = [71, 93, 87, 81, 85, 81, 76, 70, 70, 81, 77, 57, 64, 55, 50, 51];
   const average = values => values.reduce((sum, value) => sum + value, 0) / values.length;
