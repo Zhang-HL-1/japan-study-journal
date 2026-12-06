@@ -672,9 +672,13 @@ test('Tohoku ratings use the engineering paper choices for each exam month', () 
 });
 
 test('Tohoku archives without covers give two booklet ratings and leave the whole-exam score unset', () => {
-  const dates = ['2013-03', '2013-08', '2014-03', '2014-08', '2015-03', '2015-08', '2016-03', '2016-08'];
-  const partCounts = [58, 65, 59, 63, 56, 58, 64, 66];
-  for (const [index, date] of dates.entries()) {
+  const archives = [
+    ['2009-03', 55], ['2009-08', 57], ['2010-03', 58], ['2010-08', 65],
+    ['2011-02', 57], ['2011-08', 67], ['2012-02', 62], ['2012-08', 58],
+    ['2013-03', 58], ['2013-08', 65], ['2014-03', 59], ['2014-08', 63],
+    ['2015-03', 56], ['2015-08', 58], ['2016-03', 64], ['2016-08', 66]
+  ];
+  for (const [date, partCount] of archives) {
     const id = `tohoku-ee-${date}`;
     const paper = ratings[id];
     const rating = difficulty.summarize(paper);
@@ -683,7 +687,7 @@ test('Tohoku archives without covers give two booklet ratings and leave the whol
     assert.deepEqual(paper.paperIds, [id + '-kiso', id + '-senmon']);
     assert.deepEqual(paper.routes, []);
     assert.equal(Number.isFinite(rating.score), false);
-    assert.equal(Object.values(rating.questions).flatMap(question => question.parts).length, partCounts[index]);
+    assert.equal(Object.values(rating.questions).flatMap(question => question.parts).length, partCount);
     for (const [subjectIndex, subject] of rating.subjects.entries()) {
       const source = require(`../assets/question-bank/${paper.paperIds[subjectIndex]}/paper.json`);
       const items = Object.entries(rating.questions).filter(([, question]) => question.subject === subject.id);

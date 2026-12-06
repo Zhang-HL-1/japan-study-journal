@@ -475,6 +475,14 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   assert.equal(await legacyTohoku.locator('li').count(), 2);
   await ratingsPage.locator('#question-difficulty summary').click();
   assert.equal(await ratingsPage.locator('#question-difficulty li').count(), 5);
+  await ratingsPage.goto(origin + '/topics.html?topic=math.complex&school=tohoku&sort=difficulty-desc');
+  const olderTohokuMath = ratingsPage.locator('.topic-row[href*="q=tohoku-ee-2012-08-senmon-q7"]');
+  const olderTohokuScore = await olderTohokuMath.locator('.badge--difficulty').textContent();
+  assert.match(olderTohokuScore, /^难度 [\d.]+\/10$/);
+  await olderTohokuMath.click();
+  await ratingsPage.locator('#topic-bar:not([hidden])').waitFor();
+  assert.ok((await ratingsPage.locator('#question-difficulty summary').textContent()).includes(olderTohokuScore));
+  assert.match(await ratingsPage.locator('#paper-difficulty summary').textContent(), /已收录题目难度/);
   await ratingsPage.close();
   for(const width of [390,800,1440]){
    const page=await browser.newPage({viewport:{width,height:1000},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(String(e)));
