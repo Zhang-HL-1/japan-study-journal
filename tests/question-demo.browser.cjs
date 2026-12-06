@@ -495,6 +495,17 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   assert.match(await archivedTohoku.locator('summary').textContent(), /2005 年 2 月整卷难度 [\d.]+\/10/);
   assert.match(await archivedTohoku.innerText(), /2 月 28 日.*六选二.*3 月 1 日.*七选二/);
   assert.equal(await archivedTohoku.locator('li').count(), 2);
+  await ratingsPage.goto(origin + '/question-practice.html?paper=tohoku-ee-2003-09-kiso');
+  await ratingsPage.locator('#paper-difficulty summary').click();
+  const uncovered2003 = ratingsPage.locator('#paper-difficulty');
+  assert.match(await uncovered2003.locator('summary').textContent(), /已收录题目难度/);
+  assert.match(await uncovered2003.innerText(), /2003 年 9 月.*未见原卷封面.*整卷难度暂缺/s);
+  assert.equal(await uncovered2003.locator('li').count(), 2);
+  await ratingsPage.goto(origin + '/question-practice.html?paper=tohoku-ee-2004-09-senmon');
+  await ratingsPage.locator('#paper-difficulty summary').click();
+  const uncovered2004 = ratingsPage.locator('#paper-difficulty');
+  assert.match(await uncovered2004.innerText(), /2004 年 9 月.*未见原卷封面.*整卷难度暂缺/s);
+  assert.equal(await uncovered2004.locator('li').count(), 2);
   await ratingsPage.close();
   for(const width of [390,800,1440]){
    const page=await browser.newPage({viewport:{width,height:1000},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(String(e)));
