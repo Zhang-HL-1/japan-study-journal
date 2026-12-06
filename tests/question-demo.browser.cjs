@@ -483,6 +483,18 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   await ratingsPage.locator('#topic-bar:not([hidden])').waitFor();
   assert.ok((await ratingsPage.locator('#question-difficulty summary').textContent()).includes(olderTohokuScore));
   assert.match(await ratingsPage.locator('#paper-difficulty summary').textContent(), /已收录题目难度/);
+  await ratingsPage.goto(origin + '/topics.html?topic=math.complex&school=tohoku&sort=difficulty-desc');
+  const archivedTohokuMath = ratingsPage.locator('.topic-row[href*="q=tohoku-ee-2005-02-senmon-q7"]');
+  const archivedTohokuScore = await archivedTohokuMath.locator('.badge--difficulty').textContent();
+  assert.match(archivedTohokuScore, /^难度 [\d.]+\/10$/);
+  await archivedTohokuMath.click();
+  await ratingsPage.locator('#topic-bar:not([hidden])').waitFor();
+  assert.ok((await ratingsPage.locator('#question-difficulty summary').textContent()).includes(archivedTohokuScore));
+  await ratingsPage.locator('#paper-difficulty summary').click();
+  const archivedTohoku = ratingsPage.locator('#paper-difficulty');
+  assert.match(await archivedTohoku.locator('summary').textContent(), /2005 年 2 月整卷难度 [\d.]+\/10/);
+  assert.match(await archivedTohoku.innerText(), /2 月 28 日.*六选二.*3 月 1 日.*七选二/);
+  assert.equal(await archivedTohoku.locator('li').count(), 2);
   await ratingsPage.close();
   for(const width of [390,800,1440]){
    const page=await browser.newPage({viewport:{width,height:1000},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(String(e)));

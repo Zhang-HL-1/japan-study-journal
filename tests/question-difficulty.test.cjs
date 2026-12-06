@@ -671,6 +671,44 @@ test('Tohoku ratings use the engineering paper choices for each exam month', () 
   }
 });
 
+test('Tohoku 2005–2008 covers establish six-choose-two and seven-choose-two for the two booklets', () => {
+  const archives = [
+    ['2005-02', 63], ['2005-08', 61], ['2006-02', 58], ['2006-08', 65],
+    ['2007-02', 51], ['2007-08', 59], ['2008-02', 52], ['2008-08', 56],
+  ];
+  const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
+  for (const [date, partCount] of archives) {
+    const id = `tohoku-ee-${date}`;
+    const raw = ratings[id];
+    const { questions, subjects, routes, score } = difficulty.summarize(raw);
+    assert.deepEqual(raw.paperIds, [id + '-kiso', id + '-senmon']);
+    assert.deepEqual(raw.routes, [['kiso', 'senmon']]);
+    assert.equal(routes.length, 1);
+    assert.equal(Object.values(questions).flatMap(question => question.parts).length, partCount);
+    assert.match(raw.selection, /六选二.*七选二/);
+    if (date === '2005-02') {
+      assert.match(raw.selection, /2 月 28 日.*3 月 1 日.*原卷未标明限时/);
+    } else {
+      assert.match(raw.selection, /两册各限时 120 分钟/);
+    }
+    const combinations = subjects.map((subject, index) => {
+      const source = require(`../assets/question-bank/${raw.paperIds[index]}/paper.json`);
+      const questionsForBooklet = Object.entries(questions).filter(([, question]) => question.subject === subject.id);
+      assert.deepEqual(questionsForBooklet.map(([qid]) => qid), source.questions.map(question => question.id));
+      assert.deepEqual(subject.questionSelection.groupCounts, { elective: 2 });
+      const scores = questionsForBooklet.map(([, question]) => question.score);
+      const pairs = scores.flatMap((first, offset) => scores.slice(offset + 1).map(second => mean([first, second])));
+      assert.equal(pairs.length, index === 0 ? 15 : 21);
+      assert.ok(Math.abs(subject.score - mean(pairs)) < 1e-12);
+      return pairs;
+    });
+    const [basicPairs, specialtyPairs] = combinations;
+    const examChoices = basicPairs.flatMap(basic => specialtyPairs.map(specialty => mean([basic, specialty])));
+    assert.equal(examChoices.length, 315);
+    assert.ok(Math.abs(score - mean(examChoices)) < 1e-12);
+  }
+});
+
 test('Tohoku archives without covers give two booklet ratings and leave the whole-exam score unset', () => {
   const archives = [
     ['2009-03', 55], ['2009-08', 57], ['2010-03', 58], ['2010-08', 65],
