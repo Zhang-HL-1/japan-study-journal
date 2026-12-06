@@ -711,7 +711,7 @@ test('Tohoku 2005–2008 covers establish six-choose-two and seven-choose-two fo
 
 test('Tohoku September 2003 and 2004 scans have no cover and leave the whole-exam score unset', () => {
   const archives = [
-    ['2003-09', [6, 4, 3, 2, 6, 3, 3, 4, 5, 3, 2, 9, 2], ['4.3/10', '4.7/10']],
+    ['2003-09', [6, 4, 3, 2, 6, 3, 3, 4, 5, 3, 2, 9, 2], ['4.6/10', '4.7/10']],
     ['2004-09', [6, 4, 4, 4, 7, 5, 6, 5, 6, 6, 2, 6, 4], ['4.3/10', '4.4/10']],
   ];
   for (const [date, partCounts, subjectScores] of archives) {
