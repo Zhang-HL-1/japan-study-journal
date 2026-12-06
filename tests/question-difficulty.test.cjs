@@ -709,6 +709,32 @@ test('Tohoku 2005–2008 covers establish six-choose-two and seven-choose-two fo
   }
 });
 
+test('Tohoku September 2003 and 2004 scans have no cover and leave the whole-exam score unset', () => {
+  const archives = [
+    ['2003-09', [6, 4, 3, 2, 6, 3, 3, 4, 5, 3, 2, 9, 2], ['4.4/10', '4.8/10']],
+    ['2004-09', [6, 4, 4, 4, 7, 5, 6, 5, 6, 6, 2, 6, 4], ['4.3/10', '4.3/10']],
+  ];
+  for (const [date, partCounts, subjectScores] of archives) {
+    const id = `tohoku-ee-${date}`;
+    const paper = ratings[id];
+    const rating = difficulty.summarize(paper);
+    assert.equal(paper.partial, true);
+    assert.match(paper.selection, new RegExp(`${date.slice(0, 4)} 年 9 月.*未见原卷封面.*整卷难度暂缺`));
+    assert.deepEqual(paper.paperIds, [id + '-kiso', id + '-senmon']);
+    assert.deepEqual(paper.routes, []);
+    assert.equal(Number.isFinite(rating.score), false);
+    assert.deepEqual(Object.values(rating.questions).map(question => question.parts.length), partCounts);
+    for (const [subjectIndex, subject] of rating.subjects.entries()) {
+      const source = require(`../assets/question-bank/${paper.paperIds[subjectIndex]}/paper.json`);
+      const items = Object.entries(rating.questions).filter(([, question]) => question.subject === subject.id);
+      assert.deepEqual(items.map(([qid]) => qid), source.questions.map(question => question.id));
+      assert.equal(subject.score, items.reduce((total, [, question]) => total + question.score, 0) / items.length);
+      assert.equal(difficulty.format(subject.score), subjectScores[subjectIndex]);
+      assert.ok(items.every(([, question]) => question.points === undefined));
+    }
+  }
+});
+
 test('Tohoku archives without covers give two booklet ratings and leave the whole-exam score unset', () => {
   const archives = [
     ['2009-03', 55], ['2009-08', 57], ['2010-03', 58], ['2010-08', 65],
