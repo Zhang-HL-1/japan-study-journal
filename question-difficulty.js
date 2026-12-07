@@ -1,6 +1,6 @@
 (function (root) {
   'use strict';
-  const path = 'data/difficulty/ratings.json?v=31';
+  const path = 'data/difficulty/ratings.json?v=32';
   let pending;
 
   function average(items, usePoints = true) {
