@@ -26140,20 +26140,32 @@
         "kobe-ee-2022-ronri",
         "kobe-ee-2022-it"
       ],
-      "partial": true,
-      "selection": "九份科目 PDF 都未印考试时长、官方配分和跨科目选答，整卷分暂缺。数学卷首只规定答题纸编号须与题号一致，未印选答题数，四题按全答计。电气回路与电子回路规定问题 (A) 与 (B) 都作答；(B) 从五个设问中选三个，多答扣分。五个设问等权时，任取三题的组合平均等于五题平均，故 (B) 按五个设问等权计入。(A) 与 (B) 各用一张答题纸，科目内等权。电磁气学、量子物理学、物性工学、电力工学、自动控制、逻辑电路、信息理论的题面都要求回答所列各问，未见科内选答。不套用其他年度的科目组合。",
+      "minutes": 300,
+      "sessionMinutes": [90, 90, 120],
+      "session": "笔试",
+      "selection": "2022年度一般入试要项（master_eng_20210708.pdf 第 18–20 页，笔试 2021-08-23）：专门（一）数学、电磁气学、电气回路·电子回路各 100 分必答；专门（二）物性工学、量子物理学、电力工学、自动控制、信息理论、逻辑回路六科按第一志望分野选 2 科，各 50 分。分野 1–4B 为物性·量子·电力，分野 5 为量子·电力·自动控制，分野 6–10 为自动控制·信息理论·逻辑回路。三场依次 90（数学）、90（专门二）、120（电磁气学与电气回路·电子回路）分钟，笔试共 400 分。英语以 TOEIC 成绩计 100 分，不计难度；口试只判合格，不计入。量子与电力同时入选的路线只计一次，共 8 条路线。科内：数学卷首只规定答题纸编号须与题号一致，未印选答题数，四题按全答计。电气回路与电子回路规定问题 (A) 与 (B) 都作答；(B) 从五个设问中选三个，多答扣分。五个设问等权时，任取三题的组合平均等于五题平均，故 (B) 按五个设问等权计入。(A) 与 (B) 各用一张答题纸，科目内等权。电磁气学、量子物理学、物性工学、电力工学、自动控制、逻辑电路、信息理论的题面都要求回答所列各问，未见科内选答。",
+      "subjectWeights": {"math": 100, "denjiki": 100, "kairo": 100, "bussei": 50, "ryoushi": 50, "denryoku": 50, "seigyo": 50, "it": 50, "ronri": 50},
       "subjects": [
-        {"id": "math", "label": "数学"},
-        {"id": "kairo", "label": "电气回路与电子回路"},
-        {"id": "denjiki", "label": "电磁气学"},
-        {"id": "ryoushi", "label": "量子物理学"},
-        {"id": "bussei", "label": "物性工学"},
-        {"id": "denryoku", "label": "电力工学"},
-        {"id": "seigyo", "label": "自动控制"},
-        {"id": "ronri", "label": "逻辑电路"},
-        {"id": "it", "label": "信息理论"}
+        {"id": "math", "label": "数学", "required": true},
+        {"id": "kairo", "label": "电气回路与电子回路", "required": true},
+        {"id": "denjiki", "label": "电磁气学", "required": true},
+        {"id": "ryoushi", "label": "量子物理学", "required": false},
+        {"id": "bussei", "label": "物性工学", "required": false},
+        {"id": "denryoku", "label": "电力工学", "required": false},
+        {"id": "seigyo", "label": "自动控制", "required": false},
+        {"id": "ronri", "label": "逻辑电路", "required": false},
+        {"id": "it", "label": "信息理论", "required": false}
       ],
-      "routes": [],
+      "routes": [
+        ["math", "denjiki", "kairo", "bussei", "ryoushi"],
+        ["math", "denjiki", "kairo", "bussei", "denryoku"],
+        ["math", "denjiki", "kairo", "ryoushi", "denryoku"],
+        ["math", "denjiki", "kairo", "ryoushi", "seigyo"],
+        ["math", "denjiki", "kairo", "denryoku", "seigyo"],
+        ["math", "denjiki", "kairo", "seigyo", "it"],
+        ["math", "denjiki", "kairo", "seigyo", "ronri"],
+        ["math", "denjiki", "kairo", "it", "ronri"]
+      ],
       "questions": {
         "kobe-ee-2022-math-q1": {
           "subject": "math",
@@ -26380,20 +26392,32 @@
         "kobe-ee-2024-ronri",
         "kobe-ee-2024-it"
       ],
-      "partial": true,
-      "selection": "九份科目 PDF 都未印考试时长、官方配分和跨科目选答，整卷分暂缺。数学卷首只规定答题纸编号须与题号一致，未印选答题数，四题按全答计。电气回路与电子回路规定问题 (A) 与 (B) 都作答；(B) 从三个设问中选两个，多答扣分。大题按卷面小问等权；若先在设问内平均再对设问等权，与小问等权的原始差约 0.01，科目分显示到一位小数时相同。(A) 与 (B) 各用一张答题纸，科目内等权。量子物理学写明问 1) 至 11) 全部作答。电磁气学、物性工学、电力工学、自动控制、逻辑回路、信息理论的题面都要求回答所列各问，未见科内选答。不套用其他年度的科目组合。",
+      "minutes": 300,
+      "sessionMinutes": [90, 90, 120],
+      "session": "笔试",
+      "selection": "2024年度一般入试要项（master_eng_202407-08.pdf 第 17–19 页，笔试 2023-08-28）：专门（一）数学、电磁气学、电气回路·电子回路各 100 分必答；专门（二）物性工学、量子物理学、电力工学、自动控制、信息理论、逻辑回路六科按第一志望分野选 2 科，各 50 分。分野 1–4B 为物性·量子·电力，分野 5 为量子·电力·自动控制，分野 6–10 为自动控制·信息理论·逻辑回路。三场依次 90（数学）、90（专门二）、120（电磁气学与电气回路·电子回路）分钟，笔试共 400 分。英语以 TOEIC 成绩计 100 分，不计难度；口试只判合格，不计入。量子与电力同时入选的路线只计一次，共 8 条路线。科内：数学卷首只规定答题纸编号须与题号一致，未印选答题数，四题按全答计。电气回路与电子回路规定问题 (A) 与 (B) 都作答；(B) 从三个设问中选两个，多答扣分。大题按卷面小问等权；若先在设问内平均再对设问等权，与小问等权的原始差约 0.01，科目分显示到一位小数时相同。(A) 与 (B) 各用一张答题纸，科目内等权。量子物理学写明问 1) 至 11) 全部作答。电磁气学、物性工学、电力工学、自动控制、逻辑回路、信息理论的题面都要求回答所列各问，未见科内选答。",
+      "subjectWeights": {"math": 100, "denjiki": 100, "kairo": 100, "bussei": 50, "ryoushi": 50, "denryoku": 50, "seigyo": 50, "it": 50, "ronri": 50},
       "subjects": [
-        {"id": "math", "label": "数学"},
-        {"id": "kairo", "label": "电气回路与电子回路"},
-        {"id": "denjiki", "label": "电磁气学"},
-        {"id": "ryoushi", "label": "量子物理学"},
-        {"id": "bussei", "label": "物性工学"},
-        {"id": "denryoku", "label": "电力工学"},
-        {"id": "seigyo", "label": "自动控制"},
-        {"id": "ronri", "label": "逻辑回路"},
-        {"id": "it", "label": "信息理论"}
+        {"id": "math", "label": "数学", "required": true},
+        {"id": "kairo", "label": "电气回路与电子回路", "required": true},
+        {"id": "denjiki", "label": "电磁气学", "required": true},
+        {"id": "ryoushi", "label": "量子物理学", "required": false},
+        {"id": "bussei", "label": "物性工学", "required": false},
+        {"id": "denryoku", "label": "电力工学", "required": false},
+        {"id": "seigyo", "label": "自动控制", "required": false},
+        {"id": "ronri", "label": "逻辑回路", "required": false},
+        {"id": "it", "label": "信息理论", "required": false}
       ],
-      "routes": [],
+      "routes": [
+        ["math", "denjiki", "kairo", "bussei", "ryoushi"],
+        ["math", "denjiki", "kairo", "bussei", "denryoku"],
+        ["math", "denjiki", "kairo", "ryoushi", "denryoku"],
+        ["math", "denjiki", "kairo", "ryoushi", "seigyo"],
+        ["math", "denjiki", "kairo", "denryoku", "seigyo"],
+        ["math", "denjiki", "kairo", "seigyo", "it"],
+        ["math", "denjiki", "kairo", "seigyo", "ronri"],
+        ["math", "denjiki", "kairo", "it", "ronri"]
+      ],
       "questions": {
         "kobe-ee-2024-math-q1": {
           "subject": "math",

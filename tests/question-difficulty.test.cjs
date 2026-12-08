@@ -839,22 +839,31 @@ test('Kobe EE 2019–2021 ratings stay inside this batch and keep the 1997 fragm
   assert.match(ratings['tus-electrical-1997-general'].unratedQuestions['tus-electrical-1997-general-denshi-logic-fragment'], /卡诺图表体缺损/);
 });
 
-test('Kobe EE 2022 and 2024 keep subject scores and leave the whole-exam score unset', () => {
+test('Kobe EE 2022 and 2024 keep subject scores and use the official 400-point written exam routes', () => {
   const batches = [
     ['2022', [4, 3, 3, 3, 6, 5, 7, 2, 6, 4, 8, 7, 1, 3, 4, 3, 2, 2, 1, 1, 2, 3, 1, 1, 4],
-      ['4.4/10', '3.9/10', '4.2/10', '4.4/10', '4.1/10', '3.7/10', '4.9/10', '5.3/10', '4/10']],
+      ['4.4/10', '3.9/10', '4.2/10', '4.4/10', '4.1/10', '3.7/10', '4.9/10', '5.3/10', '4/10'], '4.2/10', '2021-08-23'],
     ['2024', [4, 3, 3, 2, 6, 10, 5, 8, 11, 6, 8, 4, 2, 7, 3, 4, 4, 3, 3, 2, 2, 1],
-      ['4.3/10', '4/10', '4.5/10', '3.7/10', '4/10', '3.8/10', '5.4/10', '4.4/10', '3.8/10']],
+      ['4.3/10', '4/10', '4.5/10', '3.7/10', '4/10', '3.8/10', '5.4/10', '4.4/10', '3.8/10'], '4.3/10', '2023-08-28'],
   ];
-  for (const [year, partCounts, subjectScores] of batches) {
+  const year2021 = ratings['kobe-ee-2021'];
+  for (const [year, partCounts, subjectScores, total, examDate] of batches) {
     const id = `kobe-ee-${year}`;
     const entry = ratings[id];
     const rating = difficulty.summarize(entry);
-    assert.equal(entry.partial, true);
-    assert.deepEqual(entry.routes, []);
-    assert.equal(entry.minutes, undefined);
-    assert.equal(Number.isFinite(rating.score), false);
-    assert.match(entry.selection, /整卷分暂缺/);
+    assert.equal(entry.partial, undefined);
+    assert.equal(entry.minutes, 300);
+    assert.deepEqual(entry.sessionMinutes, [90, 90, 120]);
+    assert.deepEqual(entry.subjectWeights, year2021.subjectWeights);
+    assert.deepEqual(entry.routes, year2021.routes);
+    assert.equal(new Set(entry.routes.map(route => route.join())).size, 8);
+    assert.deepEqual(entry.subjects.filter(subject => subject.required).map(subject => subject.id), ['math', 'kairo', 'denjiki']);
+    assert.match(entry.selection, new RegExp(`${year}年度一般入试要项.*笔试 ${examDate}`));
+    assert.match(entry.selection, /笔试共 400 分/);
+    assert.doesNotMatch(entry.selection, /整卷分暂缺/);
+    assert.equal(difficulty.format(rating.score), total);
+    const routeScores = rating.routes.map(route => route.score);
+    assert.ok(Math.abs(rating.score - routeScores.reduce((sum, score) => sum + score, 0) / routeScores.length) < 1e-12);
     assert.deepEqual(entry.paperIds, ['math', 'kairo', 'denjiki', 'ryoushi', 'bussei', 'denryoku', 'seigyo', 'ronri', 'it'].map(subject => `${id}-${subject}`));
     const questionIds = entry.paperIds.flatMap(paperId => require(`../assets/question-bank/${paperId}/paper.json`).questions.map(question => question.id));
     assert.deepEqual(Object.keys(entry.questions), questionIds);
@@ -874,7 +883,6 @@ test('Kobe EE 2022 and 2024 keep subject scores and leave the whole-exam score u
     }
     assert.deepEqual(high, year === '2024' ? ['kobe-ee-2024-denjiki-q1 (5)'] : []);
     assert.deepEqual(rating.subjects.map(subject => difficulty.format(subject.score)), subjectScores);
-    assert.ok(rating.subjects.every(subject => subject.required === undefined));
   }
   assert.equal(
     ratings['tus-electrical-1997-general'].unratedQuestions['tus-electrical-1997-general-denshi-logic-fragment'],
