@@ -881,3 +881,52 @@ test('Kobe EE 2022 and 2024 keep subject scores and leave the whole-exam score u
     '卡诺图表体缺损，无法确定逻辑函数及所需的 NOR 门实现。'
   );
 });
+
+test('Kobe EE 2008–2015 rate every collected booklet and leave the whole-exam score unset', () => {
+  const batches = {
+    2008: [['ryoushi', 'bussei'], [10, 5, 16], ['3.5/10', '2.7/10']],
+    2009: [['kairo', 'denjiki', 'ryoushi', 'bussei'], [4, 3, 8, 3, 9, 4, 10], ['4.3/10', '3.1/10', '3.4/10', '2.7/10']],
+    2013: [['math', 'kairo', 'denjiki', 'ryoushi', 'bussei', 'seigyo', 'ronri', 'it'],
+      [2, 3, 3, 2, 10, 9, 7, 3, 8, 12, 10, 3, 4, 1, 2, 3, 3],
+      ['3.7/10', '3/10', '3/10', '3.2/10', '2.3/10', '4/10', '4.4/10', '3.6/10']],
+    2014: [['math', 'kairo', 'denjiki', 'ryoushi', 'bussei', 'denryoku', 'seigyo', 'ronri', 'it'],
+      [2, 2, 3, 3, 9, 8, 8, 3, 10, 14, 14, 5, 6, 3, 4, 4, 3, 1, 1, 1, 1, 1, 1],
+      ['3.7/10', '3.1/10', '3.6/10', '3.3/10', '2.4/10', '2.7/10', '4.6/10', '4/10', '3.7/10']],
+    2015: [['denjiki', 'bussei', 'denryoku', 'seigyo', 'it'], [8, 3, 17, 8, 1, 5, 5, 4, 3, 3, 3],
+      ['3.1/10', '2.3/10', '2.6/10', '4.7/10', '3.3/10']],
+  };
+  for (const [year, [suffixes, partCounts, subjectScores]] of Object.entries(batches)) {
+    const id = `kobe-ee-${year}`;
+    const entry = ratings[id];
+    const rating = difficulty.summarize(entry);
+    assert.equal(entry.partial, true);
+    assert.deepEqual(entry.routes, []);
+    assert.equal(entry.minutes, undefined);
+    assert.equal(Number.isFinite(rating.score), false);
+    assert.match(entry.selection, /不套用其他入学年度/);
+    assert.match(entry.selection, /整卷分暂缺/);
+    assert.deepEqual(entry.paperIds, suffixes.map(suffix => `${id}-${suffix}`));
+    assert.deepEqual(entry.subjects.map(subject => subject.id), suffixes);
+    const questionIds = entry.paperIds.flatMap(paperId =>
+      require(`../assets/question-bank/${paperId}/paper.json`).questions.map(question => question.id));
+    assert.deepEqual(Object.keys(entry.questions), questionIds);
+    assert.equal(entry.unratedQuestions, undefined);
+    assert.deepEqual(Object.values(entry.questions).map(question => question.parts.length), partCounts);
+    for (const question of Object.values(entry.questions)) {
+      assert.equal(question.points, undefined);
+      assert.equal(question.chooseOne, undefined);
+      const labels = new Set();
+      for (const [label, score, reason, points] of question.parts) {
+        assert.ok(label && !labels.has(label));
+        labels.add(label);
+        assert.ok(score >= 1 && score < 8 && Number.isInteger(score * 2));
+        assert.ok(reason.trim());
+        assert.equal(points, undefined);
+      }
+    }
+    assert.deepEqual(rating.subjects.map(subject => difficulty.format(subject.score)), subjectScores);
+    assert.ok(rating.subjects.every(subject => subject.required === undefined));
+  }
+  assert.match(ratings['kobe-ee-2013'].selection, /选 2 问.*组合平均等于九个小问的等权平均/);
+  assert.match(ratings['kobe-ee-2009'].selection, /选 2 问.*组合平均等于三问平均/);
+});
