@@ -1050,3 +1050,49 @@ test('Hokkaido JOELE 2005 and 2012 rate each booklet as its own session with the
     assert.equal(difficulty.format(rating.score), whole);
   }
 });
+
+test('Hokkaido JOELE 2016–2024 rate each specialised-subject booklet as its own choose-k session', () => {
+  const sets = {
+    'hokkaido-joele-2016-2': [2, /^平成27年8月20日 /, [7, 6, 9, 7, 6], ['3.6/10', '3.1/10', '2.3/10', '2.5/10', '2.4/10'], '2.8/10'],
+    'hokkaido-joele-2019-1': [3, /^平成30年11月10日 /, [6, 9, 6, 6, 9], ['2.5/10', '2.1/10', '2.3/10', '2.3/10', '1.9/10'], '2.2/10'],
+    'hokkaido-joele-2019-2': [2, /^平成30年11月10日 /, [4, 6, 8, 6, 7], ['3.9/10', '2/10', '1.7/10', '2.7/10', '2.6/10'], '2.6/10'],
+    'hokkaido-joele-2023-1': [3, /^令和4年8月18日 /, [5, 6, 8, 5, 7], ['3.2/10', '2.4/10', '2.3/10', '2.8/10', '1.7/10'], '2.5/10'],
+    'hokkaido-joele-2023-2': [2, /^令和4年8月18日 /, [10, 5, 8, 6, 6], ['2.4/10', '2.3/10', '2.4/10', '2.3/10', '1.8/10'], '2.2/10'],
+    'hokkaido-joele-2024-1': [3, /^令和5年8月24日 /, [7, 8, 8, 6, 12], ['2/10', '2.1/10', '2.2/10', '2.5/10', '1.7/10'], '2.1/10'],
+    'hokkaido-joele-2024-2': [2, /^令和5年8月24日 /, [11, 5, 8, 7, 6], ['2.4/10', '2.7/10', '1.9/10', '2.5/10', '2.2/10'], '2.3/10'],
+  };
+  for (const [id, [choose, session, partCounts, subjectScores, whole]] of Object.entries(sets)) {
+    const entry = ratings[id];
+    const rating = difficulty.summarize(entry);
+    const subjects = choose === 3 ? ['math', 'device', 'em', 'circuit', 'electronic'] : ['digital', 'quantum', 'solid', 'network', 'optics'];
+    assert.deepEqual(entry.paperIds, [id]);
+    assert.equal(entry.partial, undefined);
+    assert.equal(entry.minutes, 120);
+    assert.match(entry.session, session);
+    assert.match(entry.selection, new RegExp(`5 问中选 ${choose} 问`));
+    assert.match(entry.selection, /不与其他分册合成整年分/);
+    assert.deepEqual(entry.questionSelection, { groupCounts: { elective: choose } });
+    assert.deepEqual(entry.routes, []);
+    assert.deepEqual(entry.subjects.map(subject => subject.id), subjects);
+    assert.ok(entry.subjects.every(subject => subject.required === false));
+    const questions = require(`../assets/question-bank/${id}/paper.json`).questions;
+    assert.deepEqual(Object.keys(entry.questions), questions.map(question => question.id));
+    assert.deepEqual(Object.values(entry.questions).map(question => question.subject), subjects);
+    assert.deepEqual(Object.values(entry.questions).map(question => question.parts.length), partCounts);
+    for (const question of Object.values(entry.questions)) {
+      assert.equal(question.choiceGroup, 'elective');
+      assert.equal(question.points, undefined);
+      const labels = new Set();
+      for (const [label, score, reason, points] of question.parts) {
+        assert.ok(label && !labels.has(label));
+        labels.add(label);
+        assert.ok(score >= 1 && score < 8 && Number.isInteger(score * 2));
+        assert.ok(reason.trim());
+        assert.equal(points, undefined);
+      }
+    }
+    assert.deepEqual(rating.subjects.map(subject => difficulty.format(subject.score)), subjectScores);
+    assert.equal(difficulty.format(rating.score), whole);
+  }
+  assert.match(ratings['hokkaido-joele-2016-2'].selection, /专门科目1 未收录/);
+});
