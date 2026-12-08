@@ -930,3 +930,73 @@ test('Kobe EE 2008–2015 rate every collected booklet and leave the whole-exam 
   assert.match(ratings['kobe-ee-2013'].selection, /选 2 问.*组合平均等于九个小问的等权平均/);
   assert.match(ratings['kobe-ee-2009'].selection, /选 2 问.*组合平均等于三问平均/);
 });
+
+test('Kobe EE 2002–2007 rate every collected booklet, apply printed choices and points, and leave the whole-exam score unset', () => {
+  const batches = {
+    2002: [['denjiki'], ['denjiki'], [4, 7, 3], ['2.9/10']],
+    2003: [['denjikigaku', 'busseikougaku', 'denshidebaisu', 'denshi-enzan', 'jidouseigyo', 'jyouhouriron'],
+      ['denjiki', 'bussei', 'device', 'enzan', 'seigyo', 'it'],
+      [2, 1, 2, 2, 4, 3, 4, 3, 2, 2, 4, 1, 1, 2, 1, 1, 1, 1, 1, 8],
+      ['3.4/10', '3.8/10', '2.9/10', '2.8/10', '4.9/10', '3.4/10']],
+    2004: [['suugaku', 'denjiki', 'denshi-device', 'denshi-enzan', 'denryoku-kiki', 'denryoku-kiki2', 'jidou-seigyo', 'jouhou-riron'],
+      ['math', 'denjiki', 'device', 'enzan', 'denryoku', 'seigyo', 'it'],
+      [4, 3, 3, 4, 1, 1, 1, 3, 3, 3, 1, 4, 3, 3, 5, 6, 3, 5, 3, 4],
+      ['3.1/10', '2.7/10', '3.7/10', '3.6/10', '2.8/10', '3.9/10', '5/10']],
+    2005: [['suugaku', 'denjiki', 'bussei', 'jidou-seigyo', 'ronri-kairo', 'jouhou-riron'],
+      ['math', 'denjiki', 'bussei', 'seigyo', 'ronri', 'it'],
+      [2, 1, 2, 3, 3, 2, 2, 7, 4, 7, 7, 4, 2, 6],
+      ['3/10', '3/10', '2.9/10', '2.6/10', '3.7/10', '3.2/10']],
+    2007: [['bussei'], ['bussei'], [8, 2], ['2.7/10']],
+  };
+  const pointed = {
+    'kobe-ee-2003-denshi-enzan': [4, 4, 46, 16, 10, 20],
+    'kobe-ee-2003-jidouseigyo': [20, 20, 20, 20, 20],
+    'kobe-ee-2004-jidou-seigyo': [50, 50],
+  };
+  const elective = { 2003: 'denjiki', 2004: 'denryoku' };
+  for (const [year, [booklets, subjects, partCounts, subjectScores]] of Object.entries(batches)) {
+    const id = `kobe-ee-${year}`;
+    const entry = ratings[id];
+    const rating = difficulty.summarize(entry);
+    assert.equal(entry.partial, true);
+    assert.deepEqual(entry.routes, []);
+    assert.equal(entry.minutes, undefined);
+    assert.equal(Number.isFinite(rating.score), false);
+    assert.match(entry.selection, /不套用其他入学年度/);
+    assert.match(entry.selection, /整卷分暂缺/);
+    assert.deepEqual(entry.paperIds, booklets.map(suffix => `${id}-${suffix}`));
+    assert.deepEqual(entry.subjects.map(subject => subject.id), subjects);
+    const questionIds = entry.paperIds.flatMap(paperId =>
+      require(`../assets/question-bank/${paperId}/paper.json`).questions.map(question => question.id));
+    assert.deepEqual(Object.keys(entry.questions), questionIds);
+    assert.equal(entry.unratedQuestions, undefined);
+    assert.deepEqual(Object.values(entry.questions).map(question => question.parts.length), partCounts);
+    for (const subject of entry.subjects) {
+      if (elective[year] === subject.id) assert.deepEqual(subject.questionSelection, { groupCounts: { elective: 3 } });
+      else assert.equal(subject.questionSelection, undefined);
+    }
+    for (const [questionId, question] of Object.entries(entry.questions)) {
+      assert.equal(question.chooseOne, undefined);
+      assert.equal(question.choiceGroup, elective[year] === question.subject ? 'elective' : undefined);
+      const paperId = entry.paperIds.find(paperId => questionId.startsWith(paperId + '-q'));
+      const expectedPoints = pointed[paperId]?.[Number(questionId.slice(paperId.length + 2)) - 1];
+      assert.equal(question.points, expectedPoints);
+      const partPoints = [];
+      const labels = new Set();
+      for (const [label, score, reason, points] of question.parts) {
+        assert.ok(label && !labels.has(label));
+        labels.add(label);
+        assert.ok(score >= 1 && score < 8 && Number.isInteger(score * 2));
+        assert.ok(reason.trim());
+        if (points !== undefined) partPoints.push(points);
+      }
+      if (partPoints.length) {
+        assert.equal(partPoints.length, question.parts.length);
+        assert.equal(partPoints.reduce((sum, points) => sum + points, 0), question.points);
+      }
+    }
+    assert.deepEqual(rating.subjects.map(subject => difficulty.format(subject.score)), subjectScores);
+  }
+  assert.match(ratings['kobe-ee-2003'].selection, /4 题中选 3 题/);
+  assert.match(ratings['kobe-ee-2004'].selection, /4 问中选 3 问.*跨两册/);
+});
