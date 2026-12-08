@@ -1008,3 +1008,45 @@ test('Kobe EE 2002–2007 rate every collected booklet, apply printed choices an
   assert.match(ratings['kobe-ee-2003'].selection, /4 题中选 3 题/);
   assert.match(ratings['kobe-ee-2004'].selection, /4 问中选 3 问.*跨两册/);
 });
+
+test('Hokkaido JOELE 2005 and 2012 rate each booklet as its own session with the printed choose-k rule', () => {
+  const booklets = {
+    'hokkaido-joele-2005-1': [180, 4, ['math', 'info', 'physics'], [7, 5, 4, 5, 3, 5, 4, 6, 5, 6, 6], ['3.7/10', '2.8/10', '3.2/10'], '3.3/10'],
+    'hokkaido-joele-2005-2': [180, 2, ['math', 'physics', 'ee'], [4, 5, 5, 7, 7, 3, 6, 6, 4, 3], ['3.8/10', '3.2/10', '3.1/10'], '3.3/10'],
+    'hokkaido-joele-2012-1': [120, 3, ['math1', 'math2', 'device', 'em', 'circuit', 'electronic'], [9, 4, 6, 6, 4, 6],
+      ['1.9/10', '3/10', '3.5/10', '2.7/10', '4.1/10', '1.6/10'], '2.8/10'],
+    'hokkaido-joele-2012-2': [120, 2, ['digital', 'quantum', 'solid', 'network', 'optics'], [5, 4, 8, 5, 6],
+      ['3.2/10', '3/10', '2.3/10', '2.1/10', '2.9/10'], '2.7/10'],
+  };
+  for (const [id, [minutes, choose, subjects, partCounts, subjectScores, whole]] of Object.entries(booklets)) {
+    const entry = ratings[id];
+    const rating = difficulty.summarize(entry);
+    assert.deepEqual(entry.paperIds, [id]);
+    assert.equal(entry.partial, undefined);
+    assert.equal(entry.minutes, minutes);
+    assert.match(entry.session, /^平成(16|23)年8月\d+日 /);
+    assert.match(entry.selection, new RegExp(`选 ${choose} 问`));
+    assert.match(entry.selection, /不与其他分册合成整年分/);
+    assert.deepEqual(entry.questionSelection, { groupCounts: { elective: choose } });
+    assert.deepEqual(entry.routes, []);
+    assert.deepEqual(entry.subjects.map(subject => subject.id), subjects);
+    assert.ok(entry.subjects.every(subject => subject.required === false));
+    const questionIds = require(`../assets/question-bank/${id}/paper.json`).questions.map(question => question.id);
+    assert.deepEqual(Object.keys(entry.questions), questionIds);
+    assert.deepEqual(Object.values(entry.questions).map(question => question.parts.length), partCounts);
+    for (const question of Object.values(entry.questions)) {
+      assert.equal(question.choiceGroup, 'elective');
+      assert.equal(question.points, undefined);
+      const labels = new Set();
+      for (const [label, score, reason, points] of question.parts) {
+        assert.ok(label && !labels.has(label));
+        labels.add(label);
+        assert.ok(score >= 1 && score < 8 && Number.isInteger(score * 2));
+        assert.ok(reason.trim());
+        assert.equal(points, undefined);
+      }
+    }
+    assert.deepEqual(rating.subjects.map(subject => difficulty.format(subject.score)), subjectScores);
+    assert.equal(difficulty.format(rating.score), whole);
+  }
+});
