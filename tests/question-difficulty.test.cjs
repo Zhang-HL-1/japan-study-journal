@@ -775,6 +775,57 @@ test('difficulty sorting shares the practice queue and places unrated questions 
   assert.notEqual(all[3].p, paper.id);
 });
 
+test('Keio electrical ratings cover I1–I4 and average the legal essay pairs in 2021', () => {
+  const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
+  const closeTo = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-12);
+  for (const [year, counts] of [
+    [2021, [4, 5, 6, 3]], [2022, [4, 4, 5, 7]], [2023, [6, 5, 6, 10]], [2024, [6, 5, 6, 8]],
+  ]) {
+    const id = `keio-i-electrical-${year}`;
+    const source = require(`../assets/question-bank/${id}/paper.json`);
+    const raw = ratings[id];
+    const { questions, subjects, score } = difficulty.summarize(raw);
+    assert.deepEqual(raw.paperIds, [id]);
+    assert.deepEqual(Object.keys(questions), source.questions.map(question => question.id));
+    assert.deepEqual(Object.values(questions).map(question => question.parts.length), counts);
+    assert.deepEqual(raw.routes, [subjects.map(subject => subject.id)]);
+    assert.ok(subjects.every(subject => subject.required));
+    for (const [index, question] of Object.values(questions).entries()) {
+      assert.equal(question.subject, subjects[index].id);
+      assert.equal(question.points, undefined);
+      const grades = question.parts.map(([, grade, , points]) => {
+        assert.ok(Number.isInteger(grade * 2));
+        assert.equal(points, undefined);
+        return grade;
+      });
+      if (year === 2021 && index === 3) {
+        assert.equal(question.chooseParts, 2);
+        assert.match(raw.selection, /小论文三选二/);
+        const [first, second, third] = grades;
+        closeTo(question.score, mean([mean([first, second]), mean([first, third]), mean([second, third])]));
+      } else {
+        assert.equal(question.chooseParts, undefined);
+        closeTo(question.score, mean(grades));
+      }
+      closeTo(question.score, subjects[index].score);
+    }
+    closeTo(score, mean(subjects.map(subject => subject.score)));
+  }
+});
+
+test('a choose-two question weights the parts inside each admissible pair', () => {
+  const result = difficulty.summarize({
+    subjects: [{ id: 'essay', label: '小论文' }],
+    routes: [['essay']],
+    questions: { essay: {
+      subject: 'essay', chooseParts: 2,
+      parts: [['(1)', 2, '第一题', 10], ['(2)', 4, '第二题', 20], ['(3)', 8, '第三题', 60]],
+    } },
+  });
+  const pairAverage = (100 / 30 + 500 / 70 + 560 / 80) / 3;
+  assert.ok(Math.abs(result.questions.essay.score - pairAverage) < 1e-12);
+});
+
 test('Kobe EE 2019–2021 ratings stay inside this batch and keep the 1997 fragment', () => {
   const years = {
     2021: ['bussei', 'denjiki', 'denryoku', 'it', 'kairo', 'math', 'ronri', 'ryoushi', 'seigyo'],

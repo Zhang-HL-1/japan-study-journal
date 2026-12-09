@@ -1,6 +1,6 @@
 (function (root) {
   'use strict';
-  const path = 'data/difficulty/ratings.json?v=38';
+  const path = 'data/difficulty/ratings.json?v=39';
   let pending;
 
   function average(items, usePoints = true) {
@@ -58,7 +58,12 @@
         }
       }
       const items = Array.from(groups.values(), group => {
-        const score = average(group.flatMap(scoredParts));
+        const combinations = group.reduce((routes, question) => {
+          const parts = scoredParts(question);
+          const choices = question.chooseParts ? questionCombinations(parts, question.chooseParts) : [parts];
+          return routes.flatMap(route => choices.map(choice => [...route, ...choice]));
+        }, [[]]);
+        const score = average(combinations.map(parts => ({ score: average(parts) })));
         const points = group.every(question => question.points > 0)
           ? group.reduce((sum, question) => sum + question.points, 0)
           : undefined;
