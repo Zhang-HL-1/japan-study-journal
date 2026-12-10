@@ -775,6 +775,81 @@ test('difficulty sorting shares the practice queue and places unrated questions 
   assert.notEqual(all[3].p, paper.id);
 });
 
+test('Sophia information ratings cover seven questions and score all 21 five-question choices', () => {
+  for (const [month, start, partCounts] of [
+    ['february', 38, [5, 11, 2, 3, 4, 5, 4]],
+    ['september', 43, [5, 6, 3, 4, 4, 5, 4]],
+  ]) {
+    const id = `sophia-scitec-2025-${month}-information`;
+    const source = require(`../assets/question-bank/${id}/paper.json`);
+    const raw = ratings[id];
+    const { questions, subjects, score } = difficulty.summarize(raw);
+    assert.deepEqual(raw.paperIds, [id]);
+    assert.equal(raw.minutes, 150);
+    assert.equal(source.commonParts[0].page, start);
+    assert.deepEqual(source.questions.map(question => question.parts[0].page), [1, 2, 3, 4, 5, 6, 7].map(offset => start + offset));
+    assert.deepEqual(Object.keys(questions), source.questions.map(question => question.id));
+    assert.deepEqual(Object.values(questions).map(question => question.parts.length), partCounts);
+    assert.deepEqual(raw.questionSelection.groupCounts, { elective: 5 });
+    const entries = Object.values(questions);
+    assert.ok(entries.every(question => question.choiceGroup === 'elective'));
+    assert.ok(subjects.every(subject => subject.required === false));
+    const choices = entries.flatMap((_, first) => entries.slice(first + 1).map((_, offset) => {
+      const second = first + offset + 1;
+      return entries.filter((_, index) => index !== first && index !== second)
+        .reduce((sum, question) => sum + question.score, 0) / 5;
+    }));
+    assert.equal(choices.length, 21);
+    assert.ok(Math.abs(score - choices.reduce((sum, choice) => sum + choice, 0) / choices.length) < 1e-12);
+  }
+});
+
+test('Sophia electrical booklets require every original question and keep intake months distinct', () => {
+  const cases = [
+    ['2016-september', '2015 年 9 月 16 日', [6, 6, 3, 6, 6, 3, 5]],
+    ['2017-september', '2016 年 9 月 14 日', [7, 3, 3, 5, 5, 3, 3]],
+    ['2018-september', '2017 年 9 月 13 日', [7, 6, 1, 2, 7, 3, 4]],
+    ['2025-february', '2025 年 2 月 16 日', [4, 3, 2, 4, 3, 3]],
+    ['2025-september', '2024 年 9 月 11 日', [8, 5, 3, 3, 3, 2]],
+    ['2026-february', '2026 年 2 月 15 日', [7, 6, 3, 4, 4, 3]],
+    ['2026-september', '2025 年 9 月 10 日', [9, 7, 2, 2, 3, 5]],
+  ];
+  const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
+  const closeTo = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-12);
+  for (const [session, heldOn, partCounts] of cases) {
+    const id = `sophia-scitec-${session}-electrical`;
+    const raw = ratings[id];
+    const source = require(`../assets/question-bank/${id}/paper.json`);
+    const { questions, subjects, score } = difficulty.summarize(raw);
+    assert.deepEqual(raw.paperIds, [id]);
+    assert.equal(raw.minutes, 150);
+    assert.ok(raw.selection.includes(heldOn));
+    assert.equal(raw.selection.includes('计算器'), session === '2016-september');
+    const [year, season] = session.split('-');
+    assert.equal(raw.session, `${year} 年度 ${season === 'february' ? 2 : 9} 月电气整卷`);
+    assert.deepEqual(raw.questionSelection.groupCounts, { required: partCounts.length });
+    assert.deepEqual(Object.keys(questions), source.questions.map(question => question.id));
+    const entries = Object.values(questions);
+    assert.deepEqual(entries.map(question => question.parts.length), partCounts);
+    assert.ok(entries.every(question => question.choiceGroup === 'required' && question.points === undefined));
+    for (const question of entries) {
+      const labels = question.parts.map(([label, grade, reason, points]) => {
+        assert.ok(label && reason.trim() && grade >= 1 && grade <= 10 && Number.isInteger(grade * 2));
+        assert.equal(points, undefined);
+        return label;
+      });
+      assert.ok(labels.length > 0);
+      assert.equal(new Set(labels).size, labels.length);
+    }
+    assert.deepEqual(subjects.map(subject => subject.label), ['数学', '电磁学', '电子电路', '电路']);
+    for (const subject of subjects) {
+      assert.equal(subject.required, true);
+      closeTo(subject.score, mean(entries.filter(question => question.subject === subject.id).map(question => question.score)));
+    }
+    closeTo(score, mean(entries.map(question => question.score)));
+  }
+});
+
 test('Keio electrical ratings cover I1–I4 and average the legal essay pairs in 2021', () => {
   const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
   const closeTo = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-12);
