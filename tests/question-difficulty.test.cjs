@@ -775,6 +775,35 @@ test('difficulty sorting shares the practice queue and places unrated questions 
   assert.notEqual(all[3].p, paper.id);
 });
 
+test('Sophia information ratings cover seven questions and score all 21 five-question choices', () => {
+  for (const [month, start, partCounts] of [
+    ['february', 38, [5, 11, 2, 3, 4, 5, 4]],
+    ['september', 43, [5, 6, 3, 4, 4, 5, 4]],
+  ]) {
+    const id = `sophia-scitec-2025-${month}-information`;
+    const source = require(`../assets/question-bank/${id}/paper.json`);
+    const raw = ratings[id];
+    const { questions, subjects, score } = difficulty.summarize(raw);
+    assert.deepEqual(raw.paperIds, [id]);
+    assert.equal(raw.minutes, 150);
+    assert.equal(source.commonParts[0].page, start);
+    assert.deepEqual(source.questions.map(question => question.parts[0].page), [1, 2, 3, 4, 5, 6, 7].map(offset => start + offset));
+    assert.deepEqual(Object.keys(questions), source.questions.map(question => question.id));
+    assert.deepEqual(Object.values(questions).map(question => question.parts.length), partCounts);
+    assert.deepEqual(raw.questionSelection.groupCounts, { elective: 5 });
+    const entries = Object.values(questions);
+    assert.ok(entries.every(question => question.choiceGroup === 'elective'));
+    assert.ok(subjects.every(subject => subject.required === false));
+    const choices = entries.flatMap((_, first) => entries.slice(first + 1).map((_, offset) => {
+      const second = first + offset + 1;
+      return entries.filter((_, index) => index !== first && index !== second)
+        .reduce((sum, question) => sum + question.score, 0) / 5;
+    }));
+    assert.equal(choices.length, 21);
+    assert.ok(Math.abs(score - choices.reduce((sum, choice) => sum + choice, 0) / choices.length) < 1e-12);
+  }
+});
+
 test('Sophia electrical booklets require every original question and keep intake months distinct', () => {
   const cases = [
     ['2016-september', '2015 年 9 月 16 日', [6, 6, 3, 6, 6, 3, 5]],

@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "id": "sophia-scitec-2025-september-information",
+  "title": "上智大学 · 2025 入学年度 · 信息学基础（9月入试）",
+  "source": {
+    "kind": "exam",
+    "catalogId": "sophia-scitec-2025-september-information",
+    "schoolId": "sophia",
+    "school": "上智大学",
+    "graduate": "理工学研究科",
+    "major": "理工学専攻",
+    "year": 2025,
+    "yearBasis": "academic",
+    "subject": "信息学基础",
+    "originalSubject": "情報学基礎",
+    "originalName": "2025_scitectest_sep.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/2ea40898f2ed5fa2361449aaea347c7ca8c9031f1ab52876587d1ec3ef1bbfd2.pdf",
+    "sha256": "2ea40898f2ed5fa2361449aaea347c7ca8c9031f1ab52876587d1ec3ef1bbfd2",
+    "pageCount": 50,
+    "note": "2025年度大学院入学試験 · 9月入試；实际实施日 2024-09-11。原合册 PDF 第 43–50 页为信息学基础分卷；150 分钟，七选五。"
+  },
+  "commonParts": [
+    {
+      "src": "assets/question-bank/sophia-scitec-2025-september-information/common-01.png",
+      "page": 43,
+      "box": [
+        33.1,
+        22.07,
+        575.17,
+        703.45
+      ],
+      "width": 1356,
+      "height": 1704,
+      "label": "試験上の注意事項",
+      "sha256": "14cbf580f5b53632b28b5f57d9c0d8b4de50fa3905ecb3da28333ae49474966c"
+    }
+  ],
+  "questions": [
+    {
+      "id": "sophia-scitec-2025-september-information-q1",
+      "number": "1",
+      "title": "计算机系统与逻辑：CPU、存储器和双位寄存器",
+      "titleKind": "editorial",
+      "topics": [
+        "CPU",
+        "时序电路",
+        "触发器"
+      ],
+      "summary": "解释程序计数器、HDD 与 SSD、缓存空间局部性，并根据触发器图分析双位时序电路。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual comparison against the rendered full source page",
+        "date": "2026-12-10",
+        "notes": "原卷整页与生成裁图逐张对比，题号、公式、全部小问与附图完整。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/sophia-scitec-2025-september-information/sophia-scitec-2025-september-information-q1-01.png",
+          "page": 44,
+          "box": [
+            33.1,
+            182.07,
+            575.17,
+            786.21
+          ],
+          "width": 1356,
+          "height": 1511,
+          "label": "問題1",
+          "sha256": "7b16f55bfadab2b1c44d2445e12fed4d6edaaeb24386768f289dfb4f644ddb51"
+        }
+      ]
+    },
+    {
+      "id": "sophia-scitec-2025-september-information-q2",
+      "number": "2",
+      "title": "程序设计语言：逆波兰式、参数传递与虚拟机",
+      "titleKind": "editorial",
+      "topics": [
+        "栈",
+        "编译器",
+        "参数传递",
+        "中间语言"
+      ],
+      "summary": "将赋值式写成逆波兰式并画栈求值过程，解释参数传递、变量及解释和编译执行机制。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual comparison against the rendered full source page",
+        "date": "2026-12-10",
+        "notes": "原卷整页与生成裁图逐张对比，题号、公式、全部小问与附图完整。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/sophia-scitec-2025-september-information/sophia-scitec-2025-september-information-q2-01.png",
+          "page": 45,
+          "box": [
+            33.1,
+            155.17,
+            575.17,
+            597.24
+          ],
+          "width": 1356,
+          "height": 1107,
+          "label": "問題2",
+          "sha256": "2db8d2ca6c6e8013421505e3b7e7ea1eecd5870fb5c4b2862d74b8d293823cdd"
+        }
+      ]
+    },
+    {
+      "id": "sophia-scitec-2025-september-information-q3",
+      "number": "3",
+      "title": "数值计算：热方程的差分与 C 实现",
+      "titleKind": "editorial",
+      "topics": [
+        "偏微分方程",
+        "有限差分",
+        "C 语言"
+      ],
+      "summary": "按题给空间二阶差分和 FTCS 更新式补全三个 C 函数，保留数组边界约定与迭代输出。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual comparison against the rendered full source page",
+        "date": "2026-12-10",
+        "notes": "原卷整页与生成裁图逐张对比，题号、公式、全部小问与附图完整。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/sophia-scitec-2025-september-information/sophia-scitec-2025-september-information-q3-01.png",
+          "page": 46,
+          "box": [
+            33.1,
+            155.17,
+            575.17,
+            768.97
+          ],
+          "width": 1356,
+          "height": 1536,
+          "label": "問題3",
+          "sha256": "fe2444917e7d2fbea31f01bdeed37e6e03f8014b385dcf0c4204dd1d2a912ec8"
+        }
+      ]
+    },
+    {
+      "id": "sophia-scitec-2025-september-information-q4",
+      "number": "4",
+      "title": "离散信号：三点移动平均的频率响应",
+      "titleKind": "editorial",
+      "topics": [
+        "离散时间信号",
+        "冲激响应",
+        "Z 变换",
+        "频率响应"
+      ],
+      "summary": "由三点移动平均求冲激响应、Z 变换与频率特性，并画幅频曲线。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual comparison against the rendered full source page",
+        "date": "2026-12-10",
+        "notes": "原卷整页与生成裁图逐张对比，题号、公式、全部小问与附图完整。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/sophia-scitec-2025-september-information/sophia-scitec-2025-september-information-q4-01.png",
+          "page": 47,
+          "box": [
+            33.1,
+            155.17,
+            575.17,
+            379.31
+          ],
+          "width": 1356,
+          "height": 562,
+          "label": "問題4",
+          "sha256": "91a318d58934f4d15334e7b203515c9dabef87f7c28486a02c2af75ac0bc97c0"
+        }
+      ]
+    },
+    {
+      "id": "sophia-scitec-2025-september-information-q5",
+      "number": "5",
+      "title": "算法与自动机：复杂度、二分搜索和语言补集",
+      "titleKind": "editorial",
+      "topics": [
+        "时间复杂度",
+        "二分搜索",
+        "有限自动机",
+        "正则表达式"
+      ],
+      "summary": "比较渐近增长率，用迭代及递归二分搜索判定完全平方数，并构造识别语言补集的自动机。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual comparison against the rendered full source page",
+        "date": "2026-12-10",
+        "notes": "原卷整页与生成裁图逐张对比，题号、公式、全部小问与附图完整。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/sophia-scitec-2025-september-information/sophia-scitec-2025-september-information-q5-01.png",
+          "page": 48,
+          "box": [
+            33.1,
+            155.17,
+            575.17,
+            681.38
+          ],
+          "width": 1356,
+          "height": 1317,
+          "label": "問題5",
+          "sha256": "693f79ff41e6fe588dc52ec808d8acbcfe6735013de8e68613579f86d31308ed"
+        }
+      ]
+    },
+    {
+      "id": "sophia-scitec-2025-september-information-q6",
+      "number": "6",
+      "title": "数据库：可串行化、死锁和 NoSQL",
+      "titleKind": "editorial",
+      "topics": [
+        "数据库",
+        "事务",
+        "死锁",
+        "时标协议"
+      ],
+      "summary": "说明事务可串行化与异常、死锁及时间戳防止死锁方法，比较 NoSQL 与关系数据库。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual comparison against the rendered full source page",
+        "date": "2026-12-10",
+        "notes": "原卷整页与生成裁图逐张对比，题号、公式、全部小问与附图完整。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/sophia-scitec-2025-september-information/sophia-scitec-2025-september-information-q6-01.png",
+          "page": 49,
+          "box": [
+            33.1,
+            155.17,
+            575.17,
+            331.03
+          ],
+          "width": 1356,
+          "height": 441,
+          "label": "問題6",
+          "sha256": "c9e332514fa04403b5c8d38f8092ce64475a19f86b8ef75b1430471921feb1b1"
+        }
+      ]
+    },
+    {
+      "id": "sophia-scitec-2025-september-information-q7",
+      "number": "7",
+      "title": "数学：一阶常微分方程",
+      "titleKind": "editorial",
+      "topics": [
+        "常微分方程"
+      ],
+      "summary": "求解四个不同形式的一阶常微分方程。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual comparison against the rendered full source page",
+        "date": "2026-12-10",
+        "notes": "原卷整页与生成裁图逐张对比，题号、公式、全部小问与附图完整。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/sophia-scitec-2025-september-information/sophia-scitec-2025-september-information-q7-01.png",
+          "page": 50,
+          "box": [
+            33.1,
+            155.17,
+            575.17,
+            334.48
+          ],
+          "width": 1356,
+          "height": 450,
+          "label": "問題7",
+          "sha256": "3df1d80e8bd5a314aef9478e9e3ee2a6501a94a22319eceb36908b670d11e6c1"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 16,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 17,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 18,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 19,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 20,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 21,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 22,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 23,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 24,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 25,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 26,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 27,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 28,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 29,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 30,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 31,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 32,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 33,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 34,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 35,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 36,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 37,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 38,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 39,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 40,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 41,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 42,
+      "questionIds": [],
+      "common": false,
+      "excluded": "同一合册中的其他专业试卷，不属于信息学基础分卷。",
+      "reviewed": true
+    },
+    {
+      "page": 43,
+      "questionIds": [],
+      "common": true,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 44,
+      "questionIds": [
+        "sophia-scitec-2025-september-information-q1"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 45,
+      "questionIds": [
+        "sophia-scitec-2025-september-information-q2"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 46,
+      "questionIds": [
+        "sophia-scitec-2025-september-information-q3"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 47,
+      "questionIds": [
+        "sophia-scitec-2025-september-information-q4"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 48,
+      "questionIds": [
+        "sophia-scitec-2025-september-information-q5"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 49,
+      "questionIds": [
+        "sophia-scitec-2025-september-information-q6"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 50,
+      "questionIds": [
+        "sophia-scitec-2025-september-information-q7"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    }
+  ]
+}

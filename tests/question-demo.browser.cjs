@@ -534,6 +534,18 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   assert.match(await sophiaPaper.locator('summary').textContent(), /2026 年度 9 月电气整卷难度 [\d.]+\/10/);
   assert.match(await sophiaPaper.innerText(), /2025 年 9 月 10 日.*6 道大题全答.*限时 150 分钟/s);
   assert.equal(await sophiaPaper.locator('li').count(), 4);
+  await ratingsPage.goto(origin + '/topics.html?topic=computer.algo&school=sophia&sort=difficulty-desc');
+  const sophiaAlgorithm = ratingsPage.locator('.topic-row[href*="q=sophia-scitec-2025-september-information-q5"]');
+  const sophiaAlgorithmBadge = await sophiaAlgorithm.locator('.badge--difficulty').textContent();
+  assert.equal(sophiaAlgorithmBadge, '难度 4.3/10');
+  await sophiaAlgorithm.click();
+  await ratingsPage.locator('#topic-bar:not([hidden])').waitFor();
+  assert.ok((await ratingsPage.locator('#question-difficulty summary').textContent()).includes(sophiaAlgorithmBadge));
+  await ratingsPage.locator('#paper-difficulty summary').click();
+  const sophiaInformation = ratingsPage.locator('#paper-difficulty');
+  assert.match(await sophiaInformation.locator('summary').textContent(), /2025 年度 9 月信息学整卷难度 3\.5\/10/);
+  assert.match(await sophiaInformation.innerText(), /七选五.*21 种合法五题组合.*限时 150 分钟/s);
+  assert.equal(await sophiaInformation.locator('li').count(), 7);
   await ratingsPage.close();
   for(const width of [390,800,1440]){
    const page=await browser.newPage({viewport:{width,height:1000},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(String(e)));
