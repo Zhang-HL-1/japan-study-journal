@@ -1,0 +1,773 @@
+{
+  "schemaVersion": 1,
+  "id": "uec-fundamental-2022",
+  "title": "电气通信大学 · 情報理工学研究科基盤理工学専攻 · 2022年8月実施 · 专门科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "uec-fundamental-2022",
+    "schoolId": "uec",
+    "school": "電気通信大学",
+    "graduate": "情報理工学研究科",
+    "major": "基盤理工学専攻",
+    "year": 2022,
+    "yearBasis": "exam",
+    "yearEvidence": "cover",
+    "originalYear": "2022年8月17日実施",
+    "examDates": [
+      "2022-08-17"
+    ],
+    "subject": "専門科目",
+    "originalSubject": "専門科目",
+    "originalName": "kako_s_choice202208.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/uec/614640bc9e8782a289fc0a1a3468751870e6a706a54c292b98588028179721ea.pdf",
+    "sha256": "614640bc9e8782a289fc0a1a3468751870e6a706a54c292b98588028179721ea",
+    "pageCount": 24,
+    "note": "封面为大学院情報理工学研究科博士前期課程一般入試、【基盤理工学専攻】専門科目，实施日2022年8月17日。paperYear与examYear按实施年，yearBasis为exam，不把文件名年份当实施年。選択群I共5科目、選択群II共6科目，11科目中选4且選択群I至少1科目，180分钟。每科按封面科目编号整科保留为一道大题，小问不拆。未收录解答。第2页印有「問題は次のページからです。このページは問題冊子の枚数には含みません。」，设问从第3页起。"
+  },
+  "commonParts": [
+    {
+      "src": "assets/question-bank/uec-fundamental-2022/common-01.png",
+      "page": 1,
+      "box": [
+        44.0,
+        43.5,
+        556.5,
+        802.5
+      ],
+      "width": 2050,
+      "height": 3036,
+      "label": "封面注意事项：实施日、11科目分组、选4且群I至少1科、180分钟",
+      "sha256": "7ffad83e45f9bc7ab8dcf3ee59e38c091677ebcbc4fd507aa150f8be033ab042"
+    }
+  ],
+  "questions": [
+    {
+      "id": "uec-fundamental-2022-circuit",
+      "number": "1 電気・電子回路",
+      "title": "交直流电路与晶体管",
+      "titleKind": "editorial",
+      "topics": [
+        "直流回路·等效电路",
+        "交流回路·相量",
+        "运算放大器",
+        "双极晶体管电路",
+        "放大电路·小信号分析"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-circuit-01.png",
+          "page": 3,
+          "box": [
+            41.0,
+            36.0,
+            554.0,
+            788.0
+          ],
+          "width": 2052,
+          "height": 3008,
+          "label": "1 電気・電子回路 第1页题干、小问与配图",
+          "sha256": "4badb6810dc364861f2854860cd0059c7aa46d4a9936ed4ef255f53fde842083"
+        },
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-circuit-02.png",
+          "page": 4,
+          "box": [
+            41.0,
+            37.5,
+            554.5,
+            677.5
+          ],
+          "width": 2054,
+          "height": 2560,
+          "label": "1 電気・電子回路 第2页题干、小问与配图",
+          "sha256": "9e1415f3b4df0cdd9f4315e64bf7bd5bbfc5a7f65a33ae54d7eaa10d0035e399"
+        }
+      ]
+    },
+    {
+      "id": "uec-fundamental-2022-optics",
+      "number": "2 光波動工学",
+      "title": "干涉、偏振与单缝",
+      "titleKind": "editorial",
+      "topics": [
+        "波动·光学",
+        "麦克斯韦方程·电磁波"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-optics-01.png",
+          "page": 5,
+          "box": [
+            40.5,
+            32.5,
+            555.5,
+            790.0
+          ],
+          "width": 2060,
+          "height": 3030,
+          "label": "2 光波動工学 第1页题干、小问与配图",
+          "sha256": "0f559dea01a736e89c840526e97de9189da463f48db7c44cdef101e54275c3dd"
+        },
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-optics-02.png",
+          "page": 6,
+          "box": [
+            39.5,
+            37.0,
+            556.0,
+            785.0
+          ],
+          "width": 2066,
+          "height": 2992,
+          "label": "2 光波動工学 第2页题干、小问与配图",
+          "sha256": "564253f6e3832d2d4ee47fa3f16ed68748732322ae550c59903321257ff0673d"
+        },
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-optics-03.png",
+          "page": 7,
+          "box": [
+            41.0,
+            35.0,
+            557.5,
+            792.0
+          ],
+          "width": 2066,
+          "height": 3028,
+          "label": "2 光波動工学 第3页题干、小问与配图",
+          "sha256": "8c7e5c165c2a8e582c88356b2521b362f915966ab4b7ddd300ab5824cf04a1e6"
+        }
+      ]
+    },
+    {
+      "id": "uec-fundamental-2022-quantum",
+      "number": "3 量子力学／統計力学",
+      "title": "有限深势阱",
+      "titleKind": "editorial",
+      "topics": [
+        "量子力学"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-quantum-01.png",
+          "page": 8,
+          "box": [
+            49.0,
+            47.0,
+            547.5,
+            784.5
+          ],
+          "width": 1994,
+          "height": 2950,
+          "label": "3 量子力学／統計力学 第1页题干、小问与配图",
+          "sha256": "333ee26d4e6e91861c26f68c69aa0e7b07fae715a606a9d79be2468329c4f275"
+        }
+      ]
+    },
+    {
+      "id": "uec-fundamental-2022-chem",
+      "number": "4 無機・有機化学",
+      "title": "二氨合银离子与有机合成",
+      "titleKind": "editorial",
+      "topics": [],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-chem-01.png",
+          "page": 9,
+          "box": [
+            42.0,
+            29.0,
+            559.0,
+            750.0
+          ],
+          "width": 2068,
+          "height": 2884,
+          "label": "4 無機・有機化学 第1页题干、小问与配图",
+          "sha256": "4b49c22e9bf827fac3860e48ba32c82ef0b05011b38bcf1d3fc03a671a6a6881"
+        },
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-chem-02.png",
+          "page": 10,
+          "box": [
+            43.0,
+            31.0,
+            540.5,
+            754.5
+          ],
+          "width": 1990,
+          "height": 2894,
+          "label": "4 無機・有機化学 第2页题干、小问与配图",
+          "sha256": "7b24116f8f41e6c8fa1590bc793b9360a6a6235c16c7d3ffbc68931ead5a5a56"
+        },
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-chem-03.png",
+          "page": 11,
+          "box": [
+            43.0,
+            31.0,
+            560.5,
+            771.5
+          ],
+          "width": 2070,
+          "height": 2962,
+          "label": "4 無機・有機化学 第3页题干、小问与配图",
+          "sha256": "5793262dbcde4762de66f7f8ef2e256d0dd8d3dbf09917e9fa134e55213265f4"
+        }
+      ]
+    },
+    {
+      "id": "uec-fundamental-2022-molbio",
+      "number": "5 分子生物学／生物化学",
+      "title": "核酸操作与酶的反应速率",
+      "titleKind": "editorial",
+      "topics": [],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-molbio-01.png",
+          "page": 12,
+          "box": [
+            41.5,
+            36.5,
+            555.5,
+            802.0
+          ],
+          "width": 2056,
+          "height": 3062,
+          "label": "5 分子生物学／生物化学 第1页题干、小问与配图",
+          "sha256": "11d0abffc6290bfd4435e5f380bb78065510c5344481b19a3f5801e58cdc90fc"
+        },
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-molbio-02.png",
+          "page": 13,
+          "box": [
+            42.5,
+            38.5,
+            559.5,
+            783.0
+          ],
+          "width": 2068,
+          "height": 2978,
+          "label": "5 分子生物学／生物化学 第2页题干、小问与配图",
+          "sha256": "56056d0688d8b37401275f15fad130b5df62c8a14c668e8261653876dc1e2606"
+        }
+      ]
+    },
+    {
+      "id": "uec-fundamental-2022-math",
+      "number": "6 基礎数学",
+      "title": "矩阵、极值与微分方程",
+      "titleKind": "editorial",
+      "topics": [
+        "线性代数",
+        "微积分·级数",
+        "常微分方程"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-math-01.png",
+          "page": 14,
+          "box": [
+            46.0,
+            34.0,
+            544.0,
+            779.0
+          ],
+          "width": 1992,
+          "height": 2980,
+          "label": "6 基礎数学 第1页题干、小问与配图",
+          "sha256": "54fccf6385c42dcf41d120eb31d1b5fd71e713855cf42a4b48c7c35fde35758c"
+        }
+      ]
+    },
+    {
+      "id": "uec-fundamental-2022-mechanics",
+      "number": "7 力学",
+      "title": "弹簧连体的碰撞",
+      "titleKind": "editorial",
+      "topics": [
+        "力学"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-mechanics-01.png",
+          "page": 15,
+          "box": [
+            39.5,
+            38.5,
+            555.0,
+            727.5
+          ],
+          "width": 2062,
+          "height": 2756,
+          "label": "7 力学 第1页题干、小问与配图",
+          "sha256": "b6057347b2503e878f7777a5dfeccbbbdcefb3cb7b4bce734ceb80c44649d32e"
+        }
+      ]
+    },
+    {
+      "id": "uec-fundamental-2022-em",
+      "number": "8 電磁気学",
+      "title": "载流导体与同轴电容",
+      "titleKind": "editorial",
+      "topics": [
+        "电流与静磁场",
+        "静电场",
+        "电容·电介质·静电能"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-em-01.png",
+          "page": 16,
+          "box": [
+            42.0,
+            40.5,
+            554.0,
+            780.0
+          ],
+          "width": 2048,
+          "height": 2958,
+          "label": "8 電磁気学 第1页题干、小问与配图",
+          "sha256": "e5910d49b4972ca8f7e8a92aaef0cc401b90ad737285e7c16f41688ca6b248aa"
+        },
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-em-02.png",
+          "page": 17,
+          "box": [
+            42.5,
+            53.5,
+            560.0,
+            730.0
+          ],
+          "width": 2070,
+          "height": 2706,
+          "label": "8 電磁気学 第2页题干、小问与配图",
+          "sha256": "b4c40514d32534822e45e7bd32623e00a7c0975a5fb324846501e17f3ffcadc9"
+        }
+      ]
+    },
+    {
+      "id": "uec-fundamental-2022-device",
+      "number": "9 光・電子デバイス基礎",
+      "title": "一维电子气与掺硅",
+      "titleKind": "editorial",
+      "topics": [
+        "量子力学",
+        "热力学·统计力学",
+        "半导体基础",
+        "载流子"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-device-01.png",
+          "page": 18,
+          "box": [
+            39.5,
+            35.0,
+            553.5,
+            791.0
+          ],
+          "width": 2056,
+          "height": 3024,
+          "label": "9 光・電子デバイス基礎 第1页题干、小问与配图",
+          "sha256": "4dac94cff92a1834d25ec0ffdc78808650b5be302371e515bcf21c9af2c06bfe"
+        },
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-device-02.png",
+          "page": 19,
+          "box": [
+            40.0,
+            31.0,
+            553.0,
+            790.0
+          ],
+          "width": 2052,
+          "height": 3036,
+          "label": "9 光・電子デバイス基礎 第2页题干、小问与配图",
+          "sha256": "ba21a19097f65ca051eebd1d8fd96a1ce8ada22428c4dd266e1b85ccab26025f"
+        }
+      ]
+    },
+    {
+      "id": "uec-fundamental-2022-pchem",
+      "number": "10 物理化学",
+      "title": "热力学、晶体与乙烯",
+      "titleKind": "editorial",
+      "topics": [
+        "热力学·统计力学",
+        "固体物理·晶体",
+        "量子力学"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-pchem-01.png",
+          "page": 20,
+          "box": [
+            26.5,
+            37.0,
+            541.0,
+            798.5
+          ],
+          "width": 2058,
+          "height": 3046,
+          "label": "10 物理化学 第1页题干、小问与配图",
+          "sha256": "3000bdc136ff6a90e607cd5f77dfccfc24b31780469ef29d94ff486f5172412f"
+        },
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-pchem-02.png",
+          "page": 21,
+          "box": [
+            25.5,
+            37.5,
+            540.0,
+            796.0
+          ],
+          "width": 2058,
+          "height": 3034,
+          "label": "10 物理化学 第2页题干、小问与配图",
+          "sha256": "3a3d78eb038f38198f73b875ee21d6a6f75876c7277ea112c061bdfe9b3622da"
+        },
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-pchem-03.png",
+          "page": 22,
+          "box": [
+            27.0,
+            37.5,
+            539.0,
+            391.5
+          ],
+          "width": 2048,
+          "height": 1416,
+          "label": "10 物理化学 第3页题干、小问与配图",
+          "sha256": "3ce9e08a7ae93e4b1148419d1314a73ad5ba920e4e43e22019030597453353f9"
+        }
+      ]
+    },
+    {
+      "id": "uec-fundamental-2022-cell",
+      "number": "11 細胞・神経生物学",
+      "title": "膜蛋白转运与突触电位",
+      "titleKind": "editorial",
+      "topics": [],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-cell-01.png",
+          "page": 23,
+          "box": [
+            37.5,
+            35.5,
+            553.0,
+            788.5
+          ],
+          "width": 2062,
+          "height": 3012,
+          "label": "11 細胞・神経生物学 第1页题干、小问与配图",
+          "sha256": "79e24b70a6fbcadeb5368932d98a45dd719b55a0a0f0d455d09a4972a1c14c07"
+        },
+        {
+          "src": "assets/question-bank/uec-fundamental-2022/uec-fundamental-2022-cell-02.png",
+          "page": 24,
+          "box": [
+            38.5,
+            33.5,
+            555.0,
+            543.5
+          ],
+          "width": 2066,
+          "height": 2040,
+          "label": "11 細胞・神経生物学 第2页题干、小问与配图",
+          "sha256": "839f8ea35378f72f5ce619f58c45b1770f55dbb765551e21a8ba82755022cf92"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": true,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [],
+      "common": false,
+      "excluded": "此页印有「問題は次のページからです。このページは問題冊子の枚数には含みません。」，不计入试题。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "uec-fundamental-2022-circuit"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "uec-fundamental-2022-circuit"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "uec-fundamental-2022-optics"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "uec-fundamental-2022-optics"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "uec-fundamental-2022-optics"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "uec-fundamental-2022-quantum"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "uec-fundamental-2022-chem"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "uec-fundamental-2022-chem"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "uec-fundamental-2022-chem"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "uec-fundamental-2022-molbio"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "uec-fundamental-2022-molbio"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [
+        "uec-fundamental-2022-math"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "questionIds": [
+        "uec-fundamental-2022-mechanics"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 16,
+      "questionIds": [
+        "uec-fundamental-2022-em"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 17,
+      "questionIds": [
+        "uec-fundamental-2022-em"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 18,
+      "questionIds": [
+        "uec-fundamental-2022-device"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 19,
+      "questionIds": [
+        "uec-fundamental-2022-device"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 20,
+      "questionIds": [
+        "uec-fundamental-2022-pchem"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 21,
+      "questionIds": [
+        "uec-fundamental-2022-pchem"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 22,
+      "questionIds": [
+        "uec-fundamental-2022-pchem"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 23,
+      "questionIds": [
+        "uec-fundamental-2022-cell"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 24,
+      "questionIds": [
+        "uec-fundamental-2022-cell"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    }
+  ]
+}

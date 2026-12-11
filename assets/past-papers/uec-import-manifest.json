@@ -2,17 +2,18 @@
   "importedAt": "2026-10-15",
   "universityId": "uec",
   "sourceFolder": "Google Drive／过去问／电气通讯大学",
-  "sourceFiles": 38,
-  "uniquePDFs": 38,
+  "sourceFiles": 39,
+  "uniquePDFs": 39,
   "duplicateByteCopies": 0,
-  "groups": 20,
-  "questionPDFs": 38,
+  "groups": 21,
+  "questionPDFs": 39,
   "answerPDFs": 0,
-  "totalPages": 413,
+  "totalPages": 436,
   "excluded": [],
   "yearBasis": "exam",
   "yearBasisNote": "封面只印「YYYY年M月D日実施」，不印入学年度或令和年度。paperYear与examYear都用该实施年；不把次年4月入学写进admissionYears。文件名202008与文件夹20.8同指2020年8月场次，与封面日期一致。",
   "examDates": {
+    "2019": "2019-08-16",
     "2020": "2020-08-18",
     "2021": "2021-08-17",
     "2022": "2022-08-17",
@@ -51,8 +52,8 @@
     ]
   },
   "groupingNote": "同一専攻、同一8月实施日的必須／選択／物理学分册合成一组。基盤理工学専攻封面只有選択群，没有必修分册，故每年只有専門科目一个文件。2020—2021年机械知能的数学基礎与物理学基礎印在同一必須册；2022年起分为必須問題（数学）与必須問題（物理学）。",
-  "blankPageNote": "38个PDF的第2页都是近乎空白的扫描页。封面所印册子枚数比PDF页数少1，对应这张空白页。例外是2024年机械物理学：封面写含注意事项共4枚，PDF为6页，第2页空白，第6页是問題訂正（誤／正）。",
-  "coverageNote": "20组／38个问题PDF，无解答、无重复字节、无排除。实施年为2020、2021、2022、2023、2024的8月，日期分别为8月18日、8月17日、8月17日、8月17日、8月16日。研究科均为情報理工学研究科，专攻为情報学、情報・ネットワーク工学、機械知能システム学、基盤理工学。不声明其他年度或全校齐全。社会人、SGU、学部、博士後期专属卷未出现。",
+  "blankPageNote": "2020—2024年38个PDF的第2页都是近乎空白的扫描页，或印有「問題は次のページからです。このページは問題冊子の枚数には含みません。」。封面所印册子枚数比PDF页数少1，对应这张插入页。例外是2024年机械物理学：封面写含注意事项共4枚，PDF为6页，第2页空白，第6页是問題訂正（誤／正）。2019年基盤理工学専門科目没有这张插入页：PDF共23页，与封面「注意事項を含めて23枚」一致，第2页就是科目1。",
+  "coverageNote": "21组／39个问题PDF，无解答、无重复字节、无排除。实施年为2019、2020、2021、2022、2023、2024的8月。2019年只有基盤理工学専攻専門科目，日期为8月16日；2020—2024年日期分别为8月18日、8月17日、8月17日、8月17日、8月16日。研究科均为情報理工学研究科，专攻为情報学、情報・ネットワーク工学、機械知能システム学、基盤理工学。2019年文件名2020-试卷.pdf不作为实施年。2026年试卷和官方解答尚未取得。不声明其他年度或全校齐全。社会人、SGU、学部、博士後期专属卷未出现。",
   "files": [
     {
       "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/uec/baaed7405c39dd64ec97fc48d8bf3b517844c41cbd469aa62309257e06b022ab.pdf",
@@ -737,6 +738,24 @@
       "startPage": 3,
       "blankPage": 2,
       "sourceType": "用户Google Drive原件；按封面専攻、实施日期与文件名代号核对，未改PDF字节"
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/uec/8ba5a203d68a033c11cf1b589ceddd5cb73b6fa7a4e7fe8f0ba9cff17af1a7c7.pdf",
+      "originalName": "2020-试卷.pdf",
+      "sha256": "8ba5a203d68a033c11cf1b589ceddd5cb73b6fa7a4e7fe8f0ba9cff17af1a7c7",
+      "byteSize": 6546552,
+      "pages": 23,
+      "sourcePaths": [
+        "电气通讯大学/19.8/2020-试卷.pdf",
+        "基盘理工-电子工学/2020-试卷.pdf"
+      ],
+      "kind": "question",
+      "letterCode": "s",
+      "department": "基盤理工学専攻",
+      "examDate": "2019-08-16",
+      "subjectLabel": "専門科目",
+      "startPage": 2,
+      "sourceType": "用户网盘原件；封面实施日2019年8月16日，文件名2020-试卷.pdf不作为实施年。PDF字节未改。第2页是科目1，不是空白页"
     }
   ]
 }
