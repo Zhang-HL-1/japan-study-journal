@@ -2479,6 +2479,28 @@
         "math.prob"
       ],
       "note": "看图：阶梯势的反射与透射，「概率流」是量子力学概念，不属概率统计。"
+    },
+    "sophia-scitec-2025-february-information-q2": {
+      "add": ["computer"],
+      "remove": ["computer.algo", "computer.sequential"],
+      "note": "题面考查编译各阶段、变量生命周期与类型及中间语言，按信息·计算机归类。"
+    },
+    "sophia-scitec-2025-february-information-q4": {
+      "remove": ["control.freq"],
+      "note": "由离散矩形脉冲响应求 Z 变换和频响，属于数字信号处理。"
+    },
+    "sophia-scitec-2025-february-information-q6": {
+      "remove": ["computer.arch"],
+      "note": "题面考查数据库事务、规范化与一致性哈希。"
+    },
+    "sophia-scitec-2025-september-information-q4": {
+      "remove": ["control.freq"],
+      "note": "由离散三点移动平均求冲激响应、Z 变换与幅频特性。"
+    },
+    "sophia-scitec-2025-september-information-q6": {
+      "add": ["computer"],
+      "remove": ["computer.arch"],
+      "note": "题面考查数据库可串行化、死锁防止与 NoSQL，按信息·计算机归类。"
     }
   }
 }
