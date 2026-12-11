@@ -2501,6 +2501,14 @@
       "add": ["computer"],
       "remove": ["computer.arch"],
       "note": "题面考查数据库可串行化、死锁防止与 NoSQL，按信息·计算机归类。"
+    },
+    "uec-fundamental-2020-mechanics": {
+      "remove": ["circuit.ac"],
+      "note": "两质点弹簧的受迫振动和简正模。标题里的共振是力学共振，不是交流回路谐振。"
+    },
+    "uec-fundamental-2024-quantum": {
+      "remove": ["physics.mechanics"],
+      "note": "题面是角动量算符的对易关系和升降算符，属于量子力学，不是经典力学。"
     }
   }
 }

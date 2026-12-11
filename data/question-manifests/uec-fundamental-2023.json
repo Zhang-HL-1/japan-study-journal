@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "id": "uec-fundamental-2023",
+  "title": "电气通信大学 · 情報理工学研究科基盤理工学専攻 · 2023年8月実施 · 专门科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "uec-fundamental-2023",
+    "schoolId": "uec",
+    "school": "電気通信大学",
+    "graduate": "情報理工学研究科",
+    "major": "基盤理工学専攻",
+    "year": 2023,
+    "yearBasis": "exam",
+    "yearEvidence": "cover",
+    "originalYear": "2023年8月17日実施",
+    "examDates": [
+      "2023-08-17"
+    ],
+    "subject": "専門科目",
+    "originalSubject": "専門科目",
+    "originalName": "kako_s_choice202308.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/uec/4ad3f6b96f7fd8685aad7895a62df2a49d35aad8381fcf6f0b04b5acf5cc8d2d.pdf",
+    "sha256": "4ad3f6b96f7fd8685aad7895a62df2a49d35aad8381fcf6f0b04b5acf5cc8d2d",
+    "pageCount": 25,
+    "note": "封面为大学院情報理工学研究科博士前期課程一般入試、【基盤理工学専攻】専門科目，实施日2023年8月17日。paperYear与examYear按实施年，yearBasis为exam，不把文件名年份当实施年。選択群I共5科目、選択群II共6科目，11科目中选4且選択群I至少1科目，180分钟。每科按封面科目编号整科保留为一道大题，小问不拆。未收录解答。第2页印有「問題は次のページからです。このページは問題冊子の枚数には含みません。」，设问从第3页起。"
+  },
+  "renderScale": 4,
+  "commonRegions": [
+    {
+      "page": 1,
+      "box": [
+        43.5,
+        42.5,
+        555.5,
+        801.0
+      ],
+      "label": "封面注意事项：实施日、11科目分组、选4且群I至少1科、180分钟"
+    }
+  ],
+  "questions": [
+    {
+      "id": "uec-fundamental-2023-circuit",
+      "number": "1 電気・電子回路",
+      "title": "电桥戴维南、谐振与放大电路",
+      "titleKind": "editorial",
+      "topics": [
+        "直流回路·等效电路",
+        "交流回路·相量",
+        "双极晶体管电路",
+        "放大电路·小信号分析",
+        "运算放大器"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "regions": [
+        {
+          "page": 3,
+          "box": [
+            37.5,
+            34.5,
+            556.0,
+            793.0
+          ],
+          "label": "1 電気・電子回路 第1页题干、小问与配图"
+        },
+        {
+          "page": 4,
+          "box": [
+            38.0,
+            34.0,
+            551.5,
+            774.5
+          ],
+          "label": "1 電気・電子回路 第2页题干、小问与配图"
+        },
+        {
+          "page": 5,
+          "box": [
+            36.0,
+            34.0,
+            555.0,
+            734.5
+          ],
+          "label": "1 電気・電子回路 第3页题干、小问与配图"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2023-optics",
+      "number": "2 光波動工学",
+      "title": "偏振琼斯矢量、布儒斯特角与衍射",
+      "titleKind": "editorial",
+      "topics": [
+        "波动·光学",
+        "傅里叶分析"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "regions": [
+        {
+          "page": 6,
+          "box": [
+            36.0,
+            40.5,
+            557.5,
+            788.5
+          ],
+          "label": "2 光波動工学 第1页题干、小问与配图"
+        },
+        {
+          "page": 7,
+          "box": [
+            29.0,
+            37.5,
+            549.5,
+            783.0
+          ],
+          "label": "2 光波動工学 第2页题干、小问与配图"
+        },
+        {
+          "page": 8,
+          "box": [
+            35.5,
+            39.5,
+            549.5,
+            799.5
+          ],
+          "label": "2 光波動工学 第3页题干、小问与配图"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2023-quantum",
+      "number": "3 量子力学／統計力学",
+      "title": "理想气体的经典与量子配分函数",
+      "titleKind": "editorial",
+      "topics": [
+        "热力学·统计力学",
+        "量子力学"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "regions": [
+        {
+          "page": 9,
+          "box": [
+            38.0,
+            36.0,
+            554.5,
+            755.0
+          ],
+          "label": "3 量子力学／統計力学 第1页题干、小问与配图"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2023-chem",
+      "number": "4 無機・有機化学",
+      "title": "分子结构、配合物与有机反应",
+      "titleKind": "editorial",
+      "topics": [],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "regions": [
+        {
+          "page": 10,
+          "box": [
+            42.0,
+            32.5,
+            557.0,
+            795.5
+          ],
+          "label": "4 無機・有機化学 第1页题干、小问与配图"
+        },
+        {
+          "page": 11,
+          "box": [
+            41.0,
+            32.5,
+            557.5,
+            753.5
+          ],
+          "label": "4 無機・有機化学 第2页题干、小问与配图"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2023-molbio",
+      "number": "5 分子生物学／生物化学",
+      "title": "翻译、糖酵解与钙荧光探针",
+      "titleKind": "editorial",
+      "topics": [],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "regions": [
+        {
+          "page": 12,
+          "box": [
+            41.0,
+            37.5,
+            555.0,
+            793.5
+          ],
+          "label": "5 分子生物学／生物化学 第1页题干、小问与配图"
+        },
+        {
+          "page": 13,
+          "box": [
+            41.5,
+            36.0,
+            555.5,
+            658.5
+          ],
+          "label": "5 分子生物学／生物化学 第2页题干、小问与配图"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2023-math",
+      "number": "6 基礎数学",
+      "title": "矩阵、格林公式与球的散度",
+      "titleKind": "editorial",
+      "topics": [
+        "线性代数",
+        "向量分析"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "regions": [
+        {
+          "page": 14,
+          "box": [
+            36.5,
+            29.0,
+            552.5,
+            786.0
+          ],
+          "label": "6 基礎数学 第1页题干、小问与配图"
+        },
+        {
+          "page": 15,
+          "box": [
+            39.5,
+            29.5,
+            550.0,
+            514.0
+          ],
+          "label": "6 基礎数学 第2页题干、小问与配图"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2023-mechanics",
+      "number": "7 力学",
+      "title": "双质点弹簧与耦合摆",
+      "titleKind": "editorial",
+      "topics": [
+        "力学",
+        "常微分方程"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "regions": [
+        {
+          "page": 16,
+          "box": [
+            35.5,
+            38.5,
+            548.5,
+            776.0
+          ],
+          "label": "7 力学 第1页题干、小问与配图"
+        },
+        {
+          "page": 17,
+          "box": [
+            34.5,
+            48.5,
+            549.0,
+            775.5
+          ],
+          "label": "7 力学 第2页题干、小问与配图"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2023-em",
+      "number": "8 電磁気学",
+      "title": "单位、同轴电流、导体球与镜像电荷",
+      "titleKind": "editorial",
+      "topics": [
+        "静电场",
+        "电容·电介质·静电能",
+        "电流与静磁场"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "regions": [
+        {
+          "page": 18,
+          "box": [
+            37.5,
+            34.5,
+            553.0,
+            786.5
+          ],
+          "label": "8 電磁気学 第1页题干、小问与配图"
+        },
+        {
+          "page": 19,
+          "box": [
+            37.0,
+            34.5,
+            553.0,
+            780.5
+          ],
+          "label": "8 電磁気学 第2页题干、小问与配图"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2023-device",
+      "number": "9 光・電子デバイス基礎",
+      "title": "n 型半导体温区与 pn 结",
+      "titleKind": "editorial",
+      "topics": [
+        "半导体基础",
+        "pn结·器件物理"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "regions": [
+        {
+          "page": 20,
+          "box": [
+            43.0,
+            35.5,
+            558.5,
+            801.5
+          ],
+          "label": "9 光・電子デバイス基礎 第1页题干、小问与配图"
+        },
+        {
+          "page": 21,
+          "box": [
+            43.0,
+            36.5,
+            559.0,
+            764.5
+          ],
+          "label": "9 光・電子デバイス基礎 第2页题干、小问与配图"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2023-pchem",
+      "number": "10 物理化学",
+      "title": "水的相平衡与一维势阱",
+      "titleKind": "editorial",
+      "topics": [
+        "热力学·统计力学",
+        "量子力学"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "regions": [
+        {
+          "page": 22,
+          "box": [
+            39.0,
+            39.0,
+            554.5,
+            704.5
+          ],
+          "label": "10 物理化学 第1页题干、小问与配图"
+        },
+        {
+          "page": 23,
+          "box": [
+            39.0,
+            36.5,
+            556.0,
+            758.5
+          ],
+          "label": "10 物理化学 第2页题干、小问与配图"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2023-cell",
+      "number": "11 細胞・神経生物学",
+      "title": "细胞结构、信号与动作电位",
+      "titleKind": "editorial",
+      "topics": [],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "regions": [
+        {
+          "page": 24,
+          "box": [
+            38.0,
+            36.5,
+            548.5,
+            634.5
+          ],
+          "label": "11 細胞・神経生物学 第1页题干、小问与配图"
+        },
+        {
+          "page": 25,
+          "box": [
+            38.0,
+            39.0,
+            551.5,
+            695.0
+          ],
+          "label": "11 細胞・神経生物学 第2页题干、小问与配图"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-11",
+        "notes": "对照该年全部原页与预览裁图核对科目编号、续页标记、首末行、小问、公式和配图；封面注意事项单独作为公共材料。裁图外缘没有成段墨迹，紧贴边缘的裁图抽查字符完整。中文标题只作导航。"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": true,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [],
+      "common": false,
+      "excluded": "此页印有「問題は次のページからです。このページは問題冊子の枚数には含みません。」，不计入试题。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "uec-fundamental-2023-circuit"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "uec-fundamental-2023-circuit"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "uec-fundamental-2023-circuit"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "uec-fundamental-2023-optics"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "uec-fundamental-2023-optics"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "uec-fundamental-2023-optics"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "uec-fundamental-2023-quantum"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "uec-fundamental-2023-chem"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "uec-fundamental-2023-chem"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "uec-fundamental-2023-molbio"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "uec-fundamental-2023-molbio"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [
+        "uec-fundamental-2023-math"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "questionIds": [
+        "uec-fundamental-2023-math"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 16,
+      "questionIds": [
+        "uec-fundamental-2023-mechanics"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 17,
+      "questionIds": [
+        "uec-fundamental-2023-mechanics"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 18,
+      "questionIds": [
+        "uec-fundamental-2023-em"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 19,
+      "questionIds": [
+        "uec-fundamental-2023-em"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 20,
+      "questionIds": [
+        "uec-fundamental-2023-device"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 21,
+      "questionIds": [
+        "uec-fundamental-2023-device"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 22,
+      "questionIds": [
+        "uec-fundamental-2023-pchem"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 23,
+      "questionIds": [
+        "uec-fundamental-2023-pchem"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 24,
+      "questionIds": [
+        "uec-fundamental-2023-cell"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 25,
+      "questionIds": [
+        "uec-fundamental-2023-cell"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    }
+  ]
+}
