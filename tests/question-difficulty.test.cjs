@@ -761,6 +761,62 @@ test('Tohoku archives without covers give two booklet ratings and leave the whol
   }
 });
 
+test('Kobe electrical 2025 and 2026 weight the two specialty tracks equally', () => {
+  const physics = ['math', 'kairo', 'denjiki', 'ryoushi', 'device'];
+  const info = ['ronri', 'joho', 'datakozo', 'data'];
+  const infoRoutes = info.map((_, index) => ['math', 'kairo', ...info.filter((__, other) => other !== index)]);
+  const expectedRoutes = [...Array.from({ length: 4 }, () => physics), ...infoRoutes];
+  const weights = { math: 100, kairo: 60, denjiki: 60, ryoushi: 60, device: 60, ronri: 60, joho: 60, datakozo: 60, data: 60 };
+  const years = [
+    [2025, [3, 4, 2, 2, 6, 6, 8, 8, 6, 6, 3, 3, 4, 4, 3, 5, 5, 4, 4, 3, 3],
+      ['4.8/10', '4.3/10', '3.7/10', '3.9/10', '4.3/10', '4.5/10', '2.8/10', '4/10', '4.3/10'], '4.2/10', 92],
+    [2026, [3, 4, 3, 3, 9, 9, 30, 5, 8, 6, 8, 3, 3, 2, 15, 2, 4, 5, 3, 3],
+      ['4.1/10', '3.3/10', '3.2/10', '4.2/10', '4.5/10', '4.8/10', '3.5/10', '4/10', '4.3/10'], '4/10', 128],
+  ];
+  for (const [year, partCounts, subjectScores, exam, partTotal] of years) {
+    const id = `kobe-ee-${year}`;
+    const raw = ratings[id];
+    const rating = difficulty.summarize(raw);
+    assert.equal(raw.partial, undefined);
+    assert.equal(raw.unratedQuestions, undefined);
+    assert.equal(raw.minutes, 270);
+    assert.deepEqual(raw.sessionMinutes, [90, 60, 120]);
+    assert.deepEqual(raw.subjectWeights, weights);
+    assert.deepEqual(raw.routes, expectedRoutes);
+    assert.match(raw.selection, /电子物理路线写入四次/);
+    assert.match(raw.selection, /四门中选三门/);
+    const sources = raw.paperIds.map(paperId => require(`../assets/question-bank/${paperId}/paper.json`));
+    assert.deepEqual(Object.keys(raw.questions), sources.flatMap(source => source.questions.map(question => question.id)));
+    assert.deepEqual(Object.values(raw.questions).map(question => question.parts.length), partCounts);
+    assert.equal(Object.values(raw.questions).flatMap(question => question.parts).length, partTotal);
+    const scores = {};
+    for (const [subjectIndex, subject] of rating.subjects.entries()) {
+      const items = Object.entries(rating.questions).filter(([, question]) => question.subject === subject.id);
+      const source = require(`../assets/question-bank/${raw.paperIds[subjectIndex]}/paper.json`);
+      assert.deepEqual(items.map(([questionId]) => questionId), source.questions.map(question => question.id));
+      assert.equal(subject.score, items.reduce((total, [, question]) => total + question.score, 0) / items.length);
+      assert.equal(difficulty.format(subject.score), subjectScores[subjectIndex]);
+      scores[subject.id] = subject.score;
+    }
+    const track = ids => ids.reduce((total, subjectId) => total + scores[subjectId] * weights[subjectId], 0) / 340;
+    const infoScore = infoRoutes.reduce((total, route) => total + track(route), 0) / infoRoutes.length;
+    assert.ok(Math.abs(rating.score - (track(physics) + infoScore) / 2) < 1e-12);
+    assert.equal(difficulty.format(rating.score), exam);
+    for (const question of Object.values(raw.questions)) {
+      assert.equal(question.points, undefined);
+      for (const part of question.parts) {
+        assert.equal(part.length, 3);
+        assert.ok(part[1] >= 1 && part[1] <= 10 && Number.isInteger(part[1] * 2));
+        assert.ok(part[1] < 8);
+        assert.ok(part[2].trim());
+      }
+    }
+  }
+  assert.match(ratings['kobe-ee-2025'].questions['kobe-ee-2025-kairo-q2'] && ratings['kobe-ee-2025'].selection, /三道设问选两道/);
+  assert.match(ratings['kobe-ee-2026'].selection, /電子情報（データサイエンス）/);
+  assert.match(ratings['tus-electrical-1997-general'].unratedQuestions['tus-electrical-1997-general-denshi-logic-fragment'], /卡诺图/);
+});
+
 test('difficulty sorting shares the practice queue and places unrated questions last', () => {
   const data = { [paper.id]: difficulty.summarize(ratings[paper.id]) };
   const config = { topic: 'em', sort: 'difficulty-desc' };

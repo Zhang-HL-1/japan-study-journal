@@ -36,7 +36,10 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   await ratingsPage.selectOption('#school', '神戸大学');
   await ratingsPage.selectOption('#major', JSON.stringify(['神戸大学', '工学研究科', '電気電子工学専攻']));
   await ratingsPage.selectOption('#paperYear', '2026');
-  assert.equal(await ratingsPage.locator('.question-set-difficulty').count(), 0);
+  assert.deepEqual(await ratingsPage.locator('#question-set-meta .question-set-difficulty').allTextContents(),
+    ['科目难度 3.2/10', '年度整卷难度 4/10']);
+  assert.deepEqual(await ratingsPage.locator('#question-set-items .question-set-difficulty').allTextContents(),
+    ['难度 1.9/10', '难度 4.4/10']);
   await ratingsPage.selectOption('#school', '東京理科大学');
   await ratingsPage.selectOption('#major', JSON.stringify(['東京理科大学', '工学研究科', '電気工学専攻']));
   await ratingsPage.selectOption('#paperYear', '1998');
