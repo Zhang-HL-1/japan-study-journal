@@ -16,6 +16,7 @@
   if(!group.records)box.append(el('span','考试范围待收录','hub-pending'));
   if(group.papers)box.append(link('过去问 · '+group.papers+' 组',target('past-papers.html',school,name)));
   else box.append(el('span','过去问待收录','hub-pending'));
+  if(!name && group.papers)box.append(link('修考分析报告 →',target('report.html',school)));
   const count=Array.isArray(group.campuses)?group.campuses.length:group.campuses;
   if(count)box.append(link('校区地图 · '+count+' 处',target('campus-map.html',school,name)));
   else box.append(el('span','校区对应待补充','hub-pending'));

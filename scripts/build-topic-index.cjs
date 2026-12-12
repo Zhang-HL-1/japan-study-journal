@@ -27,6 +27,10 @@ function build() {
     papers[entry.id] = {
       school: src.school || '',
       schoolId: src.schoolId || entry.id.split('-')[0],
+      graduate: src.graduate || '',
+      major: src.major || '',
+      yearBasis: src.yearBasis || '',
+      track: /-intl(?:-|$)/.test(entry.id) ? '留学生入试' : /-general(?:-|$)/.test(entry.id) ? '一般入试' : '',
       year: Number.isInteger(src.year) ? src.year : null,
       subject: src.subject || '',
       title: entry.title,

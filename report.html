@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="按学校和专攻查看历年考点、逐题难度与个人练习进度。" />
+  <meta name="theme-color" content="#faf9f5" />
+  <title>院校修考分析报告 · 留日手记</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="editorial.css?v=20261021-desk" />
+  <link rel="stylesheet" href="study-room.css?v=20261016-answers" />
+  <link rel="stylesheet" href="theme.css?v=20261125-dismiss">
+  <link rel="stylesheet" href="report.css?v=20261212">
+  <script src="question-bank.js?v=20261030-year-direction" defer></script>
+  <script src="topics-core.js?v=20261129-difficulty" defer></script>
+  <script src="question-difficulty.js?v=20261212-uec-fundamental-2025" defer></script>
+  <script src="report-core.js?v=20261212" defer></script>
+  <script src="report.js?v=20261212" defer></script>
+  <script src="script.js" defer></script>
+  <script src="text-normalize.js?v=20261125-search" defer></script><script src="site-search.js?v=20261125-search" defer></script>
+  <script src="site-nav.js?v=20261125-nav" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>留日手记</span></a>
+      <nav class="main-nav" aria-label="主要导航">
+        <a href="index.html">首页</a>
+        <div class="nav-group">
+          <button class="nav-group-button" type="button" aria-expanded="false" aria-controls="nav-schools">院校<span class="nav-caret" aria-hidden="true"></span></button>
+          <div class="nav-menu" id="nav-schools" hidden>
+            <a href="schools.html"><span>院校资料</span><small>按地区和学校浏览</small></a>
+            <a href="exam-scope.html"><span>考试范围</span><small>募集要项与科目</small></a>
+            <a href="campus-map.html"><span>大学院地图</span><small>校区在哪里</small></a>
+          </div>
+        </div>
+        <div class="nav-group is-active">
+          <button class="nav-group-button" type="button" aria-expanded="false" aria-controls="nav-practice">练习<span class="nav-caret" aria-hidden="true"></span></button>
+          <div class="nav-menu" id="nav-practice" hidden>
+            <a href="practice.html"><span>练习室</span><small>所有练习入口</small></a>
+            <a href="topics.html"><span>按知识点练</span><small>各校同类题一起练</small></a>
+            <a href="drill.html"><span>刷题练习</span><small>按学校和年份刷题</small></a>
+            <a href="past-papers.html"><span>过去问</span><small>历年真题原卷</small></a>
+            <a href="answers.html"><span>答案书架</span><small>练习册答案</small></a>
+          </div>
+        </div>
+        <a href="desk.html">我的书桌</a>
+      </nav>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav"><span class="sr-only">打开导航</span><span></span><span></span></button>
+  </header>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
+        <a href="index.html">首页</a>
+        <a href="schools.html">院校资料</a>
+        <a href="exam-scope.html">考试范围</a>
+        <a href="campus-map.html">大学院地图</a>
+        <a href="practice.html">练习室</a>
+        <a href="topics.html">按知识点练</a>
+        <a href="drill.html">刷题练习</a>
+        <a href="past-papers.html">过去问</a>
+        <a href="answers.html">答案书架</a>
+        <a href="desk.html">我的书桌</a>
+</nav>
+  <main class="report" id="main">
+    <div class="trail"><a href="schools.html" id="back">院校资料</a>　/　修考分析报告</div>
+    <h1>院校修考分析报告</h1>
+    <div class="filters" hidden>
+      <label>学校<select id="school"></select></label>
+      <label>研究科 · 专攻<select id="major"></select></label>
+      <label>统计区间<select id="span">
+        <option value="5">近 5 年</option><option value="10">近 10 年</option><option value="0">全部年份</option>
+      </select></label>
+    </div>
+    <p id="status" role="status">正在读取逐题索引…</p>
+    <div id="summary"></div>
+    <div class="columns">
+      <section id="topics"></section>
+      <section id="years"></section>
+    </div>
+    <div id="breakdown"></div>
+    <p class="notes">仅统计本站已拆题的试卷，含选答题。考点由标签归类，一题可有多个考点。频率按有题年份计算，同年多次出现只计一年。历史频率不代表下一次考试概率。</p>
+    <p class="notes">难度为已评分练习条目的等权平均（满分 10），未评分不计入。拆分方式、选答范围和样本量会影响均值。已练指本机标记完成的条目。</p>
+  </main>
+  <footer class="site-footer"><a class="brand brand--footer" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>留日手记</span></a><p>一次一点，把理解留住。</p><p class="copyright">© <span id="year">2026</span></p></footer>
+</body>
+</html>
