@@ -2509,6 +2509,18 @@
     "uec-fundamental-2024-quantum": {
       "remove": ["physics.mechanics"],
       "note": "题面是角动量算符的对易关系和升降算符，属于量子力学，不是经典力学。"
+    },
+    "uec-fundamental-2025-optics": {
+      "remove": [
+        "device.junction"
+      ],
+      "note": "题面考查迈克耳孙干涉和激光聚焦，光路中的探测器作为测量工具出现。"
+    },
+    "uec-fundamental-2025-em": {
+      "remove": [
+        "em.waves"
+      ],
+      "note": "同轴导体中为静电场和稳恒电流产生的磁场，末问用坡印廷矢量分析稳恒能流。"
     }
   }
 }

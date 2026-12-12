@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 1,
+  "id": "uec-fundamental-2025",
+  "title": "电气通信大学 · 情報理工学研究科基盤理工学専攻 · 2025年8月実施 · 专门科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "uec-fundamental-2025",
+    "schoolId": "uec",
+    "school": "電気通信大学",
+    "graduate": "情報理工学研究科",
+    "major": "基盤理工学専攻",
+    "year": 2025,
+    "yearBasis": "exam",
+    "yearEvidence": "cover",
+    "originalYear": "2025年8月19日実施",
+    "examDates": [
+      "2025-08-19"
+    ],
+    "subject": "専門科目",
+    "originalSubject": "専門科目",
+    "originalName": "2026-试卷.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/uec/e2c4801ddecc2a38fefc0fb17cbabf8ad24ddb3c8e796167232d59cbe675cd29.pdf",
+    "sha256": "e2c4801ddecc2a38fefc0fb17cbabf8ad24ddb3c8e796167232d59cbe675cd29",
+    "pageCount": 24,
+    "note": "原件由用户上传，文件名为2026-试卷.pdf；封面实施日为2025年8月19日，按实施年归档。专业科目只有選択群，没有必修分册。180分钟，選択群I有5科，選択群II有6科，11科选4且至少含1科選択群I。PDF第2页为不计入册子页数的提示页，第3页起为设问，第24页为科目4、7、10的官方勘误。"
+  },
+  "renderScale": 4,
+  "commonRegions": [
+    {
+      "page": 1,
+      "box": [
+        0.0,
+        21.88,
+        550.62,
+        821.25
+      ],
+      "label": "封面注意事项：实施日、11科选4且群I至少1科、180分钟"
+    },
+    {
+      "page": 24,
+      "box": [
+        65.62,
+        64.38,
+        515.62,
+        583.75
+      ],
+      "label": "官方问题订正：科目4（4）、科目7（8）、科目10（1）"
+    }
+  ],
+  "questions": [
+    {
+      "id": "uec-fundamental-2025-circuit",
+      "number": "1 電気・電子回路",
+      "title": "两阶段开关暂态与运算放大器",
+      "titleKind": "editorial",
+      "topics": [
+        "过渡现象",
+        "运算放大器"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "regions": [
+        {
+          "page": 3,
+          "box": [
+            44.38,
+            32.5,
+            573.12,
+            786.25
+          ],
+          "label": "1 電気・電子回路 第1页题干或术语对照"
+        },
+        {
+          "page": 4,
+          "box": [
+            43.75,
+            36.25,
+            553.12,
+            574.38
+          ],
+          "label": "1 電気・電子回路 第2页题干或术语对照"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-12",
+        "notes": "对照原卷整页核对裁图题号、续页、小问、公式、图表与词汇，封面与官方勘误分别裁取。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2025-optics",
+      "number": "2 光波動工学",
+      "title": "迈克耳孙干涉与激光聚焦",
+      "titleKind": "editorial",
+      "topics": [
+        "波动·光学"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "regions": [
+        {
+          "page": 5,
+          "box": [
+            41.88,
+            1.25,
+            550.0,
+            804.38
+          ],
+          "label": "2 光波動工学 第1页题干或术语对照"
+        },
+        {
+          "page": 6,
+          "box": [
+            41.88,
+            36.88,
+            552.5,
+            788.12
+          ],
+          "label": "2 光波動工学 第2页题干或术语对照"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-12",
+        "notes": "对照原卷整页核对裁图题号、续页、小问、公式、图表与词汇，封面与官方勘误分别裁取。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2025-quantum",
+      "number": "3 量子力学／統計力学",
+      "title": "黑体辐射的模态计数与普朗克定律",
+      "titleKind": "editorial",
+      "topics": [
+        "热力学·统计力学"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "regions": [
+        {
+          "page": 7,
+          "box": [
+            45.62,
+            56.25,
+            563.12,
+            761.88
+          ],
+          "label": "3 量子力学／統計力学 第1页题干或术语对照"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-12",
+        "notes": "对照原卷整页核对裁图题号、续页、小问、公式、图表与词汇，封面与官方勘误分别裁取。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2025-chem",
+      "number": "4 無機・有機化学",
+      "title": "分子构型、晶格、金属键与有机反应",
+      "titleKind": "editorial",
+      "topics": [],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。第24页勘误涉及（4）的机理说明范围，原题各反应旁另有逐题说明，均原样保留。",
+      "regions": [
+        {
+          "page": 8,
+          "box": [
+            44.38,
+            0.0,
+            553.12,
+            801.25
+          ],
+          "label": "4 無機・有機化学 第1页题干或术语对照"
+        },
+        {
+          "page": 9,
+          "box": [
+            15.62,
+            40.0,
+            553.75,
+            826.88
+          ],
+          "label": "4 無機・有機化学 第2页题干或术语对照"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-12",
+        "notes": "对照原卷整页核对裁图题号、续页、小问、公式、图表与词汇，封面与官方勘误分别裁取。 第24页勘误涉及（4）的机理说明范围，原题各反应旁另有逐题说明，均原样保留。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2025-molbio",
+      "number": "5 分子生物学／生物化学",
+      "title": "糖酵解、氧化磷酸化与核酸",
+      "titleKind": "editorial",
+      "topics": [],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "regions": [
+        {
+          "page": 10,
+          "box": [
+            36.88,
+            10.62,
+            574.38,
+            841.88
+          ],
+          "label": "5 分子生物学／生物化学 第1页题干或术语对照"
+        },
+        {
+          "page": 11,
+          "box": [
+            3.12,
+            21.88,
+            575.0,
+            841.88
+          ],
+          "label": "5 分子生物学／生物化学 第2页题干或术语对照"
+        },
+        {
+          "page": 12,
+          "box": [
+            15.0,
+            22.5,
+            576.88,
+            841.88
+          ],
+          "label": "5 分子生物学／生物化学 第3页题干或术语对照"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-12",
+        "notes": "对照原卷整页核对裁图题号、续页、小问、公式、图表与词汇，封面与官方勘误分别裁取。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2025-math",
+      "number": "6 基礎数学",
+      "title": "线性代数、多重积分与傅里叶级数",
+      "titleKind": "editorial",
+      "topics": [
+        "线性代数",
+        "傅里叶分析",
+        "微积分·级数"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "regions": [
+        {
+          "page": 13,
+          "box": [
+            10.0,
+            9.38,
+            589.38,
+            841.25
+          ],
+          "label": "6 基礎数学 第1页题干或术语对照"
+        },
+        {
+          "page": 14,
+          "box": [
+            32.5,
+            30.62,
+            547.5,
+            836.25
+          ],
+          "label": "6 基礎数学 第2页题干或术语对照"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-12",
+        "notes": "对照原卷整页核对裁图题号、续页、小问、公式、图表与词汇，封面与官方勘误分别裁取。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2025-mechanics",
+      "number": "7 力学",
+      "title": "斜面圆盘的滚动与滑动临界条件",
+      "titleKind": "editorial",
+      "topics": [
+        "力学"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。第24页勘误将（8）中圆盘起滑条件明确为角度超过 θ_th。",
+      "regions": [
+        {
+          "page": 15,
+          "box": [
+            33.12,
+            0.0,
+            551.25,
+            836.88
+          ],
+          "label": "7 力学 第1页题干或术语对照"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-12",
+        "notes": "对照原卷整页核对裁图题号、续页、小问、公式、图表与词汇，封面与官方勘误分别裁取。 第24页勘误将（8）中圆盘起滑条件明确为角度超过 θ_th。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2025-em",
+      "number": "8 電磁気学",
+      "title": "同轴圆筒的静电场、磁场与能流",
+      "titleKind": "editorial",
+      "topics": [
+        "静电场",
+        "电容·电介质·静电能",
+        "电流与静磁场"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "regions": [
+        {
+          "page": 16,
+          "box": [
+            46.25,
+            40.62,
+            556.88,
+            778.12
+          ],
+          "label": "8 電磁気学 第1页题干或术语对照"
+        },
+        {
+          "page": 17,
+          "box": [
+            45.0,
+            36.25,
+            555.62,
+            773.75
+          ],
+          "label": "8 電磁気学 第2页题干或术语对照"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-12",
+        "notes": "对照原卷整页核对裁图题号、续页、小问、公式、图表与词汇，封面与官方勘误分别裁取。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2025-device",
+      "number": "9 光・電子デバイス基礎",
+      "title": "玻尔模型、光子与 pn 结内建电势",
+      "titleKind": "editorial",
+      "topics": [
+        "半导体基础",
+        "pn结·器件物理",
+        "量子力学"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "regions": [
+        {
+          "page": 18,
+          "box": [
+            11.88,
+            39.38,
+            574.38,
+            660.62
+          ],
+          "label": "9 光・電子デバイス基礎 第1页题干或术语对照"
+        },
+        {
+          "page": 19,
+          "box": [
+            46.88,
+            37.5,
+            594.38,
+            676.25
+          ],
+          "label": "9 光・電子デバイス基礎 第2页题干或术语对照"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-12",
+        "notes": "对照原卷整页核对裁图题号、续页、小问、公式、图表与词汇，封面与官方勘误分别裁取。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2025-pchem",
+      "number": "10 物理化学",
+      "title": "原子轨道与双原子分子的振转光谱",
+      "titleKind": "editorial",
+      "topics": [
+        "量子力学"
+      ],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。第24页勘误明确（1）开头指式①的物理常数。",
+      "regions": [
+        {
+          "page": 20,
+          "box": [
+            55.0,
+            0.0,
+            581.25,
+            776.25
+          ],
+          "label": "10 物理化学 第1页题干或术语对照"
+        },
+        {
+          "page": 21,
+          "box": [
+            54.38,
+            46.25,
+            577.5,
+            826.25
+          ],
+          "label": "10 物理化学 第2页题干或术语对照"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-12",
+        "notes": "对照原卷整页核对裁图题号、续页、小问、公式、图表与词汇，封面与官方勘误分别裁取。 第24页勘误明确（1）开头指式①的物理常数。"
+      }
+    },
+    {
+      "id": "uec-fundamental-2025-cell",
+      "number": "11 細胞・神経生物学",
+      "title": "细胞内外离子、GPCR 与神经信号",
+      "titleKind": "editorial",
+      "topics": [],
+      "summary": "本题按原卷科目编号保留整科大题，含全部小问、条件、公式、图表和本页术语对照；中文标题只作导航，作答以日文原题为准。",
+      "regions": [
+        {
+          "page": 22,
+          "box": [
+            43.75,
+            23.75,
+            593.12,
+            817.5
+          ],
+          "label": "11 細胞・神経生物学 第1页题干或术语对照"
+        },
+        {
+          "page": 23,
+          "box": [
+            43.75,
+            21.88,
+            554.38,
+            821.88
+          ],
+          "label": "11 細胞・神経生物学 第2页题干或术语对照"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-12",
+        "notes": "对照原卷整页核对裁图题号、续页、小问、公式、图表与词汇，封面与官方勘误分别裁取。"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": true,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [],
+      "common": false,
+      "excluded": "此页印有「問題は次のページからです。このページは問題冊子の枚数には含みません。」，不计入试题。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "uec-fundamental-2025-circuit"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "uec-fundamental-2025-circuit"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "uec-fundamental-2025-optics"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "uec-fundamental-2025-optics"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "uec-fundamental-2025-quantum"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "uec-fundamental-2025-chem"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "uec-fundamental-2025-chem"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "uec-fundamental-2025-molbio"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "uec-fundamental-2025-molbio"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "uec-fundamental-2025-molbio"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "uec-fundamental-2025-math"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [
+        "uec-fundamental-2025-math"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "questionIds": [
+        "uec-fundamental-2025-mechanics"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 16,
+      "questionIds": [
+        "uec-fundamental-2025-em"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 17,
+      "questionIds": [
+        "uec-fundamental-2025-em"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 18,
+      "questionIds": [
+        "uec-fundamental-2025-device"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 19,
+      "questionIds": [
+        "uec-fundamental-2025-device"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 20,
+      "questionIds": [
+        "uec-fundamental-2025-pchem"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 21,
+      "questionIds": [
+        "uec-fundamental-2025-pchem"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 22,
+      "questionIds": [
+        "uec-fundamental-2025-cell"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 23,
+      "questionIds": [
+        "uec-fundamental-2025-cell"
+      ],
+      "common": false,
+      "excluded": "",
+      "reviewed": true
+    },
+    {
+      "page": 24,
+      "questionIds": [],
+      "common": true,
+      "excluded": "",
+      "reviewed": true
+    }
+  ]
+}
