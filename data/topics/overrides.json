@@ -2762,6 +2762,148 @@
         "circuit.transient"
       ],
       "note": "用正弦稳态阻抗优化功率因数与有功功率，未涉及换路或暂态。"
+    },
+    "tus-electrical-2007-general-english-q1": {
+      "add": [
+        "english.reading"
+      ],
+      "note": "阅读数字仪表说明并归纳两类读数的区别。"
+    },
+    "tus-electrical-2007-general-english-q2": {
+      "add": [
+        "english.reading"
+      ],
+      "remove": [
+        "device.junction"
+      ],
+      "note": "根据英文原文说明条形码与扫描器的工作方式，未考半导体结。"
+    },
+    "tus-electrical-2008-general-english-q1": {
+      "add": [
+        "english.reading"
+      ],
+      "remove": [
+        "electronic.opamp"
+      ],
+      "note": "翻译运放说明并提取供电注意事项，未要求分析放大回路。"
+    },
+    "tus-electrical-2008-general-english-q2": {
+      "add": [
+        "english.terms"
+      ],
+      "note": "写出电路、电子材料和控制工程术语的英文表达。"
+    },
+    "tus-electrical-2009-general-english-q1": {
+      "add": [
+        "english.reading"
+      ],
+      "note": "根据示波器英文说明还原电子束扫描过程并作图。"
+    },
+    "tus-electrical-2009-general-english-q2": {
+      "add": [
+        "english.terms"
+      ],
+      "note": "写出光伏器件、模拟数字电路与反馈控制等术语的英文。"
+    },
+    "tus-electrical-2010-general-english-q1": {
+      "add": [
+        "english.reading"
+      ],
+      "note": "阅读电阻分压网络的技术说明，并结合电路图解释负载的影响。"
+    },
+    "tus-electrical-2010-general-english-q2": {
+      "add": [
+        "english.terms"
+      ],
+      "note": "写出直流、频率和电路等专业术语的完整英文名称。"
+    },
+    "tus-electrical-2000-general-kairo-q1": {
+      "add": [
+        "circuit.dc"
+      ],
+      "remove": [
+        "circuit.ac"
+      ],
+      "note": "先求直流稳态再分析开关闭合后的暂态，未考正弦稳态。"
+    },
+    "tus-electrical-2005-general-kairo-q1": {
+      "remove": [
+        "circuit.transient"
+      ],
+      "note": "用复阻抗求交流电桥无电流条件，未考换路。"
+    },
+    "tus-electrical-2009-general-kairo-q2": {
+      "remove": [
+        "em.induction"
+      ],
+      "note": "三相电源对称分量和中性点电流平衡，未考磁通变化。"
+    },
+    "tus-electrical-2013-general-denjiki-q1": {
+      "add": [
+        "em.electrostatics"
+      ],
+      "remove": [
+        "power.systems"
+      ],
+      "note": "用高斯定律求两层介质的电场与耐压，不涉及电网。"
+    },
+    "tus-electrical-2013-general-kairo-q1": {
+      "remove": [
+        "circuit.transient"
+      ],
+      "note": "用交流阻抗求同相条件与幅频响应，不涉及暂态。"
+    },
+    "tus-electrical-2014-general-kairo-q1": {
+      "add": [
+        "circuit.dc"
+      ],
+      "remove": [
+        "circuit.transient"
+      ],
+      "note": "分别计算直流与交流稳态解并叠加。"
+    },
+    "tus-electrical-2016-general-kairo-q1": {
+      "remove": [
+        "circuit.ac"
+      ],
+      "note": "直流接入后的拉普拉斯域暂态分析，不涉及正弦稳态。"
+    },
+    "tus-electrical-2023-general-kairo-q3": {
+      "remove": [
+        "circuit.ac"
+      ],
+      "note": "两次切换涉及直流稳态与临界阻尼，未考交流相量。"
+    },
+    "tus-electrical-2024-general-kairo-q1": {
+      "remove": [
+        "circuit.transient",
+        "power.systems"
+      ],
+      "note": "用基波和三次谐波求 RL 负载平均有功功率，未考换路和电网。"
+    },
+    "tus-electrical-2024-intl-kairo-q2": {
+      "add": [
+        "power.systems"
+      ],
+      "remove": [
+        "circuit.dc"
+      ],
+      "note": "对称三相交流负载的星三角变换与功率计算。"
+    },
+    "tus-electrical-2025-intl-kairo-q1": {
+      "remove": [
+        "circuit.transient"
+      ],
+      "note": "并联 RLC 正弦稳态导纳、有效值与有功功率优化。"
+    },
+    "tus-electrical-2025-intl-denjiki-q4": {
+      "add": [
+        "em.waves"
+      ],
+      "remove": [
+        "device.semiconductor"
+      ],
+      "note": "由麦克斯韦方程求导电介质中的波动方程和电荷守恒，未考半导体。"
     }
   }
 }
