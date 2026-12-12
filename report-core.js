@@ -36,6 +36,21 @@
     return options;
   }
 
+  // EPS 的原卷「力学」含量子力学，不能从考点标签反推科目。
+  function epsOptions(rows, ratings) {
+    const subjects = ['physics', 'em', 'circuit'];
+    if (!rows.every(r => r.p.startsWith('waseda-eps-') &&
+      subjects.includes(ratings[r.p]?.questions[r.q]?.subject))) return [];
+    const exams = [...new Set(rows.map(r => ratings[r.p]))];
+    if (exams.length !== new Set(rows.map(r => r.year)).size) return [];
+    const options = subjects.map(id => {
+      const scores = exams.map(exam => exam.subjects.find(s => s.id === id)?.score);
+      return { id, name: exams[0].subjects.find(s => s.id === id)?.label, scores,
+        mean: scores.reduce((sum, n) => sum + n, 0) / scores.length };
+    });
+    return options.every(o => o.name && o.scores.every(Number.isFinite)) ? options : [];
+  }
+
   function yearNotes(rows, ratings, options) {
     const exams = [...new Set(rows.map(r => ratings[r.p]).filter(Boolean))];
     const rules = [...new Set(exams.map(exam => exam.selection).filter(Boolean))];
@@ -43,6 +58,9 @@
       const exam = exams[0];
       rules.unshift(exam.minutes + ' 分钟。' + exam.routes.map(route =>
         route.label + ' ' + route.score.toFixed(2) + '/10').join('，') + '。');
+    }
+    if (rows[0].p.startsWith('waseda-eps-') && exams.length === 1 && exams[0].routes.length > 1) {
+      rules.push('当年可选组合难度：' + exams[0].routes.map(r => r.label + ' ' + r.score.toFixed(2)).join('，') + '。');
     }
     return { rules, partial: exams.some(exam => exam.partial) };
   }
@@ -61,10 +79,14 @@
     const start = span ? end - span + 1 : rows.at(-1).year;
     const interval = rows.filter(r => r.year >= start);
     const options = school === 'science-tokyo' ? eeOptions(interval, ratings) : [];
-    const selected = options.find(option => option.id === choice);
-    const sample = selected ? interval.filter(r =>
-      ['math', 'em', selected.id].includes(ratings[r.p].questions[r.q].subject)) : interval;
-    const examSubjects = options.length ? ratings[sample[0].p].subjects.map(subject => ({
+    const eps = school === 'waseda' ? epsOptions(interval, ratings) : [];
+    const selected = [...options, ...eps].find(option => option.id === choice);
+    const sample = interval.filter(r => {
+      if (!selected) return true;
+      const subject = ratings[r.p].questions[r.q].subject;
+      return eps.length ? subject === selected.id : ['math', 'em', selected.id].includes(subject);
+    });
+    const examSubjects = (options.length || eps.length) ? ratings[sample[0].p].subjects.map(subject => ({
       name: subject.label, ...stats(sample.filter(r => ratings[r.p].questions[r.q].subject === subject.id))
     })).filter(group => group.rows.length) : [];
     const years = [...new Set(sample.map(r => r.year))].map(year => {
@@ -77,7 +99,7 @@
     const topics = index.subjects.flatMap(s => s.topics.map(t => ({
       topic: t.id, name: t.name, ...stats(sample.filter(r => r.k.includes(t.id)))
     }))).filter(t => t.rows.length).sort((a, b) => b.years - a.years || b.rows.length - a.rows.length);
-    return { start, end, options, examSubjects, choice: selected?.id, total: stats(sample), papers: new Set(sample.map(r => r.p)).size,
+    return { start, end, options, eps, examSubjects, choice: selected?.id, total: stats(sample), papers: new Set(sample.map(r => r.p)).size,
       tagged: sample.filter(r => r.k.length).length, years, subjects, topics };
   }
 

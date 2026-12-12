@@ -53,33 +53,53 @@
   }
 
   function choicePanel(data, onSelect) {
-    const panel = el('section', undefined, 'ee-options');
-    panel.append(el('h2', '选考组合'), el('p', '数学、电磁气学必答。选择一门选考科目，查看对应的题目与考点。'));
+    const eps = data.eps.length > 0;
+    const options = eps ? data.eps : data.options;
+    const panel = el('section', undefined, eps ? 'ee-options eps-options' : 'ee-options');
+    if (eps) {
+      panel.append(el('h2', '按原卷科目复习'), el('p', '按 9 月入学年归组，同卷也适用于次年 4 月入学。力学含经典力学与量子力学。'));
+      const periods = [];
+      for (const year of data.years) {
+        const rule = year.rules[0] || '暂无选科说明。';
+        const prev = periods.at(-1);
+        if (prev && prev.rule === rule && prev.first === year.year + 1) prev.first = year.year;
+        else periods.push({ first: year.year, last: year.year, rule });
+      }
+      for (const { first, last, rule } of periods) {
+        const note = el('p');
+        note.append(el('strong', first === last ? first : first + '–' + last), '　' + rule);
+        panel.append(note);
+      }
+    } else {
+      panel.append(el('h2', '选考组合'), el('p', '数学、电磁气学必答。选择一门选考科目，查看对应的题目与考点。'));
+    }
     const buttons = el('div');
-    for (const option of [{ id: '', name: '全部题目' }, ...data.options]) {
+    for (const option of [{ id: '', name: '全部题目' }, ...options]) {
       const button = el('button');
       button.type = 'button';
       button.value = option.id;
       button.setAttribute('aria-pressed', String(option.id === (data.choice || '')));
-      button.append(el('strong', option.name), el('small', option.id ? '组合难度 ' + option.mean.toFixed(2) + ' / 10' : '含两门选考'));
+      const hint = option.id ? (eps ? '科目均分 ' : '组合难度 ') + option.mean.toFixed(2) + ' / 10'
+        : (eps ? '查看三科' : '含两门选考');
+      button.append(el('strong', option.name), el('small', hint));
       button.onclick = () => {
         onSelect(option.id);
         document.querySelector('.ee-options button[aria-pressed="true"]').focus({ preventScroll: true });
       };
       buttons.append(button);
     }
-    panel.append(buttons, el('p', '组合难度按各年选答组合分取平均。下方平均题目难度按当前题目等权计算。'));
+    panel.append(buttons, el('p', eps ? '科目均分按各年科目难度等权计算。选中科目只筛选练习，不代表可以单科应试。' : '组合难度按各年选答组合分取平均。下方平均题目难度按当前题目等权计算。'));
     const details = el('details', undefined, 'more');
-    details.append(el('summary', '逐年对比两种选考组合'));
+    details.append(el('summary', eps ? '逐年对比三科难度' : '逐年对比两种选考组合'));
     const table = el('table');
-    table.setAttribute('aria-label', '各实施年选考组合难度，满分 10 分');
+    table.setAttribute('aria-label', eps ? '各入学年科目难度，满分 10 分' : '各实施年选考组合难度，满分 10 分');
     const header = table.createTHead().insertRow();
-    for (const name of ['实施年', ...data.options.map(o => o.name)]) header.append(el('th', name));
+    for (const name of [eps ? '入学年' : '实施年', ...options.map(o => o.name)]) header.append(el('th', name));
     const body = table.createTBody();
     data.years.forEach((year, i) => {
       const row = body.insertRow();
       row.append(el('th', year.year));
-      for (const option of data.options) row.append(el('td', option.scores[i].toFixed(2)));
+      for (const option of options) row.append(el('td', option.scores[i].toFixed(2)));
     });
     details.append(table);
     panel.append(details);
@@ -122,7 +142,7 @@
     const nav = el('div', undefined, 'related');
     nav.append(link('本校历年原卷 ↗', 'past-papers.html?school=' + id),
       link('本校知识点热力图 ↗', 'topics.html?school=' + id));
-    if (data.options.length) $('summary').append(choicePanel(data, value => render(index, ratings, value)));
+    if (data.options.length || data.eps.length) $('summary').append(choicePanel(data, value => render(index, ratings, value)));
     if (id === 'science-tokyo') {
       const note = el('p', '按试卷实施年统计。2016 年起为工学院电气电子系，2015 年及以前的旧制分科卷可在上方切换研究科查看。');
       if (years.some(y => y.partial)) note.append(' 标为「部分收录」的年份只计已收录题目。');
@@ -152,7 +172,7 @@
 
   async function start() {
     const [index, ratings] = await Promise.all([
-      fetch(TopicIndex.INDEX_PATH + '?v=20261212-ee').then(r => {
+      fetch(TopicIndex.INDEX_PATH + '?v=20261212-eps').then(r => {
         if (!r.ok) throw new Error('index');
         return r.json();
       }), QuestionDifficulty.load()

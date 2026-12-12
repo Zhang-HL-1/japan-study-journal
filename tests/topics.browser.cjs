@@ -236,6 +236,25 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     assert.equal(await m.locator('.ee-options').count(), 0);
     assert.equal(new URL(m.url()).searchParams.has('choice'), false);
 
+    await m.goto(origin + '/report.html?school=waseda&span=0');
+    await m.waitForSelector('.eps-options');
+    const eps = m.locator('.eps-options');
+    assert.match(await eps.innerText(), /原卷未注明选科规则/);
+    assert.match(await eps.innerText(), /三科必答/);
+    assert.match(await eps.innerText(), /三选二/);
+    await eps.locator('button[value="physics"]').click();
+    await m.selectOption('#span', '5');
+    await m.reload();
+    await eps.locator('button[value="physics"][aria-pressed="true"]').waitFor();
+    assert.match(await m.innerText('#status'), /22 题有细分考点/);
+    assert.match(await m.innerText('#topics'), /量子力学/);
+    await eps.locator('summary').click();
+    assert.equal(await eps.locator('tbody tr').count(), 5);
+    assert.equal(await m.evaluate(() => document.documentElement.scrollWidth), 390);
+    await eps.locator('button[value="circuit"]').click();
+    assert.match(await m.innerText('#status'), /10 题有细分考点/);
+    assert.match(await m.innerText('#topics'), /二端口/);
+
     assert.deepEqual(errors, []);
     console.log('Topic practice checks passed: practice entry, topic tree, school filter and history, newest-first order, school trend heatmap, side-by-side compare, cross-paper next, topic links, topic-aware resume, completion marks, status filters, exit to single paper, invalid params and mobile layout.');
   } finally {

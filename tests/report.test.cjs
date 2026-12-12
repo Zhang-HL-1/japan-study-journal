@@ -69,3 +69,38 @@ test('东科 EE 按实施年和原卷科目比较选考，旧制分卷沿用原�
   assert.equal(old.years.find(y => y.year === 2001).rules.length, 1);
   assert.deepEqual(all.total.rows.find(r => r.q === 'science-tokyo-ee-2024-circuit-1').k, ['circuit.ac', 'circuit.twoport']);
 });
+
+test('早大 EPS 按原卷科目筛选，三选二、三科必答和估算分开呈现', () => {
+  const index = require('../data/topics/topic-index.json');
+  const { summarize } = require('../question-difficulty.js');
+  const ratings = {};
+  for (const [id, raw] of Object.entries(require('../data/difficulty/ratings.json').papers)) {
+    if (id.startsWith('waseda-eps-')) ratings[id] = summarize(raw);
+  }
+  const major = program(index.papers['waseda-eps-2026']);
+  const report = (span, choice) => analyze(index, ratings, {}, 'waseda', major, span, choice);
+  const all = report(0);
+  assert.deepEqual([all.years.length, all.total.rated, all.tagged], [12, 126, 126]);
+  assert.equal(all.years.some(y => y.year === 2020), false);
+  const rules = year => all.years.find(y => y.year === year).rules.join();
+  assert.match(rules(2015), /三选二.*当年可选组合难度/);
+  assert.match(rules(2019), /三科必答/);
+  assert.match(rules(2026), /未注明选科规则/);
+  assert.equal(all.options.length, 0);
+  assert.deepEqual(all.eps.map(o => o.id), ['physics', 'em', 'circuit']);
+  for (const [id, count] of [['physics', 22], ['em', 19], ['circuit', 10]]) {
+    const filtered = report(5, id);
+    assert.equal(filtered.total.rows.length, count);
+    assert.equal(filtered.examSubjects.length, 1);
+    assert.ok(filtered.total.rows.every(r => ratings[r.p].questions[r.q].subject === id));
+    for (const opt of filtered.eps) {
+      assert.deepEqual(opt.scores, filtered.years.map(y =>
+        ratings[y.rows[0].p].subjects.find(s => s.id === opt.id).score));
+    }
+  }
+  const physics = report(5, 'physics');
+  assert.deepEqual(physics.topics.map(t => t.years), [5, 5]);
+  assert.deepEqual(physics.total.rows.find(r => r.q === 'waseda-eps-2025-mechanics2-q3').k, ['physics.quantum']);
+  assert.deepEqual(all.total.rows.find(r => r.q === 'waseda-eps-2015-circuits-q1').k, ['circuit.dc']);
+  assert.equal(analyze(index, {}, {}, 'waseda', major, 0, 'physics').total.rows.length, 126);
+});
