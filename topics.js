@@ -156,6 +156,9 @@
   function renderOverview() {
     const wrap = el('div', 'topics-overview');
     wrap.append(schoolPicker());
+    const report = el('a', 'topics-lead', '查看院校修考分析报告 →');
+    report.href = 'report.html' + (state.school ? '?school=' + encodeURIComponent(state.school) : '');
+    wrap.append(report);
     if (state.school) wrap.append(renderTrends());
     const intro = el('p', 'topics-lead', state.school ? '下面的数字只统计这所学校的题。' : '先选一个知识点。数字是题数，练过的会显示为「已练 / 总数」。');
     const grid = el('div', 'subject-grid');
