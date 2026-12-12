@@ -219,6 +219,23 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     await m.waitForSelector('#question-content img');
     await m.locator('#question-content img').first().evaluate(node => node.decode());
 
+    await m.goto(origin + '/report.html?school=science-tokyo');
+    await m.waitForSelector('.ee-options');
+    assert.match(await m.locator('#major').inputValue(), /工学院/);
+    await m.click('button[value="circuit"]');
+    await m.reload();
+    await m.waitForSelector('button[value="circuit"][aria-pressed="true"]');
+    assert.match(await m.innerText('#status'), /30 题有细分考点/);
+    await m.click('button[value="qm"]');
+    await m.click(".ee-options summary");
+    assert.equal(await m.locator(".ee-options tbody tr").count(), 5);
+    assert.equal(await m.locator(".ee-options tbody tr:first-child").innerText(), "2025\t4.31\t4.27");
+    assert.equal(await m.evaluate(() => document.documentElement.scrollWidth), 390);
+    assert.doesNotMatch(await m.innerText('#breakdown'), /电气回路/);
+    await m.selectOption('#major', {index: 1});
+    assert.equal(await m.locator('.ee-options').count(), 0);
+    assert.equal(new URL(m.url()).searchParams.has('choice'), false);
+
     assert.deepEqual(errors, []);
     console.log('Topic practice checks passed: practice entry, topic tree, school filter and history, newest-first order, school trend heatmap, side-by-side compare, cross-paper next, topic links, topic-aware resume, completion marks, status filters, exit to single paper, invalid params and mobile layout.');
   } finally {

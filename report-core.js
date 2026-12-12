@@ -16,7 +16,38 @@
     };
   }
 
-  function analyze(index, ratings, records, school, major, span) {
+  // 按原卷科目筛选。知识点可跨科，不能用于判断选考归属。
+  function eeOptions(rows, ratings) {
+    const exams = [...new Set(rows.map(row => ratings[row.p]))];
+    if (!rows.length || !rows.every(r => r.p.startsWith('science-tokyo-ee-') &&
+      ['math', 'em', 'circuit', 'qm'].includes(ratings[r.p]?.questions[r.q]?.subject))) return [];
+    if (exams.length !== new Set(rows.map(r => r.year)).size) return [];
+    const options = [];
+    for (const id of ['circuit', 'qm']) {
+      const subject = exams[0].subjects.find(s => s.id === id);
+      if (!subject) return [];
+      const scores = exams.map(exam => {
+        const labels = ['math', 'em', id].map(key => exam.subjects.find(s => s.id === key)?.label);
+        return exam.routes.find(route => route.label === labels.join(' + '))?.score;
+      });
+      if (!scores.every(Number.isFinite)) return [];
+      options.push({ id, name: subject.label, scores, mean: scores.reduce((a, b) => a + b, 0) / scores.length });
+    }
+    return options;
+  }
+
+  function yearNotes(rows, ratings, options) {
+    const exams = [...new Set(rows.map(r => ratings[r.p]).filter(Boolean))];
+    const rules = [...new Set(exams.map(exam => exam.selection).filter(Boolean))];
+    if (options.length) {
+      const exam = exams[0];
+      rules.unshift(exam.minutes + ' 分钟。' + exam.routes.map(route =>
+        route.label + ' ' + route.score.toFixed(2) + '/10').join('，') + '。');
+    }
+    return { rules, partial: exams.some(exam => exam.partial) };
+  }
+
+  function analyze(index, ratings, records, school, major, span, choice) {
     const rows = [];
     for (const q of index.questions) {
       const paper = index.papers[q.p];
@@ -28,18 +59,25 @@
     if (!rows.length) return null;
     const end = rows[0].year;
     const start = span ? end - span + 1 : rows.at(-1).year;
-    const sample = rows.filter(r => r.year >= start);
-    const years = [...new Set(sample.map(r => r.year))].map(year => ({
-      year, ...stats(sample.filter(r => r.year === year)),
-      rules: [...new Set(sample.filter(r => r.year === year).map(r => ratings[r.p]?.selection).filter(Boolean))]
-    }));
+    const interval = rows.filter(r => r.year >= start);
+    const options = school === 'science-tokyo' ? eeOptions(interval, ratings) : [];
+    const selected = options.find(option => option.id === choice);
+    const sample = selected ? interval.filter(r =>
+      ['math', 'em', selected.id].includes(ratings[r.p].questions[r.q].subject)) : interval;
+    const examSubjects = options.length ? ratings[sample[0].p].subjects.map(subject => ({
+      name: subject.label, ...stats(sample.filter(r => ratings[r.p].questions[r.q].subject === subject.id))
+    })).filter(group => group.rows.length) : [];
+    const years = [...new Set(sample.map(r => r.year))].map(year => {
+      const annual = sample.filter(r => r.year === year);
+      return { year, ...stats(annual), ...yearNotes(annual, ratings, options) };
+    });
     const subjects = index.subjects.map(s => ({
       name: s.name, ...stats(sample.filter(r => r.s?.includes(s.id) || r.k.some(k => k.startsWith(s.id + '.'))))
     })).filter(s => s.rows.length);
     const topics = index.subjects.flatMap(s => s.topics.map(t => ({
       topic: t.id, name: t.name, ...stats(sample.filter(r => r.k.includes(t.id)))
     }))).filter(t => t.rows.length).sort((a, b) => b.years - a.years || b.rows.length - a.rows.length);
-    return { start, end, total: stats(sample), papers: new Set(sample.map(r => r.p)).size,
+    return { start, end, options, examSubjects, choice: selected?.id, total: stats(sample), papers: new Set(sample.map(r => r.p)).size,
       tagged: sample.filter(r => r.k.length).length, years, subjects, topics };
   }
 
