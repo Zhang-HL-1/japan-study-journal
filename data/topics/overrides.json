@@ -2684,6 +2684,84 @@
         "circuit.coupled"
       ],
       "note": "由安培环路求长螺线管磁场，再求倾斜线圈间互感与磁链。"
+    },
+    "waseda-eps-2014-mechanics2-q2": {
+      "add": [
+        "physics.quantum"
+      ],
+      "remove": [
+        "physics.mechanics"
+      ],
+      "note": "用波函数连续条件和概率流求阶跃势反射与透射率，属于量子散射。"
+    },
+    "waseda-eps-2015-circuits-q1": {
+      "add": [
+        "circuit.dc"
+      ],
+      "note": "将两个直流电源和电阻网络先后化为两个端口位置的等效电压源及串联电阻。"
+    },
+    "waseda-eps-2015-circuits-q2": {
+      "remove": [
+        "circuit.dc"
+      ],
+      "note": "用复阻抗分压写交流电桥的平衡条件，未考直流电桥。"
+    },
+    "waseda-eps-2016-circuits-q1": {
+      "remove": [
+        "circuit.dc"
+      ],
+      "note": "相量域下求含并联电容的交流负载功率与最佳匹配，戴维南等效也在交流域进行。"
+    },
+    "waseda-eps-2018-circuits-q2": {
+      "add": [
+        "circuit.transient"
+      ],
+      "note": "二端口参数之外，还要求零初值下电容电压的阶跃和矩形脉冲响应。"
+    },
+    "waseda-eps-2018-em-q1": {
+      "add": [
+        "em.electrostatics"
+      ],
+      "note": "由圆柱对称性与高斯定律求同轴电容器内电场，再积分求电势差。"
+    },
+    "waseda-eps-2019-mechanics-q2": {
+      "remove": [
+        "em.electrostatics"
+      ],
+      "note": "带电粒子在均匀磁场中的回旋运动与正则动量，未要求静电场。"
+    },
+    "waseda-eps-2023-em-q1": {
+      "add": [
+        "em.capacitance"
+      ],
+      "note": "由单位长度电荷与给定电位差求同轴导体的单位长度电容。"
+    },
+    "waseda-eps-2023-em-q2": {
+      "add": [
+        "em.magnetostatics"
+      ],
+      "note": "计算长直导线的静磁场及矩形线圈所受合力，并由磁链求互感。"
+    },
+    "waseda-eps-2025-mechanics2-q3": {
+      "add": [
+        "physics.quantum"
+      ],
+      "remove": [
+        "physics.mechanics"
+      ],
+      "note": "用薛定谔方程及波函数导数跃变条件求狄拉克 δ 势束缚态能量。"
+    },
+    "waseda-eps-2025-em-q1": {
+      "remove": [
+        "power.systems"
+      ],
+      "note": "题目讨论同轴圆筒电容器的静电储能及介质填充，不涉及电力系统。"
+    },
+    "waseda-eps-2025-circuits-q1": {
+      "remove": [
+        "circuit.transient"
+      ],
+      "note": "用正弦稳态阻抗优化功率因数与有功功率，未涉及换路或暂态。"
     }
   }
 }

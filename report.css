@@ -103,3 +103,8 @@
 }
 .report .ee-options th:first-child { text-align: left; }
 .report .ee-options thead { background: var(--panel); }
+.report .eps-options > div { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 780px) {
+  .report .eps-options > div { grid-template-columns: repeat(2, 1fr); }
+  .report .eps-options button { display: grid; }
+}
