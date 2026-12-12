@@ -1,0 +1,47 @@
+const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { test } = require('node:test');
+const { stagePages } = require('../scripts/stage-pages.cjs');
+
+test('Pages staging keeps local assets and rewrites shared and collected parts after hash verification', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pages-stage-test-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const image = 'assets/question-bank/osaka-example/q1-01.png';
+  const localImage = 'assets/question-bank/tohoku-example/q1-01.png';
+  const bytes = Buffer.from('PNG fixture');
+  const hash = createHash('sha256').update(bytes).digest('hex');
+  function write(file, body) {
+    const destination = path.join(root, file);
+    fs.mkdirSync(path.dirname(destination), { recursive: true });
+    fs.writeFileSync(destination, body);
+  }
+
+  write(image, bytes);
+  write(localImage, bytes);
+  write('assets/question-bank/osaka-example/paper.json', JSON.stringify({
+    commonParts: [{ src: image, sha256: hash }],
+    questions: [{ id: 'original-q1', parts: [{ src: image, sha256: hash }] }],
+  }));
+  write('assets/question-bank/tohoku-example/paper.json', JSON.stringify({
+    questions: [{ id: 'local-q1', parts: [{ src: localImage, sha256: hash }] }],
+  }));
+
+  const inventory = path.join(root, 'inventory.json');
+  write('inventory.json', JSON.stringify({ schemaVersion: 1, images: {} }));
+  assert.throws(() => stagePages(root, inventory), /missing or outdated/);
+  assert.deepEqual(fs.readFileSync(path.join(root, image)), bytes);
+  write('inventory.json', JSON.stringify({ schemaVersion: 1, images: { [image]: hash } }));
+
+  assert.equal(stagePages(root, inventory).hostedImages, 1);
+  assert.equal(fs.existsSync(path.join(root, image)), false);
+  assert.deepEqual(fs.readFileSync(path.join(root, localImage)), bytes);
+  const paper = JSON.parse(fs.readFileSync(path.join(root, 'assets/question-bank/osaka-example/paper.json')));
+  const expected = 'https://zhang-hl-1.github.io/japan-study-journal-question-images/' + image;
+  assert.equal(paper.commonParts[0].src, expected);
+  assert.deepEqual(paper.questions[0], { id: 'original-q1', parts: [{ src: expected, sha256: hash }] });
+  const localPaper = JSON.parse(fs.readFileSync(path.join(root, 'assets/question-bank/tohoku-example/paper.json')));
+  assert.deepEqual(localPaper.questions[0].parts, [{ src: localImage, sha256: hash }]);
+});
