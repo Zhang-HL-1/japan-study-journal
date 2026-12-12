@@ -52,14 +52,50 @@
     return details;
   }
 
-  function render(index, ratings) {
+  function choicePanel(data, onSelect) {
+    const panel = el('section', undefined, 'ee-options');
+    panel.append(el('h2', '选考组合'), el('p', '数学、电磁气学必答。选择一门选考科目，查看对应的题目与考点。'));
+    const buttons = el('div');
+    for (const option of [{ id: '', name: '全部题目' }, ...data.options]) {
+      const button = el('button');
+      button.type = 'button';
+      button.value = option.id;
+      button.setAttribute('aria-pressed', String(option.id === (data.choice || '')));
+      button.append(el('strong', option.name), el('small', option.id ? '组合难度 ' + option.mean.toFixed(2) + ' / 10' : '含两门选考'));
+      button.onclick = () => {
+        onSelect(option.id);
+        document.querySelector('.ee-options button[aria-pressed="true"]').focus({ preventScroll: true });
+      };
+      buttons.append(button);
+    }
+    panel.append(buttons, el('p', '组合难度按各年选答组合分取平均。下方平均题目难度按当前题目等权计算。'));
+    const details = el('details', undefined, 'more');
+    details.append(el('summary', '逐年对比两种选考组合'));
+    const table = el('table');
+    table.setAttribute('aria-label', '各实施年选考组合难度，满分 10 分');
+    const header = table.createTHead().insertRow();
+    for (const name of ['实施年', ...data.options.map(o => o.name)]) header.append(el('th', name));
+    const body = table.createTBody();
+    data.years.forEach((year, i) => {
+      const row = body.insertRow();
+      row.append(el('th', year.year));
+      for (const option of data.options) row.append(el('td', option.scores[i].toFixed(2)));
+    });
+    details.append(table);
+    panel.append(details);
+    return panel;
+  }
+
+  function render(index, ratings, choice) {
     const id = school.value;
     const query = new URLSearchParams({ school: id, major: major.value, span: span.value });
-    history.replaceState(null, '', '?' + query);
+
     $('back').href = 'schools.html?school=' + encodeURIComponent(id);
     let records = {};
     try { records = QuestionBank.loadQuestionRecords(localStorage).records; } catch { /* Storage disabled */ }
-    const data = analyze(index, ratings, records, id, major.value, Number(span.value));
+    const data = analyze(index, ratings, records, id, major.value, Number(span.value), choice);
+    if (data?.choice) query.set('choice', data.choice);
+    history.replaceState(null, '', '?' + query);
     for (const key of ['summary', 'topics', 'years', 'breakdown']) $(key).replaceChildren();
     const name = school.selectedOptions[0].text;
     document.querySelector('.report h1').textContent = name + ' · 修考分析';
@@ -86,6 +122,12 @@
     const nav = el('div', undefined, 'related');
     nav.append(link('本校历年原卷 ↗', 'past-papers.html?school=' + id),
       link('本校知识点热力图 ↗', 'topics.html?school=' + id));
+    if (data.options.length) $('summary').append(choicePanel(data, value => render(index, ratings, value)));
+    if (id === 'science-tokyo') {
+      const note = el('p', '按试卷实施年统计。2016 年起为工学院电气电子系，2015 年及以前的旧制分科卷可在上方切换研究科查看。');
+      if (years.some(y => y.partial)) note.append(' 标为「部分收录」的年份只计已收录题目。');
+      $('summary').append(note);
+    }
     $('summary').append(metrics, nav);
     $('topics').append(el('h2', '高频考点'), el('p', '按出现年数排序，展开可选题练习。'));
     const topicRow = t => groupRow(t.name, t.years + ' / ' + years.length + ' 年', t.years / years.length, t, index);
@@ -98,14 +140,19 @@
     }
     if (!topics.length) $('topics').append(el('p', '暂无细分考点。'));
     $('years').append(el('h2', '历年题目难度'), el('p', '同年各场次合计，展开查看原卷和已收录的选答说明。'));
-    for (const y of years) $('years').append(groupRow(y.year, score(y), y.mean / 10, y, index));
+    for (const y of years) $('years').append(groupRow(y.partial ? y.year + ' · 部分收录' : y.year, score(y), y.mean / 10, y, index));
+    if (data.examSubjects.length) {
+      $('breakdown').append(el('h2', '原卷科目'), el('p', '按试卷上的科目归属统计，每道题只计一次。'));
+      for (const s of data.examSubjects) $('breakdown').append(groupRow(s.name, score(s), s.mean / 10, s, index));
+      return;
+    }
     $('breakdown').append(el('h2', '分科难度'), el('p', '一道题涉及多科时，在每科各计一次。'));
     for (const s of subjects) $('breakdown').append(groupRow(s.name, score(s), s.mean / 10, s, index));
   }
 
   async function start() {
     const [index, ratings] = await Promise.all([
-      fetch(TopicIndex.INDEX_PATH + '?v=20261212-ut').then(r => {
+      fetch(TopicIndex.INDEX_PATH + '?v=20261212-ee').then(r => {
         if (!r.ok) throw new Error('index');
         return r.json();
       }), QuestionDifficulty.load()
@@ -116,16 +163,20 @@
     if (requested && !schools.some(s => s.id === requested)) school.add(new Option('未收录院校', requested));
     if (requested) school.value = requested;
     if (['0', '5', '10'].includes(params.get('span'))) span.value = params.get('span');
-    function updatePrograms(preferred) {
-      const names = [...new Set(Object.values(index.papers).filter(p => p.schoolId === school.value).map(program))];
+    function updatePrograms(preferred, choice) {
+      const papers = Object.values(index.papers).filter(p => p.schoolId === school.value);
+      if (school.value === 'science-tokyo') papers.sort((a, b) => b.year - a.year);
+      const names = [...new Set(papers.map(program))];
       major.replaceChildren(...names.map(n => new Option(n, n)));
       if (names.includes(preferred)) major.value = preferred;
-      render(index, ratings);
+      render(index, ratings, choice);
     }
     school.onchange = () => updatePrograms();
-    major.onchange = span.onchange = () => render(index, ratings);
-    window.addEventListener('pageshow', event => { if (event.persisted) render(index, ratings); });
-    updatePrograms(params.get('major'));
+    major.onchange = () => render(index, ratings);
+    const selectedChoice = () => new URLSearchParams(location.search).get('choice');
+    span.onchange = () => render(index, ratings, selectedChoice());
+    window.addEventListener('pageshow', event => { if (event.persisted) render(index, ratings, selectedChoice()); });
+    updatePrograms(params.get('major'), params.get('choice'));
     document.querySelector('.filters').hidden = false;
   }
   start().catch(error => {

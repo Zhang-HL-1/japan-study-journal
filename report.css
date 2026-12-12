@@ -73,3 +73,33 @@
 .report .more > summary { color: var(--clay-ink); }
 .report .more > summary::after { content: '＋'; }
 .report .more[open] > summary::after { content: '−'; }
+.report .ee-options { margin: 24px 0; }
+.report .ee-options > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.report .ee-options button {
+  display: grid;
+  text-align: left;
+  cursor: pointer;
+  gap: 4px;
+  padding: 14px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.report .ee-options button[aria-pressed="true"] {
+  color: var(--clay-ink);
+  background: var(--clay-wash);
+  border-color: var(--clay);
+}
+@media (max-width: 680px) {
+  .report .ee-options > div { grid-template-columns: 1fr; gap: 6px; }
+  .report .ee-options button { display: flex; align-items: center; justify-content: space-between; padding: 10px; }
+}
+.report .ee-options table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.report .ee-options th, .report .ee-options td {
+  padding: 10px 5px;
+  text-align: right;
+  border-top: 1px solid var(--line);
+}
+.report .ee-options th:first-child { text-align: left; }
+.report .ee-options thead { background: var(--panel); }

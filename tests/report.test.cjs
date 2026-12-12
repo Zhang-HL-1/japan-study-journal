@@ -35,3 +35,37 @@ test('所有逐题条目都能在对应的学校和专攻报告找到', () => {
     }).length);
   }
 });
+
+test('东科 EE 按实施年和原卷科目比较选考，旧制分卷沿用原规则', () => {
+  const index = require('../data/topics/topic-index.json');
+  const { summarize } = require('../question-difficulty.js');
+  const raw = require('../data/difficulty/ratings.json').papers;
+  const ratings = {};
+  for (const [id, paper] of Object.entries(raw)) {
+    if (!id.startsWith('science-tokyo-ee-')) continue;
+    const exam = summarize(paper);
+    for (const key of paper.paperIds || [id]) ratings[key] = exam;
+  }
+  const modern = program(index.papers['science-tokyo-ee-2025']);
+  const historical = program(index.papers['science-tokyo-ee-1990']);
+  const run = (major, span, choice) => analyze(index, ratings, {}, 'science-tokyo', major, span, choice);
+  const all = run(modern, 0);
+  assert.deepEqual([all.years.length, all.total.rated, all.tagged], [9, 78, 78]);
+  assert.equal(all.years.some(y => y.year === 2020), false);
+  assert.match(all.years[0].rules[0], /160 分钟/);
+  for (const [i, opt] of all.options.entries()) {
+    const route = run(modern, 5, opt.id);
+    assert.equal(route.total.rows.length, 30);
+    assert.equal(route.examSubjects.length, 3);
+    assert.ok(route.total.rows.every(r => ['math', 'em', opt.id].includes(ratings[r.p].questions[r.q].subject)));
+    const sum = route.years.reduce((s, y) => s + ratings['science-tokyo-ee-' + y.year].routes[i].score, 0);
+    assert.equal(route.options[i].mean, sum / 5);
+  }
+  assert.equal(all.options.length, 2);
+  const old = run(historical, 0, 'qm');
+  assert.deepEqual([old.years.length, old.total.rated, old.tagged], [24, 147, 147]);
+  assert.equal(old.options.length, 0);
+  assert.ok(old.years.find(y => y.year === 1999).partial);
+  assert.equal(old.years.find(y => y.year === 2001).rules.length, 1);
+  assert.deepEqual(all.total.rows.find(r => r.q === 'science-tokyo-ee-2024-circuit-1').k, ['circuit.ac', 'circuit.twoport']);
+});

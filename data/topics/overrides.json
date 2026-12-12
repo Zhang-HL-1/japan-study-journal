@@ -2622,6 +2622,68 @@
       "add": [
         "device.semiconductor"
       ]
+    },
+    "science-tokyo-ee-2013-denjiki-q2": {
+      "add": [
+        "em.magnetostatics"
+      ],
+      "note": "求磁偶极子的静磁场及球面边界上磁场分量的关系。"
+    },
+    "science-tokyo-ee-2016-circuit-2": {
+      "add": [
+        "electronic.amp"
+      ],
+      "note": "分析场效应管反相放大回路的小信号增益和幅相渐近线。"
+    },
+    "science-tokyo-ee-2021-em-2": {
+      "add": [
+        "em.magnetostatics",
+        "em.capacitance",
+        "em.waves"
+      ],
+      "note": "叠加平行板面电流的磁场，求单位长度电容和电感，分析时变传输线上的电磁场。"
+    },
+    "science-tokyo-ee-2021-circuit-1": {
+      "add": [
+        "circuit.ac",
+        "math.laplace"
+      ],
+      "note": "从复阻抗求峰值角频率，再由拉普拉斯变换计算阶跃响应。"
+    },
+    "science-tokyo-ee-2023-circuit-2": {
+      "add": [
+        "electronic.amp"
+      ],
+      "note": "在 LC 谐振负载下判断 MOS 放大器拓扑，并用小信号电路分析增益。"
+    },
+    "science-tokyo-ee-2024-math-1": {
+      "remove": [
+        "signal.systems"
+      ],
+      "note": "用散度定理、斯托克斯定理与球坐标积分，狄拉克函数出现在向量分析中，未考信号系统。"
+    },
+    "science-tokyo-ee-2024-circuit-1": {
+      "add": [
+        "circuit.ac",
+        "circuit.twoport"
+      ],
+      "remove": [
+        "math.linalg"
+      ],
+      "note": "求交流负载的最大有功功率，并用二端口矩阵设计匹配网络。矩阵是网络表示，未单独考线性代数。"
+    },
+    "science-tokyo-ee-2024-circuit-2": {
+      "add": [
+        "power.systems"
+      ],
+      "note": "三相平衡负载的三角形与星形变换、功率因数和三相总功率。"
+    },
+    "science-tokyo-ee-2025-em-2": {
+      "add": [
+        "em.magnetostatics",
+        "circuit.coupled"
+      ],
+      "note": "由安培环路求长螺线管磁场，再求倾斜线圈间互感与磁链。"
     }
   }
 }
