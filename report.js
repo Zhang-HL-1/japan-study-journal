@@ -165,10 +165,29 @@
     const topicRow = t => groupRow(t.name, t.years + ' / ' + years.length + ' 年', t.years / years.length, t, index);
     $('topics').append(...topics.slice(0, 5).map(topicRow));
     if (topics.length > 5) {
-      const more = el('details');
-      more.className = 'more';
-      more.append(el('summary', '其余 ' + (topics.length - 5) + ' 个考点'), ...topics.slice(5).map(topicRow));
-      $('topics').append(more);
+      const extra = el('div');
+      extra.id = 'extra-topics';
+      extra.hidden = true;
+      extra.append(...topics.slice(5).map(topicRow));
+      const label = '展开其余 ' + (topics.length - 5) + ' 个考点';
+      const toggle = el('button', label, 'topic-toggle');
+      toggle.type = 'button';
+      toggle.setAttribute('aria-controls', extra.id);
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.addEventListener('click', () => {
+        const expand = extra.hidden;
+        extra.hidden = !expand;
+        toggle.textContent = expand ? '收起其余考点' : label;
+        toggle.setAttribute('aria-expanded', String(expand));
+        if (expand) {
+          extra.querySelector('summary').focus({ preventScroll: true });
+        } else {
+          for (const row of extra.querySelectorAll('details[open]')) row.open = false;
+          toggle.focus({ preventScroll: true });
+          toggle.scrollIntoView({ block: 'center', behavior: 'instant' });
+        }
+      });
+      $('topics').append(extra, toggle);
     }
     if (!topics.length) $('topics').append(el('p', '暂无细分考点。'));
     $('years').append(el('h2', '历年题目难度'), el('p', '同年各场次合计，展开查看原卷和已收录的选答说明。'));
