@@ -1,0 +1,58 @@
+name: Publish website to Pages
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
+      - 'scripts/stage-pages.cjs'
+      - 'assets/question-bank/**'
+      - 'question-practice.js'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build staged site and check size
+        run: |
+          mkdir "$RUNNER_TEMP/pages"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/pages"
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            node scripts/stage-pages.cjs "$RUNNER_TEMP/pages"
+          else
+            curl -fsSL --retry 3 --max-time 45 "https://zhang-hl-1.github.io/japan-study-journal-question-images/asset-sha256.json?site=$GITHUB_SHA" -o "$RUNNER_TEMP/asset-sha256.json"
+            node scripts/stage-pages.cjs "$RUNNER_TEMP/pages" "$RUNNER_TEMP/asset-sha256.json"
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: ${{ runner.temp }}/pages
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: stage
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: github-pages-deployment
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

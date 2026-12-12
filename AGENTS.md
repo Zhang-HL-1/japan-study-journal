@@ -17,6 +17,7 @@
   - Gist 同步的数据格式（见 `docs/cross-device-sync.md`）
 - **不改原题数据**：`assets/question-bank/**`（paper.json 与裁图）、过去问目录数据、PDF 哈希。拆题流程见 `skills/past-paper-to-questions/SKILL.md`。
 - **数据仓库只读**：整卷 PDF 存放在 `Zhang-HL-1/japan-study-journal-papers-1`、`-papers-2`，按 `<学校>/<sha256>.pdf` 存放，由 `data/full-paper-pdf-hosts.json` 登记。不在里面删除或改名文件（改名即断链）。
+- **题图发布仓库**：`Zhang-HL-1/japan-study-journal-question-images` 存放大阪大学（`osaka-*`）和东京大学（`utokyo-*`）逐题练习发布用的原样 PNG。主仓库仍负责逐题清单、裁图生成、索引及难度。更新这些题图时，先发布外部题图和哈希清单，再发布主站。见[题图发布说明](docs/question-images-deployment.md)。
 - **不写密钥**：令牌、密码不进仓库，也不进 PR 描述。
 
 ## 工作方式
