@@ -45,7 +45,7 @@ AI visual review，2026-12-11。只做情報理工学研究科・基盤理工学
 
 ## 没有做
 
-- 2026 年试卷（sha256 `e2c4801ddecc2a38fefc0fb17cbabf8ad24ddb3c8e796167232d59cbe675cd29`，1911642 字节，24 页）文件未取到，没有猜年份，没有入库。
+- 2026 年试卷在本批次制作时尚未取得。后续收到《2026-试卷.pdf》并按封面实施日补录，见 [2025 年 8 月场次](question-bank-batch-uec-fundamental-2025.md)。
 - 2026 年官方解答（sha256 `e4a0d506ed61bd3fa4b819e5d1f6280c8c7fd85851b6b1d581db0bb424633a0e`，1042440 字节，11 页）没有做成答案，也没有挂到整卷。
 - 没有改 localStorage 键和 Gist 同步。
 - 没有改考试范围。

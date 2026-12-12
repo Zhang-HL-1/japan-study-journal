@@ -9,7 +9,7 @@ const { compile, classify, applyOverride } = require('../scripts/topic-classify.
 const taxonomy = require('../data/topics/taxonomy.json');
 const overrides = require('../data/topics/overrides.json');
 
-const years = [2019, 2020, 2021, 2022, 2023, 2024];
+const years = [2019, 2020, 2021, 2022, 2023, 2024, 2025];
 const subjects = ['circuit', 'optics', 'quantum', 'chem', 'molbio', 'math', 'mechanics', 'em', 'device', 'pchem', 'cell'];
 const groupI = new Set(['circuit', 'optics', 'quantum', 'chem', 'molbio']);
 const root = path.join(__dirname, '..');
@@ -65,4 +65,30 @@ test('UEC fundamental science exams are one verified question per subject', () =
     assert.ok(Number.isFinite(rating.score));
     assert.ok(rating.subjects.every(subject => Number.isFinite(subject.score)));
   }
+});
+
+test('UEC 2025 preserves the official errata and averages all 315 legal selections', () => {
+  const id = 'uec-fundamental-2025';
+  const paper = require('../assets/question-bank/uec-fundamental-2025/paper.json');
+  assert.equal(paper.source.originalName, '2026-试卷.pdf');
+  assert.deepEqual(paper.source.examDates, ['2025-08-19']);
+  assert.deepEqual(paper.commonParts.map(part => part.page), [1, 24]);
+  assert.match(paper.commonParts[1].label, /科目4.*科目7.*科目10/);
+  assert.deepEqual(paper.questions.flatMap(question => question.parts.map(part => part.page)),
+    Array.from({ length: 21 }, (_, i) => i + 3));
+
+  const raw = ratings[id];
+  const questions = Object.values(raw.questions);
+  assert.equal(questions.flatMap(question => question.parts).length, 132);
+  function selections(start, items) {
+    if (items.length === 4) return items.some(item => item.choiceGroup === 'I') ? [items] : [];
+    return questions.slice(start).flatMap((item, offset) => selections(start + offset + 1, [...items, item]));
+  }
+  const routes = selections(0, []);
+  assert.equal(routes.length, 315);
+  const routeScores = routes.map(items => items
+    .map(item => item.parts.reduce((sum, part) => sum + part[1], 0) / item.parts.length)
+    .reduce((sum, score) => sum + score, 0) / items.length);
+  const expected = routeScores.reduce((sum, score) => sum + score, 0) / routes.length;
+  assert.ok(Math.abs(difficulty.summarize(raw).score - expected) < 1e-12);
 });
