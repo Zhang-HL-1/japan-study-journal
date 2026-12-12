@@ -255,6 +255,22 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     assert.match(await m.innerText('#status'), /10 题有细分考点/);
     assert.match(await m.innerText('#topics'), /二端口/);
 
+    await m.goto(origin + '/report.html?school=tus&span=0');
+    const tus = m.locator('.tus-options');
+    await tus.waitFor();
+    await tus.locator('button[value="english"]').click();
+    await m.reload();
+    await tus.locator('button[value="english"][aria-pressed="true"]').waitFor();
+    assert.match(await m.innerText('#status'), /8 题有细分考点/);
+    await tus.locator('summary').click();
+    assert.equal(await tus.locator('tbody tr').count(), 22);
+    assert.match(await tus.locator('tbody tr').first().innerText(), /—/);
+    assert.equal(await m.evaluate(() => document.documentElement.scrollWidth), 390);
+    await m.selectOption('#major', '工学研究科 · 電気工学専攻 · 留学生入试 · 入学年度');
+    assert.match(await m.innerText('#status'), /19 题有细分考点/);
+    assert.equal(await tus.locator('button[value="english"]').count(), 0);
+    assert.equal(new URL(m.url()).searchParams.has('choice'), false);
+
     assert.deepEqual(errors, []);
     console.log('Topic practice checks passed: practice entry, topic tree, school filter and history, newest-first order, school trend heatmap, side-by-side compare, cross-paper next, topic links, topic-aware resume, completion marks, status filters, exit to single paper, invalid params and mobile layout.');
   } finally {

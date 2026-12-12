@@ -108,3 +108,9 @@
   .report .eps-options > div { grid-template-columns: repeat(2, 1fr); }
   .report .eps-options button { display: grid; }
 }
+.report .tus-options > div { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.report .tus-options table { table-layout: fixed; }
+@media (max-width: 780px) {
+  .report .tus-options > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .report .tus-options th, .report .tus-options td { font-size: .8rem; padding: 10px 2px; }
+}

@@ -46,6 +46,7 @@
         const a = link('', TopicIndex.practiceURL(row, {}));
         a.append(el('small', index.papers[row.p].title),
           el('span', (Number.isFinite(row.score) ? row.score.toFixed(1) + '/10 · ' : '') + (row.done ? '✓ ' : '') + row.n + '　' + row.t + ' ↗'));
+        if (row.unrated) a.append(el('small', '未评分 · ' + row.unrated));
         body.append(a);
       }
     });
@@ -54,9 +55,16 @@
 
   function choicePanel(data, onSelect) {
     const eps = data.eps.length > 0;
-    const options = eps ? data.eps : data.options;
-    const panel = el('section', undefined, eps ? 'ee-options eps-options' : 'ee-options');
-    if (eps) {
+    const tus = data.tus.length > 0;
+    const bySubject = eps || tus;
+    const options = tus ? data.tus : eps ? data.eps : data.options;
+    const panel = el('section', undefined, bySubject ? 'ee-options eps-options' : 'ee-options');
+    if (tus) {
+      panel.classList.add('tus-options');
+      panel.append(el('h2', '工学研究科 · ' + data.track),
+        el('p', '仅统计电气工学专攻已拆题的试卷。同场分科卷合并计算。电磁回路对应原卷「電磁気学」。'),
+        el('p', '各年选答要求见下方年份详情。原卷未注明跨科规则时，按收录科目估算。缺卷和未评分题不计入难度均值。'));
+    } else if (eps) {
       panel.append(el('h2', '按原卷科目复习'), el('p', '按 9 月入学年归组，同卷也适用于次年 4 月入学。力学含经典力学与量子力学。'));
       const periods = [];
       for (const year of data.years) {
@@ -79,27 +87,28 @@
       button.type = 'button';
       button.value = option.id;
       button.setAttribute('aria-pressed', String(option.id === (data.choice || '')));
-      const hint = option.id ? (eps ? '科目均分 ' : '组合难度 ') + option.mean.toFixed(2) + ' / 10'
-        : (eps ? '查看三科' : '含两门选考');
+      const hint = option.id ? (bySubject ? '科目均分 ' : '组合难度 ') + option.mean.toFixed(2) + ' / 10'
+        : (tus ? '全部科目' : eps ? '查看三科' : '含两门选考');
       button.append(el('strong', option.name), el('small', hint));
+      if (tus && option.id) button.append(el('small', option.count + ' 年有评分'));
       button.onclick = () => {
         onSelect(option.id);
         document.querySelector('.ee-options button[aria-pressed="true"]').focus({ preventScroll: true });
       };
       buttons.append(button);
     }
-    panel.append(buttons, el('p', eps ? '科目均分按各年科目难度等权计算。选中科目只筛选练习，不代表可以单科应试。' : '组合难度按各年选答组合分取平均。下方平均题目难度按当前题目等权计算。'));
+    panel.append(buttons, el('p', bySubject ? '科目均分按各年科目难度等权计算。选中科目只筛选练习，不代表可以单科应试。' : '组合难度按各年选答组合分取平均。下方平均题目难度按当前题目等权计算。'));
     const details = el('details', undefined, 'more');
-    details.append(el('summary', eps ? '逐年对比三科难度' : '逐年对比两种选考组合'));
+    details.append(el('summary', tus ? '逐年对比科目难度（— 表示无评分）' : eps ? '逐年对比三科难度' : '逐年对比两种选考组合'));
     const table = el('table');
-    table.setAttribute('aria-label', eps ? '各入学年科目难度，满分 10 分' : '各实施年选考组合难度，满分 10 分');
+    table.setAttribute('aria-label', bySubject ? '各入学年科目难度，满分 10 分' : '各实施年选考组合难度，满分 10 分');
     const header = table.createTHead().insertRow();
-    for (const name of [eps ? '入学年' : '实施年', ...options.map(o => o.name)]) header.append(el('th', name));
+    for (const name of [bySubject ? '入学年' : '实施年', ...options.map(o => o.name)]) header.append(el('th', name));
     const body = table.createTBody();
-    data.years.forEach((year, i) => {
+    data.comparisonYears.forEach((year, i) => {
       const row = body.insertRow();
-      row.append(el('th', year.year));
-      for (const option of options) row.append(el('td', option.scores[i].toFixed(2)));
+      row.append(el('th', year));
+      for (const option of options) row.append(el('td', Number.isFinite(option.scores[i]) ? option.scores[i].toFixed(2) : '—'));
     });
     details.append(table);
     panel.append(details);
@@ -131,7 +140,10 @@
     for (let y = start; y <= end; y++) {
       if (!years.some(group => group.year === y)) missing.push(y);
     }
-    if (missing.length) $('status').append(' 无逐题数据的年份为 ' + missing.join('、') + '，不计入频率分母。');
+    if (missing.length) {
+      const scope = data.tus.length && data.choice ? '所选科目' : '';
+      $('status').append(' ' + scope + '无逐题数据的年份为 ' + missing.join('、') + '，不计入频率分母。');
+    }
     const metrics = el('div', undefined, 'metrics');
     for (const [key, value] of [['逐题卷', data.papers], ['练习条目', total.rows.length],
       ['平均题目难度', score(total)], ['本机已练', total.done + ' / ' + total.rows.length]]) {
@@ -142,7 +154,7 @@
     const nav = el('div', undefined, 'related');
     nav.append(link('本校历年原卷 ↗', 'past-papers.html?school=' + id),
       link('本校知识点热力图 ↗', 'topics.html?school=' + id));
-    if (data.options.length || data.eps.length) $('summary').append(choicePanel(data, value => render(index, ratings, value)));
+    if (data.options.length || data.eps.length || data.tus.length) $('summary').append(choicePanel(data, value => render(index, ratings, value)));
     if (id === 'science-tokyo') {
       const note = el('p', '按试卷实施年统计。2016 年起为工学院电气电子系，2015 年及以前的旧制分科卷可在上方切换研究科查看。');
       if (years.some(y => y.partial)) note.append(' 标为「部分收录」的年份只计已收录题目。');
@@ -172,7 +184,7 @@
 
   async function start() {
     const [index, ratings] = await Promise.all([
-      fetch(TopicIndex.INDEX_PATH + '?v=20261212-eps').then(r => {
+      fetch(TopicIndex.INDEX_PATH + '?v=20261212-tus').then(r => {
         if (!r.ok) throw new Error('index');
         return r.json();
       }), QuestionDifficulty.load()

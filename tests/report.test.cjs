@@ -104,3 +104,39 @@ test('早大 EPS 按原卷科目筛选，三选二、三科必答和估算分开
   assert.deepEqual(all.total.rows.find(r => r.q === 'waseda-eps-2015-circuits-q1').k, ['circuit.dc']);
   assert.equal(analyze(index, {}, {}, 'waseda', major, 0, 'physics').total.rows.length, 126);
 });
+
+test('东理工学电气仅按逐题合卷和入试类型统计，保留缺科、缺评分和英语题', () => {
+  const index = require('../data/topics/topic-index.json');
+  const { summarize } = require('../question-difficulty.js');
+  const ratings = {};
+  for (const [id, raw] of Object.entries(require('../data/difficulty/ratings.json').papers)) {
+    if (!id.startsWith('tus-')) continue;
+    const score = summarize(raw);
+    for (const key of raw.paperIds || [id]) ratings[key] = score;
+  }
+  const run = (track, choice, span = 0) => analyze(index, ratings, {}, 'tus',
+    program(index.papers['tus-electrical-2025-' + track]), span, choice);
+  const general = run('general');
+  const intl = run('intl');
+  assert.deepEqual([general.papers, general.total.rows.length, general.total.rated, general.tagged], [22,173,172,173]);
+  assert.deepEqual([intl.papers, intl.total.rows.length, intl.total.rated, intl.tagged], [2,19,19,19]);
+  assert.ok(general.total.rows.every(r => r.p.endsWith('-general')));
+  assert.ok(intl.total.rows.every(r => r.p.endsWith('-intl')));
+  const recent = run('general', 'electronics', 5);
+  assert.deepEqual(recent.comparisonYears, [2025, 2024, 2023, 2021]);
+  assert.equal(recent.total.rows.length, 12);
+  const fragment = run('general','electronics').total.rows.find(r => r.q.endsWith('logic-fragment'));
+  assert.match(fragment.unrated, /卡诺图/);
+  assert.equal(fragment.score, undefined);
+  const english = run('general','english');
+  assert.equal(english.total.rows.length, 8);
+  assert.deepEqual(english.topics.map(t => [t.topic, t.rows.length]), [
+    ['english.reading', 5], ['english.terms', 3], ['circuit.dc', 1]
+  ]);
+  const option = english.tus.find(s => s.id === 'english');
+  assert.equal(option.count, 4);
+  assert.equal(option.scores[0], undefined);
+  assert.equal(option.mean, option.scores.filter(Number.isFinite).reduce((a,b) => a+b,0)/4);
+  assert.equal(english.years.length, 4);
+  assert.equal(analyze(index, ratings, {}, 'tus', program(index.papers['tus-ee-2025-denshi']), 0).tus.length, 0);
+});

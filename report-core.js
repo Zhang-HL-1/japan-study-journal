@@ -51,6 +51,22 @@
     return options.every(o => o.name && o.scores.every(Number.isFinite)) ? options : [];
   }
 
+  // 工学电气各年收录科目不同，缺失年份不补零。仅处理逐题合卷。
+  function tusOptions(rows, ratings) {
+    if (!rows.every(r => r.p.startsWith('tus-electrical-') && r.examSubject)) return [];
+    const exams = [...new Map(rows.map(r => [r.year, ratings[r.p]])).values()];
+    const options = [];
+    for (const id of new Set(rows.map(r => r.examSubject))) {
+      const scores = exams.map(exam => exam.subjects.find(s => s.id === id)?.score);
+      const rated = scores.filter(Number.isFinite);
+      if (!rated.length) continue;
+      const subject = exams.flatMap(exam => exam.subjects).find(s => s.id === id);
+      options.push({ id, name: id === 'em' ? '电磁回路' : subject.label, scores,
+        count: rated.length, mean: rated.reduce((a, b) => a + b, 0) / rated.length });
+    }
+    return options;
+  }
+
   function yearNotes(rows, ratings, options) {
     const exams = [...new Set(rows.map(r => ratings[r.p]).filter(Boolean))];
     const rules = [...new Set(exams.map(exam => exam.selection).filter(Boolean))];
@@ -70,7 +86,12 @@
     for (const q of index.questions) {
       const paper = index.papers[q.p];
       if (paper.schoolId !== school || program(paper) !== major || !Number.isInteger(paper.year)) continue;
-      rows.push({ ...q, year: paper.year, score: ratings[q.p]?.questions[q.q]?.score,
+      const exam = ratings[q.p];
+      // 1997 年卡诺图残题属于电子回路，但原表缺损，不能据此赋分。
+      const examSubject = exam?.questions[q.q]?.subject ??
+        (q.q === 'tus-electrical-1997-general-denshi-logic-fragment' && exam ? 'electronics' : undefined);
+      rows.push({ ...q, year: paper.year, examSubject, score: exam?.questions[q.q]?.score,
+        unrated: exam?.unratedQuestions?.[q.q],
         done: Boolean(records[q.q]?.completed) });
     }
     rows.sort((a, b) => b.year - a.year);
@@ -80,15 +101,17 @@
     const interval = rows.filter(r => r.year >= start);
     const options = school === 'science-tokyo' ? eeOptions(interval, ratings) : [];
     const eps = school === 'waseda' ? epsOptions(interval, ratings) : [];
-    const selected = [...options, ...eps].find(option => option.id === choice);
+    const tus = school === 'tus' ? tusOptions(interval, ratings) : [];
+    const comparisonYears = [...new Set(interval.map(row => row.year))];
+    const selected = [...options, ...eps, ...tus].find(option => option.id === choice);
     const sample = interval.filter(r => {
       if (!selected) return true;
-      const subject = ratings[r.p].questions[r.q].subject;
-      return eps.length ? subject === selected.id : ['math', 'em', selected.id].includes(subject);
+      return options.length ? ['math', 'em', selected.id].includes(r.examSubject) : r.examSubject === selected.id;
     });
-    const examSubjects = (options.length || eps.length) ? ratings[sample[0].p].subjects.map(subject => ({
-      name: subject.label, ...stats(sample.filter(r => ratings[r.p].questions[r.q].subject === subject.id))
-    })).filter(group => group.rows.length) : [];
+    const groups = tus.length ? tus : (options.length || eps.length) ? ratings[sample[0].p].subjects : [];
+    const examSubjects = groups.map(subject => ({
+      name: subject.label || subject.name, ...stats(sample.filter(r => r.examSubject === subject.id))
+    })).filter(group => group.rows.length);
     const years = [...new Set(sample.map(r => r.year))].map(year => {
       const annual = sample.filter(r => r.year === year);
       return { year, ...stats(annual), ...yearNotes(annual, ratings, options) };
@@ -99,7 +122,7 @@
     const topics = index.subjects.flatMap(s => s.topics.map(t => ({
       topic: t.id, name: t.name, ...stats(sample.filter(r => r.k.includes(t.id)))
     }))).filter(t => t.rows.length).sort((a, b) => b.years - a.years || b.rows.length - a.rows.length);
-    return { start, end, options, eps, examSubjects, choice: selected?.id, total: stats(sample), papers: new Set(sample.map(r => r.p)).size,
+    return { start, end, options, eps, tus, track: index.papers[rows[0].p].track, comparisonYears, examSubjects, choice: selected?.id, total: stats(sample), papers: new Set(sample.map(r => r.p)).size,
       tagged: sample.filter(r => r.k.length).length, years, subjects, topics };
   }
 
