@@ -219,6 +219,32 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     await m.waitForSelector('#question-content img');
     await m.locator('#question-content img').first().evaluate(node => node.decode());
 
+    for (const view of [page, m]) {
+      await view.goto(origin + '/report.html?school=science-tokyo&span=0');
+      const toggle = view.locator('#topics .topic-toggle');
+      const extra = view.locator('#extra-topics');
+      const summaries = extra.locator('summary');
+      const hint = row => row.locator('small').evaluate(node => getComputedStyle(node, '::after').content);
+      await toggle.waitFor();
+      assert.equal(await view.locator('#topics details:visible').count(), 5);
+      await toggle.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await toggle.click();
+      assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+      assert.equal(await toggle.innerText(), '收起其余考点');
+      assert.equal(await toggle.evaluate(node => node.previousElementSibling.id), 'extra-topics');
+      assert.ok(await summaries.first().evaluate(node => node.getBoundingClientRect().top < innerHeight));
+      assert.match(await hint(summaries.first()), /展开/);
+      await summaries.first().click();
+      assert.match(await hint(summaries.first()), /收起/);
+      assert.match(await hint(summaries.nth(1)), /展开/);
+      await toggle.click();
+      assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+      assert.ok(await extra.isHidden());
+      await toggle.press('Enter');
+      assert.ok(await summaries.first().evaluate(node => document.activeElement === node));
+      assert.match(await hint(summaries.first()), /展开/);
+    }
+
     await m.goto(origin + '/report.html?school=science-tokyo');
     await m.waitForSelector('.ee-options');
     assert.match(await m.locator('#major').inputValue(), /工学院/);

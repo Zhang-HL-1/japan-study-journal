@@ -56,7 +56,7 @@
 .report summary b { color: var(--clay-ink); font-weight: 500; font-size: .93rem; }
 .report summary small, .report .track { grid-column: 1/-1; }
 .report summary small::after { content: '展开 ＋'; float: right; }
-.report details[open] summary small::after { content: '收起 −'; }
+.report details[open] > summary small::after { content: '收起 −'; }
 .report .track, .report .track span { height: 6px; background: var(--paper-deep); border-radius: 5px; display: block; }
 .report .track span { background: var(--clay); }
 .report .row-body { max-height: 24rem; overflow: auto; background: var(--surface); }
@@ -108,3 +108,19 @@
   .report .eps-options > div { grid-template-columns: repeat(2, 1fr); }
   .report .eps-options button { display: grid; }
 }
+
+.report .topic-toggle {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--clay-ink);
+  font: inherit;
+  cursor: pointer;
+  overflow-anchor: none;
+}
+.report .topic-toggle::after { content: '＋'; }
+.report .topic-toggle[aria-expanded="true"]::after { content: '−'; }
