@@ -191,6 +191,34 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     }
     await shot(m, 'topics-mobile');
 
+    // 模拟 Pages 发布副本中的外站题图，离线验证报告 → 跨年对比 → 逐题。
+    const host = 'https://zhang-hl-1.github.io/japan-study-journal-question-images/';
+    await m.route('**/utokyo-*/paper.json', async route => {
+      const paper = JSON.parse(fs.readFileSync(path.join(root, new URL(route.request().url()).pathname)));
+      for (const part of [...paper.commonParts, ...paper.questions.flatMap(q => q.parts)]) part.src = host + part.src;
+      await route.fulfill({ json: paper });
+    });
+    await m.route(host + '**', route => route.fulfill({ path: path.join(root, route.request().url().slice(host.length)) }));
+    await m.setViewportSize({ width: 390, height: 844 });
+    await m.goto(origin + '/report.html?school=utokyo&span=0');
+    await m.waitForSelector('.metrics');
+    assert.match(await m.innerText('#status'), /145 题有细分考点/);
+    assert.equal(await m.evaluate(() => document.documentElement.scrollWidth), 390);
+    await m.selectOption('#span', '5');
+    await m.locator('#topics summary').first().click();
+    await m.locator('#topics a[href^="compare.html"]').first().click();
+    await m.waitForSelector('.compare-body img');
+    const comparedYears = await m.locator('.compare-meta span:nth-child(2)').allTextContents();
+    assert.equal(new Set(comparedYears).size, 2);
+    for (const col of await m.locator('.compare-col').all()) {
+      const img = col.locator('.compare-body > img').first();
+      await img.scrollIntoViewIfNeeded();
+      await img.evaluate(node => node.decode());
+    }
+    await m.locator('.compare-practice').first().click();
+    await m.waitForSelector('#question-content img');
+    await m.locator('#question-content img').first().evaluate(node => node.decode());
+
     assert.deepEqual(errors, []);
     console.log('Topic practice checks passed: practice entry, topic tree, school filter and history, newest-first order, school trend heatmap, side-by-side compare, cross-paper next, topic links, topic-aware resume, completion marks, status filters, exit to single paper, invalid params and mobile layout.');
   } finally {

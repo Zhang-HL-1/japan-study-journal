@@ -35,10 +35,17 @@
     details.append(head, body);
     details.addEventListener('toggle', () => {
       if (!details.open || body.childElementCount) return;
+      for (const rule of group.rules || []) body.append(el('p', rule));
+      if (group.topic && group.years >= 2) {
+        // 每年取列表中的第一题，避免同年多题挤掉另一个年份。
+        const pair = [group.rows[0], group.rows.find(r => r.year !== group.rows[0].year)];
+        const query = new URLSearchParams({ q: pair.map(r => r.q).join(','), topic: group.topic, school: school.value });
+        body.append(link('对比 ' + pair[0].year + ' 与 ' + pair[1].year + ' 年首题 ↗', 'compare.html?' + query));
+      }
       for (const row of group.rows) {
         const a = link('', TopicIndex.practiceURL(row, {}));
         a.append(el('small', index.papers[row.p].title),
-          el('span', (row.done ? '✓ ' : '') + row.n + '　' + row.t + ' ↗'));
+          el('span', (Number.isFinite(row.score) ? row.score.toFixed(1) + '/10 · ' : '') + (row.done ? '✓ ' : '') + row.n + '　' + row.t + ' ↗'));
         body.append(a);
       }
     });
@@ -64,6 +71,11 @@
     const { total, start, end, years, subjects, topics } = data;
     $('status').textContent = major.value + '　' + start + ' – ' + end + '　从最新收录年份回溯，实际覆盖 ' + years.length +
       ' 年。' + data.tagged + ' 题有细分考点，' + total.rated + ' 题有难度评分。';
+    const missing = [];
+    for (let y = start; y <= end; y++) {
+      if (!years.some(group => group.year === y)) missing.push(y);
+    }
+    if (missing.length) $('status').append(' 无逐题数据的年份为 ' + missing.join('、') + '，不计入频率分母。');
     const metrics = el('div', undefined, 'metrics');
     for (const [key, value] of [['逐题卷', data.papers], ['练习条目', total.rows.length],
       ['平均题目难度', score(total)], ['本机已练', total.done + ' / ' + total.rows.length]]) {
@@ -85,7 +97,7 @@
       $('topics').append(more);
     }
     if (!topics.length) $('topics').append(el('p', '暂无细分考点。'));
-    $('years').append(el('h2', '历年题目难度'), el('p', '同年各场次合计，展开可查原卷名称。'));
+    $('years').append(el('h2', '历年题目难度'), el('p', '同年各场次合计，展开查看原卷和已收录的选答说明。'));
     for (const y of years) $('years').append(groupRow(y.year, score(y), y.mean / 10, y, index));
     $('breakdown').append(el('h2', '分科难度'), el('p', '一道题涉及多科时，在每科各计一次。'));
     for (const s of subjects) $('breakdown').append(groupRow(s.name, score(s), s.mean / 10, s, index));
@@ -93,7 +105,7 @@
 
   async function start() {
     const [index, ratings] = await Promise.all([
-      fetch(TopicIndex.INDEX_PATH + '?v=20261212-report').then(r => {
+      fetch(TopicIndex.INDEX_PATH + '?v=20261212-ut').then(r => {
         if (!r.ok) throw new Error('index');
         return r.json();
       }), QuestionDifficulty.load()

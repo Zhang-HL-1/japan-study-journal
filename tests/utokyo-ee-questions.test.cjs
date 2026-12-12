@@ -56,3 +56,37 @@ test('mixed numeric and alphabetic original problems stay whole and distinct', (
     assert.equal(paper.questions.filter(q => /[A-F]/.test(q.number)).length, year === 2012 ? 0 : 6);
   }
 });
+
+test('东大电气系现有 16 组逐题均有细分考点、难度和有效的逐题入口', () => {
+  const topics = require('../data/topics/topic-index.json');
+  const { program, analyze } = require('../report-core.js');
+  const { summarize } = require('../question-difficulty.js');
+  const ratings = require('../data/difficulty/ratings.json').papers;
+  const scores = Object.fromEntries(index.map(p => [p.id, summarize(ratings[p.id])]));
+  const report = analyze(topics, scores, {}, 'utokyo', program(topics.papers['utokyo-ee-2025']), 0);
+  assert.equal(report.total.rows.length, 145);
+  assert.equal(report.total.rated, 145);
+  assert.equal(report.tagged, 145);
+  assert.equal(report.years.length, 16);
+  assert.match(report.years.find(y => y.year === 2011).rules.join(), /数学六选三/);
+  const rows = new Map(report.total.rows.map(q => [q.q, q]));
+  for (const entry of index) {
+    for (const q of read(entry).questions) assert.equal(rows.get(q.id).p, entry.id);
+  }
+  assert.ok(rows.get('utokyo-ee-2007-phys-q6').k.includes('physics.thermo'));
+  for (const y of [2024, 2025]) {
+    const tags = rows.get('utokyo-ee-' + y + '-q2').k;
+    for (const tag of ['circuit.transient', 'circuit.ac', 'electronic.fet', 'electronic.amp']) assert.ok(tags.includes(tag));
+  }
+});
+
+test('练习和对比仅接受本地题图路径或指定题图站点的同路径 PNG', () => {
+  const { validAsset } = require('../question-bank.js');
+  const base = 'https://zhang-hl-1.github.io/japan-study-journal-question-images/';
+  const src = 'assets/question-bank/utokyo-ee-2025/utokyo-ee-2025-q2-01.png';
+  assert.ok(validAsset(src));
+  assert.ok(validAsset(base + src));
+  for (const bad of [null, 'https://example.org/' + src, base + '../' + src, base + src + '?v=1', src + '.svg']) {
+    assert.equal(validAsset(bad), false);
+  }
+});

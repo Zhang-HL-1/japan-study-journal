@@ -4,6 +4,12 @@
   const LEGACY_KEY = 'japan-study-journal:question-demo:v1';
   const RECORD_KEY = 'japan-study-journal:question-practice:v1';
   const idPattern = /^[a-z0-9][a-z0-9-]{0,120}$/;
+  const assetPattern = /^assets\/question-bank\/[a-z0-9-]+\/[a-z0-9-]+\.png$/;
+  const questionImageHost = 'https://zhang-hl-1.github.io/japan-study-journal-question-images/';
+  function validAsset(src) {
+    return typeof src === 'string' && (assetPattern.test(src) ||
+      (src.startsWith(questionImageHost) && assetPattern.test(src.slice(questionImageHost.length))));
+  }
   const subjectRules = [
     ['电磁学', /電磁|电磁/], ['电路与模拟电子', /電気回路|電気・電子回路|電気電子回路|電子回路|回路理論|电气回路|电子回路/],
     ['微积分', /微分[・･]?積分|微積分|微分・積分/], ['线性代数', /線形代数/], ['微分方程', /微分方程式/],
@@ -182,7 +188,7 @@
       next: pick(years.filter(year => year < current.year).pop())
     };
   }
-  const api = { sourceForQuestion, commonPartsForQuestion, resolveEntry, LEGACY_KEY, RECORD_KEY, subjectsOf, yearPhrase, drillSubjects, listingFromPaper, loadListings, practiceURL, loadQuestionRecords, saveQuestionRecords, paperNeighborRow, adjacentPaperTargets };
+  const api = { validAsset, sourceForQuestion, commonPartsForQuestion, resolveEntry, LEGACY_KEY, RECORD_KEY, subjectsOf, yearPhrase, drillSubjects, listingFromPaper, loadListings, practiceURL, loadQuestionRecords, saveQuestionRecords, paperNeighborRow, adjacentPaperTargets };
   root.QuestionBank = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

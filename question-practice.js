@@ -4,12 +4,6 @@
   let topicMode = null, topicIndexPromise = null, topicIndexData = null, topicRows = null, paper, index = 0, records = {}, recordState = { writable: true, keepFormal: false, keepLegacy: false }, storageWritable = true, focused = false, zoom = 100;
   let ratings = {}, paperRating;
   const idPattern = /^[a-z0-9][a-z0-9-]{0,120}$/;
-  const assetPattern = /^assets\/question-bank\/[a-z0-9-]+\/[a-z0-9-]+\.png$/;
-  const questionImageHost = 'https://zhang-hl-1.github.io/japan-study-journal-question-images/';
-  function validAsset(src) {
-    return typeof src === 'string' && (assetPattern.test(src) ||
-      (src.startsWith(questionImageHost) && assetPattern.test(src.slice(questionImageHost.length))));
-  }
   const pdfPattern = /^https:\/\/zhang-hl-1\.github\.io\/japan-study-journal-papers-[12]\/(?:tohoku|tus|science-tokyo|kyushu|hokkaido|keio|uec|sophia|osaka|utokyo|nagoya|kobe|waseda)\/[a-f0-9]{64}\.pdf$/;
   const params = new URLSearchParams(location.search);
   let requested = params.get('paper');
@@ -416,7 +410,7 @@
     for (const q of paper.questions) {
       const file = window.QuestionBank.sourceForQuestion(paper,q);
       for (const part of [...window.QuestionBank.commonPartsForQuestion(paper,q), ...q.parts]) {
-        if (!validAsset(part.src) || !Number.isFinite(part.width) || !Number.isFinite(part.height) || part.width <= 0 || part.height <= 0 || !Number.isInteger(part.page) || part.page < 1 || part.page > file.pageCount || (paper.schemaVersion === 2 && part.fileId !== q.sourceFileId)) throw new Error('题图数据不完整');
+        if (!window.QuestionBank.validAsset(part.src) || !Number.isFinite(part.width) || !Number.isFinite(part.height) || part.width <= 0 || part.height <= 0 || !Number.isInteger(part.page) || part.page < 1 || part.page > file.pageCount || (paper.schemaVersion === 2 && part.fileId !== q.sourceFileId)) throw new Error('题图数据不完整');
       }
     }
     try {
