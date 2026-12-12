@@ -2521,6 +2521,107 @@
         "em.waves"
       ],
       "note": "同轴导体中为静电场和稳恒电流产生的磁场，末问用坡印廷矢量分析稳恒能流。"
+    },
+    "utokyo-ee-2007-phys-q6": {
+      "add": [
+        "physics.thermo"
+      ],
+      "note": "由分子与器壁的碰撞冲量推导压强，求氧分子方均根速率并解释气体扩散速度。"
+    },
+    "utokyo-ee-2021-q2-problem-2": {
+      "add": [
+        "circuit.ac",
+        "electronic.amp"
+      ],
+      "note": "求并联 LC 导纳及含损耗回路的谐振条件，再用负载线和小信号等效电路分析场效应管放大器。"
+    },
+    "utokyo-ee-2022-q2-q1": {
+      "add": [
+        "electronic.fet"
+      ],
+      "note": "由 MOS 饱和区平方律求跨导和工作点，再计算放大回路的频率响应。"
+    },
+    "utokyo-ee-2023-q2-q1": {
+      "add": [
+        "electronic.fet",
+        "electronic.amp"
+      ],
+      "note": "由 MOS 小信号等效电路求共源级复增益和截止频率，再分析三级环形振荡条件。"
+    },
+    "utokyo-ee-2024-q2": {
+      "add": [
+        "circuit.transient",
+        "circuit.ac",
+        "electronic.fet",
+        "electronic.amp"
+      ],
+      "note": "求开关切换后的 RLC 暂态、正弦稳态阻抗匹配、MOS 工作点和小信号增益。"
+    },
+    "utokyo-ee-2025-q2": {
+      "add": [
+        "circuit.transient",
+        "circuit.ac",
+        "electronic.fet",
+        "electronic.amp"
+      ],
+      "note": "求 LC 导纳、RL 指数激励与分段脉冲响应，再分析 MOS 共源级小信号增益和频率特性。"
+    },
+    "utokyo-ee-2022-q1-q1": {
+      "note": "求平行板电容器的储能及充放电过程中的能流。",
+      "add": [
+        "em.capacitance"
+      ]
+    },
+    "utokyo-ee-2022-q6-q1": {
+      "note": "求阶跃稳态值和闭环稳定条件，计算线路复功率并用功角曲线分析稳定性。",
+      "add": [
+        "control.time",
+        "control.stability",
+        "power.systems"
+      ]
+    },
+    "utokyo-ee-2023-q5-q1": {
+      "note": "概率流用于量子势垒的透射率计算，不涉及独立的概率统计问题。",
+      "remove": [
+        "math.prob"
+      ]
+    },
+    "utokyo-ee-2024-q1": {
+      "note": "由磁场能量求电感，并使用互感与导线间距的关系。",
+      "add": [
+        "em.induction"
+      ]
+    },
+    "utokyo-ee-2024-q3": {
+      "note": "序列移位与两抽头滤波，要求判断因果逆滤波器。",
+      "add": [
+        "signal.discrete"
+      ]
+    },
+    "utokyo-ee-2024-q5": {
+      "note": "由波矢空间的态数分析费米球及费米面附近可热激发的电子。",
+      "add": [
+        "device.solid"
+      ]
+    },
+    "utokyo-ee-2024-q6": {
+      "note": "分析闭环特征方程与根轨迹，比较三相和单相输电线路的损耗。",
+      "add": [
+        "control.stability",
+        "power.systems"
+      ]
+    },
+    "utokyo-ee-2025-q4": {
+      "note": "构造两位计数器和检测 0110 的状态机，求次态逻辑。",
+      "add": [
+        "computer.sequential"
+      ]
+    },
+    "utokyo-ee-2025-q5": {
+      "note": "从载流子统计求掺杂硅费米能级和本征浓度的温度依赖。",
+      "add": [
+        "device.semiconductor"
+      ]
     }
   }
 }

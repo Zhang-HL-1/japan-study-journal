@@ -30,13 +30,14 @@
     const start = span ? end - span + 1 : rows.at(-1).year;
     const sample = rows.filter(r => r.year >= start);
     const years = [...new Set(sample.map(r => r.year))].map(year => ({
-      year, ...stats(sample.filter(r => r.year === year))
+      year, ...stats(sample.filter(r => r.year === year)),
+      rules: [...new Set(sample.filter(r => r.year === year).map(r => ratings[r.p]?.selection).filter(Boolean))]
     }));
     const subjects = index.subjects.map(s => ({
       name: s.name, ...stats(sample.filter(r => r.s?.includes(s.id) || r.k.some(k => k.startsWith(s.id + '.'))))
     })).filter(s => s.rows.length);
     const topics = index.subjects.flatMap(s => s.topics.map(t => ({
-      name: t.name, ...stats(sample.filter(r => r.k.includes(t.id)))
+      topic: t.id, name: t.name, ...stats(sample.filter(r => r.k.includes(t.id)))
     }))).filter(t => t.rows.length).sort((a, b) => b.years - a.years || b.rows.length - a.rows.length);
     return { start, end, total: stats(sample), papers: new Set(sample.map(r => r.p)).size,
       tagged: sample.filter(r => r.k.length).length, years, subjects, topics };

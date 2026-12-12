@@ -3,7 +3,6 @@
   const T = window.TopicIndex;
   const $ = id => document.getElementById(id);
   const idPattern = /^[a-z0-9][a-z0-9-]{0,120}$/;
-  const assetPattern = /^assets\/question-bank\/[a-z0-9-]+\/[a-z0-9-]+\.png$/;
   const MAX = 3;
 
   function el(tag, className, text) {
@@ -20,7 +19,7 @@
     return { ids, topic: params.get('topic') || '', school: params.get('school') || '' };
   }
 
-  function column(row, paper, question, topicIndex, opts) {
+  function column(row, paper, question, topicIndex, opts, manifest) {
     const col = el('article', 'compare-col');
     const head = el('header', 'compare-head');
     const meta = el('p', 'compare-meta');
@@ -41,12 +40,19 @@
     go.href = T.practiceURL(row, opts.topic ? opts : { topic: '' });
     head.append(go);
     const body = el('div', 'compare-body');
-    for (const part of question.parts) {
-      if (!assetPattern.test(part.src)) continue;
+    const common = window.QuestionBank.commonPartsForQuestion(manifest, question);
+    const conditions = el('details');
+    if (common.length) {
+      conditions.append(el('summary', '全卷共用条件'));
+      body.append(conditions);
+    }
+    for (const part of [...common, ...question.parts]) {
+      if (!window.QuestionBank.validAsset(part.src)) throw new Error('题图地址无效');
       const img = el('img');
       img.src = part.src; img.alt = (part.label || question.number) + '（日文原卷裁图）';
       img.width = part.width; img.height = part.height; img.loading = 'lazy'; img.decoding = 'async';
-      body.append(img);
+      img.addEventListener('error', () => img.replaceWith(el('p', '题图加载失败，请刷新或打开逐题练习。')));
+      (common.includes(part) ? conditions : body).append(img);
     }
     col.append(head, body);
     return col;
@@ -72,7 +78,7 @@
       const papers = await Promise.all(found.map(f => fetchJSON(f.entry.data)));
       const cols = found.map((f, i) => {
         const q = papers[i].questions.find(x => x.id === f.row.q);
-        return q ? column(f.row, topicIndex.papers[f.row.p], q, topicIndex, opts) : null;
+        return q ? column(f.row, topicIndex.papers[f.row.p], q, topicIndex, opts, papers[i]) : null;
       }).filter(Boolean);
       $('compare-grid').style.setProperty('--cols', String(cols.length));
       $('compare-grid').replaceChildren(...cols);
