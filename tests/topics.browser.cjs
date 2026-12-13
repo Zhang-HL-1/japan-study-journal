@@ -368,6 +368,14 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     await m.goto(origin + '/report.html?school=tus&span=0');
     const tus = m.locator('.tus-options');
     await tus.waitFor();
+    const tusReport = m.locator('.tus-analysis');
+    assert.match(await tusReport.innerText(), /518 个小问中，14 问/);
+    await tusReport.locator('.tus-pairs summary').click();
+    assert.match(await tusReport.locator('.tus-pairs a').first().getAttribute('href'), /2025-general-denshi-q1.*2025-intl-denshi-q1/);
+    await tusReport.locator('summary').filter({ hasText: '组合逻辑' }).click();
+    const fragment = tusReport.locator('article').filter({ hasText: '卡诺图表体缺损' });
+    await fragment.waitFor();
+    assert.match(await fragment.innerText(), /未评分/);
     await tus.locator('button[value="english"]').click();
     await m.reload();
     await tus.locator('button[value="english"][aria-pressed="true"]').waitFor();
@@ -378,6 +386,11 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     assert.equal(await m.evaluate(() => document.documentElement.scrollWidth), 390);
     await m.selectOption('#major', '工学研究科 · 電気工学専攻 · 留学生入试 · 入学年度');
     assert.match(await m.innerText('#status'), /19 题有细分考点/);
+    assert.match(await tusReport.innerText(), /53 个小问中，0 问/);
+    assert.match(await tusReport.innerText(), /最高难度 5.5/);
+    await tusReport.locator('button').filter({ hasText: '电气回路' }).click();
+    assert.match(await tusReport.innerText(), /三相换算/);
+    assert.equal(await m.evaluate(() => document.documentElement.scrollWidth), 390);
     assert.equal(await tus.locator('button[value="english"]').count(), 0);
     assert.equal(new URL(m.url()).searchParams.has('choice'), false);
 

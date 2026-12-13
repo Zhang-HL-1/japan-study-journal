@@ -48,7 +48,9 @@
   }
 
   function difficultyRow(name, group, index, ratings) {
-    const stats = ['science-tokyo', 'waseda'].includes(school.value) && EEReport.distribution(group.rows, ratings);
+    const useParts = ['science-tokyo', 'waseda'].includes(school.value) ||
+      group.rows.every(row => row.p.startsWith('tus-electrical-'));
+    const stats = useParts && EEReport.distribution(group.rows, ratings);
     if (!stats?.total) return groupRow(name, score(group), group.mean / 10, group, index);
     return groupRow(name, '最高 ' + stats.peak + '/10', null, group, index, stats);
   }
@@ -170,7 +172,7 @@
   }
 
   function eeNumber(row) {
-    if (row.p.startsWith('waseda-eps-')) return row.n;
+    if (row.p.startsWith('waseda-eps-') || row.q.endsWith('-fragment')) return row.n;
     if (row.q === 'science-tokyo-ee-2008-kairo-q3') return '原题 2、3';
     return '第 ' + row.n.normalize('NFKC').replace('.', '') + ' 题';
   }
@@ -179,7 +181,7 @@
     const box = el('details');
     const head = el('summary');
     const earlier = group.earlier ? ' · 更早 ' + group.earlier : '';
-    head.append(el('strong', group.name), el('b', group.rows.length + ' 题 · ' + group.mean.toFixed(1) + '/10'),
+    head.append(el('strong', group.name), el('b', group.rows.length + ' 题 · ' + (group.mean === null ? '未评分' : group.mean.toFixed(1) + '/10')),
       el('small', group.frequency || '近 3 年 ' + group.recent + ' · 近 5 年 ' + group.five + earlier));
     box.append(head);
     box.addEventListener('toggle', () => {
@@ -192,8 +194,15 @@
       }
       for (const { row, parts } of group.questions) {
         const item = el('article');
-        item.append(link(row.year + ' · ' + (group.historical ? group.subject + ' ' +
-          eeNumber(row) : row.p.startsWith('waseda-eps-') ? row.n + ' · ' + row.t : row.t) + '　' + row.score.toFixed(1) + '/10 ↗', TopicIndex.practiceURL(row, {})));
+        const title = group.historical ? group.subject + ' ' + eeNumber(row)
+          : row.p.startsWith('waseda-eps-') || row.p.startsWith('tus-electrical-') ? eeNumber(row) + ' · ' + row.t : row.t;
+        const mark = Number.isFinite(row.score) ? row.score.toFixed(1) + '/10' : '未评分';
+        item.append(link(row.year + ' · ' + title + '　' + mark + ' ↗', TopicIndex.practiceURL(row, {})));
+        if (!parts.length) {
+          item.append(el('p', row.unrated));
+          box.append(item);
+          continue;
+        }
         const peak = parts.reduce((a, b) => b[1] > a[1] ? b : a);
         item.append(el('p', '起手（' + parts[0][0] + '） ' + parts[0][2]));
         if (peak !== parts[0]) item.append(el('p', '难点（' + peak[0] + '） ' + peak[2]));
@@ -210,13 +219,71 @@
     return box;
   }
 
+  function subjectTabs(section, data, options, show, initial) {
+    if (!data.choice) {
+      const tabs = el('div', undefined, 'ee-subjects');
+      tabs.setAttribute('role', 'group');
+      tabs.setAttribute('aria-label', '切换命题解读科目');
+      for (const subject of options) {
+        const button = el('button', subject.name);
+        button.type = 'button';
+        button.onclick = () => {
+          for (const other of tabs.children) other.setAttribute('aria-pressed', String(other === button));
+          show(subject.id);
+        };
+        tabs.append(button);
+      }
+      section.append(tabs);
+      tabs.children[initial].click();
+    } else {
+      section.append(el('h3', data.examSubjects[0].name));
+      show(data.choice);
+    }
+  }
+
+  function tusInsights(data, ratings) {
+    const section = el('section', undefined, 'ee-insights tus-analysis');
+    const intl = data.track === '留学生入试';
+    section.append(el('h2', '东理工学电气 · ' + data.track));
+    appendDistribution(section, data, ratings);
+    const caveats = [];
+    if (!intl && data.start > 2010) caveats.push('切换到全部年份可查看早期的英语和电气通信题。');
+    if (!intl && data.start === 2016 && data.end === 2025) caveats.push('近十年仅有 2016、2021、2023–2025 五份卷，年份间存在空档。');
+    if (intl) caveats.push('仅有 2024、2025 两年样本，不能据此推断固定题型。');
+    if (data.total.rows.some(r => r.unrated)) caveats.push('1997 年卡诺图残题保留练习入口，不计入难度。');
+    if (data.total.rows.some(r => r.q === 'tus-electrical-2007-general-denjiki-q2')) {
+      caveats.push('2007 年电磁第 2 题的三项示例任选一项，小问分布展示全部选项。');
+    }
+    section.append(el('p', '按主要解法分组，频率只计算当前入试中收录该科的年份。' + caveats.join('')));
+    const groups = TUSReport.groups(data, ratings);
+    const list = el('div');
+    function show(id) {
+      list.replaceChildren();
+      const note = (intl ? TUSReport.intl : TUSReport.general)[id];
+      const old = !intl && data.start <= 2008 && TUSReport.earlier[id];
+      list.append(el('p', note + (old ? ' ' + old : ''), 'ee-note'));
+      const comparisons = el('details', undefined, 'more tus-pairs');
+      comparisons.append(el('summary', '同年对比 · 一般入试与留学生入试'));
+      for (const [subject, year, title, a, b, text] of TUSReport.pairs) {
+        if (subject !== id || !data.years.some(y => y.year === year)) continue;
+        const prefix = 'tus-electrical-' + year;
+        const query = new URLSearchParams({ school: 'tus', q: prefix + '-general-' + a + ',' + prefix + '-intl-' + b });
+        comparisons.append(link(year + ' · ' + title + ' ↗', 'compare.html?' + query), el('p', text));
+      }
+      if (comparisons.childElementCount > 1) list.append(comparisons);
+      list.append(...groups.filter(g => g.subject === id).map(patternRow));
+    }
+    subjectTabs(section, data, data.tus, show, 0);
+    section.append(list);
+    return section;
+  }
+
   function epsInsights(data, ratings) {
     const section = el('section', undefined, 'ee-insights eps-analysis');
     section.append(el('h2', '早大 EPS · 命题分析'));
     appendDistribution(section, data, ratings);
     section.append(el('p', '力学包含经典力学和量子力学。每道题按主要解法归一组，分段统计出现年数与有卷年数。展开可对比同类原题、查看小问难点。'));
     const groups = EPSReport.groups(data, ratings);
-    const tabs = el('div', undefined, 'ee-subjects');
     const list = el('div');
     const show = id => {
       list.replaceChildren();
@@ -229,23 +296,7 @@
       }
       list.append(...groups.filter(g => g.subject === id).map(patternRow));
     };
-    if (!data.choice) {
-      tabs.setAttribute('aria-label', '切换命题解读科目');
-      for (const subject of data.eps) {
-        const button = el('button', subject.name);
-        button.type = 'button';
-        button.onclick = () => {
-          for (const other of tabs.children) other.setAttribute('aria-pressed', String(other === button));
-          show(subject.id);
-        };
-        tabs.append(button);
-      }
-      section.append(tabs);
-      tabs.lastChild.click();
-    } else {
-      section.append(el('h3', data.examSubjects[0].name));
-      show(data.choice);
-    }
+    subjectTabs(section, data, data.eps, show, data.eps.length - 1);
     section.append(list);
     return section;
   }
@@ -282,7 +333,14 @@
         legend.append(entry);
       });
       overview.append(legend);
-      for (const part of stats.hard.filter(p => p.score === stats.peak)) overview.append(hardQuestion(part));
+      if (data.tus.length && !stats.hard.length) {
+        overview.append(el('strong', '本组最高难度 ' + stats.peak + '/10'));
+        const peaks = data.total.rows.flatMap(row => (ratings[row.p].questions[row.q]?.parts || [])
+          .filter(part => part[1] === stats.peak).map(([label, score, reason]) => ({ row, score, label, reason })));
+        for (const part of peaks.slice(0, 2)) overview.append(hardQuestion(part));
+      } else {
+        for (const part of stats.hard.filter(p => p.score === stats.peak)) overview.append(hardQuestion(part));
+      }
       section.append(overview);
     }
     section.append(el('p', '6 分起通常需要额外处理边界、状态或参数条件。小问按数量统计，不代表配分。展开下方年份或科目可查看难点，点击小问进入对应大题。'));
@@ -482,6 +540,7 @@
     }
     $('summary').append(metrics, nav);
     if (data.eps.length) $('summary').append(epsInsights(data, ratings));
+    if (data.tus.length) $('summary').append(tusInsights(data, ratings));
     if (id === 'science-tokyo') {
       $('summary').append(eraSummary(data, combined));
       const eraReport = i => analyze(index, ratings, records, id, major.options[i].value, 0);
@@ -505,7 +564,7 @@
         if (ids.has('qm')) marks.push('量子选考');
         if (ids.has('math') || ids.has('em')) marks.push('必答');
       }
-      for (const subject of data.eps) {
+      for (const subject of [...data.eps, ...data.tus]) {
         if (t.rows.some(r => r.examSubject === subject.id)) marks.push(subject.name);
       }
       const item = groupRow(t.name, t.years + ' / ' + years.length + ' 年', t.years / years.length, t, index);
@@ -515,7 +574,7 @@
     appendFoldableRows($('topics'), topics.map(topicRow), '考点');
     if (!topics.length) $('topics').append(el('p', '暂无细分考点。'));
     $('years').append(el('h2', '历年题目难度'), el('p', '同年各场次合计，展开查看原卷和已收录的选答说明。'));
-    if (id === 'science-tokyo' || data.eps.length) $('years').append(el('p', '颜色由浅到深表示小问占比，依次为低于 4 分、4 至不足 6 分、6 分及以上。展开可看难点。'));
+    if (id === 'science-tokyo' || data.eps.length || data.tus.length) $('years').append(el('p', '颜色由浅到深表示小问占比，依次为低于 4 分、4 至不足 6 分、6 分及以上。展开可看难点。'));
     const yearRows = years.map(y => difficultyRow(y.partial ? y.year + ' · 部分收录' : y.year, y, index, ratings));
     appendFoldableRows($('years'), yearRows, '年份');
     if (data.examSubjects.length) {
@@ -545,7 +604,11 @@
       if (school.value === 'science-tokyo') papers.sort((a, b) => b.year - a.year);
       const names = [...new Set(papers.map(program))];
       if (school.value === 'science-tokyo') names.push(combinedEE);
-      major.replaceChildren(...names.map(n => new Option(n, n)));
+      major.replaceChildren(...names.map(n => {
+        const shortName = school.value === 'tus' && n.startsWith('工学研究科 · 電気工学専攻 · ')
+          ? '工学电气 · ' + n.split(' · ')[2] : n;
+        return new Option(shortName, n);
+      }));
       if (names.includes(preferred)) major.value = preferred;
       render(index, ratings, choice, period);
     }
