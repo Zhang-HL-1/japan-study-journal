@@ -131,8 +131,8 @@
   .report .tus-options th, .report .tus-options td { font-size: .8rem; padding: 10px 2px; }
 }
 
-.report .ee-analysis { margin-bottom: 36px; }
-.report .ee-analysis .ee-note {
+.report .ee-insights { margin-bottom: 36px; }
+.report .ee-insights .ee-note {
   padding: 14px 18px;
   border-left: 3px solid var(--clay);
   background: var(--clay-wash);
@@ -151,10 +151,18 @@
   border-radius: 8px;
 }
 .report .ee-subjects [aria-pressed="true"] { background: var(--clay-ink); color: var(--paper); }
-.report .ee-analysis article { padding: 16px 16px 0; margin: 14px 0; background: var(--panel); border-radius: 10px; }
-.report .ee-analysis article p { margin: 8px 0; color: var(--ink); }
-.report .ee-analysis article details[open] { padding-bottom: 10px; }
+.report .ee-insights article { padding: 16px 16px 0; margin: 14px 0; background: var(--panel); border-radius: 10px; }
+.report .ee-insights article p { margin: 8px 0; color: var(--ink); }
+.report .ee-insights article details[open] { padding-bottom: 10px; }
 @media (max-width: 600px) {
-  .report .ee-analysis summary b { grid-column: 1/-1; }
+  .report .ee-insights summary b { grid-column: 1/-1; }
   .report .ee-subjects button { padding: 7px; font-size: .83rem; }
 }
+
+.report #eras[hidden] { display: none; }
+.report #eras { margin: 16px 0 0; }
+.report #eras button { flex: 1; }
+.report .ee-periods { margin-bottom: 26px; }
+.report .ee-periods h2 { margin-top: 20px; }
+.report .ee-periods strong { color: var(--ink); }
+.report .ee-history summary small { line-height: 1.9; }
