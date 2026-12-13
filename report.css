@@ -130,3 +130,31 @@
   .report .tus-options > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .report .tus-options th, .report .tus-options td { font-size: .8rem; padding: 10px 2px; }
 }
+
+.report .ee-analysis { margin-bottom: 36px; }
+.report .ee-analysis .ee-note {
+  padding: 14px 18px;
+  border-left: 3px solid var(--clay);
+  background: var(--clay-wash);
+  color: var(--ink);
+  font-size: 1rem;
+}
+.report .ee-subjects { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.report .ee-subjects button {
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+  padding: 8px 12px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.report .ee-subjects [aria-pressed="true"] { background: var(--clay-ink); color: var(--paper); }
+.report .ee-analysis article { padding: 16px 16px 0; margin: 14px 0; background: var(--panel); border-radius: 10px; }
+.report .ee-analysis article p { margin: 8px 0; color: var(--ink); }
+.report .ee-analysis article details[open] { padding-bottom: 10px; }
+@media (max-width: 600px) {
+  .report .ee-analysis summary b { grid-column: 1/-1; }
+  .report .ee-subjects button { padding: 7px; font-size: .83rem; }
+}
