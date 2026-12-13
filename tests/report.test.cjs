@@ -103,6 +103,27 @@ test('早大 EPS 按原卷科目筛选，三选二、三科必答和估算分开
   const all = report(0);
   assert.deepEqual([all.years.length, all.total.rated, all.tagged], [12, 126, 126]);
   assert.equal(all.years.some(y => y.year === 2020), false);
+  const eps = require('../report-eps.js');
+  const groups = eps.groups(all, ratings);
+  assert.equal(groups.length, 18);
+  assert.equal(groups.flatMap(g => g.questions.flatMap(q => q.parts)).length, 496);
+  assert.equal(require('../report-ee.js').distribution(all.total.rows, ratings).hard.length, 23);
+  const ports = groups.find(g => g.name.startsWith('二端口'));
+  assert.deepEqual(ports.rows.map(r => r.year), [2026, 2025, 2024, 2023, 2022, 2021, 2019, 2018]);
+  for (const period of [undefined, ...eps.periods]) {
+    for (const choice of ['', 'physics', 'em', 'circuit']) {
+      const data = analyze(index, ratings, {}, 'waseda', major, 0, choice, period);
+      const expected = all.total.rows.filter(r => (!choice || r.examSubject === choice) &&
+        (!period || (r.year >= period.start && r.year <= period.end)));
+      const buckets = eps.groups(data, ratings);
+      assert.deepEqual(buckets.flatMap(g => g.rows.map(r => r.q)).sort(), expected.map(r => r.q).sort());
+      for (const group of buckets) {
+        assert.ok(group.rows.every(r => r.examSubject === group.subject));
+        assert.ok(group.pair.filter(Boolean).every(r => group.rows.includes(r)));
+        assert.ok(group.pair.length <= 3);
+      }
+    }
+  }
   const rules = year => all.years.find(y => y.year === year).rules.join();
   assert.match(rules(2015), /三选二.*当年可选组合难度/);
   assert.match(rules(2019), /三科必答/);

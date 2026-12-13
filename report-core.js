@@ -85,13 +85,14 @@
     return { rules, partial: exams.some(exam => exam.partial) };
   }
 
-  function analyze(index, ratings, records, school, major, span, choice) {
+  function analyze(index, ratings, records, school, major, span, choice, period) {
     const rows = [];
     for (const q of index.questions) {
       const paper = index.papers[q.p];
       if (paper.schoolId !== school || !Number.isInteger(paper.year)) continue;
       const combined = school === 'science-tokyo' && major === combinedEE;
       if (combined ? !q.p.startsWith('science-tokyo-ee-') : program(paper) !== major) continue;
+      if (period && school === 'waseda' && (paper.year < period.start || paper.year > period.end)) continue;
       const exam = ratings[q.p];
       // 1997 年卡诺图残题属于电子回路，但原表缺损，不能据此赋分。
       const examSubject = exam?.questions[q.q]?.subject ??

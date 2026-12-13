@@ -199,3 +199,12 @@
 .report .part-legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
 .report .part-legend strong { display: block; }
 .report #ee-choice { scroll-margin-top: 80px; }
+
+.report .eps-periods { margin-top: 16px; }
+.report .eps-periods button { flex: 1 1 auto; }
+.report .eps-analysis .ee-note { font-size: .94rem; }
+.report .eps-analysis summary small { line-height: 1.9; }
+@media (max-width: 600px) {
+  .report .eps-periods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .report .eps-periods button { padding: 9px 4px; font-size: .78rem; }
+}
