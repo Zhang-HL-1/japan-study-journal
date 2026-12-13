@@ -32,8 +32,10 @@
         const labels = ['math', 'em', id].map(key => exam.subjects.find(s => s.id === key)?.label);
         return exam.routes.find(route => route.label === labels.join(' + '))?.score;
       });
-      if (!scores.every(Number.isFinite)) return [];
-      options.push({ id, name: subject.label, scores, mean: scores.reduce((a, b) => a + b, 0) / scores.length });
+      const subjectScores = exams.map(exam => exam.subjects.find(s => s.id === id)?.score);
+      if (!scores.every(Number.isFinite) || !subjectScores.every(Number.isFinite)) return [];
+      options.push({ id, name: subject.label, scores, subjectScores,
+        subjectMean: subjectScores.reduce((a, b) => a + b, 0) / subjectScores.length, mean: scores.reduce((a, b) => a + b, 0) / scores.length });
     }
     return options;
   }

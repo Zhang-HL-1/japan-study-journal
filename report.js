@@ -26,15 +26,68 @@
     return track;
   }
 
-  function groupRow(label, value, fraction, group, index) {
+  function partBar(stats) {
+    const track = el('span', undefined, 'part-bar');
+    track.setAttribute('role', 'img');
+    track.setAttribute('aria-label', ['低于 4 分', '4 至不足 6 分', '6 分及以上'].map((label, i) =>
+      label + ' ' + stats.counts[i] + ' 问').join('，'));
+    for (const count of stats.counts) {
+      const segment = el('span');
+      segment.style.width = (100 * count / stats.total) + '%';
+      track.append(segment);
+    }
+    return track;
+  }
+
+  function hardQuestion(part) {
+    const { row, label, score, reason } = part;
+    const a = link('', TopicIndex.practiceURL(row, {}));
+    a.append(el('strong', row.year + ' · ' + row.t.split('：')[0] + ' ' + eeNumber(row) +
+      '（' + label + '） · ' + score + '/10 ↗'), el('span', reason));
+    return a;
+  }
+
+  function difficultyRow(name, group, index, ratings) {
+    const stats = school.value === 'science-tokyo' && EEReport.distribution(group.rows, ratings);
+    if (!stats?.total) return groupRow(name, score(group), group.mean / 10, group, index);
+    return groupRow(name, '最高 ' + stats.peak + '/10', null, group, index, stats);
+  }
+
+  function subjectComparison(data) {
+    const section = el('section', undefined, 'ee-comparison');
+    section.append(el('h3', '选考科目难度 · 满分 10 分'),
+      el('p', '只比较选考科目。2021–2025 年选考占 200/800 分，计入必答科目后，组合分差只有单科差距的四分之一。'));
+    const table = el('table');
+    table.setAttribute('aria-label', '逐年比较电路与量子／物性科目难度');
+    const header = table.createTHead().insertRow();
+    for (const label of ['实施年', '电路', '量子／物性', '相差']) header.append(el('th', label));
+    const body = table.createTBody();
+    for (const { year, circuit, qm, gap, close } of EEReport.comparisons(data)) {
+      const row = body.insertRow();
+      row.append(el('th', year), el('td', circuit.toFixed(2)), el('td', qm.toFixed(2)),
+        el('td', gap.toFixed(2) + (close ? ' ≈' : ''), close ? '' : 'wide-gap'));
+    }
+    section.append(table, el('p', '≈ 相差不超过 0.20 分，可视作接近。评分来自单一评分者，0.20 是阅读参考，未经统计校准。科目均分按年份等权计算。'));
+    return section;
+  }
+
+  function groupRow(label, value, fraction, group, index, stats) {
     const details = el('details');
     const head = el('summary');
     const body = el('div', undefined, 'row-body');
-    head.append(el('strong', label), el('b', value), bar(fraction),
+    head.append(el('strong', label), el('b', value), stats ? partBar(stats) : bar(fraction));
+    if (stats) head.append(el('span', '≥6 分 ' + stats.hard.length + '/' + stats.total +
+      ' 问 · 大题均分 ' + group.mean.toFixed(1), 'part-summary'));
+    head.append(
       el('small', group.rows.length + ' 题 · 已练 ' + group.done + ' · 已评分 ' + group.rated));
     details.append(head, body);
     details.addEventListener('toggle', () => {
       if (!details.open || body.childElementCount) return;
+      if (stats?.hard.length) {
+        body.append(el('p', '难度 ≥6 分的小问 · 从高到低'));
+        for (const part of stats.hard) body.append(hardQuestion(part));
+        body.append(el('p', '全部题目'));
+      }
       for (const rule of group.rules || []) body.append(el('p', rule));
       if (group.topic && group.years >= 2) {
         // 每年取列表中的第一题，避免同年多题挤掉另一个年份。
@@ -79,6 +132,7 @@
         panel.append(note);
       }
     } else {
+      panel.id = 'ee-choice';
       panel.append(el('h2', '选考组合'), el('p', '数学、电磁气学必答。选择一门选考科目，查看对应的题目与考点。'));
     }
     const buttons = el('div');
@@ -87,7 +141,7 @@
       button.type = 'button';
       button.value = option.id;
       button.setAttribute('aria-pressed', String(option.id === (data.choice || '')));
-      const hint = option.id ? (bySubject ? '科目均分 ' : '组合难度 ') + option.mean.toFixed(2) + ' / 10'
+      const hint = option.id ? '科目均分 ' + (bySubject ? option.mean : option.subjectMean).toFixed(2) + ' / 10'
         : (tus ? '全部科目' : eps ? '查看三科' : '含两门选考');
       button.append(el('strong', option.name), el('small', hint));
       if (tus && option.id) button.append(el('small', option.count + ' 年有评分'));
@@ -97,7 +151,7 @@
       };
       buttons.append(button);
     }
-    panel.append(buttons, el('p', bySubject ? '科目均分按各年科目难度等权计算。选中科目只筛选练习，不代表可以单科应试。' : '组合难度按各年选答组合分取平均。下方平均题目难度按当前题目等权计算。'));
+    panel.append(buttons, bySubject ? el('p', '科目均分按各年科目难度等权计算。选中科目只筛选练习，不代表可以单科应试。') : subjectComparison(data));
     const details = el('details', undefined, 'more');
     details.append(el('summary', tus ? '逐年对比科目难度（— 表示无评分）' : eps ? '逐年对比三科难度' : '逐年对比两种选考组合'));
     const table = el('table');
@@ -158,15 +212,23 @@
   function eeInsights(data, ratings) {
     const section = el('section', undefined, 'ee-analysis ee-insights');
     const groups = EEReport.groups(data, ratings);
-    const [circuit, qm] = data.options;
-    const gaps = circuit.scores.map((value, i) => value - qm.scores[i]);
-    const largest = gaps.reduce((a, b) => Math.abs(a) >= Math.abs(b) ? a : b);
-    const year = data.comparisonYears[gaps.indexOf(largest)];
-    section.append(el('h2', '新制 · 命题分析'),
-      el('p', '所选区间内，电路组合难度较低的有 ' + gaps.filter(g => g < 0).length +
-        ' 年，量子组合较低的有 ' + gaps.filter(g => g > 0).length + ' 年。差距最大的是 ' + year +
-        ' 年，两种组合相差 ' + Math.abs(largest).toFixed(2) + ' / 10。站内难度不能换算成得分。', 'ee-note'),
-      el('p', '2021–2025 年数学和电磁各占 300 分，选考占 200 分。2024 年电路要联立匹配条件并筛选可行根，量子第 1 题有 14 个填空，后面的混合角取决于前面的本征矢。选科时可对照自己更容易在哪一步出错。'));
+    const stats = EEReport.distribution(data.total.rows, ratings);
+    section.append(el('h2', '新制 · 命题分析'));
+    if (stats.total) {
+      const overview = el('div', undefined, 'ee-note part-overview');
+      overview.append(el('strong', stats.total + ' 个小问中，' + stats.hard.length + ' 问达到 6 分及以上'),
+        partBar(stats));
+      const legend = el('div', undefined, 'part-legend');
+      ['低于 4 分', '4 至不足 6 分', '6 分及以上'].forEach((label, i) => {
+        const entry = el('div');
+        entry.append(el('small', label), el('strong', stats.counts[i] + ' 问'));
+        legend.append(entry);
+      });
+      overview.append(legend);
+      for (const part of stats.hard.filter(p => p.score === stats.peak)) overview.append(hardQuestion(part));
+      section.append(overview);
+    }
+    section.append(el('p', '6 分起通常需要额外处理边界、状态或参数条件。小问按数量统计，不代表配分。展开下方年份或科目可查看难点，点击小问进入对应大题。'));
     if (data.start <= 2018) section.append(el('p', '2016–2018 年为 240 分钟，数学、电磁各 3 题。2019 年起已收录试卷为 160 分钟，两科各 2 题。2020 年缺卷，比较频率时应考虑题量变化。'));
     section.append(el('p', '每题按主要解法归一组。出现年数按有卷年份去重，近 5 年包含近 3 年。难度按大题等权平均。展开查看解题关键与逐小问评分。' +
       (data.start > 2018 ? '切换到近 10 年可对照更早试卷。' : '')));
@@ -192,6 +254,8 @@
     const controls = $('eras');
     controls.replaceChildren();
     controls.hidden = school.value !== 'science-tokyo';
+    major.closest('label').hidden = !controls.hidden;
+    document.querySelector('.filters').classList.toggle('ee-filters', !controls.hidden);
     span.disabled = false;
     if (controls.hidden) return;
     const combined = major.value === combinedEE;
@@ -318,11 +382,28 @@
       const period = i => analyze(index, ratings, records, id, major.options[i].value, 0);
       const modern = combined ? period(0) : data;
       const old = combined ? period(1) : data;
+      if (combined && modern.options.length) $('summary').append(subjectComparison(modern));
       if (modern.options.length) $('summary').append(eeInsights(modern, ratings));
       if (old.end <= 2015 && old.total.rated === old.total.rows.length) $('summary').append(historyPanel(old, ratings));
     }
     $('topics').append(el('h2', '高频考点'), el('p', '按出现年数排序，展开可选题练习。'));
-    const topicRow = t => groupRow(t.name, t.years + ' / ' + years.length + ' 年', t.years / years.length, t, index);
+    if (data.options.length && !data.choice) {
+      const hint = el('p', '当前包含两门选考。', 'ee-note');
+      hint.append(link('选择电路或量子／物性 ↑', '#ee-choice'), '，只看自己要答的题。');
+      $('topics').append(hint);
+    }
+    const topicRow = t => {
+      const marks = [];
+      if (data.options.length || combined) {
+        const ids = new Set(t.rows.filter(r => r.year >= 2016).map(r => r.examSubject));
+        if (ids.has('circuit')) marks.push('电路选考');
+        if (ids.has('qm')) marks.push('量子选考');
+        if (ids.has('math') || ids.has('em')) marks.push('必答');
+      }
+      const item = groupRow(t.name, t.years + ' / ' + years.length + ' 年', t.years / years.length, t, index);
+      if (marks.length) item.querySelector('strong').append(el('span', (combined ? '新制·' : '') + marks.join(' / '), 'ee-badge'));
+      return item;
+    };
     $('topics').append(...topics.slice(0, 5).map(topicRow));
     if (topics.length > 5) {
       const extra = el('div');
@@ -351,14 +432,15 @@
     }
     if (!topics.length) $('topics').append(el('p', '暂无细分考点。'));
     $('years').append(el('h2', '历年题目难度'), el('p', '同年各场次合计，展开查看原卷和已收录的选答说明。'));
-    for (const y of years) $('years').append(groupRow(y.partial ? y.year + ' · 部分收录' : y.year, score(y), y.mean / 10, y, index));
+    if (id === 'science-tokyo') $('years').append(el('p', '颜色由浅到深表示小问占比，依次为低于 4 分、4 至不足 6 分、6 分及以上。展开可看难点。'));
+    for (const y of years) $('years').append(difficultyRow(y.partial ? y.year + ' · 部分收录' : y.year, y, index, ratings));
     if (data.examSubjects.length) {
       $('breakdown').append(el('h2', '原卷科目'), el('p', '按试卷上的科目归属统计，每道题只计一次。'));
-      for (const s of data.examSubjects) $('breakdown').append(groupRow(s.name, score(s), s.mean / 10, s, index));
+      for (const s of data.examSubjects) $('breakdown').append(difficultyRow(s.name, s, index, ratings));
       return;
     }
     $('breakdown').append(el('h2', '分科难度'), el('p', '一道题涉及多科时，在每科各计一次。'));
-    for (const s of subjects) $('breakdown').append(groupRow(s.name, score(s), s.mean / 10, s, index));
+    for (const s of subjects) $('breakdown').append(difficultyRow(s.name, s, index, ratings));
   }
 
   async function start() {
