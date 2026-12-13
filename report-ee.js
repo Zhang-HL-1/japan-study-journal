@@ -80,6 +80,36 @@
     }));
   }
 
-  root.EEReport = { groups, trends };
+  function distribution(rows, ratings) {
+    const counts = [0, 0, 0];
+    const hard = [];
+    let peak = 0;
+    for (const row of rows) {
+      const question = ratings[row.p]?.questions[row.q];
+      if (!question) continue;
+      for (const section of question.sections || [question]) {
+        for (const [label, score, reason] of section.parts) {
+          counts[score < 4 ? 0 : score < 6 ? 1 : 2]++;
+          peak = Math.max(peak, score);
+          if (score >= 6) hard.push({ row, score, reason, label: section.originalQuestion
+            ? '原题 ' + section.originalQuestion + ' · ' + label : label });
+        }
+      }
+    }
+    hard.sort((a, b) => b.score - a.score);
+    return { counts, total: counts.reduce((a, b) => a + b), peak, hard };
+  }
+
+  function comparisons(data) {
+    const [circuit, qm] = data.options;
+    return data.comparisonYears.map((year, i) => {
+      const a = circuit.subjectScores[i], b = qm.subjectScores[i];
+      // 与表格显示精度一致，避免显示 0.20 却落在阈值之外。
+      const gap = Math.abs(Math.round(a * 100) - Math.round(b * 100));
+      return { year, circuit: a, qm: b, gap: gap / 100, close: gap <= 20 };
+    });
+  }
+
+  root.EEReport = { groups, trends, distribution, comparisons };
   if (typeof module !== 'undefined') module.exports = root.EEReport;
 })(globalThis);

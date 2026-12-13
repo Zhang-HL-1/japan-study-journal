@@ -52,7 +52,17 @@ test('东科 EE 按实施年和原卷科目比较选考，旧制分卷沿用原�
   const all = run(modern, 0);
   assert.deepEqual([all.years.length, all.total.rated, all.tagged], [9, 78, 78]);
   assert.equal(all.years.some(y => y.year === 2020), false);
-  const { groups } = require('../report-ee.js');
+  const { groups, comparisons, distribution } = require('../report-ee.js');
+  const stats = distribution(all.total.rows, ratings);
+  assert.deepEqual(stats.counts, [235, 266, 41]);
+  assert.equal(stats.peak, 7.5);
+  assert.equal(stats.hard.find(p => p.row.q.endsWith('2024-circuit-1') && p.label === '6').score, 7.5);
+  const compared = comparisons(all);
+  assert.equal(compared.find(r => r.year === 2019).gap, 0.85);
+  assert.equal(compared.find(r => r.year === 2024).gap, 0.74);
+  assert.deepEqual(comparisons({ comparisonYears: [1, 2], options: [
+    { subjectScores: [4, 4] }, { subjectScores: [4.2, 4.21] }
+  ] }).map(r => r.close), [true, false]);
   for (const span of [0, 5, 10]) {
     for (const choice of ['', 'qm', 'circuit']) {
       const sample = run(modern, span, choice);
