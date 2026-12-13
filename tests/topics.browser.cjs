@@ -221,6 +221,25 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 
     for (const view of [page, m]) {
       await view.goto(origin + '/report.html?school=science-tokyo&span=0');
+      const yearToggle = view.locator('#years .topic-toggle');
+      const extraYears = view.locator('#extra-years');
+      await yearToggle.waitFor();
+      assert.equal(await yearToggle.innerText(), '展开其余 4 个年份');
+      assert.equal(await view.locator('#years details:visible').count(), 5);
+      await yearToggle.click();
+      assert.equal(await yearToggle.innerText(), '收起其余年份');
+      assert.equal(await yearToggle.evaluate(node => node.previousElementSibling.id), 'extra-years');
+      assert.equal(await view.locator('#years details:visible').count(), 9);
+      assert.equal(await extraYears.locator('strong').first().innerText(), '2019');
+      assert.ok(await view.locator('#extra-topics').isHidden());
+      await extraYears.locator('summary').first().click();
+      await yearToggle.click();
+      assert.ok(await extraYears.isHidden());
+      assert.equal(await extraYears.locator('details[open]').count(), 0);
+      assert.equal(await yearToggle.getAttribute('aria-expanded'), 'false');
+      await yearToggle.press('Enter');
+      assert.ok(await extraYears.locator('summary').first().evaluate(node => document.activeElement === node));
+      await yearToggle.click();
       const toggle = view.locator('#topics .topic-toggle');
       const extra = view.locator('#extra-topics');
       const summaries = extra.locator('summary');
@@ -249,6 +268,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     await m.waitForSelector('.ee-options');
     assert.match(await m.locator('#major').inputValue(), /工学院/);
     assert.ok(await m.locator('#major').isHidden());
+    assert.equal(await m.locator('#years .topic-toggle').count(), 0);
     assert.match(await m.innerText('#topics'), /量子选考/);
     assert.match(await m.innerText('.part-overview'), /2024 .*第 1 题（6） · 7.5/);
     assert.equal(await m.locator('.ee-comparison tbody tr').nth(1).innerText(), '2024\t4.67\t3.93\t0.74');
@@ -297,6 +317,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     await m.waitForSelector('.ee-history');
     assert.equal(await m.locator('#span').isDisabled(), true);
     assert.match(await m.innerText('#status'), /33 年。225 题/);
+    assert.equal(await m.locator('#years .topic-toggle').innerText(), '展开其余 28 个年份');
     assert.equal(await m.locator('.ee-periods a').count(), 5);
     assert.equal(await insights.count(), 1);
     assert.equal(await m.evaluate(() => document.documentElement.scrollWidth), 390);

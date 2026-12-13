@@ -327,6 +327,35 @@
     return section;
   }
 
+  function appendFoldableRows(section, rows, noun) {
+    const limit = 5;
+    section.append(...rows.slice(0, limit));
+    if (rows.length <= limit) return;
+    const extra = el('div');
+    extra.id = 'extra-' + section.id;
+    extra.hidden = true;
+    extra.append(...rows.slice(limit));
+    const label = '展开其余 ' + (rows.length - limit) + ' 个' + noun;
+    const toggle = el('button', label, 'topic-toggle');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-controls', extra.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => {
+      const expand = extra.hidden;
+      extra.hidden = !expand;
+      toggle.textContent = expand ? '收起其余' + noun : label;
+      toggle.setAttribute('aria-expanded', String(expand));
+      if (expand) {
+        extra.querySelector('summary').focus({ preventScroll: true });
+      } else {
+        for (const row of extra.querySelectorAll('details[open]')) row.open = false;
+        toggle.focus({ preventScroll: true });
+        toggle.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
+    });
+    section.append(extra, toggle);
+  }
+
   function render(index, ratings, choice) {
     eraControls(index, ratings);
     const combined = major.value === combinedEE;
@@ -404,36 +433,12 @@
       if (marks.length) item.querySelector('strong').append(el('span', (combined ? '新制·' : '') + marks.join(' / '), 'ee-badge'));
       return item;
     };
-    $('topics').append(...topics.slice(0, 5).map(topicRow));
-    if (topics.length > 5) {
-      const extra = el('div');
-      extra.id = 'extra-topics';
-      extra.hidden = true;
-      extra.append(...topics.slice(5).map(topicRow));
-      const label = '展开其余 ' + (topics.length - 5) + ' 个考点';
-      const toggle = el('button', label, 'topic-toggle');
-      toggle.type = 'button';
-      toggle.setAttribute('aria-controls', extra.id);
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.addEventListener('click', () => {
-        const expand = extra.hidden;
-        extra.hidden = !expand;
-        toggle.textContent = expand ? '收起其余考点' : label;
-        toggle.setAttribute('aria-expanded', String(expand));
-        if (expand) {
-          extra.querySelector('summary').focus({ preventScroll: true });
-        } else {
-          for (const row of extra.querySelectorAll('details[open]')) row.open = false;
-          toggle.focus({ preventScroll: true });
-          toggle.scrollIntoView({ block: 'center', behavior: 'instant' });
-        }
-      });
-      $('topics').append(extra, toggle);
-    }
+    appendFoldableRows($('topics'), topics.map(topicRow), '考点');
     if (!topics.length) $('topics').append(el('p', '暂无细分考点。'));
     $('years').append(el('h2', '历年题目难度'), el('p', '同年各场次合计，展开查看原卷和已收录的选答说明。'));
     if (id === 'science-tokyo') $('years').append(el('p', '颜色由浅到深表示小问占比，依次为低于 4 分、4 至不足 6 分、6 分及以上。展开可看难点。'));
-    for (const y of years) $('years').append(difficultyRow(y.partial ? y.year + ' · 部分收录' : y.year, y, index, ratings));
+    const yearRows = years.map(y => difficultyRow(y.partial ? y.year + ' · 部分收录' : y.year, y, index, ratings));
+    appendFoldableRows($('years'), yearRows, '年份');
     if (data.examSubjects.length) {
       $('breakdown').append(el('h2', '原卷科目'), el('p', '按试卷上的科目归属统计，每道题只计一次。'));
       for (const s of data.examSubjects) $('breakdown').append(difficultyRow(s.name, s, index, ratings));
