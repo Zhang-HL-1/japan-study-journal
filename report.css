@@ -208,3 +208,13 @@
   .report .eps-periods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .report .eps-periods button { padding: 9px 4px; font-size: .78rem; }
 }
+
+.report .ut-analysis td strong { display: block; color: var(--clay-ink); }
+.report .ut-analysis table { margin-bottom: 20px; }
+.report .ut-analysis .ut-direction > details { margin-left: 12px; }
+.report .ut-controls strong { color: var(--ink); }
+.report .ut-controls .ee-subjects { margin-bottom: 24px; }
+@media (max-width: 600px) {
+  .report .ut-controls .ee-subjects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .report .ut-controls button { text-align: left; }
+}
