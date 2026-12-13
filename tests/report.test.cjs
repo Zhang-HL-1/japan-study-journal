@@ -164,6 +164,32 @@ test('东理工学电气仅按逐题合卷和入试类型统计，保留缺科�
   assert.deepEqual([intl.papers, intl.total.rows.length, intl.total.rated, intl.tagged], [2,19,19,19]);
   assert.ok(general.total.rows.every(r => r.p.endsWith('-general')));
   assert.ok(intl.total.rows.every(r => r.p.endsWith('-intl')));
+  const tus = require('../report-tus.js');
+  const { distribution } = require('../report-ee.js');
+  assert.deepEqual(distribution(general.total.rows, ratings).counts, [264, 240, 14]);
+  assert.deepEqual(distribution(intl.total.rows, ratings).counts, [33, 20, 0]);
+  assert.equal(tus.groups(general, ratings).length, 26);
+  for (const track of ['general', 'intl']) {
+    for (const span of [0, 5, 10]) {
+      const sample = run(track, '', span);
+      for (const choice of ['', ...sample.tus.map(o => o.id)]) {
+        const report = run(track, choice, span);
+        const groups = tus.groups(report, ratings);
+        assert.deepEqual(groups.flatMap(g => g.questions.map(q => q.row.q)).sort(),
+          report.total.rows.map(r => r.q).sort());
+        for (const group of groups) {
+          assert.ok(group.rows.every(r => r.examSubject === group.subject));
+          assert.ok(group.pair.every(r => group.rows.includes(r) && Number.isFinite(r.score)));
+          assert.ok(group.pair.length <= 3);
+          assert.ok(Number.isFinite(group.mean));
+        }
+      }
+    }
+  }
+  for (const [subject, year, , a, b] of tus.pairs) {
+    assert.equal(general.total.rows.find(r => r.q === 'tus-electrical-' + year + '-general-' + a).examSubject, subject);
+    assert.equal(intl.total.rows.find(r => r.q === 'tus-electrical-' + year + '-intl-' + b).examSubject, subject);
+  }
   const recent = run('general', 'electronics', 5);
   assert.deepEqual(recent.comparisonYears, [2025, 2024, 2023, 2021]);
   assert.equal(recent.total.rows.length, 12);
