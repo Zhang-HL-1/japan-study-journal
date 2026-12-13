@@ -253,12 +253,25 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     await m.waitForSelector('button[value="circuit"][aria-pressed="true"]');
     assert.match(await m.innerText('#status'), /30 题有细分考点/);
     await m.click('button[value="qm"]');
+    const insights = m.locator('.ee-analysis');
+    assert.equal(await insights.locator('button').count(), 3);
+    assert.match(await insights.innerText(), /能级与算符/);
+    await insights.locator('summary').first().click();
+    await insights.locator('article').first().waitFor();
+    assert.equal(await insights.locator('article').count(), 4);
+    assert.match(await insights.locator('a').first().getAttribute('href'), /2025-qm-1.*2024-qm-1/);
+    await insights.locator('article summary').first().click();
+    assert.match(await insights.locator('article').first().innerText(), /可见波段/);
+    assert.equal(await m.evaluate(() => document.documentElement.scrollWidth), 390);
+    await insights.locator('button').first().click();
+    assert.match(await insights.innerText(), /微分方程/);
     await m.click(".ee-options summary");
     assert.equal(await m.locator(".ee-options tbody tr").count(), 5);
     assert.equal(await m.locator(".ee-options tbody tr:first-child").innerText(), "2025\t4.31\t4.27");
     assert.equal(await m.evaluate(() => document.documentElement.scrollWidth), 390);
     assert.doesNotMatch(await m.innerText('#breakdown'), /电气回路/);
     await m.selectOption('#major', {index: 1});
+    assert.equal(await insights.count(), 0);
     assert.equal(await m.locator('.ee-options').count(), 0);
     assert.equal(new URL(m.url()).searchParams.has('choice'), false);
 

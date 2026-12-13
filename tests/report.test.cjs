@@ -52,6 +52,17 @@ test('东科 EE 按实施年和原卷科目比较选考，旧制分卷沿用原�
   const all = run(modern, 0);
   assert.deepEqual([all.years.length, all.total.rated, all.tagged], [9, 78, 78]);
   assert.equal(all.years.some(y => y.year === 2020), false);
+  const { groups } = require('../report-ee.js');
+  for (const span of [0, 5, 10]) {
+    for (const choice of ['', 'qm', 'circuit']) {
+      const sample = run(modern, span, choice);
+      const patterns = groups(sample, ratings);
+      assert.deepEqual(patterns.flatMap(g => g.rows.map(r => r.q)).sort(), sample.total.rows.map(r => r.q).sort());
+      assert.ok(patterns.every(g => g.questions.every(({row, parts}) => row.examSubject === g.subject && parts.length)));
+      const ode = patterns.find(g => g.name.startsWith('微分方程'));
+      assert.deepEqual([ode.recent, ode.five, ode.earlier], ['1/3', '3/5', span === 5 ? '' : '4/4']);
+    }
+  }
   assert.match(all.years[0].rules[0], /160 分钟/);
   for (const [i, opt] of all.options.entries()) {
     const route = run(modern, 5, opt.id);

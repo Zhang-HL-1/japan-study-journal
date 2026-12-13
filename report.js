@@ -115,6 +115,73 @@
     return panel;
   }
 
+  function patternRow(group) {
+    const box = el('details');
+    const head = el('summary');
+    const earlier = group.earlier ? ' · 更早 ' + group.earlier : '';
+    head.append(el('strong', group.name), el('b', group.rows.length + ' 题 · ' + group.mean.toFixed(1) + '/10'),
+      el('small', '近 3 年 ' + group.recent + ' · 近 5 年 ' + group.five + earlier));
+    box.append(head);
+    box.addEventListener('toggle', () => {
+      if (!box.open || box.children.length > 1) return;
+      box.append(el('p', group.note, 'ee-note'));
+      const pair = [group.rows[0], group.rows.find(r => r.year !== group.rows[0].year) || group.rows[1]];
+      if (pair[1]) {
+        const query = new URLSearchParams({ q: pair.map(r => r.q).join(','), school: 'science-tokyo' });
+        box.append(link('对比 ' + pair.map(r => r.year + ' 年第 ' + r.q.split('-').pop() + ' 题').join(' 与 ') + ' ↗', 'compare.html?' + query));
+      }
+      for (const { row, parts } of group.questions) {
+        const item = el('article');
+        item.append(link(row.year + ' · ' + row.t + '　' + row.score.toFixed(1) + '/10 ↗', TopicIndex.practiceURL(row, {})));
+        const peak = parts.reduce((a, b) => b[1] > a[1] ? b : a);
+        item.append(el('p', '起手（' + parts[0][0] + '） ' + parts[0][2]));
+        if (peak !== parts[0]) item.append(el('p', '难点（' + peak[0] + '） ' + peak[2]));
+        else item.append(el('p', '首问已是本题难度最高的小问之一。'));
+        const steps = el('details', undefined, 'more');
+        steps.append(el('summary', '查看全部 ' + parts.length + ' 个小问'));
+        for (const [label, difficulty, reason] of parts) {
+          steps.append(el('p', label + ' · ' + difficulty + '/10　' + reason));
+        }
+        item.append(steps);
+        box.append(item);
+      }
+    });
+    return box;
+  }
+
+  function eeInsights(data, ratings) {
+    const section = el('section', undefined, 'ee-analysis');
+    const groups = EEReport.groups(data, ratings);
+    const [circuit, qm] = data.options;
+    const gaps = circuit.scores.map((value, i) => value - qm.scores[i]);
+    const largest = gaps.reduce((a, b) => Math.abs(a) >= Math.abs(b) ? a : b);
+    const year = data.comparisonYears[gaps.indexOf(largest)];
+    section.append(el('h2', '东科 EE · 命题分析'),
+      el('p', '所选区间内，电路组合难度较低的有 ' + gaps.filter(g => g < 0).length +
+        ' 年，量子组合较低的有 ' + gaps.filter(g => g > 0).length + ' 年。差距最大的是 ' + year +
+        ' 年，两种组合相差 ' + Math.abs(largest).toFixed(2) + ' / 10。站内难度不能换算成得分。', 'ee-note'),
+      el('p', '2021–2025 年数学和电磁各占 300 分，选考占 200 分。2024 年电路要联立匹配条件并筛选可行根，量子第 1 题有 14 个填空，后面的混合角取决于前面的本征矢。选科时可对照自己更容易在哪一步出错。'));
+    if (data.start <= 2018) section.append(el('p', '2016–2018 年为 240 分钟，数学、电磁各 3 题。2019 年起已收录试卷为 160 分钟，两科各 2 题。2020 年缺卷，比较频率时应考虑题量变化。'));
+    section.append(el('p', '每题按主要解法归一组。出现年数按有卷年份去重，近 5 年包含近 3 年。难度按大题等权平均。展开查看解题关键与逐小问评分。' +
+      (data.start > 2018 ? '切换到近 10 年可对照更早试卷。' : '')));
+    const tabs = el('div', undefined, 'ee-subjects');
+    const list = el('div');
+    section.append(tabs, list);
+    for (const subject of data.examSubjects) {
+      const id = subject.rows[0].examSubject;
+      const button = el('button', subject.name);
+      button.type = 'button';
+      button.onclick = () => {
+        for (const other of tabs.children) other.setAttribute('aria-pressed', String(other === button));
+        list.replaceChildren(el('p', EEReport.trends[id], 'ee-note'), ...groups.filter(g => g.subject === id).map(patternRow));
+      };
+      tabs.append(button);
+    }
+    const selected = data.examSubjects.findIndex(s => s.rows[0].examSubject === data.choice);
+    tabs.children[Math.max(0, selected)].click();
+    return section;
+  }
+
   function render(index, ratings, choice) {
     const id = school.value;
     const query = new URLSearchParams({ school: id, major: major.value, span: span.value });
@@ -161,6 +228,7 @@
       $('summary').append(note);
     }
     $('summary').append(metrics, nav);
+    if (data.options.length) $('summary').append(eeInsights(data, ratings));
     $('topics').append(el('h2', '高频考点'), el('p', '按出现年数排序，展开可选题练习。'));
     const topicRow = t => groupRow(t.name, t.years + ' / ' + years.length + ' 年', t.years / years.length, t, index);
     $('topics').append(...topics.slice(0, 5).map(topicRow));
