@@ -240,3 +240,36 @@ test('东科新旧合看不套用新制选科，旧制分组覆盖不同场次�
     }
   }
 });
+
+test('东大电气各时期与方向完整覆盖分科、十题与六题卷，分开核对两部分难点', () => {
+  const index = require('../data/topics/topic-index.json');
+  const ut = require('../report-utokyo.js');
+  const ratings = {};
+  for (const [id, paper] of Object.entries(require('../data/difficulty/ratings.json').papers)) {
+    if (id.startsWith('utokyo-ee-')) ratings[id] = require('../question-difficulty.js').summarize(paper);
+  }
+  const run = (period, choice, span = 0) => analyze(index, ratings, {}, 'utokyo',
+    program(index.papers['utokyo-ee-2025']), span, choice, period, ut.directions);
+  const all = run();
+  assert.deepEqual([all.years.length, all.total.rated, ut.groups(all, ratings).length], [16, 145, 32]);
+  assert.equal(all.years.find(y => y.year === 2011).partial, true);
+  assert.equal(run(null, 'math', 5).choice, undefined);
+  for (const [i, period] of [undefined, ...ut.periods].entries()) {
+    const data = run(period);
+    const groups = ut.groups(data, ratings);
+    assert.equal(data.total.rows.length, [145, 30, 80, 35][i]);
+    assert.equal(groups.flatMap(g => g.questions.flatMap(q => q.parts)).length, [1061, 345, 540, 176][i]);
+    assert.deepEqual(groups.flatMap(g => g.rows.map(r => r.q)).sort(), data.total.rows.map(r => r.q).sort());
+    for (const opt of data.ut) {
+      const filtered = run(period, opt.id);
+      assert.equal(filtered.total.rows.length, opt.count);
+      assert.ok(ut.groups(filtered, ratings).every(g => g.subject === opt.id));
+    }
+  }
+  const split = ut.groups(run(ut.periods[0]), ratings).flatMap(g => g.split);
+  assert.equal(split.reduce((n, p) => n + p.count, 0), 345);
+  assert.equal(split.reduce((n, p) => n + p.hard, 0), 44);
+  for (const [id, old, recent] of ut.bridges) {
+    for (const key of [old, recent]) assert.equal(ut.directions.get('utokyo-ee-' + key).id, id);
+  }
+});

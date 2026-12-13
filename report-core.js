@@ -85,14 +85,14 @@
     return { rules, partial: exams.some(exam => exam.partial) };
   }
 
-  function analyze(index, ratings, records, school, major, span, choice, period) {
+  function analyze(index, ratings, records, school, major, span, choice, period, directions) {
     const rows = [];
     for (const q of index.questions) {
       const paper = index.papers[q.p];
       if (paper.schoolId !== school || !Number.isInteger(paper.year)) continue;
       const combined = school === 'science-tokyo' && major === combinedEE;
       if (combined ? !q.p.startsWith('science-tokyo-ee-') : program(paper) !== major) continue;
-      if (period && school === 'waseda' && (paper.year < period.start || paper.year > period.end)) continue;
+      if (period && ['waseda', 'utokyo'].includes(school) && (paper.year < period.start || paper.year > period.end)) continue;
       const exam = ratings[q.p];
       // 1997 年卡诺图残题属于电子回路，但原表缺损，不能据此赋分。
       const examSubject = exam?.questions[q.q]?.subject ??
@@ -109,15 +109,30 @@
     const options = school === 'science-tokyo' ? eeOptions(interval, ratings) : [];
     const eps = school === 'waseda' ? epsOptions(interval, ratings) : [];
     const tus = school === 'tus' ? tusOptions(interval, ratings) : [];
+    const ut = [];
+    if (school === 'utokyo' && directions && interval.every(r => directions.has(r.q) && Number.isFinite(r.score))) {
+      const counts = new Map();
+      for (const row of interval) {
+        row.direction = directions.get(row.q).id;
+        counts.set(row.direction, (counts.get(row.direction) || 0) + 1);
+      }
+      for (const { id, name } of directions.values()) {
+        if (counts.has(id)) {
+          ut.push({ id, name, count: counts.get(id) });
+          counts.delete(id);
+        }
+      }
+    }
     const comparisonYears = [...new Set(interval.map(row => row.year))];
-    const selected = [...options, ...eps, ...tus].find(option => option.id === choice);
+    const selected = [...options, ...eps, ...tus, ...ut].find(option => option.id === choice);
     const sample = interval.filter(r => {
       if (!selected) return true;
+      if (ut.length) return r.direction === selected.id;
       return options.length ? ['math', 'em', selected.id].includes(r.examSubject) : r.examSubject === selected.id;
     });
-    const groups = tus.length ? tus : (options.length || eps.length) ? ratings[sample[0].p].subjects : [];
+    const groups = ut.length ? ut : tus.length ? tus : (options.length || eps.length) ? ratings[sample[0].p].subjects : [];
     const examSubjects = groups.map(subject => ({
-      name: subject.label || subject.name, ...stats(sample.filter(r => r.examSubject === subject.id))
+      name: subject.label || subject.name, ...stats(sample.filter(r => (r.direction || r.examSubject) === subject.id))
     })).filter(group => group.rows.length);
     const years = [...new Set(sample.map(r => r.year))].map(year => {
       const annual = sample.filter(r => r.year === year);
@@ -129,7 +144,7 @@
     const topics = index.subjects.flatMap(s => s.topics.map(t => ({
       topic: t.id, name: t.name, ...stats(sample.filter(r => r.k.includes(t.id)))
     }))).filter(t => t.rows.length).sort((a, b) => b.years - a.years || b.rows.length - a.rows.length);
-    return { start, end, options, eps, tus, track: index.papers[rows[0].p].track, comparisonYears, examSubjects, choice: selected?.id, total: stats(sample), papers: new Set(sample.map(r => r.p)).size,
+    return { start, end, options, eps, tus, ut, track: index.papers[rows[0].p].track, comparisonYears, examSubjects, choice: selected?.id, total: stats(sample), papers: new Set(sample.map(r => r.p)).size,
       tagged: sample.filter(r => r.k.length).length, years, subjects, topics };
   }
 
