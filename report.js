@@ -42,13 +42,13 @@
   function hardQuestion(part) {
     const { row, label, score, reason } = part;
     const a = link('', TopicIndex.practiceURL(row, {}));
-    a.append(el('strong', row.year + ' · ' + row.t.split('：')[0] + ' ' + eeNumber(row) +
+    a.append(el('strong', row.year + ' · ' + (row.p.startsWith('waseda-eps-') ? row.n : row.t.split('：')[0] + ' ' + eeNumber(row)) +
       '（' + label + '） · ' + score + '/10 ↗'), el('span', reason));
     return a;
   }
 
   function difficultyRow(name, group, index, ratings) {
-    const stats = school.value === 'science-tokyo' && EEReport.distribution(group.rows, ratings);
+    const stats = ['science-tokyo', 'waseda'].includes(school.value) && EEReport.distribution(group.rows, ratings);
     if (!stats?.total) return groupRow(name, score(group), group.mean / 10, group, index);
     return groupRow(name, '最高 ' + stats.peak + '/10', null, group, index, stats);
   }
@@ -170,6 +170,7 @@
   }
 
   function eeNumber(row) {
+    if (row.p.startsWith('waseda-eps-')) return row.n;
     if (row.q === 'science-tokyo-ee-2008-kairo-q3') return '原题 2、3';
     return '第 ' + row.n.normalize('NFKC').replace('.', '') + ' 题';
   }
@@ -184,15 +185,15 @@
     box.addEventListener('toggle', () => {
       if (!box.open || box.children.length > 1) return;
       box.append(el('p', group.note, 'ee-note'));
-      const pair = [group.rows[0], group.rows.find(r => r.year !== group.rows[0].year) || group.rows[1]];
+      const pair = group.pair || [group.rows[0], group.rows.find(r => r.year !== group.rows[0].year) || group.rows[1]];
       if (pair[1]) {
-        const query = new URLSearchParams({ q: pair.map(r => r.q).join(','), school: 'science-tokyo' });
+        const query = new URLSearchParams({ q: pair.map(r => r.q).join(','), school: school.value });
         box.append(link('对比 ' + pair.map(r => r.year + ' 年' + eeNumber(r)).join(' 与 ') + ' ↗', 'compare.html?' + query));
       }
       for (const { row, parts } of group.questions) {
         const item = el('article');
         item.append(link(row.year + ' · ' + (group.historical ? group.subject + ' ' +
-          eeNumber(row) : row.t) + '　' + row.score.toFixed(1) + '/10 ↗', TopicIndex.practiceURL(row, {})));
+          eeNumber(row) : row.p.startsWith('waseda-eps-') ? row.n + ' · ' + row.t : row.t) + '　' + row.score.toFixed(1) + '/10 ↗', TopicIndex.practiceURL(row, {})));
         const peak = parts.reduce((a, b) => b[1] > a[1] ? b : a);
         item.append(el('p', '起手（' + parts[0][0] + '） ' + parts[0][2]));
         if (peak !== parts[0]) item.append(el('p', '难点（' + peak[0] + '） ' + peak[2]));
@@ -209,11 +210,67 @@
     return box;
   }
 
-  function eeInsights(data, ratings) {
-    const section = el('section', undefined, 'ee-analysis ee-insights');
-    const groups = EEReport.groups(data, ratings);
+  function epsInsights(data, ratings) {
+    const section = el('section', undefined, 'ee-insights eps-analysis');
+    section.append(el('h2', '早大 EPS · 命题分析'));
+    appendDistribution(section, data, ratings);
+    section.append(el('p', '力学包含经典力学和量子力学。每道题按主要解法归一组，分段统计出现年数与有卷年数。展开可对比同类原题、查看小问难点。'));
+    const groups = EPSReport.groups(data, ratings);
+    const tabs = el('div', undefined, 'ee-subjects');
+    const list = el('div');
+    const show = id => {
+      list.replaceChildren();
+      for (const period of EPSReport.periods) {
+        if (data.years.some(y => y.year >= period.start && y.year <= period.end)) {
+          const note = el('p', undefined, 'ee-note');
+          note.append(el('strong', period.label + '　'), EPSReport.trends[id][period.id]);
+          list.append(note);
+        }
+      }
+      list.append(...groups.filter(g => g.subject === id).map(patternRow));
+    };
+    if (!data.choice) {
+      tabs.setAttribute('aria-label', '切换命题解读科目');
+      for (const subject of data.eps) {
+        const button = el('button', subject.name);
+        button.type = 'button';
+        button.onclick = () => {
+          for (const other of tabs.children) other.setAttribute('aria-pressed', String(other === button));
+          show(subject.id);
+        };
+        tabs.append(button);
+      }
+      section.append(tabs);
+      tabs.lastChild.click();
+    } else {
+      section.append(el('h3', data.examSubjects[0].name));
+      show(data.choice);
+    }
+    section.append(list);
+    return section;
+  }
+
+  function epsPeriods(index, ratings, choice, selected) {
+    const buttons = el('div', undefined, 'ee-subjects eps-periods');
+    buttons.setAttribute('role', 'group');
+    buttons.setAttribute('aria-label', '按早大选科规则查看');
+    const choices = [{ id: '', label: '全部时期' }, ...EPSReport.periods];
+    for (const period of choices) {
+      const button = el('button', period.label);
+      button.type = 'button';
+      button.setAttribute('aria-pressed', String(selected ? period.id === selected.id : !period.id && span.value === '0'));
+      button.onclick = () => {
+        span.value = '0';
+        render(index, ratings, choice, period.id);
+        document.querySelector('.eps-periods [aria-pressed=true]').focus({ preventScroll: true });
+      };
+      buttons.append(button);
+    }
+    return buttons;
+  }
+
+  function appendDistribution(section, data, ratings) {
     const stats = EEReport.distribution(data.total.rows, ratings);
-    section.append(el('h2', '新制 · 命题分析'));
     if (stats.total) {
       const overview = el('div', undefined, 'ee-note part-overview');
       overview.append(el('strong', stats.total + ' 个小问中，' + stats.hard.length + ' 问达到 6 分及以上'),
@@ -229,6 +286,13 @@
       section.append(overview);
     }
     section.append(el('p', '6 分起通常需要额外处理边界、状态或参数条件。小问按数量统计，不代表配分。展开下方年份或科目可查看难点，点击小问进入对应大题。'));
+  }
+
+  function eeInsights(data, ratings) {
+    const section = el('section', undefined, 'ee-analysis ee-insights');
+    const groups = EEReport.groups(data, ratings);
+    section.append(el('h2', '新制 · 命题分析'));
+    appendDistribution(section, data, ratings);
     if (data.start <= 2018) section.append(el('p', '2016–2018 年为 240 分钟，数学、电磁各 3 题。2019 年起已收录试卷为 160 分钟，两科各 2 题。2020 年缺卷，比较频率时应考虑题量变化。'));
     section.append(el('p', '每题按主要解法归一组。出现年数按有卷年份去重，近 5 年包含近 3 年。难度按大题等权平均。展开查看解题关键与逐小问评分。' +
       (data.start > 2018 ? '切换到近 10 年可对照更早试卷。' : '')));
@@ -356,16 +420,23 @@
     section.append(extra, toggle);
   }
 
-  function render(index, ratings, choice) {
+  function render(index, ratings, choice, periodId) {
     eraControls(index, ratings);
     const combined = major.value === combinedEE;
     const id = school.value;
-    const query = new URLSearchParams({ school: id, major: major.value, span: span.value });
+    const period = id === 'waseda' ? EPSReport.periods.find(p => p.id === periodId) : undefined;
+    span.querySelector('option[value="period"]')?.remove();
+    if (period) {
+      span.add(new Option(period.start + '–' + period.end, 'period'));
+      span.value = 'period';
+    }
+    const query = new URLSearchParams({ school: id, major: major.value, span: period ? '0' : span.value });
+    if (period) query.set('period', period.id);
 
     $('back').href = 'schools.html?school=' + encodeURIComponent(id);
     let records = {};
     try { records = QuestionBank.loadQuestionRecords(localStorage).records; } catch { /* Storage disabled */ }
-    const data = analyze(index, ratings, records, id, major.value, Number(span.value), choice);
+    const data = analyze(index, ratings, records, id, major.value, period ? 0 : Number(span.value), choice, period);
     if (data?.choice) query.set('choice', data.choice);
     history.replaceState(null, '', '?' + query);
     for (const key of ['summary', 'topics', 'years', 'breakdown']) $(key).replaceChildren();
@@ -397,7 +468,11 @@
     const nav = el('div', undefined, 'related');
     nav.append(link('本校历年原卷 ↗', 'past-papers.html?school=' + id),
       link('本校知识点热力图 ↗', 'topics.html?school=' + id));
-    if (data.options.length || data.eps.length || data.tus.length) $('summary').append(choicePanel(data, value => render(index, ratings, value)));
+    if (data.eps.length) {
+      $('summary').append(epsPeriods(index, ratings, data.choice, period));
+      if (!period && span.value !== '0') $('summary').append(el('p', '当前按最近年份统计。点击时期按钮可切换到该时期的全部试卷。'));
+    }
+    if (data.options.length || data.eps.length || data.tus.length) $('summary').append(choicePanel(data, value => render(index, ratings, value, period?.id)));
     if (id === 'science-tokyo') {
       const note = el('p', combined
         ? '合看覆盖全部年份。下方总数与高频考点合并计算，命题分析按新旧制度分别统计。平均题目难度不代表选答后的整卷难度。'
@@ -406,11 +481,12 @@
       $('summary').append(note);
     }
     $('summary').append(metrics, nav);
+    if (data.eps.length) $('summary').append(epsInsights(data, ratings));
     if (id === 'science-tokyo') {
       $('summary').append(eraSummary(data, combined));
-      const period = i => analyze(index, ratings, records, id, major.options[i].value, 0);
-      const modern = combined ? period(0) : data;
-      const old = combined ? period(1) : data;
+      const eraReport = i => analyze(index, ratings, records, id, major.options[i].value, 0);
+      const modern = combined ? eraReport(0) : data;
+      const old = combined ? eraReport(1) : data;
       if (combined && modern.options.length) $('summary').append(subjectComparison(modern));
       if (modern.options.length) $('summary').append(eeInsights(modern, ratings));
       if (old.end <= 2015 && old.total.rated === old.total.rows.length) $('summary').append(historyPanel(old, ratings));
@@ -429,6 +505,9 @@
         if (ids.has('qm')) marks.push('量子选考');
         if (ids.has('math') || ids.has('em')) marks.push('必答');
       }
+      for (const subject of data.eps) {
+        if (t.rows.some(r => r.examSubject === subject.id)) marks.push(subject.name);
+      }
       const item = groupRow(t.name, t.years + ' / ' + years.length + ' 年', t.years / years.length, t, index);
       if (marks.length) item.querySelector('strong').append(el('span', (combined ? '新制·' : '') + marks.join(' / '), 'ee-badge'));
       return item;
@@ -436,7 +515,7 @@
     appendFoldableRows($('topics'), topics.map(topicRow), '考点');
     if (!topics.length) $('topics').append(el('p', '暂无细分考点。'));
     $('years').append(el('h2', '历年题目难度'), el('p', '同年各场次合计，展开查看原卷和已收录的选答说明。'));
-    if (id === 'science-tokyo') $('years').append(el('p', '颜色由浅到深表示小问占比，依次为低于 4 分、4 至不足 6 分、6 分及以上。展开可看难点。'));
+    if (id === 'science-tokyo' || data.eps.length) $('years').append(el('p', '颜色由浅到深表示小问占比，依次为低于 4 分、4 至不足 6 分、6 分及以上。展开可看难点。'));
     const yearRows = years.map(y => difficultyRow(y.partial ? y.year + ' · 部分收录' : y.year, y, index, ratings));
     appendFoldableRows($('years'), yearRows, '年份');
     if (data.examSubjects.length) {
@@ -461,14 +540,14 @@
     if (requested && !schools.some(s => s.id === requested)) school.add(new Option('未收录院校', requested));
     if (requested) school.value = requested;
     if (['0', '5', '10'].includes(params.get('span'))) span.value = params.get('span');
-    function updatePrograms(preferred, choice) {
+    function updatePrograms(preferred, choice, period) {
       const papers = Object.values(index.papers).filter(p => p.schoolId === school.value);
       if (school.value === 'science-tokyo') papers.sort((a, b) => b.year - a.year);
       const names = [...new Set(papers.map(program))];
       if (school.value === 'science-tokyo') names.push(combinedEE);
       major.replaceChildren(...names.map(n => new Option(n, n)));
       if (names.includes(preferred)) major.value = preferred;
-      render(index, ratings, choice);
+      render(index, ratings, choice, period);
     }
     school.onchange = () => updatePrograms();
     major.onchange = () => {
@@ -477,8 +556,8 @@
     };
     const selectedChoice = () => new URLSearchParams(location.search).get('choice');
     span.onchange = () => render(index, ratings, selectedChoice());
-    window.addEventListener('pageshow', event => { if (event.persisted) render(index, ratings, selectedChoice()); });
-    updatePrograms(params.get('major'), params.get('choice'));
+    window.addEventListener('pageshow', event => { if (event.persisted) render(index, ratings, selectedChoice(), new URLSearchParams(location.search).get('period')); });
+    updatePrograms(params.get('major'), params.get('choice'), params.get('period'));
     document.querySelector('.filters').hidden = false;
   }
   start().catch(error => {
