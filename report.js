@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const school = $('school'), major = $('major'), span = $('span');
-  const { program, analyze } = SchoolReport;
+  const { program, analyze, combinedEE } = SchoolReport;
   const score = group => group.mean === null ? '暂无评分' : group.mean.toFixed(1) + ' / 10';
   function el(tag, text, cls) {
     const node = document.createElement(tag);
@@ -115,12 +115,17 @@
     return panel;
   }
 
+  function eeNumber(row) {
+    if (row.q === 'science-tokyo-ee-2008-kairo-q3') return '原题 2、3';
+    return '第 ' + row.n.normalize('NFKC').replace('.', '') + ' 题';
+  }
+
   function patternRow(group) {
     const box = el('details');
     const head = el('summary');
     const earlier = group.earlier ? ' · 更早 ' + group.earlier : '';
     head.append(el('strong', group.name), el('b', group.rows.length + ' 题 · ' + group.mean.toFixed(1) + '/10'),
-      el('small', '近 3 年 ' + group.recent + ' · 近 5 年 ' + group.five + earlier));
+      el('small', group.frequency || '近 3 年 ' + group.recent + ' · 近 5 年 ' + group.five + earlier));
     box.append(head);
     box.addEventListener('toggle', () => {
       if (!box.open || box.children.length > 1) return;
@@ -128,11 +133,12 @@
       const pair = [group.rows[0], group.rows.find(r => r.year !== group.rows[0].year) || group.rows[1]];
       if (pair[1]) {
         const query = new URLSearchParams({ q: pair.map(r => r.q).join(','), school: 'science-tokyo' });
-        box.append(link('对比 ' + pair.map(r => r.year + ' 年第 ' + r.q.split('-').pop() + ' 题').join(' 与 ') + ' ↗', 'compare.html?' + query));
+        box.append(link('对比 ' + pair.map(r => r.year + ' 年' + eeNumber(r)).join(' 与 ') + ' ↗', 'compare.html?' + query));
       }
       for (const { row, parts } of group.questions) {
         const item = el('article');
-        item.append(link(row.year + ' · ' + row.t + '　' + row.score.toFixed(1) + '/10 ↗', TopicIndex.practiceURL(row, {})));
+        item.append(link(row.year + ' · ' + (group.historical ? group.subject + ' ' +
+          eeNumber(row) : row.t) + '　' + row.score.toFixed(1) + '/10 ↗', TopicIndex.practiceURL(row, {})));
         const peak = parts.reduce((a, b) => b[1] > a[1] ? b : a);
         item.append(el('p', '起手（' + parts[0][0] + '） ' + parts[0][2]));
         if (peak !== parts[0]) item.append(el('p', '难点（' + peak[0] + '） ' + peak[2]));
@@ -150,13 +156,13 @@
   }
 
   function eeInsights(data, ratings) {
-    const section = el('section', undefined, 'ee-analysis');
+    const section = el('section', undefined, 'ee-analysis ee-insights');
     const groups = EEReport.groups(data, ratings);
     const [circuit, qm] = data.options;
     const gaps = circuit.scores.map((value, i) => value - qm.scores[i]);
     const largest = gaps.reduce((a, b) => Math.abs(a) >= Math.abs(b) ? a : b);
     const year = data.comparisonYears[gaps.indexOf(largest)];
-    section.append(el('h2', '东科 EE · 命题分析'),
+    section.append(el('h2', '新制 · 命题分析'),
       el('p', '所选区间内，电路组合难度较低的有 ' + gaps.filter(g => g < 0).length +
         ' 年，量子组合较低的有 ' + gaps.filter(g => g > 0).length + ' 年。差距最大的是 ' + year +
         ' 年，两种组合相差 ' + Math.abs(largest).toFixed(2) + ' / 10。站内难度不能换算成得分。', 'ee-note'),
@@ -182,7 +188,84 @@
     return section;
   }
 
+  function eraControls(index, ratings) {
+    const controls = $('eras');
+    controls.replaceChildren();
+    controls.hidden = school.value !== 'science-tokyo';
+    span.disabled = false;
+    if (controls.hidden) return;
+    const combined = major.value === combinedEE;
+    if (combined) span.value = '0';
+    span.disabled = combined;
+    const labels = ['只看新制', '只看旧制', '新旧合看'];
+    for (const [i, option] of Array.from(major.options).entries()) {
+      const button = el('button', labels[i]);
+      button.title = option.text;
+      button.type = 'button';
+      button.setAttribute('aria-pressed', String(option.selected));
+      button.onclick = () => {
+        if (option.selected) return;
+        major.value = option.value;
+        span.value = '0';
+        render(index, ratings);
+        controls.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+      };
+      controls.append(button);
+    }
+  }
+
+  function historyPanel(data, ratings) {
+    const section = el('section', undefined, 'ee-insights ee-history');
+    const groups = EEHistory.groups(data, ratings);
+    section.append(el('h2', '旧制 · 分科命题分析'),
+      el('p', '按小问内容归类，题号沿用原卷。频率只计算当前区间内收录该科的年份，部分卷缺题不能说明当年未考。数学 A/B 合并统计，选答规则见历年说明。'));
+    const tabs = el('div', undefined, 'ee-subjects');
+    const list = el('div');
+    section.append(tabs, list);
+    for (const subject of new Set(groups.map(g => g.subject))) {
+      const items = groups.filter(g => g.subject === subject);
+      const button = el('button', subject + ' · ' + items.reduce((n, g) => n + g.rows.length, 0));
+      button.type = 'button';
+      button.onclick = () => {
+        for (const other of tabs.children) other.setAttribute('aria-pressed', String(other === button));
+        list.replaceChildren();
+        if (data.start <= 1990) list.append(el('p', EEHistory.trends[subject], 'ee-note'));
+        list.append(...items.map(patternRow));
+      };
+      tabs.append(button);
+    }
+    tabs.firstChild?.click();
+    return section;
+  }
+
+  function eraSummary(data, combined) {
+    const section = el('section', undefined, 'ee-periods');
+    const rules = el('details', undefined, 'more');
+    rules.open = combined;
+    rules.append(el('summary', '科目、时长与选答规则的变化'));
+    for (const [first, last, rule] of EEHistory.periods) {
+      const years = data.years.filter(y => y.year >= first && y.year <= last);
+      if (!years.length) continue;
+      const line = el('p');
+      line.append(el('strong', first + '–' + last), '　' + rule);
+      rules.append(line);
+    }
+    section.append(rules);
+    if (combined) {
+      section.append(el('h2', '跨制度真题对比'),
+        el('p', '2016 年起从理工学研究科两专攻转为工学院电气电子系。电路由必答改为选考，旧制电气物性中的部分考法也出现在新制量子题中。'));
+      for (const [oldId, newId, title, note] of EEHistory.pairs) {
+        const ids = [oldId, newId].map(id => 'science-tokyo-ee-' + id);
+        const query = new URLSearchParams({ q: ids.join(','), school: school.value });
+        section.append(link(title + ' · ' + oldId.slice(0, 4) + ' 与 ' + newId.slice(0, 4) + ' ↗', 'compare.html?' + query), el('p', note));
+      }
+    }
+    return section;
+  }
+
   function render(index, ratings, choice) {
+    eraControls(index, ratings);
+    const combined = major.value === combinedEE;
     const id = school.value;
     const query = new URLSearchParams({ school: id, major: major.value, span: span.value });
 
@@ -223,12 +306,21 @@
       link('本校知识点热力图 ↗', 'topics.html?school=' + id));
     if (data.options.length || data.eps.length || data.tus.length) $('summary').append(choicePanel(data, value => render(index, ratings, value)));
     if (id === 'science-tokyo') {
-      const note = el('p', '按试卷实施年统计。2016 年起为工学院电气电子系，2015 年及以前的旧制分科卷可在上方切换研究科查看。');
+      const note = el('p', combined
+        ? '合看覆盖全部年份。下方总数与高频考点合并计算，命题分析按新旧制度分别统计。平均题目难度不代表选答后的整卷难度。'
+        : '按实施年统计。2016 年起为工学院电气电子系，2015 年及以前为理工学研究科旧制。');
       if (years.some(y => y.partial)) note.append(' 标为「部分收录」的年份只计已收录题目。');
       $('summary').append(note);
     }
     $('summary').append(metrics, nav);
-    if (data.options.length) $('summary').append(eeInsights(data, ratings));
+    if (id === 'science-tokyo') {
+      $('summary').append(eraSummary(data, combined));
+      const period = i => analyze(index, ratings, records, id, major.options[i].value, 0);
+      const modern = combined ? period(0) : data;
+      const old = combined ? period(1) : data;
+      if (modern.options.length) $('summary').append(eeInsights(modern, ratings));
+      if (old.end <= 2015 && old.total.rated === old.total.rows.length) $('summary').append(historyPanel(old, ratings));
+    }
     $('topics').append(el('h2', '高频考点'), el('p', '按出现年数排序，展开可选题练习。'));
     const topicRow = t => groupRow(t.name, t.years + ' / ' + years.length + ' 年', t.years / years.length, t, index);
     $('topics').append(...topics.slice(0, 5).map(topicRow));
@@ -286,12 +378,16 @@
       const papers = Object.values(index.papers).filter(p => p.schoolId === school.value);
       if (school.value === 'science-tokyo') papers.sort((a, b) => b.year - a.year);
       const names = [...new Set(papers.map(program))];
+      if (school.value === 'science-tokyo') names.push(combinedEE);
       major.replaceChildren(...names.map(n => new Option(n, n)));
       if (names.includes(preferred)) major.value = preferred;
       render(index, ratings, choice);
     }
     school.onchange = () => updatePrograms();
-    major.onchange = () => render(index, ratings);
+    major.onchange = () => {
+      if (school.value === 'science-tokyo') span.value = '0';
+      render(index, ratings);
+    };
     const selectedChoice = () => new URLSearchParams(location.search).get('choice');
     span.onchange = () => render(index, ratings, selectedChoice());
     window.addEventListener('pageshow', event => { if (event.persisted) render(index, ratings, selectedChoice()); });

@@ -1,6 +1,8 @@
 (function (root) {
   'use strict';
 
+  const combinedEE = '东科 EE · 新旧合看 · 实施年';
+
   function program(paper) {
     return [paper.graduate, paper.major, paper.track, { exam: '实施年', academic: '入学年度' }[paper.yearBasis] || '原卷年份']
       .filter(Boolean).join(' · ');
@@ -85,7 +87,9 @@
     const rows = [];
     for (const q of index.questions) {
       const paper = index.papers[q.p];
-      if (paper.schoolId !== school || program(paper) !== major || !Number.isInteger(paper.year)) continue;
+      if (paper.schoolId !== school || !Number.isInteger(paper.year)) continue;
+      const combined = school === 'science-tokyo' && major === combinedEE;
+      if (combined ? !q.p.startsWith('science-tokyo-ee-') : program(paper) !== major) continue;
       const exam = ratings[q.p];
       // 1997 年卡诺图残题属于电子回路，但原表缺损，不能据此赋分。
       const examSubject = exam?.questions[q.q]?.subject ??
@@ -97,7 +101,7 @@
     rows.sort((a, b) => b.year - a.year);
     if (!rows.length) return null;
     const end = rows[0].year;
-    const start = span ? end - span + 1 : rows.at(-1).year;
+    const start = span && major !== combinedEE ? end - span + 1 : rows.at(-1).year;
     const interval = rows.filter(r => r.year >= start);
     const options = school === 'science-tokyo' ? eeOptions(interval, ratings) : [];
     const eps = school === 'waseda' ? epsOptions(interval, ratings) : [];
@@ -126,6 +130,6 @@
       tagged: sample.filter(r => r.k.length).length, years, subjects, topics };
   }
 
-  root.SchoolReport = { program, analyze };
+  root.SchoolReport = { program, analyze, combinedEE };
   if (typeof module !== 'undefined') module.exports = root.SchoolReport;
 })(globalThis);

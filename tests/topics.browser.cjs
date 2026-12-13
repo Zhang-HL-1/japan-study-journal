@@ -275,8 +275,28 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     assert.equal(await m.locator('.ee-options').count(), 0);
     assert.equal(new URL(m.url()).searchParams.has('choice'), false);
 
+    assert.match(await m.innerText('#status'), /147 题有难度评分/);
+    await m.locator('.ee-history button').filter({ hasText: '电气回路' }).click();
+    await m.locator('.ee-history summary').first().click();
+    await m.locator('.ee-history article a').first().waitFor();
+    assert.equal(await m.evaluate(() => document.documentElement.scrollWidth), 390);
+    await m.getByRole('button', { name: '新旧合看' }).click();
+    await m.reload();
+    await m.waitForSelector('.ee-history');
+    assert.equal(await m.locator('#span').isDisabled(), true);
+    assert.match(await m.innerText('#status'), /33 年。225 题/);
+    assert.equal(await m.locator('.ee-periods a').count(), 5);
+    assert.equal(await insights.count(), 1);
+    assert.equal(await m.evaluate(() => document.documentElement.scrollWidth), 390);
+    await m.getByRole('button', { name: '只看新制' }).click();
+    assert.match(await m.innerText('#status'), /78 题有难度评分/);
+    assert.equal(await m.locator('#span').isDisabled(), false);
+    await m.getByRole('button', { name: '只看旧制' }).click();
+    await m.selectOption('#span', '5');
+    assert.match(await m.innerText('#status'), /2011 – 2015/);
     await m.goto(origin + '/report.html?school=waseda&span=0');
     await m.waitForSelector('.eps-options');
+    assert.ok(await m.locator('#eras').isHidden());
     const eps = m.locator('.eps-options');
     assert.match(await eps.innerText(), /原卷未注明选科规则/);
     assert.match(await eps.innerText(), /三科必答/);

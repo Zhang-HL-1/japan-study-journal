@@ -151,3 +151,35 @@ test('东理工学电气仅按逐题合卷和入试类型统计，保留缺科�
   assert.equal(english.years.length, 4);
   assert.equal(analyze(index, ratings, {}, 'tus', program(index.papers['tus-ee-2025-denshi']), 0).tus.length, 0);
 });
+
+test('东科新旧合看不套用新制选科，旧制分组覆盖不同场次与合并条目', () => {
+  const index = require('../data/topics/topic-index.json');
+  const { summarize } = require('../question-difficulty.js');
+  const { combinedEE } = require('../report-core.js');
+  const history = require('../report-ee-history.js');
+  const ratings = {};
+  for (const [id, paper] of Object.entries(require('../data/difficulty/ratings.json').papers)) {
+    if (!id.startsWith('science-tokyo-ee-')) continue;
+    const exam = summarize(paper);
+    for (const key of paper.paperIds || [id]) ratings[key] = exam;
+  }
+  const run = (major, span) => analyze(index, ratings, {}, 'science-tokyo', major, span, 'qm');
+  const both = run(combinedEE, 5);
+  assert.deepEqual([both.years.length, both.total.rated, both.options.length, both.choice], [33, 225, 0, undefined]);
+  assert.equal(both.years.filter(y => y.partial).length, 9);
+  const ids = new Map(both.total.rows.map(r => [r.q.slice(17), r.year]));
+  for (const [a, b] of history.pairs) assert.ok(ids.get(a) <= 2015 && ids.get(b) >= 2016);
+  for (const span of [0, 5, 10]) {
+    const old = run(program(index.papers['science-tokyo-ee-1990']), span);
+    const groups = history.groups(old, ratings);
+    const questions = groups.flatMap(g => g.questions);
+    assert.deepEqual(questions.map(q => q.row.q).sort(), old.total.rows.map(r => r.q).sort());
+    assert.ok(groups.every(g => history.trends[g.subject] && Number.isFinite(g.mean)));
+    if (!span) {
+      assert.equal(questions.flatMap(q => q.parts).length, 852);
+      const merged = questions.find(q => q.row.q === 'science-tokyo-ee-2008-kairo-q3');
+      assert.match(merged.parts[0][0], /原题 2/);
+      assert.match(merged.parts.at(-1)[0], /原题 3/);
+    }
+  }
+});
