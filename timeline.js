@@ -1,0 +1,109 @@
+(() => {
+  'use strict';
+  const { schools, events } = AdmissionTimeline;
+  const route = document.getElementById('route');
+  const list = route.querySelector('ol');
+  const dialog = document.querySelector('dialog');
+  const detail = document.getElementById('detail');
+  const dates = [...events].sort((a, b) => a.date.localeCompare(b.date));
+
+  function el(tag, text, cls) {
+    const item = document.createElement(tag);
+    item.textContent = text;
+    if (cls) item.className = cls;
+    return item;
+  }
+  function link(source) {
+    const anchor = el('a', source.label + ' ↗');
+    anchor.href = source.url;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    return anchor;
+  }
+  function show(title, content) {
+    document.getElementById('heading').textContent = title;
+    detail.replaceChildren(...content);
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  function schoolHeading(school) {
+    const heading = el('h3', school.name);
+    heading.style.setProperty('--school', school.color);
+    return heading;
+  }
+  document.getElementById('guides').onclick = () => {
+    const items = [el('p', '日期来自本站留存的 2027 入学募集要项摘录。未能确认的日期不标点，月份节点排在该月具体日期前。请以报考年度的官方原文为准。')];
+    for (const [id, school] of Object.entries(schools)) {
+      const count = dates.filter(d => d.school === id).length;
+      const section = document.createElement('section');
+      section.append(schoolHeading(school), el('p', school.program + (count ? ' · ' + count + ' 个节点' : ' · 日期待核实')), ...school.sources.map(link));
+      items.push(section);
+    }
+    show('逐题专攻 · 募集要项', items);
+  };
+  dialog.onclick = e => {
+    const r = dialog.getBoundingClientRect();
+    if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
+  };
+
+  for (const event of dates) {
+    const school = schools[event.school];
+    const [year, month, day] = event.date.split('-');
+    const stamp = day ? month + '.' + day + (event.end ? '–' + event.end.slice(-2) : '') : Number(month) + ' 月';
+    const date = el('time', stamp, 'date');
+    date.dateTime = event.date;
+    date.prepend(el('small', year + (day ? '' : ' · 仅月份')));
+    const dot = el('span', '', 'dot');
+    const label = el('span', event.title, 'label');
+    label.prepend(el('b', school.name));
+    const button = el('button', '', 'node');
+    button.style.setProperty('--school', school.color);
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.append(date, dot, label);
+    button.onclick = () => {
+      const links = [link(school.sources[event.source])];
+      if (['kobe', 'hokkaido'].includes(event.school)) links.push(link(school.sources[1]));
+      show(year + ' · ' + stamp + '　' + event.title,
+        [schoolHeading(school), el('p', school.program), el('p', event.note), ...links]);
+    };
+    const li = document.createElement('li');
+    li.append(button);
+    list.append(li);
+  }
+
+  // 所有节点与唯一主线使用同一组坐标。每排交替方向，末排只画到最后一个节点。
+  function draw() {
+    const width = route.clientWidth;
+    const columns = Math.max(2, Math.min(6, Math.floor((width - 48) / 162)));
+    const step = width <= 640 ? 162 : 176;
+    const inset = width <= 640 ? 24 : 48;
+    const gap = (width - 2 * inset) / columns;
+    const rows = Math.ceil(dates.length / columns);
+    route.style.height = rows * step + 'px';
+    let path = '', arrows = '';
+    for (let row = 0; row < rows; row++) {
+      const y = row * step + step / 2;
+      const dir = row % 2 ? -1 : 1;
+      const count = Math.min(columns, dates.length - row * columns);
+      let x;
+      for (let j = 0; j < count; j++) {
+        x = inset + gap * ((dir === 1 ? j : columns - 1 - j) + .5);
+        const item = list.children[row * columns + j];
+        Object.assign(item.style, { left: x + 'px', top: y + 'px', width: gap + 'px' });
+        path += path ? ' H' + x : 'M' + x + ' ' + y;
+        if (j) arrows += 'M' + (x - dir * (gap / 2 + 3)) + ' ' + (y - 4) + 'l' + dir * 5 + ' 4l' + -dir * 5 + ' 4';
+      }
+      if (row + 1 === rows) continue;
+      const edge = dir === 1 ? width - 4 : 4;
+      const radius = Math.min(step / 2, gap / 2 + inset - 6);
+      const bend = edge - dir * radius;
+      const sweep = dir === 1 ? 1 : 0;
+      const arc = ' A' + radius + ' ' + radius + ' 0 0 ' + sweep + ' ';
+      path += ' H' + bend + arc + edge + ' ' + (y + radius) + ' V' + (y + step - radius) + arc + bend + ' ' + (y + step);
+    }
+    route.querySelector('#line').setAttribute('d', path);
+    route.querySelector('#arrows').setAttribute('d', arrows);
+  }
+  new ResizeObserver(draw).observe(route);
+  draw();
+})();

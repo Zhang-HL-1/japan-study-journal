@@ -73,6 +73,34 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     assert.equal(await m.locator('.tab-bar').count(), 0, 'practice page keeps its swipe area clear');
     assert.equal(await m.locator('.search-trigger').isVisible(), true);
 
+    await m.goto(origin + '/index.html');
+    await m.locator('.menu-button').click();
+    await m.locator('#mobile-nav a[href="timeline.html"]').click();
+    await m.waitForURL(/timeline\.html/);
+    const { events, schools } = require('../timeline-data');
+    for (const view of [m, page]) {
+      if (view === page) await view.goto(origin + '/timeline.html');
+      await view.waitForSelector('#line[d]');
+      assert.equal(await view.locator('.node').count(), events.length);
+      assert.equal(await view.evaluate(() => {
+        const path = document.getElementById('line');
+        const svg = path.ownerSVGElement.getBoundingClientRect();
+        return document.documentElement.scrollWidth <= innerWidth &&
+          path.getAttribute('d').match(/M/g).length === 1 &&
+          [...document.querySelectorAll('.dot')].every(dot => {
+            const rect = dot.getBoundingClientRect();
+            return path.isPointInStroke(new DOMPoint(rect.x + rect.width / 2 - svg.x, rect.y + rect.height / 2 - svg.y));
+          });
+      }), true);
+      assert.deepEqual(await view.locator('time').evaluateAll(times => times.map(t => t.dateTime)), events.map(e => e.date).sort());
+      await view.locator('.node').first().click();
+      await view.waitForSelector('dialog[open] a');
+      await view.keyboard.press('Escape');
+      await view.locator('#guides').click();
+      assert.equal(await view.locator('dialog[open] section').count(), Object.keys(schools).length);
+      await view.locator('dialog button').click();
+    }
+
     assert.deepEqual(errors, []);
     console.log('Site nav checks passed: four grouped entries with active state on 10 pages, hover and keyboard dropdowns, mobile tab bar with search, hamburger menu, no tab bar on question practice.');
   } finally {
