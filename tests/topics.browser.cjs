@@ -200,6 +200,26 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     });
     await m.route(host + '**', route => route.fulfill({ path: path.join(root, route.request().url().slice(host.length)) }));
     await m.setViewportSize({ width: 390, height: 844 });
+    await m.goto(origin + '/report.html?school=kyushu&span=0');
+    await m.waitForSelector('.kyushu-analysis');
+    assert.match(await m.innerText('.kyushu-analysis'), /1417 个小问中，230 问/);
+    assert.equal(await m.locator('.kyushu-analysis tbody a').count(), 5);
+    assert.equal(await m.locator('.kyushu-analysis .ut-bridges a').count(), 7);
+    assert.equal(await m.locator('#major').isVisible(), false);
+    await m.selectOption('.kyushu-pair', 'ab');
+    await m.reload();
+    await m.waitForSelector('.kyushu-subjects');
+    assert.equal(await m.locator('.kyushu-subjects tbody tr').count(), 5);
+    assert.equal(await m.locator('.kyushu-subjects tbody a').count(), 10);
+    assert.deepEqual(await m.locator('.kyushu-analysis .ut-direction > summary').allTextContents(),
+      ['A 电气回路 · 17 题', 'B 电子电路 · 10 题']);
+    assert.equal(await m.evaluate(() => document.documentElement.scrollWidth), 390);
+    await m.locator('.eps-periods button').filter({ hasText: '两组各选一' }).click();
+    assert.equal(await m.locator('.kyushu-pair option[value="ab"]').count(), 0);
+    assert.equal(await m.locator('.kyushu-pair option').count(), 10);
+    await m.locator('.eps-periods button').filter({ hasText: '两专攻' }).click();
+    assert.equal(await m.locator('.kyushu-pair').count(), 0);
+    assert.match(await m.innerText('#status'), /33 题有难度评分/);
     await m.goto(origin + '/report.html?school=osaka&span=0');
     await m.waitForSelector('.osaka-analysis');
     assert.match(await m.innerText('.osaka-analysis'), /4510 个小问中，160 问/);

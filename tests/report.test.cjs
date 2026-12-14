@@ -319,3 +319,47 @@ test('阪大六个时期覆盖两类分册，选题、解法分组、难度和�
     for (const id of pair.slice(0, 2)) assert.ok(osaka.directions.has('osaka-ee-' + id));
   }
 });
+
+test('九大按入学年度核对每个选科组合、逐题解法与小问覆盖', () => {
+  const index = require('../data/topics/topic-index.json');
+  const { summarize } = require('../question-difficulty.js');
+  const { distribution } = require('../report-ee.js');
+  const { combinedKyushu } = require('../report-core.js');
+  const kyushu = require('../report-kyushu.js');
+  const raw = require('../data/difficulty/ratings.json').papers;
+  const ratings = {};
+  for (const [id, paper] of Object.entries(raw)) if (id.startsWith('kyushu-')) ratings[id] = summarize(paper);
+  const run = (period, choice) => analyze(index, ratings, {}, 'kyushu', combinedKyushu, 0, choice, period, kyushu.directions);
+  const all = run();
+  assert.equal(all.years.length, 19);
+  assert.equal(all.total.rated, 442);
+  assert.equal(all.tagged, 442);
+  assert.equal(all.pairs.length, 13);
+  assert.deepEqual(new Set(all.total.rows.map(r => r.q)), new Set(kyushu.directions.keys()));
+  assert.deepEqual(kyushu.periods.map(p => run(p).total.rows.length), [46, 34, 301, 28, 33]);
+  const parts = distribution(all.total.rows, ratings);
+  assert.equal(parts.total, 1417);
+  assert.equal(parts.hard.length, 230);
+  for (const year of all.years) {
+    const routes = raw[year.rows[0].p].routes.map(route => route.slice(1).join(''));
+    assert.deepEqual(all.pairs.filter(p => p.years.includes(year.year)).map(p => p.id).sort(), routes.sort());
+  }
+  for (const period of [undefined, ...kyushu.periods]) {
+    const scope = run(period);
+    for (const option of [undefined, ...scope.tracks, ...scope.pairs]) {
+      const data = run(period, option?.id);
+      const groups = kyushu.groups(data, ratings);
+      const rows = groups.flatMap(g => g.rows);
+      assert.equal(rows.length, data.total.rows.length);
+      assert.equal(new Set(rows.map(r => r.q)).size, rows.length);
+      assert.ok(groups.every(g => g.name && g.note && g.rows.every(r => r.examSubject === g.subject)));
+      if (option?.years) {
+        assert.deepEqual(data.years.map(y => y.year), option.years);
+        assert.deepEqual(new Set(rows.map(r => r.examSubject)), new Set(option.id));
+      }
+    }
+  }
+  assert.equal(run(kyushu.periods[2], 'ab').choice, undefined);
+  assert.equal(run(kyushu.periods[0], 'af').choice, undefined);
+  for (const pair of kyushu.bridges) for (const key of pair.slice(0, 2)) assert.ok(kyushu.directions.has('kyushu-isee-ee-' + key));
+});
