@@ -1,0 +1,44 @@
+@font-face { font-family: "Study Serif"; src: url("assets/fonts/study-serif.woff") format("woff"); font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1240px; margin: 0 auto; padding: 44px 4vw 30px; }
+header, .key { display: flex; align-items: center; gap: 16px; }
+h1 { margin: 0; font-size: clamp(26px, 3vw, 38px); }
+button, a { font: inherit; color: inherit; cursor: pointer; }
+button { background: none; border: none; padding: 0; }
+.back { font-size: 25px; color: var(--muted); text-decoration: none; }
+#guides { margin-left: auto; border-bottom: 1px solid var(--line-strong); padding: 8px 0; font-size: 14px; }
+#guides:hover, .back:hover { color: var(--clay-ink); }
+.key { color: var(--muted); font-size: 14px; justify-content: space-between; margin: 14px 0 0; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+#route { position: relative; margin-top: 16px; }
+svg { position: absolute; inset: 0; fill: none; stroke: #b8b5aa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+#arrows { stroke: #89867c; }
+ol { margin: 0; padding: 0; list-style: none; }
+li { position: absolute; transform: translate(-50%, -50%); }
+.node { width: 100%; display: grid; grid-template-rows: 60px 24px 60px; justify-items: center; border-radius: 10px; }
+.date { align-self: end; color: var(--ink); font: 500 24px/1.15 var(--serif); font-variant-numeric: tabular-nums; padding-bottom: 9px; }
+.date small { display: block; font: 12px/1.5 var(--sans); letter-spacing: .06em; color: var(--muted); }
+.dot { align-self: center; width: 16px; height: 16px; border-radius: 50%; background: var(--school); box-shadow: 0 0 0 4px var(--paper); }
+.label { font-size: 15px; line-height: 1.5; padding: 7px 2px 0; color: var(--ink); }
+.label b { display: block; font-weight: 600; font-size: 13px; color: var(--school); }
+.node:hover .dot, .node:focus-visible .dot { box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--school); }
+dialog { width: min(448px, 92vw); max-height: 85dvh; color: var(--ink-body); background: var(--paper); padding: 26px; border: 1px solid var(--line); border-radius: 18px; }
+dialog::backdrop { background: #25242055; }
+dialog form { float: right; }
+dialog button { font-size: 24px; width: 36px; height: 36px; }
+h2 { margin: 0 42px 18px 0; font-size: 24px; }
+dialog h3 { font-size: 16px; color: var(--school); margin: 0; }
+dialog p { font-size: 14px; line-height: 1.7; margin: 6px 0 12px; }
+dialog section { border-top: 1px solid var(--line); padding: 15px 0; }
+dialog a { display: block; font-size: 14px; color: var(--clay-ink); padding: 7px 0; text-decoration: none; }
+dialog a:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  main { padding: 24px 12px 30px; }
+  header { gap: 10px; }
+  .key { display: block; font-size: 12px; padding-bottom: 12px; line-height: 1.7; }
+  .key span { display: block; }
+  .label { font-size: 13px; }
+  .date { font-size: 21px; }
+  #guides { font-size: 13px; }
+  #route { margin-top: 0; }
+}
