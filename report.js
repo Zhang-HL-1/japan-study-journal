@@ -42,13 +42,14 @@
   function hardQuestion(part) {
     const { row, label, score, reason } = part;
     const a = link('', TopicIndex.practiceURL(row, {}));
+    const partLabel = row.reference && /^\(.*\)$/.test(label) ? label : '（' + label + '）';
     a.append(el('strong', row.year + ' · ' + (row.reference || (/^(waseda-eps|utokyo-ee)-/.test(row.p) ? row.n : row.t.split('：')[0] + ' ' + eeNumber(row))) +
-      '（' + label + '） · ' + score + '/10 ↗'), el('span', reason));
+      partLabel + ' · ' + score + '/10 ↗'), el('span', reason));
     return a;
   }
 
   function difficultyRow(name, group, index, ratings) {
-    const useParts = ['science-tokyo', 'waseda', 'utokyo', 'osaka'].includes(school.value) ||
+    const useParts = ['science-tokyo', 'waseda', 'utokyo', 'osaka', 'kyushu'].includes(school.value) ||
       group.rows.every(row => row.p.startsWith('tus-electrical-'));
     const stats = useParts && EEReport.distribution(group.rows, ratings);
     if (!stats?.total) return groupRow(name, score(group), group.mean / 10, group, index);
@@ -383,6 +384,74 @@
     return section;
   }
 
+  function kyushuInsights(data, ratings) {
+    const section = el('section', undefined, 'ee-insights kyushu-analysis');
+    section.append(el('h2', '九大电气电子 · 命题分析'));
+    appendDistribution(section, data, ratings);
+    const table = el('table');
+    const head = table.createTHead().insertRow();
+    for (const label of ['入学年', '向量分析', '概率统计']) head.append(el('th', label));
+    const body = table.createTBody();
+    for (const year of data.years) {
+      if (year.year < 2022) continue;
+      const pair = ['vec', 'prob'].map(code => year.rows.find(r => KyushuReport.directions.get(r.q).code === code));
+      if (!pair.every(Boolean)) continue;
+      const tr = body.insertRow();
+      const query = new URLSearchParams({ school: 'kyushu', q: pair.map(r => r.q).join(',') });
+      const th = el('th');
+      th.append(link(year.year + ' ↗', 'compare.html?' + query));
+      tr.append(th);
+      for (const row of pair) {
+        const stats = EEReport.distribution([row], ratings);
+        tr.append(el('td', stats.peak + ' 分 · ' + stats.hard.length + '/' + stats.total));
+      }
+    }
+    if (body.rows.length) {
+      const box = el('details', undefined, 'more ee-comparison');
+      box.open = true;
+      box.append(el('summary', '数学二选一 · 2022 年起'), el('p', '每格显示最高小问难度和达到 6 分的小问数／总数。点击年份并排看两题。'), table);
+      section.append(box);
+    }
+    if (data.pairs.some(p => p.id === data.choice)) {
+      const subjects = data.tracks.filter(t => data.choice.includes(t.id));
+      const compare = el('details', undefined, 'more ee-comparison kyushu-subjects');
+      compare.open = data.years.length <= 5;
+      compare.append(el('summary', '两科逐年对比 · ' + subjects.map(s => s.name).join(' 与 ')),
+        el('p', '每格显示最高小问难度和达到 6 分的小问数／总数。点击数字可练该科当年最难小问所在的大题。科内可选题也计入。'));
+      const grid = el('table');
+      const header = grid.createTHead().insertRow();
+      for (const text of ['入学年', ...subjects.map(s => s.id.toUpperCase())]) header.append(el('th', text));
+      const rows = grid.createTBody();
+      for (const year of data.years) {
+        const tr = rows.insertRow();
+        tr.append(el('th', year.year));
+        for (const subject of subjects) {
+          const questions = year.rows.filter(r => r.direction === subject.id);
+          const stats = EEReport.distribution(questions, ratings);
+          const peak = questions.find(q => ratings[q.p].questions[q.q].parts.some(part => part[1] === stats.peak));
+          const cell = el('td');
+          cell.append(link(stats.peak + ' 分 · ' + stats.hard.length + '/' + stats.total, TopicIndex.practiceURL(peak, {})));
+          tr.append(cell);
+        }
+      }
+      compare.append(grid);
+      section.append(compare);
+    }
+    const ids = new Set(data.total.rows.map(row => row.q));
+    const links = el('details', undefined, 'more ut-bridges');
+    links.append(el('summary', '跨年对比 · 同一考点怎么变'));
+    for (const [old, recent, title, note] of KyushuReport.bridges) {
+      const pair = [old, recent].map(key => 'kyushu-isee-ee-' + key);
+      if (!pair.every(id => ids.has(id))) continue;
+      const query = new URLSearchParams({ school: 'kyushu', q: pair.join(',') });
+      links.append(link(title + ' · ' + old.slice(0, 4) + ' 与 ' + recent.slice(0, 4) + ' ↗', 'compare.html?' + query), el('p', note));
+    }
+    if (links.childElementCount > 1) section.append(links);
+    section.append(el('p', '下方各组的年份分母只算收录该科的年份。科内选答题也保留，频率表示出题情况。'));
+    appendPatterns(section, data, KyushuReport.groups(data, ratings));
+    return section;
+  }
+
   function appendPatterns(section, data, groups) {
     section.append(el('h3', '按解法看真题'), el('p', '每题只归入一个方向。展开可看解题思路、逐小问难度与原题对比。'));
     for (const direction of data.tracks) {
@@ -390,7 +459,8 @@
       if (!items.length) continue;
       if (groups.length > 6) {
         const box = el('details', undefined, 'more ut-direction');
-        box.append(el('summary', direction.name + ' · ' + direction.count + ' 题'), ...items.map(patternRow));
+        const count = items.reduce((sum, group) => sum + group.rows.length, 0);
+        box.append(el('summary', direction.name + ' · ' + count + ' 题'), ...items.map(patternRow));
         section.append(box);
       } else section.append(...items.map(patternRow));
     }
@@ -409,9 +479,27 @@
         section.append(note);
       }
     }
-    section.append(el('h3', '按题目方向筛选'), el('p', '按题目内容归类，仅用于筛选真题，不代表原卷选答组合。'));
+    if (school.value === 'kyushu') {
+      if (data.comparisonYears.some(y => y >= 2022)) section.append(el('p', '2022 年起数学前两题必答，向量分析与概率统计二选一。'));
+      if (data.pairs.length) {
+        const label = el('label', '按专业组合查看');
+        const picker = el('select', undefined, 'kyushu-pair');
+        picker.add(new Option('选择两门专业科目', ''));
+        for (const pair of data.pairs) {
+          const text = [...pair.id].map(id => data.tracks.find(t => t.id === id).name).join(' + ');
+          picker.add(new Option(text, pair.id, false, pair.id === data.choice));
+        }
+        picker.onchange = () => {
+          select(picker.value);
+          document.querySelector('.kyushu-pair').focus({ preventScroll: true });
+        };
+        label.append(picker);
+        section.append(label, el('p', '组合只统计允许这样选的年份和两门专业科目，包含科内备选题。数学单独查看。'));
+      }
+      section.append(el('h3', '按原卷科目筛选'));
+    } else section.append(el('h3', '按题目方向筛选'), el('p', '按题目内容归类，仅用于筛选真题，不代表原卷选答组合。'));
     const buttons = el('div', undefined, 'ee-subjects');
-    for (const item of [{ id: '', name: '全部方向' }, ...data.tracks]) {
+    for (const item of [{ id: '', name: school.value === 'kyushu' ? '全部科目' : '全部方向' }, ...data.tracks]) {
       const button = el('button', item.name + (item.count ? ' · ' + item.count : ''));
       button.type = 'button';
       button.value = item.id;
@@ -501,8 +589,9 @@
     const controls = $('eras');
     controls.replaceChildren();
     controls.hidden = school.value !== 'science-tokyo';
-    major.closest('label').hidden = !controls.hidden;
-    document.querySelector('.filters').classList.toggle('ee-filters', !controls.hidden);
+    const hideProgram = !controls.hidden || school.value === 'kyushu';
+    major.closest('label').hidden = hideProgram;
+    document.querySelector('.filters').classList.toggle('ee-filters', hideProgram);
     span.disabled = false;
     if (controls.hidden) return;
     const combined = major.value === combinedEE;
@@ -607,7 +696,7 @@
     eraControls(index, ratings);
     const combined = major.value === combinedEE;
     const id = school.value;
-    const report = id === 'utokyo' ? UTokyoReport : id === 'osaka' ? OsakaReport : null;
+    const report = id === 'utokyo' ? UTokyoReport : id === 'osaka' ? OsakaReport : id === 'kyushu' ? KyushuReport : null;
     let periods = id === 'waseda' ? EPSReport.periods : report?.periods || [];
     if (id === 'osaka' && major.value !== SchoolReport.combinedOsaka) {
       periods = periods.filter(p => Object.values(index.papers).some(paper =>
@@ -645,7 +734,9 @@
     }
     if (missing.length) {
       const scope = data.tracks.length && data.choice ? '所选方向' : data.tus.length && data.choice ? '所选科目' : '';
-      $('status').append(' ' + scope + '无逐题数据的年份为 ' + missing.join('、') + '，不计入频率分母。');
+      if (data.pairs.some(p => p.id === data.choice)) {
+        $('status').append(' 仅统计允许该组合的 ' + years.at(-1).year + '–' + years[0].year + ' 年。');
+      } else $('status').append(' ' + scope + '无逐题数据的年份为 ' + missing.join('、') + '，不计入频率分母。');
     }
     const metrics = el('div', undefined, 'metrics');
     for (const [key, value] of [['逐题卷', data.papers], ['练习条目', total.rows.length],
@@ -671,7 +762,8 @@
       $('summary').append(note);
     }
     $('summary').append(metrics, nav);
-    if (data.tracks.length) $('summary').append(id === 'osaka' ? osakaInsights(data, ratings) : utokyoInsights(data, ratings));
+    if (id === 'kyushu' && data.tracks.length) $('summary').append(kyushuInsights(data, ratings));
+    else if (data.tracks.length) $('summary').append(id === 'osaka' ? osakaInsights(data, ratings) : utokyoInsights(data, ratings));
     if (data.eps.length) $('summary').append(epsInsights(data, ratings));
     if (data.tus.length) $('summary').append(tusInsights(data, ratings));
     if (id === 'science-tokyo') {
@@ -700,7 +792,7 @@
       for (const subject of [...data.eps, ...data.tus]) {
         if (t.rows.some(r => r.examSubject === subject.id)) marks.push(subject.name);
       }
-      if (id === 'osaka' && !data.choice) {
+      if ((id === 'osaka' && !data.choice) || (id === 'kyushu' && data.examSubjects.length > 1)) {
         for (const track of data.tracks) if (t.rows.some(r => r.direction === track.id)) marks.push(track.name);
       }
       if (data.ut.length) {
@@ -718,7 +810,7 @@
     const yearRows = years.map(y => difficultyRow(y.partial ? y.year + ' · 部分收录' : y.year, y, index, ratings));
     appendFoldableRows($('years'), yearRows, '年份');
     if (data.examSubjects.length) {
-      if (data.tracks.length) $('breakdown').append(el('h2', '分方向难度'), el('p', '按主要内容归类，每道综合题只计一次。'));
+      if (data.tracks.length && id !== 'kyushu') $('breakdown').append(el('h2', '分方向难度'), el('p', '按主要内容归类，每道综合题只计一次。'));
       else $('breakdown').append(el('h2', '原卷科目'), el('p', '按试卷上的科目归属统计，每道题只计一次。'));
       for (const s of data.examSubjects) $('breakdown').append(difficultyRow(s.name, s, index, ratings));
       return;
@@ -745,6 +837,10 @@
       if (school.value === 'science-tokyo') papers.sort((a, b) => b.year - a.year);
       const names = [...new Set(papers.map(program))];
       if (school.value === 'science-tokyo') names.push(combinedEE);
+      if (school.value === 'kyushu') {
+        if (preferred && preferred.includes('電子デバイス工学専攻') && !period) period = 'legacy';
+        names.splice(0, names.length, SchoolReport.combinedKyushu);
+      }
       if (school.value === 'osaka') names.unshift(SchoolReport.combinedOsaka);
       major.replaceChildren(...names.map(n => {
         if (school.value === 'osaka' && n !== SchoolReport.combinedOsaka) {

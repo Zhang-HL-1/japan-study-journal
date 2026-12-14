@@ -3,6 +3,23 @@
 
   const combinedEE = '东科 EE · 新旧合看 · 实施年';
 
+  const combinedKyushu = '九大电气电子 · 入学年度';
+
+  function kyushuPairs(years) {
+    const pairs = new Map();
+    for (const year of years) {
+      if (year < 2009) continue;
+      const subjects = year < 2022 ? 'abcdef' : 'abcde';
+      for (const a of subjects) for (const b of subjects) {
+        if (a >= b || (year < 2022 && (a > 'c' || b < 'd'))) continue;
+        const id = a + b;
+        if (!pairs.has(id)) pairs.set(id, { id, years: [] });
+        pairs.get(id).years.push(year);
+      }
+    }
+    return [...pairs.values()];
+  }
+
   const combinedOsaka = '阪大电气 · 共通基础与专业合看 · 入学年度';
 
   function program(paper) {
@@ -93,10 +110,12 @@
       const paper = index.papers[q.p];
       if (paper.schoolId !== school || !Number.isInteger(paper.year)) continue;
       const combined = school === 'science-tokyo' && major === combinedEE;
-      if (school === 'osaka' && major === combinedOsaka) {
+      if (school === 'kyushu' && major === combinedKyushu) {
+        if (!q.p.startsWith('kyushu-isee-ee-')) continue;
+      } else if (school === 'osaka' && major === combinedOsaka) {
         if (!q.p.startsWith('osaka-ee-')) continue;
       } else if (combined ? !q.p.startsWith('science-tokyo-ee-') : program(paper) !== major) continue;
-      if (period && ['waseda', 'utokyo', 'osaka'].includes(school) && (paper.year < period.start || paper.year > period.end)) continue;
+      if (period && ['waseda', 'utokyo', 'osaka', 'kyushu'].includes(school) && (paper.year < period.start || paper.year > period.end)) continue;
       const exam = ratings[q.p];
       // 1997 年卡诺图残题属于电子回路，但原表缺损，不能据此赋分。
       const examSubject = exam?.questions[q.q]?.subject ??
@@ -114,7 +133,7 @@
     const eps = school === 'waseda' ? epsOptions(interval, ratings) : [];
     const tus = school === 'tus' ? tusOptions(interval, ratings) : [];
     const tracks = [];
-    if (['utokyo', 'osaka'].includes(school) && directions && interval.every(r => directions.has(r.q) && Number.isFinite(r.score))) {
+    if (['utokyo', 'osaka', 'kyushu'].includes(school) && directions && interval.every(r => directions.has(r.q) && Number.isFinite(r.score))) {
       const counts = new Map();
       for (const row of interval) {
         row.direction = directions.get(row.q).id;
@@ -122,6 +141,9 @@
           const booklet = row.year <= 2010 ? ratings[row.p].subjects.find(s => s.id === row.examSubject).label
             : row.year === 2026 ? '合卷' : row.examSubject === 'kiso' ? '基础' : '专业';
           row.reference = booklet + ' · ' + row.n;
+        }
+        if (school === 'kyushu') {
+          row.reference = directions.get(row.q).name + ' · 第 ' + row.q.slice(-1) + ' 题';
         }
         counts.set(row.direction, (counts.get(row.direction) || 0) + 1);
       }
@@ -133,9 +155,11 @@
       }
     }
     const comparisonYears = [...new Set(interval.map(row => row.year))];
-    const selected = [...options, ...eps, ...tus, ...tracks].find(option => option.id === choice);
+    const pairs = school === 'kyushu' && tracks.length ? kyushuPairs(comparisonYears) : [];
+    const selected = [...options, ...eps, ...tus, ...tracks, ...pairs].find(option => option.id === choice);
     const sample = interval.filter(r => {
       if (!selected) return true;
+      if (pairs.includes(selected)) return selected.years.includes(r.year) && selected.id.includes(r.direction);
       if (tracks.length) return r.direction === selected.id;
       return options.length ? ['math', 'em', selected.id].includes(r.examSubject) : r.examSubject === selected.id;
     });
@@ -153,10 +177,10 @@
     const topics = index.subjects.flatMap(s => s.topics.map(t => ({
       topic: t.id, name: t.name, ...stats(sample.filter(r => r.k.includes(t.id)))
     }))).filter(t => t.rows.length).sort((a, b) => b.years - a.years || b.rows.length - a.rows.length);
-    return { start, end, options, eps, tus, tracks, ut: school === 'utokyo' ? tracks : [], track: index.papers[rows[0].p].track, comparisonYears, examSubjects, choice: selected?.id, total: stats(sample), papers: new Set(sample.map(r => r.p)).size,
+    return { start, end, options, eps, tus, tracks, pairs, ut: school === 'utokyo' ? tracks : [], track: index.papers[rows[0].p].track, comparisonYears, examSubjects, choice: selected?.id, total: stats(sample), papers: new Set(sample.map(r => r.p)).size,
       tagged: sample.filter(r => r.k.length).length, years, subjects, topics };
   }
 
-  root.SchoolReport = { program, analyze, combinedEE, combinedOsaka };
+  root.SchoolReport = { program, analyze, combinedEE, combinedOsaka, combinedKyushu };
   if (typeof module !== 'undefined') module.exports = root.SchoolReport;
 })(globalThis);
