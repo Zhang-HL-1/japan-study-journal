@@ -14,21 +14,50 @@ test('时间线每校独立配色，学校来自逐题库，链接与已收录�
       const record = records.find(r => r.id === source.record);
       assert.equal(record.universityId, id);
       assert.match(record.entryYear, /2027/);
-      assert.ok(record.sources.some(s => s.url + (s.pdfPage ? '#page=' + s.pdfPage : '') === source.url), source.url);
+      const url = new URL(source.url);
+      assert.match(url.hash, /^#page=[1-9]\d*$/);
+      if (record.id === 'science-ee-b' || record.id === 'science-ee-igpc-m') {
+        // 官网重新发布后下载密钥改变，仍应指向同一招生页面的同名文件。
+        const guide = href => {
+          const pdf = new URL(href);
+          pdf.hash = '';
+          pdf.searchParams.delete('key');
+          return pdf.href;
+        };
+        assert.match(url.searchParams.get('key'), /^[a-f0-9]{32}\.pdf$/);
+        assert.ok(record.sources.some(s => guide(s.url) === guide(source.url)));
+      } else {
+        const extra = {
+          'utokyo-eng-ee': 'https://www.t.u-tokyo.ac.jp/hubfs/admission/2026/0403/Guidelines_gse_m_2027.pdf#page=2',
+          'kobe-ee-physics-international': 'https://www.eng.kobe-u.ac.jp/wp-content/uploads/2026/09/tsuika_eng_20260918.pdf#page=1'
+        };
+        assert.ok(source.url === extra[record.id] ||
+          record.sources.some(s => s.url + (s.pdfPage ? '#page=' + s.pdfPage : '') === source.url), source.url);
+      }
     }
   }
 });
 
 test('节点保留日期精度和同日事件，引用对应学校的文件', () => {
   for (const event of events) {
-    assert.ok(schools[event.school].sources[event.source]);
+    assert.ok(event.refs.length);
+    for (const [index, page] of event.refs) {
+      assert.ok(schools[event.school].sources[index]);
+      assert.ok(Number.isInteger(page) && page > 0);
+    }
     for (const date of [event.date, event.end].filter(Boolean)) {
-      assert.match(date, /^\d{4}-\d{2}(-\d{2})?$/);
+      assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
       assert.equal(new Date(date).toISOString().slice(0, date.length), date);
     }
     if (event.end) assert.ok(event.end > event.date);
   }
   assert.deepEqual(new Set(events.filter(e => e.date === '2026-11-27').map(e => e.school)), new Set(['keio','sophia']));
-  assert.ok(events.some(e => e.school === 'waseda' && e.date === '2026-07'));
-  assert.equal(events.find(e => e.date === '2026-08-24').end, '2026-08-25');
+  for (const school of Object.keys(schools)) {
+    const items = events.filter(e => e.school === school);
+    assert.ok(items.some(e => /出愿|网申/.test(e.title)), school);
+    assert.ok(items.some(e => /笔试/.test(e.title)), school);
+  }
+  assert.deepEqual(events.filter(e => e.school === 'waseda' && /一般笔试|一般面试/.test(e.title)).map(e => e.date),
+    ['2026-07-11', '2026-07-12']);
+  assert.equal(events.find(e => e.school === 'utokyo' && e.title === '常规口试').end, '2026-09-03');
 });

@@ -32,11 +32,11 @@
     return heading;
   }
   document.getElementById('guides').onclick = () => {
-    const items = [el('p', '日期来自本站留存的 2027 入学募集要项摘录。未能确认的日期不标点，月份节点排在该月具体日期前。请以报考年度的官方原文为准。')];
+    const items = [el('p', '按 2027 入学募集要项及追加公告整理。区间按首日排列，时间均为日本时间。个别面试场次以学校通知为准。')];
     for (const [id, school] of Object.entries(schools)) {
       const count = dates.filter(d => d.school === id).length;
       const section = document.createElement('section');
-      section.append(schoolHeading(school), el('p', school.program + (count ? ' · ' + count + ' 个节点' : ' · 日期待核实')), ...school.sources.map(link));
+      section.append(schoolHeading(school), el('p', school.program + ' · ' + count + ' 个节点'), ...school.sources.map(link));
       items.push(section);
     }
     show('逐题专攻 · 募集要项', items);
@@ -49,10 +49,11 @@
   for (const event of dates) {
     const school = schools[event.school];
     const [year, month, day] = event.date.split('-');
-    const stamp = day ? month + '.' + day + (event.end ? '–' + event.end.slice(-2) : '') : Number(month) + ' 月';
+    const until = event.end && (event.end.slice(5, 7) === month ? event.end.slice(-2) : event.end.slice(5).replace('-', '.'));
+    const stamp = month + '.' + day + (until ? '–' + until : '');
     const date = el('time', stamp, 'date');
     date.dateTime = event.date;
-    date.prepend(el('small', year + (day ? '' : ' · 仅月份')));
+    date.prepend(el('small', year));
     const dot = el('span', '', 'dot');
     const label = el('span', event.title, 'label');
     label.prepend(el('b', school.name));
@@ -61,8 +62,10 @@
     button.setAttribute('aria-haspopup', 'dialog');
     button.append(date, dot, label);
     button.onclick = () => {
-      const links = [link(school.sources[event.source])];
-      if (['kobe', 'hokkaido'].includes(event.school)) links.push(link(school.sources[1]));
+      const links = event.refs.map(([index, page]) => {
+        const source = school.sources[index];
+        return link({ label: source.label + ' · PDF 第 ' + page + ' 页', url: source.url.split('#')[0] + '#page=' + page });
+      });
       show(year + ' · ' + stamp + '　' + event.title,
         [schoolHeading(school), el('p', school.program), el('p', event.note), ...links]);
     };
