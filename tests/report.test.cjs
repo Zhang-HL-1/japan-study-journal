@@ -273,3 +273,49 @@ test('东大电气各时期与方向完整覆盖分科、十题与六题卷，�
     for (const key of [old, recent]) assert.equal(ut.directions.get('utokyo-ee-' + key).id, id);
   }
 });
+
+test('阪大六个时期覆盖两类分册，选题、解法分组、难度和对比均限于所选范围', () => {
+  const index = require('../data/topics/topic-index.json');
+  const { summarize } = require('../question-difficulty.js');
+  const { distribution } = require('../report-ee.js');
+  const { combinedOsaka } = require('../report-core.js');
+  const osaka = require('../report-osaka.js');
+  const ratings = {};
+  for (const [id, paper] of Object.entries(require('../data/difficulty/ratings.json').papers)) {
+    if (!id.startsWith('osaka-ee-')) continue;
+    const exam = summarize(paper);
+    for (const key of paper.paperIds || [id]) ratings[key] = exam;
+  }
+  const run = (period, choice, major = combinedOsaka) =>
+    analyze(index, ratings, {}, 'osaka', major, 0, choice, period, osaka.directions);
+  const all = run();
+  const ids = rows => new Set(rows.map(r => r.q));
+  assert.equal(all.years.length, 22);
+  assert.equal(all.tracks.length, 8);
+  assert.equal(all.total.rated, 476);
+  assert.equal(all.tagged, 474);
+  assert.equal(distribution(all.total.rows, ratings).total, 4510);
+  assert.deepEqual(ids(all.total.rows), new Set(osaka.directions.keys()));
+  const periods = osaka.periods.map(p => run(p));
+  assert.deepEqual(periods.map(d => d.total.rows.length), [7, 60, 16, 90, 75, 228]);
+  assert.deepEqual(ids(periods.flatMap(d => d.total.rows)), ids(all.total.rows));
+  for (const [i, data] of periods.entries()) {
+    const groups = osaka.groups(data, ratings);
+    const rows = groups.flatMap(g => g.rows);
+    assert.equal(rows.length, data.total.rows.length);
+    assert.deepEqual(ids(rows), ids(data.total.rows));
+    for (const option of data.tracks) {
+      const sample = run(osaka.periods[i], option.id);
+      assert.equal(sample.total.rows.length, option.count);
+      assert.ok(sample.total.rows.every(row => row.direction === option.id));
+    }
+  }
+  const pairs = osaka.combinations(periods[0]);
+  assert.equal(new Set(pairs.map(pair => pair.map(r => r.q).sort().join())).size, 6);
+  assert.ok(pairs.flat().every(r => ['em', 'circuit'].includes(r.examSubject)));
+  assert.equal(osaka.combinations(run(osaka.periods[0], 'em')).length, 0);
+  assert.equal(run(undefined, undefined, program(index.papers['osaka-ee-2025-kiso'])).total.rows.length, 135);
+  for (const pair of osaka.bridges) {
+    for (const id of pair.slice(0, 2)) assert.ok(osaka.directions.has('osaka-ee-' + id));
+  }
+});

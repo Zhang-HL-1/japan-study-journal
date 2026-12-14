@@ -42,13 +42,13 @@
   function hardQuestion(part) {
     const { row, label, score, reason } = part;
     const a = link('', TopicIndex.practiceURL(row, {}));
-    a.append(el('strong', row.year + ' · ' + (/^(waseda-eps|utokyo-ee)-/.test(row.p) ? row.n : row.t.split('：')[0] + ' ' + eeNumber(row)) +
+    a.append(el('strong', row.year + ' · ' + (row.reference || (/^(waseda-eps|utokyo-ee)-/.test(row.p) ? row.n : row.t.split('：')[0] + ' ' + eeNumber(row))) +
       '（' + label + '） · ' + score + '/10 ↗'), el('span', reason));
     return a;
   }
 
   function difficultyRow(name, group, index, ratings) {
-    const useParts = ['science-tokyo', 'waseda', 'utokyo'].includes(school.value) ||
+    const useParts = ['science-tokyo', 'waseda', 'utokyo', 'osaka'].includes(school.value) ||
       group.rows.every(row => row.p.startsWith('tus-electrical-'));
     const stats = useParts && EEReport.distribution(group.rows, ratings);
     if (!stats?.total) return groupRow(name, score(group), group.mean / 10, group, index);
@@ -172,6 +172,7 @@
   }
 
   function eeNumber(row) {
+    if (row.reference) return row.reference;
     if (/^(waseda-eps|utokyo-ee)-/.test(row.p) || row.q.endsWith('-fragment')) return row.n;
     if (row.q === 'science-tokyo-ee-2008-kairo-q3') return '原题 2、3';
     return '第 ' + row.n.normalize('NFKC').replace('.', '') + ' 题';
@@ -195,7 +196,7 @@
       for (const { row, parts } of group.questions) {
         const item = el('article');
         const title = group.historical ? group.subject + ' ' + eeNumber(row)
-          : /^(waseda-eps|utokyo-ee)-/.test(row.p) || row.p.startsWith('tus-electrical-') ? eeNumber(row) + ' · ' + row.t : row.t;
+          : row.reference || /^(waseda-eps|utokyo-ee)-/.test(row.p) || row.p.startsWith('tus-electrical-') ? eeNumber(row) + ' · ' + row.t : row.t;
         const mark = Number.isFinite(row.score) ? row.score.toFixed(1) + '/10' : '未评分';
         item.append(link(row.year + ' · ' + title + '　' + mark + ' ↗', TopicIndex.practiceURL(row, {})));
         if (!parts.length) {
@@ -337,8 +338,54 @@
       links.append(link(title + ' · ' + old.slice(0, 4) + ' 与 ' + recent.slice(0, 4) + ' ↗', 'compare.html?' + query), el('p', note));
     }
     if (links.childElementCount > 1) section.append(links);
+    appendPatterns(section, data, groups);
+    return section;
+  }
+
+  function osakaInsights(data, ratings) {
+    const section = el('section', undefined, 'ee-insights osaka-analysis');
+    section.append(el('h2', '阪大电气 · 命题分析'));
+    appendDistribution(section, data, ratings);
+    if (data.tagged < data.total.rows.length) {
+      section.append(el('p', '仅有物理大类标签的旧题计入练习和难度，在下方「电磁能源与等离子体」中单列解法，不计入细分考点。'));
+    }
+    const pairs = OsakaReport.combinations(data);
+    if (pairs.length) {
+      const panel = el('details', undefined, 'more ee-comparison');
+      panel.open = data.years.length === 1;
+      panel.append(el('summary', '2026 · 电磁与回路的六种选法'),
+        el('p', '只比较所选两道题，数学三题均必答。≥6 分的小问按数量统计，未按配分加权。点击组合可并排查看原题。'));
+      const table = el('table');
+      const head = table.createTHead().insertRow();
+      for (const label of ['选题', '≥6 分', '最高难度']) head.append(el('th', label));
+      const body = table.createTBody();
+      for (const pair of pairs) {
+        const stats = EEReport.distribution(pair, ratings);
+        const query = new URLSearchParams({ school: 'osaka', q: pair.map(r => r.q).join(',') });
+        const cell = el('td');
+        cell.append(link(pair.map(r => r.n.replace('電磁理論', '电磁').replace('電気電子回路', '回路')).join(' + ') + ' ↗', 'compare.html?' + query));
+        body.insertRow().append(cell, el('td', stats.hard.length + ' / ' + stats.total), el('td', stats.peak + '/10'));
+      }
+      panel.append(table);
+      section.append(panel);
+    }
+    const ids = new Set(data.total.rows.map(row => row.q));
+    const bridges = el('details', undefined, 'more ut-bridges');
+    bridges.append(el('summary', '对照旧基础卷与 2026 合卷'));
+    for (const [old, current, title, note] of OsakaReport.bridges) {
+      const pair = [old, current].map(key => 'osaka-ee-' + key);
+      if (!pair.every(id => ids.has(id))) continue;
+      const query = new URLSearchParams({ school: 'osaka', q: pair.join(',') });
+      bridges.append(link(title + ' · ' + old.slice(0, 4) + ' 与 2026 ↗', 'compare.html?' + query), el('p', note));
+    }
+    if (bridges.childElementCount > 1) section.append(bridges);
+    appendPatterns(section, data, OsakaReport.groups(data, ratings));
+    return section;
+  }
+
+  function appendPatterns(section, data, groups) {
     section.append(el('h3', '按解法看真题'), el('p', '每题只归入一个方向。展开可看解题思路、逐小问难度与原题对比。'));
-    for (const direction of data.ut) {
+    for (const direction of data.tracks) {
       const items = groups.filter(g => g.subject === direction.id);
       if (!items.length) continue;
       if (groups.length > 6) {
@@ -347,13 +394,16 @@
         section.append(box);
       } else section.append(...items.map(patternRow));
     }
-    return section;
   }
 
-  function utokyoControls(data, select) {
+  function directionControls(data, periods, select) {
     const section = el('section', undefined, 'ut-controls');
-    for (const period of UTokyoReport.periods) {
+    if (school.value === 'osaka' && data.comparisonYears.some(y => y >= 2011 && y <= 2025)) {
+      section.append(el('p', '2011–2025 共通基础卷均为数学五选三，电磁理论与电气电子回路合计四选二。专业卷规则按入学年度分列。'));
+    }
+    for (const period of periods) {
       if (data.comparisonYears.some(y => y >= period.start && y <= period.end)) {
+        if (school.value === 'osaka' && major.value.includes('基礎科目共通')) continue;
         const note = el('p');
         note.append(el('strong', period.label + '　'), period.rule);
         section.append(note);
@@ -361,7 +411,7 @@
     }
     section.append(el('h3', '按题目方向筛选'), el('p', '按题目内容归类，仅用于筛选真题，不代表原卷选答组合。'));
     const buttons = el('div', undefined, 'ee-subjects');
-    for (const item of [{ id: '', name: '全部方向' }, ...data.ut]) {
+    for (const item of [{ id: '', name: '全部方向' }, ...data.tracks]) {
       const button = el('button', item.name + (item.count ? ' · ' + item.count : ''));
       button.type = 'button';
       button.value = item.id;
@@ -379,7 +429,7 @@
   function periodButtons(index, ratings, choice, selected, periods) {
     const buttons = el('div', undefined, 'ee-subjects eps-periods');
     buttons.setAttribute('role', 'group');
-    buttons.setAttribute('aria-label', school.value === 'utokyo' ? '按东大卷型查看' : '按早大选科规则查看');
+    buttons.setAttribute('aria-label', '按卷型和选答规则查看');
     const choices = [{ id: '', label: '全部时期' }, ...periods];
     for (const period of choices) {
       const button = el('button', period.label);
@@ -408,7 +458,7 @@
         legend.append(entry);
       });
       overview.append(legend);
-      if (data.tus.length && !stats.hard.length) {
+      if ((data.tus.length || data.tracks.length) && !stats.hard.length) {
         overview.append(el('strong', '本组最高难度 ' + stats.peak + '/10'));
         const peaks = data.total.rows.flatMap(row => (ratings[row.p].questions[row.q]?.parts || [])
           .filter(part => part[1] === stats.peak).map(([label, score, reason]) => ({ row, score, label, reason })));
@@ -557,11 +607,16 @@
     eraControls(index, ratings);
     const combined = major.value === combinedEE;
     const id = school.value;
-    const periods = id === 'waseda' ? EPSReport.periods : id === 'utokyo' ? UTokyoReport.periods : [];
+    const report = id === 'utokyo' ? UTokyoReport : id === 'osaka' ? OsakaReport : null;
+    let periods = id === 'waseda' ? EPSReport.periods : report?.periods || [];
+    if (id === 'osaka' && major.value !== SchoolReport.combinedOsaka) {
+      periods = periods.filter(p => Object.values(index.papers).some(paper =>
+        paper.schoolId === id && program(paper) === major.value && paper.year >= p.start && paper.year <= p.end));
+    }
     const period = periods.find(p => p.id === periodId);
     span.querySelector('option[value="period"]')?.remove();
     if (period) {
-      span.add(new Option(period.start + '–' + period.end, 'period'));
+      span.add(new Option(period.start === period.end ? period.start : period.start + '–' + period.end, 'period'));
       span.value = 'period';
     }
     const query = new URLSearchParams({ school: id, major: major.value, span: period ? '0' : span.value });
@@ -570,7 +625,7 @@
     $('back').href = 'schools.html?school=' + encodeURIComponent(id);
     let records = {};
     try { records = QuestionBank.loadQuestionRecords(localStorage).records; } catch { /* Storage disabled */ }
-    const data = analyze(index, ratings, records, id, major.value, period ? 0 : Number(span.value), choice, period, id === 'utokyo' ? UTokyoReport.directions : undefined);
+    const data = analyze(index, ratings, records, id, major.value, period ? 0 : Number(span.value), choice, period, report?.directions);
     if (data?.choice) query.set('choice', data.choice);
     history.replaceState(null, '', '?' + query);
     for (const key of ['summary', 'topics', 'years', 'breakdown']) $(key).replaceChildren();
@@ -589,7 +644,7 @@
       if (!years.some(group => group.year === y)) missing.push(y);
     }
     if (missing.length) {
-      const scope = data.ut.length && data.choice ? '所选方向' : data.tus.length && data.choice ? '所选科目' : '';
+      const scope = data.tracks.length && data.choice ? '所选方向' : data.tus.length && data.choice ? '所选科目' : '';
       $('status').append(' ' + scope + '无逐题数据的年份为 ' + missing.join('、') + '，不计入频率分母。');
     }
     const metrics = el('div', undefined, 'metrics');
@@ -602,11 +657,11 @@
     const nav = el('div', undefined, 'related');
     nav.append(link('本校历年原卷 ↗', 'past-papers.html?school=' + id),
       link('本校知识点热力图 ↗', 'topics.html?school=' + id));
-    if (data.eps.length || data.ut.length) {
+    if (data.eps.length || data.tracks.length) {
       $('summary').append(periodButtons(index, ratings, data.choice, period, periods));
       if (!period && span.value !== '0') $('summary').append(el('p', '当前按最近年份统计。点击时期按钮可切换到该时期的全部试卷。'));
     }
-    if (data.ut.length) $('summary').append(utokyoControls(data, value => render(index, ratings, value, period?.id)));
+    if (data.tracks.length) $('summary').append(directionControls(data, periods, value => render(index, ratings, value, period?.id)));
     if (data.options.length || data.eps.length || data.tus.length) $('summary').append(choicePanel(data, value => render(index, ratings, value, period?.id)));
     if (id === 'science-tokyo') {
       const note = el('p', combined
@@ -616,7 +671,7 @@
       $('summary').append(note);
     }
     $('summary').append(metrics, nav);
-    if (data.ut.length) $('summary').append(utokyoInsights(data, ratings));
+    if (data.tracks.length) $('summary').append(id === 'osaka' ? osakaInsights(data, ratings) : utokyoInsights(data, ratings));
     if (data.eps.length) $('summary').append(epsInsights(data, ratings));
     if (data.tus.length) $('summary').append(tusInsights(data, ratings));
     if (id === 'science-tokyo') {
@@ -645,6 +700,9 @@
       for (const subject of [...data.eps, ...data.tus]) {
         if (t.rows.some(r => r.examSubject === subject.id)) marks.push(subject.name);
       }
+      if (id === 'osaka' && !data.choice) {
+        for (const track of data.tracks) if (t.rows.some(r => r.direction === track.id)) marks.push(track.name);
+      }
       if (data.ut.length) {
         const slots = new Set(t.rows.filter(r => r.year >= 2021).map(r => r.n.match(/\d+$/)?.[0]).filter(Boolean));
         if (slots.size) marks.push('六题卷 · 第 ' + [...slots].sort().join('、') + ' 题');
@@ -656,11 +714,11 @@
     appendFoldableRows($('topics'), topics.map(topicRow), '考点');
     if (!topics.length) $('topics').append(el('p', '暂无细分考点。'));
     $('years').append(el('h2', '历年题目难度'), el('p', '同年各场次合计，展开查看原卷和已收录的选答说明。'));
-    if (id === 'science-tokyo' || data.eps.length || data.tus.length || data.ut.length) $('years').append(el('p', '颜色由浅到深表示小问占比，依次为低于 4 分、4 至不足 6 分、6 分及以上。展开可看难点。'));
+    if (id === 'science-tokyo' || data.eps.length || data.tus.length || data.tracks.length) $('years').append(el('p', '颜色由浅到深表示小问占比，依次为低于 4 分、4 至不足 6 分、6 分及以上。展开可看难点。'));
     const yearRows = years.map(y => difficultyRow(y.partial ? y.year + ' · 部分收录' : y.year, y, index, ratings));
     appendFoldableRows($('years'), yearRows, '年份');
     if (data.examSubjects.length) {
-      if (data.ut.length) $('breakdown').append(el('h2', '分方向难度'), el('p', '按主要内容归类，每道综合题只计一次。'));
+      if (data.tracks.length) $('breakdown').append(el('h2', '分方向难度'), el('p', '按主要内容归类，每道综合题只计一次。'));
       else $('breakdown').append(el('h2', '原卷科目'), el('p', '按试卷上的科目归属统计，每道题只计一次。'));
       for (const s of data.examSubjects) $('breakdown').append(difficultyRow(s.name, s, index, ratings));
       return;
@@ -687,7 +745,11 @@
       if (school.value === 'science-tokyo') papers.sort((a, b) => b.year - a.year);
       const names = [...new Set(papers.map(program))];
       if (school.value === 'science-tokyo') names.push(combinedEE);
+      if (school.value === 'osaka') names.unshift(SchoolReport.combinedOsaka);
       major.replaceChildren(...names.map(n => {
+        if (school.value === 'osaka' && n !== SchoolReport.combinedOsaka) {
+          return new Option(n.includes('基礎科目共通') ? '仅共通基础卷（2011–2025）' : '电气工学（不含共通基础卷）', n);
+        }
         const shortName = school.value === 'tus' && n.startsWith('工学研究科 · 電気工学専攻 · ')
           ? '工学电气 · ' + n.split(' · ')[2] : n;
         return new Option(shortName, n);
