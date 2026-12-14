@@ -5,7 +5,7 @@
     "utokyo": {
       "name": "东京大学",
       "program": "工学系研究科 · 电气系工学",
-      "color": "#3257b4",
+      "color": "#1849cf",
       "sources": [
         {
           "record": "utokyo-eng-ee",
@@ -22,7 +22,7 @@
     "science-tokyo": {
       "name": "东京科学大学",
       "program": "工学院 · 电气电子系",
-      "color": "#007c85",
+      "color": "#009eac",
       "sources": [
         {
           "record": "science-ee-b",
@@ -44,7 +44,7 @@
     "waseda": {
       "name": "早稻田大学",
       "program": "基干理工学研究科 · 电子物理系统学",
-      "color": "#991b46",
+      "color": "#941533",
       "sources": [
         {
           "record": "waseda-electronic-physical",
@@ -56,7 +56,7 @@
     "tus": {
       "name": "东京理科大学",
       "program": "工学研究科 · 电气工学",
-      "color": "#7140bc",
+      "color": "#8833e5",
       "sources": [
         {
           "record": "tus-eng-electrical",
@@ -73,7 +73,7 @@
     "osaka": {
       "name": "大阪大学",
       "program": "工学研究科 · 电气电子信息通信工学 · 电气工学课程",
-      "color": "#437a2c",
+      "color": "#729500",
       "sources": [
         {
           "record": "osaka-eng-electrical-general",
@@ -95,7 +95,7 @@
     "kyushu": {
       "name": "九州大学",
       "program": "系统信息科学府 · 电气电子工学",
-      "color": "#b84b1e",
+      "color": "#e65c08",
       "sources": [
         {
           "record": "kyushu-isee-information-devices-general-written",
@@ -112,7 +112,7 @@
     "tohoku": {
       "name": "东北大学",
       "program": "工学研究科 · 电气能源系统／通信工学／电子工学",
-      "color": "#6c5d16",
+      "color": "#344455",
       "sources": [
         {
           "record": "tohoku-eng-electrical-energy-general",
@@ -124,7 +124,7 @@
     "kobe": {
       "name": "神户大学",
       "program": "工学研究科 · 电气电子工学",
-      "color": "#906019",
+      "color": "#dca000",
       "sources": [
         {
           "record": "kobe-ee-physics-general",
@@ -146,7 +146,7 @@
     "hokkaido": {
       "name": "北海道大学",
       "program": "信息科学院 · 信息科学专攻 · 信息电子课程",
-      "color": "#18724e",
+      "color": "#007451",
       "sources": [
         {
           "record": "hokkaido-ist-electronics-general",
@@ -163,7 +163,7 @@
     "uec": {
       "name": "电气通信大学",
       "program": "信息理工学研究科 · 基盘理工学",
-      "color": "#2368a0",
+      "color": "#54a2ed",
       "sources": [
         {
           "record": "uec-engineering-science-1-april-general",
@@ -175,7 +175,7 @@
     "keio": {
       "name": "庆应义塾大学",
       "program": "综合设计工学专攻 · 电气信息工学",
-      "color": "#6047a0",
+      "color": "#784833",
       "sources": [
         {
           "record": "keio-st-electrical-june",
@@ -202,7 +202,7 @@
     "sophia": {
       "name": "上智大学",
       "program": "理工学专攻 · 电气电子工学／信息学领域",
-      "color": "#c03558",
+      "color": "#d02c91",
       "sources": [
         {
           "record": "sophia-st-electrical-september-general",

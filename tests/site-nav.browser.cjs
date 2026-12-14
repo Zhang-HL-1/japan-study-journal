@@ -93,6 +93,29 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
           });
       }), true);
       assert.deepEqual(await view.locator('time').evaluateAll(times => times.map(t => t.dateTime)), events.map(e => e.date).sort());
+      const picker = view.locator('#school');
+      assert.equal(await picker.locator('option').count(), Object.keys(schools).length + 1);
+      const dots = () => view.locator('.dot').evaluateAll(items => items.map(dot => {
+        const { x, y } = dot.getBoundingClientRect();
+        return [x, y, getComputedStyle(dot).backgroundColor];
+      }));
+      const original = await dots();
+      assert.equal(new Set(original.map(d => d[2])).size, Object.keys(schools).length);
+      for (const id of ['kyushu', 'utokyo']) {
+        await picker.selectOption(id);
+        const expected = events.filter(e => e.school === id).length;
+        assert.equal(await view.locator('.highlight[data-school="' + id + '"]').count(), expected);
+        assert.equal(await view.locator('.dim').count(), events.length - expected);
+        assert.equal(await view.locator('#count').textContent(), expected + ' 个节点');
+        const current = await dots();
+        assert.deepEqual(current.map(d => d.slice(0, 2)), original.map(d => d.slice(0, 2)));
+        assert.equal(new Set(current.map(d => d[2])).size, 2);
+      }
+      await view.locator('.dim').first().click();
+      await view.waitForSelector('dialog[open] a');
+      await view.keyboard.press('Escape');
+      await picker.selectOption('');
+      assert.deepEqual(await dots(), original);
       await view.locator('.node').first().click();
       await view.waitForSelector('dialog[open] a');
       await view.keyboard.press('Escape');

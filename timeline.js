@@ -58,7 +58,7 @@
     const label = el('span', event.title, 'label');
     label.prepend(el('b', school.name));
     const button = el('button', '', 'node');
-    button.style.setProperty('--school', school.color);
+    button.dataset.school = event.school;
     button.setAttribute('aria-haspopup', 'dialog');
     button.append(date, dot, label);
     button.onclick = () => {
@@ -70,9 +70,29 @@
         [schoolHeading(school), el('p', school.program), el('p', event.note), ...links]);
     };
     const li = document.createElement('li');
+    li.style.setProperty('--school', school.color);
     li.append(button);
     list.append(li);
   }
+
+  const picker = document.getElementById('school');
+  for (const [id, school] of Object.entries(schools)) {
+    picker.add(new Option(school.name, id));
+  }
+  const nodes = list.querySelectorAll('.node');
+  function highlight() {
+    const id = picker.value;
+    let count = 0;
+    for (const node of nodes) {
+      const match = node.dataset.school === id;
+      node.classList.toggle('highlight', match);
+      node.classList.toggle('dim', !!id && !match);
+      if (!id || match) count++;
+    }
+    document.getElementById('count').textContent = count + ' 个节点';
+  }
+  picker.addEventListener('change', highlight);
+  highlight();
 
   // 所有节点与唯一主线使用同一组坐标。每排交替方向，末排只画到最后一个节点。
   function draw() {
