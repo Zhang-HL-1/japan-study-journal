@@ -49,7 +49,7 @@
   }
 
   function difficultyRow(name, group, index, ratings) {
-    const useParts = ['science-tokyo', 'waseda', 'utokyo', 'osaka', 'kyushu'].includes(school.value) ||
+    const useParts = ['tohoku', 'science-tokyo', 'waseda', 'utokyo', 'osaka', 'kyushu'].includes(school.value) ||
       group.rows.every(row => row.p.startsWith('tus-electrical-'));
     const stats = useParts && EEReport.distribution(group.rows, ratings);
     if (!stats?.total) return groupRow(name, score(group), group.mean / 10, group, index);
@@ -80,7 +80,7 @@
     const body = el('div', undefined, 'row-body');
     head.append(el('strong', label), el('b', value), stats ? partBar(stats) : bar(fraction));
     if (stats) head.append(el('span', '≥6 分 ' + stats.hard.length + '/' + stats.total +
-      ' 问 · 大题均分 ' + group.mean.toFixed(1), 'part-summary'));
+      (school.value === 'tohoku' ? ' 问（' + Math.round(100 * stats.hard.length / stats.total) + '%）' : ' 问') + ' · 大题均分 ' + group.mean.toFixed(1), 'part-summary'));
     head.append(
       el('small', group.rows.length + ' 题 · 已练 ' + group.done + ' · 已评分 ' + group.rated));
     details.append(head, body);
@@ -589,7 +589,7 @@
     const controls = $('eras');
     controls.replaceChildren();
     controls.hidden = school.value !== 'science-tokyo';
-    const hideProgram = !controls.hidden || school.value === 'kyushu';
+    const hideProgram = !controls.hidden || ['kyushu', 'tohoku'].includes(school.value);
     major.closest('label').hidden = hideProgram;
     document.querySelector('.filters').classList.toggle('ee-filters', hideProgram);
     span.disabled = false;
@@ -692,10 +692,182 @@
     section.append(extra, toggle);
   }
 
+  function tohoku(index, ratings, records, requested) {
+    const { periods, periodOf, slots, slotOf, combinations } = TohokuReport;
+    const mode = ['new', 'old'].includes(requested) ? requested : 'all';
+    const query = new URLSearchParams(location.search);
+    const url = new URLSearchParams({ school: 'tohoku', period: mode });
+    const controls = $('eras');
+    controls.hidden = false;
+    for (const [id, label] of [['new', '只看新制'], ['old', '只看旧制'], ['all', '新旧合看']]) {
+      const button = el('button', label);
+      button.setAttribute('aria-pressed', mode === id);
+      button.onclick = () => render(index, ratings, null, id);
+      controls.append(button);
+    }
+    const summary = $('summary');
+    $('status').textContent = major.value + '。2024 年 2 月仍分两册，8 月改为合卷。2017–2022 年无逐题卷。各阶段独立统计，未核实官方配分，不折算整卷分。';
+    const nav = el('div', undefined, 'related');
+    nav.append(link('2027 年 4 月一般选拔 · 六选三，150 分钟 ↗',
+      'https://www.eng.tohoku.ac.jp/media/files/pdf/admission/grad/1_m1_r0904.pdf#page=15'),
+      link('历年原卷 ↗', 'past-papers.html?school=tohoku'), link('知识点热力图 ↗', 'topics.html?school=tohoku'));
+    summary.append(nav);
+    const bank = index.questions.filter(r => r.p.startsWith('tohoku-ee-'));
+    if (mode !== 'new') {
+      summary.append(el('p', '旧卷按现有题库归档。2005.02 卷首写「電気系・物理情報系群」，2008.08 为「電気・通信工学専攻」「電子工学専攻」，2023.08 已列现三专攻。仅据卷首不能确定更名时间。'));
+    }
+    for (const period of periods) {
+      const { id, title, rule, size, choose, note } = period;
+      if (mode !== 'all' && (mode === 'new') !== (id === 'new')) continue;
+      const questions = bank.filter(r => periodOf(r.p) === id);
+      const fields = slots(period);
+      const section = el('section', undefined, 'tohoku-era');
+      section.id = 'tohoku-' + id;
+      const filter = el('div', undefined, 'tohoku-filter');
+      const picker = el('select');
+      picker.add(new Option('全部出题方向', ''));
+      for (const s of fields) picker.add(new Option(s.name, s.book + s.number));
+      function addChoices(select, book, n) {
+        for (const digits of combinations(n, choose)) {
+          const names = [...digits].map(d => fields.find(s => s.book === book && s.number === d).name.split(' · ')[1]);
+          select.add(new Option((book || '选答') + ' ' + digits + ' · ' + names.join(' + '), digits));
+        }
+      }
+      function addFilter(select, label, key) {
+        const wrap = el('label', label);
+        select.id = id + '-' + key;
+        wrap.append(select);
+        filter.append(wrap);
+        if ([...select.options].some(o => o.value === query.get(select.id))) select.value = query.get(select.id);
+        if (select.value) url.set(select.id, select.value);
+        select.onchange = () => {
+          const next = new URLSearchParams(url);
+          next.set(select.id, select.value);
+          history.replaceState(null, '', '?' + next);
+          render(index, ratings, null, mode);
+          $(select.id).focus({ preventScroll: true });
+        };
+      }
+      if (choose) addChoices(picker, size ? '基础' : '', 6);
+      addFilter(picker, choose ? (size ? '单科或基础二题组合' : '单科或三题组合') : '按题号查看', 'subject');
+      const pair = size && /^\d{2}$/.test(picker.value);
+      const second = el('select');
+      if (pair) {
+        addChoices(second, '专门', size);
+        addFilter(second, '专门二题组合', 'second');
+      }
+      const selected = new Set(fields.filter(s => {
+        if (!picker.value) return true;
+        if (pair) return (s.book === '基础' ? picker : second).value.includes(s.number);
+        return size ? picker.value === s.book + s.number : picker.value.includes(s.number);
+      }).map(s => s.book + s.number));
+      const sample = questions.filter(q => selected.has(slotOf(q)));
+      const data = analyze({ ...index, questions: sample }, ratings, records, 'tohoku', major.value, 0);
+      const { total, years } = data;
+      const date = r => r.p.slice(10, 17);
+      total.rows.sort((a, b) => date(b).localeCompare(date(a)));
+      for (const row of total.rows) row.reference = date(row).slice(-2) + ' 月 · ' + slotOf(row) + ' · ' + row.t;
+      const sessions = [...new Set(total.rows.map(date))];
+      const dist = EEReport.distribution(total.rows, ratings);
+      section.append(el('h2', title), el('p', rule), filter,
+        el('p', years.length + ' 年 · ' + sessions.length + ' 场 · ' + data.papers + ' 册 · ' + total.rows.length +
+          ' 题 · 已练 ' + total.done + ' 题 · 已评分 ' + total.rated + ' 题 / ' + dist.total + ' 小问', 'tohoku-count'));
+      if (total.rated !== total.rows.length) section.append(el('p', '部分评分缺失，分布只计已评分小问。'));
+      else if (!picker.value) section.append(el('p', note, 'ee-note'));
+      if (picker.value && dist.hard.length) {
+        const peak = dist.hard[0];
+        const example = el('div', undefined, 'row-body');
+        example.append(hardQuestion(peak));
+        section.append(el('p', '所选题目中，' + dist.hard.length + '/' + dist.total + ' 问达到 6 分。最高难度实例'), example);
+      }
+      const comparison = el('details', undefined, 'more ee-comparison');
+      comparison.append(el('summary', '按场比较各题难度 · 点击分数看原题'),
+        el('p', '列为实施年月，数值为单道大题难度。单一评分体系下，相差不超过 0.2 分视为接近。'));
+      for (let i = 0; i < sessions.length; i += 4) {
+        const dates = sessions.slice(i, i + 4);
+        const table = el('table');
+        const header = table.createTHead().insertRow();
+        header.append(el('th', '题号'), ...dates.map(d => el('th', d.replace('-', '.'))));
+        const body = table.createTBody();
+        for (const s of fields) {
+          const rows = total.rows.filter(r => slotOf(r) === s.book + s.number);
+          if (!rows.length) continue;
+          const tr = body.insertRow();
+          tr.append(el('th', s.name));
+          for (const d of dates) {
+            const r = rows.find(row => date(row) === d);
+            const cell = tr.insertCell();
+            if (Number.isFinite(r?.score)) cell.append(link(r.score.toFixed(2), TopicIndex.practiceURL(r, {})));
+            else cell.textContent = '—';
+          }
+        }
+        comparison.append(table);
+      }
+      section.append(comparison, el('h3', '分科命题与难点'),
+        el('p', '小问占比由浅至深依次为低于 4 分、4 至不足 6 分、6 分及以上。展开查看题型、难问和原题。'));
+      const subjects = el('div');
+      subjects.id = id + '-fields';
+      const subjectRows = [];
+      for (const field of fields) {
+        const rows = total.rows.filter(r => slotOf(r) === field.book + field.number);
+        if (!rows.length) continue;
+        const item = difficultyRow(field.name, SchoolReport.stats(rows), index, ratings);
+        const topics = data.topics.filter(t => t.rows.some(r => rows.includes(r))).map(t =>
+          [t.name, t.rows.filter(r => rows.includes(r)).length]).sort((a, b) => b[1] - a[1]);
+        const intro = el('div', undefined, 'tohoku-method');
+        intro.append(el('p', topics.slice(0, 3).map(([name, n]) => name + ' ' + n + '/' + rows.length + ' 题').join(' · ')),
+          el('p', field.note));
+        if (id !== 'new') {
+          for (const r of [rows.at(-1), rows[0]]) {
+            const part = ratings[r.p]?.questions[r.q]?.parts.at(-1);
+            if (part) intro.append(el('p', date(r) + ' · ' + part[0] + '　' + part[2]));
+          }
+        }
+        const pair = [rows[0], rows.at(-1)];
+        const params = new URLSearchParams({ school: 'tohoku', q: pair.map(r => r.q).join(',') });
+        intro.append(link('对比 ' + pair.map(date).join(' 与 ') + ' ↗', 'compare.html?' + params));
+        item.querySelector('summary').after(intro);
+        subjectRows.push(item);
+      }
+      appendFoldableRows(subjects, subjectRows, '方向');
+      const columns = el('div', undefined, 'columns');
+      const topics = el('section'), annual = el('section');
+      topics.id = id + '-topics';
+      annual.id = id + '-years';
+      topics.append(el('h2', '高频考点'), el('p', '按实施年去重，展开查看月份和题号。同年多场分别计题。'));
+      appendFoldableRows(topics, data.topics.map(t => {
+        const item = groupRow(t.name, t.years + ' / ' + years.length + ' 年', t.years / years.length, t, index);
+        const marks = [...new Set(t.rows.map(slotOf))];
+        const dates = [...new Set(t.rows.map(date))];
+        item.querySelector('strong').append(el('span', (choose ? '选答 ' : '题号 ') + marks.join(' / '), 'ee-badge'));
+        const split = Math.floor(sessions.length / 2);
+        const recent = dates.filter(d => sessions.indexOf(d) < split).length;
+        item.querySelector('summary').after(el('p', '前 ' + (sessions.length - split) + ' 场出现 ' + (dates.length - recent) +
+          ' 场，后 ' + split + ' 场出现 ' + recent + ' 场。' + dates.join('、')));
+        return item;
+      }), '考点');
+      annual.append(el('h2', '历年题目难度'), el('p', '同年合计，展开定位高分小问。缺卷首的场次不估算整卷分。'));
+      appendFoldableRows(annual, years.map(y => difficultyRow(y.year, { ...y, rules: [] }, index, ratings)), '年份');
+      columns.append(topics, annual);
+      section.append(subjects, columns);
+      summary.append(section);
+    }
+    history.replaceState(null, '', '?' + url);
+  }
+
   function render(index, ratings, choice, periodId) {
     eraControls(index, ratings);
-    const combined = major.value === combinedEE;
     const id = school.value;
+    span.closest('label').hidden = id === 'tohoku';
+    $('back').href = 'schools.html?school=' + encodeURIComponent(id);
+    let records = {};
+    try { records = QuestionBank.loadQuestionRecords(localStorage).records; } catch { /* Storage disabled */ }
+    for (const key of ['summary', 'topics', 'years', 'breakdown']) $(key).replaceChildren();
+    const name = school.selectedOptions[0].text;
+    document.querySelector('.report h1').textContent = name + ' · 修考分析';
+    document.title = name + '修考分析报告｜留日手记';
+    if (id === 'tohoku') return tohoku(index, ratings, records, periodId);
+    const combined = major.value === combinedEE;
     const report = id === 'utokyo' ? UTokyoReport : id === 'osaka' ? OsakaReport : id === 'kyushu' ? KyushuReport : null;
     let periods = id === 'waseda' ? EPSReport.periods : report?.periods || [];
     if (id === 'osaka' && major.value !== SchoolReport.combinedOsaka) {
@@ -711,16 +883,9 @@
     const query = new URLSearchParams({ school: id, major: major.value, span: period ? '0' : span.value });
     if (period) query.set('period', period.id);
 
-    $('back').href = 'schools.html?school=' + encodeURIComponent(id);
-    let records = {};
-    try { records = QuestionBank.loadQuestionRecords(localStorage).records; } catch { /* Storage disabled */ }
     const data = analyze(index, ratings, records, id, major.value, period ? 0 : Number(span.value), choice, period, report?.directions);
     if (data?.choice) query.set('choice', data.choice);
     history.replaceState(null, '', '?' + query);
-    for (const key of ['summary', 'topics', 'years', 'breakdown']) $(key).replaceChildren();
-    const name = school.selectedOptions[0].text;
-    document.querySelector('.report h1').textContent = name + ' · 修考分析';
-    document.title = name + '修考分析报告｜留日手记';
     if (!data) {
       $('status').textContent = '尚无可分析的逐题卷。请切换学校或返回院校资料。';
       return;
@@ -821,7 +986,7 @@
 
   async function start() {
     const [index, ratings] = await Promise.all([
-      fetch(TopicIndex.INDEX_PATH + '?v=20261212-tus').then(r => {
+      fetch(TopicIndex.INDEX_PATH + '?v=20261215-tohoku').then(r => {
         if (!r.ok) throw new Error('index');
         return r.json();
       }), QuestionDifficulty.load()

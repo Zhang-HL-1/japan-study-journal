@@ -181,6 +181,6 @@
       tagged: sample.filter(r => r.k.length).length, years, subjects, topics };
   }
 
-  root.SchoolReport = { program, analyze, combinedEE, combinedOsaka, combinedKyushu };
+  root.SchoolReport = { program, analyze, stats, combinedEE, combinedOsaka, combinedKyushu };
   if (typeof module !== 'undefined') module.exports = root.SchoolReport;
 })(globalThis);
