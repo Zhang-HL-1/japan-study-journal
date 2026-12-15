@@ -49,7 +49,7 @@
   }
 
   function difficultyRow(name, group, index, ratings) {
-    const useParts = ['tohoku', 'science-tokyo', 'waseda', 'utokyo', 'osaka', 'kyushu'].includes(school.value) ||
+    const useParts = ['kobe', 'tohoku', 'science-tokyo', 'waseda', 'utokyo', 'osaka', 'kyushu'].includes(school.value) ||
       group.rows.every(row => row.p.startsWith('tus-electrical-'));
     const stats = useParts && EEReport.distribution(group.rows, ratings);
     if (!stats?.total) return groupRow(name, score(group), group.mean / 10, group, index);
@@ -80,7 +80,7 @@
     const body = el('div', undefined, 'row-body');
     head.append(el('strong', label), el('b', value), stats ? partBar(stats) : bar(fraction));
     if (stats) head.append(el('span', '≥6 分 ' + stats.hard.length + '/' + stats.total +
-      (school.value === 'tohoku' ? ' 问（' + Math.round(100 * stats.hard.length / stats.total) + '%）' : ' 问') + ' · 大题均分 ' + group.mean.toFixed(1), 'part-summary'));
+      (['kobe', 'tohoku'].includes(school.value) ? ' 问（' + Math.round(100 * stats.hard.length / stats.total) + '%）' : ' 问') + ' · 大题均分 ' + group.mean.toFixed(1), 'part-summary'));
     head.append(
       el('small', group.rows.length + ' 题 · 已练 ' + group.done + ' · 已评分 ' + group.rated));
     details.append(head, body);
@@ -589,7 +589,7 @@
     const controls = $('eras');
     controls.replaceChildren();
     controls.hidden = school.value !== 'science-tokyo';
-    const hideProgram = !controls.hidden || ['kyushu', 'tohoku'].includes(school.value);
+    const hideProgram = !controls.hidden || ['kyushu', 'tohoku', 'kobe'].includes(school.value);
     major.closest('label').hidden = hideProgram;
     document.querySelector('.filters').classList.toggle('ee-filters', hideProgram);
     span.disabled = false;
@@ -855,10 +855,230 @@
     history.replaceState(null, '', '?' + url);
   }
 
+  function kobe(index, ratings, records, requested) {
+    const { periods, fields, routes, subject } = KobeReport;
+    const mode = ['new', 'old'].includes(requested) ? requested : 'all';
+    const current = new URLSearchParams(location.search);
+    const url = new URLSearchParams({ school: 'kobe', period: mode });
+    const controls = $('eras');
+    controls.hidden = false;
+    for (const [id, label] of [['new', '只看新制'], ['old', '只看旧制'], ['all', '新旧合看']]) {
+      const button = el('button', label);
+      button.setAttribute('aria-pressed', mode === id);
+      button.onclick = () => render(index, ratings, null, id);
+      controls.append(button);
+    }
+    const bank = index.questions.filter(r => r.p.startsWith('kobe-ee-'));
+    $('status').textContent = '电气电子工学专攻 · 按入学年度统计。2025 年起，电磁气学从共同必答转为电子物理方向必答。各时期单独计算，未收录年份不补零。';
+    const nav = el('div', undefined, 'related');
+    nav.append(link('2027 一般入试要项 · 科目与配分 ↗',
+      'https://www.eng.kobe-u.ac.jp/wp-content/uploads/2026/05/master_eng_ippan_2027.pdf#page=14'),
+      link('历年原卷 ↗', 'past-papers.html?school=kobe'), link('知识点热力图 ↗', 'topics.html?school=kobe'));
+    $('summary').append(nav);
+    if (bank.some(r => !ratings[r.p])) {
+      $('summary').append(el('p', '评分数据未完整加载，暂时无法按原卷科目分析，请刷新重试。'));
+      return;
+    }
+
+    const visible = new Set();
+    const bridges = el('details', undefined, 'more');
+    for (const period of periods) {
+      const { id, title, rule, note } = period;
+      if (mode !== 'all' && (mode === 'new') !== (id === 'modern')) continue;
+      const pool = bank.filter(r => period.years.includes(index.papers[r.p].year));
+      const subjects = fields(id).filter(f => pool.some(r => subject(r, ratings) === f.key));
+      const { picker, limit, selected, sample } = kobeFilter(index, ratings, mode, current, url, id, subjects, pool);
+      for (const row of sample) visible.add(row.q);
+      const graduate = program(index.papers[sample[0].p]);
+      const data = analyze({ ...index, questions: sample }, ratings, records, 'kobe', graduate, 0);
+      const { total, years, topics } = data;
+      const groups = subjects.filter(f => selected.includes(f.key)).map(f => {
+        const rows = total.rows.filter(r => subject(r, ratings) === f.key);
+        for (const r of rows) {
+          r.reference = f.name + ' · ' + r.n;
+          r.field = f;
+        }
+        return { ...f, ...SchoolReport.stats(rows) };
+      });
+      const dist = EEReport.distribution(total.rows, ratings);
+      const section = el('section', undefined, 'kobe-era');
+      section.id = 'kobe-' + id;
+      const label = el('label', routes[id] ? '按第一志望选组合（含共同必答），或单看一科' : '按收录科目查看');
+      label.append(picker);
+      section.append(el('h2', title), el('p', rule), label,
+        el('p', years.length + ' 年 · ' + data.papers + ' 册 · ' + total.rows.length + ' 题 · 已练 ' + total.done +
+          ' 题 · 已评分 ' + total.rated + ' 题，' + dist.hard.length + '/' + dist.total + ' 小问 ≥6 分', 'kobe-count'));
+      if (total.rated < total.rows.length) section.append(el('p', '2021 电磁第 2 题的电位适用区域有歧义，介质内部的场不能唯一确定。保留考点与练习入口，不计难度。'));
+      if (!picker.value) section.append(el('p', note, 'ee-note'));
+      else if (dist.hard.length) {
+        const example = el('div', undefined, 'row-body');
+        example.append(hardQuestion(dist.hard[0]));
+        section.append(el('p', '当前选择中难度最高的小问举例'), example);
+      }
+      const circuits = groups.find(g => g.key === 'kairo');
+      if (circuits) {
+        const rules = { 2009: '三选二', 2013: '三选二', 2014: '全答', 2019: '全答', 2021: '三选二',
+          2022: '五选三', 2024: '三选二', 2025: '三选二', 2026: '全答' };
+        const dates = circuits.rows.filter(r => r.q.endsWith('-q2'));
+        section.append(el('p', '回路 B 的设问按卷内规则作答。' + dates.map(r => r.year + ' ' + rules[r.year]).join('，') +
+          '。分布展示卷面全部已评分小问，包含备选设问。'));
+      }
+      if (!limit) section.append(kobeComparison(groups, years, ratings, !!routes[id]));
+      section.append(el('h3', '分科命题与难点'), el('p', '小问占比由浅至深为低于 4 分、4 至不足 6 分、6 分及以上。展开查看设问、解法与失分点。'));
+      const subjectList = kobeSubjects(index, ratings, id, groups, topics, limit);
+      const columns = el('div', undefined, 'columns');
+      const list = el('section'), annual = el('section');
+      list.id = id + '-topics';
+      annual.id = id + '-years';
+      list.append(el('h2', '高频考点'), el('p', '按当前有题的入学年度去重。分册缺失会影响覆盖率，单科频率见上方分科分析。'));
+      appendFoldableRows(list, topics.map(t => {
+        const item = groupRow(t.name, t.years + ' / ' + years.length + ' 年', t.years / years.length, t, index);
+        const marks = [...new Set(t.rows.map(r => r.field.role + ' · ' + r.field.name))];
+        item.querySelector('strong').append(el('span', marks.join(' / '), 'ee-badge'));
+        const dates = [...new Set(t.rows.map(r => r.year))];
+        const recent = years.slice(0, 2).filter(y => dates.includes(y.year)).length;
+        const change = years.length >= 4 ? '最近两个收录年度出现 ' + recent + '/2，之前 ' +
+          (dates.length - recent) + '/' + (years.length - 2) + '。' : '';
+        item.querySelector('summary').after(el('p', change + '出现年度　' + dates.join('、')));
+        return item;
+      }), '考点');
+      annual.append(el('h2', '历年题目难度'), el('p', '展开查看难问与当年选答说明。仅比较所选大题，均值未按整卷配分加权。'));
+      appendFoldableRows(annual, years.map(y => difficultyRow(y.year, y, index, ratings)), '年份');
+      columns.append(list, annual);
+      section.append(subjectList, columns);
+      $('summary').append(section);
+    }
+    if (mode === 'all') {
+      for (const [before, after, title, text] of KobeReport.bridges) {
+        const pair = [before, after].map(key => 'kobe-ee-' + key);
+        if (!pair.every(q => visible.has(q))) continue;
+        const params = new URLSearchParams({ school: 'kobe', q: pair.join(',') });
+        bridges.append(link(title + ' · 2024 与 ' + after.slice(0, 4) + ' ↗', 'compare.html?' + params), el('p', text));
+      }
+      if (bridges.childElementCount) {
+        bridges.prepend(el('summary', '改革前后，同类题怎么变了？'));
+        nav.after(bridges);
+      }
+    }
+    history.replaceState(null, '', '?' + url);
+  }
+
+  function kobeFilter(index, ratings, mode, current, url, id, subjects, pool) {
+    const { routes, subject } = KobeReport;
+    const picker = el('select');
+    picker.id = 'kobe-' + id + '-choice';
+    const options = new Map();
+    function option(label, value, keys) {
+      picker.add(new Option(label, value));
+      options.set(value, keys);
+    }
+    option('全部已收录题目', '', subjects.map(f => f.key));
+    for (const [label, codes] of routes[id] || []) {
+      option(label, codes.replaceAll(' ', '-'), [...subjects.filter(f => f.required).map(f => f.key), ...codes.split(' ')]);
+    }
+    for (const f of subjects) option(f.role + ' · ' + f.name, f.key, [f.key]);
+    // 这两次的四选三发生在科目内部，2004 的四题跨两个 PDF。
+    const within = new Map();
+    if (id === 'science') {
+      for (const [year, key] of [[2003, 'denjiki'], [2004, 'denryoku']]) {
+        const field = subjects.find(f => f.key === key);
+        for (let omit = 1; omit <= 4; omit++) {
+          const value = key + '-omit-' + omit;
+          option(year + ' ' + field.name + ' · 不选第 ' + omit + ' 题', value, [key]);
+          within.set(value, { year, omit });
+        }
+      }
+    }
+    if (options.has(current.get(id))) picker.value = current.get(id);
+    if (picker.value) url.set(id, picker.value);
+    picker.onchange = () => {
+      const next = new URLSearchParams(url);
+      next.set(id, picker.value);
+      history.replaceState(null, '', '?' + next);
+      render(index, ratings, null, mode);
+      $(picker.id).focus({ preventScroll: true });
+    };
+    const selected = options.get(picker.value);
+    const limit = within.get(picker.value);
+    const sample = pool.filter(r => selected.includes(subject(r, ratings)) &&
+      (!limit || (index.papers[r.p].year === limit.year && Number(r.n.match(/\d+/)[0]) !== limit.omit)));
+    return { picker, limit, selected, sample };
+  }
+
+  function kobeSubjects(index, ratings, id, groups, topics, limit) {
+    const subjectList = el('div');
+    subjectList.id = id + '-subjects';
+    appendFoldableRows(subjectList, groups.map(g => {
+      const item = difficultyRow(g.name, g, index, ratings);
+      const intro = el('div', undefined, 'kobe-method');
+      const hits = topics.map(t => ({ name: t.name, ...SchoolReport.stats(t.rows.filter(r => r.field.key === g.key)) }))
+        .filter(t => t.rows.length).sort((a, b) => b.years - a.years || b.rows.length - a.rows.length);
+      intro.append(el('p', hits.slice(0, 3).map(t => t.name + ' ' + t.years + '/' + g.years + ' 年 · ' + t.rows.length + ' 题').join('，')),
+        el('p', limit ? '只统计所选三道大题。' : g.note));
+      const examples = [...new Set(g.rows.map(r => r.year))].map(y => {
+        const rows = g.rows.filter(r => r.year === y && Number.isFinite(r.score));
+        return rows.sort((a, b) => b.score - a.score)[0];
+      }).filter(Boolean);
+      const pair = [...new Set([examples[0], examples.at(-1)])].filter(Boolean);
+      for (const row of pair) {
+        const part = ratings[row.p].questions[row.q].parts.reduce((a, b) => a[1] >= b[1] ? a : b);
+        intro.append(el('p', row.year + ' · ' + row.n + ' · ' + part[0] + '　' + part[2]));
+      }
+      if (pair.length === 2) {
+        const params = new URLSearchParams({ school: 'kobe', q: pair.map(r => r.q).join(',') });
+        intro.append(link('对比这两道题 ↗', 'compare.html?' + params));
+      }
+      item.querySelector('strong').append(el('span', g.role, 'ee-badge'));
+      item.querySelector('summary').after(intro);
+      return item;
+    }), '科目');
+    return subjectList;
+  }
+
+  function kobeComparison(groups, years, ratings, known) {
+    const panel = el('details', undefined, 'more ee-comparison');
+    const choices = groups.filter(g => !g.required);
+    const keys = new Set(choices.map(g => g.key));
+    panel.append(el('summary', known && choices.length ? '逐年比较专门二 · 排除共同必答' : '逐年比较单科难度'),
+      el('p', '按原卷科目评分，点击分数查看当年题目。— 表示未收录，* 表示评分不完整。单一评分体系下，0.2 分以内视为接近。'));
+    if (keys.has('joho') && keys.has('ronri')) {
+      panel.append(el('p', '电子信息中，信息通信两年均有定义与术语填空，逻辑则连续出现受限电路设计。两科差距从 2025 年的 1.69 分缩到 2026 年的 1.37 分，只有两年样本。'));
+    }
+    if (known && keys.has('seigyo') && keys.has('ronri')) {
+      panel.append(el('p', '领域 6–10 中，2021、2022 年逻辑高于控制。2024 年次序反转，控制第 2 题引入时延，控制两题合计有 3 个小问达到 6 分。'));
+    }
+    if (known && keys.has('denryoku') && keys.has('ryoushi')) {
+      panel.append(el('p', '量子与电力在 2022 年相差 0.70 分，2024 年仅差 0.09 分。2022 年量子有非简并性证明，不能把当年的差距套到其他年份。'));
+    }
+    for (let i = 0; i < years.length; i += 4) {
+      const block = years.slice(i, i + 4);
+      const table = el('table');
+      table.createTHead().insertRow().append(el('th', '科目'), ...block.map(y => el('th', y.year)));
+      const body = table.createTBody();
+      for (const g of choices.length ? choices : groups) {
+        if (!g.rows.some(r => block.some(y => y.year === r.year))) continue;
+        const tr = body.insertRow();
+        const name = el('th', g.name);
+        if (known && choices.length && g.role !== '选答') name.append(el('small', g.role));
+        tr.append(name);
+        for (const { year } of block) {
+          const rows = g.rows.filter(r => r.year === year);
+          const cell = tr.insertCell();
+          if (!rows.length) { cell.textContent = '—'; continue; }
+          const subject = ratings[rows[0].p].subjects.find(s => s.id === g.key);
+          const label = subject.score.toFixed(2) + (rows.some(r => r.unrated) ? '*' : '');
+          cell.append(link(label, TopicIndex.practiceURL(rows[0], {})));
+        }
+      }
+      panel.append(table);
+    }
+    return panel;
+  }
+
   function render(index, ratings, choice, periodId) {
     eraControls(index, ratings);
     const id = school.value;
-    span.closest('label').hidden = id === 'tohoku';
+    span.closest('label').hidden = id === 'tohoku' || id === 'kobe';
     $('back').href = 'schools.html?school=' + encodeURIComponent(id);
     let records = {};
     try { records = QuestionBank.loadQuestionRecords(localStorage).records; } catch { /* Storage disabled */ }
@@ -866,6 +1086,7 @@
     const name = school.selectedOptions[0].text;
     document.querySelector('.report h1').textContent = name + ' · 修考分析';
     document.title = name + '修考分析报告｜留日手记';
+    if (id === 'kobe') return kobe(index, ratings, records, periodId);
     if (id === 'tohoku') return tohoku(index, ratings, records, periodId);
     const combined = major.value === combinedEE;
     const report = id === 'utokyo' ? UTokyoReport : id === 'osaka' ? OsakaReport : id === 'kyushu' ? KyushuReport : null;
@@ -986,7 +1207,7 @@
 
   async function start() {
     const [index, ratings] = await Promise.all([
-      fetch(TopicIndex.INDEX_PATH + '?v=20261215-tohoku').then(r => {
+      fetch(TopicIndex.INDEX_PATH + '?v=20261215-kobe').then(r => {
         if (!r.ok) throw new Error('index');
         return r.json();
       }), QuestionDifficulty.load()
