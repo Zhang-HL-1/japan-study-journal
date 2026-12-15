@@ -1,0 +1,37 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { periodOf, periods, slots, slotOf, combinations } = require('../report-tohoku');
+const index = require('../data/topics/topic-index.json');
+const ratings = require('../data/difficulty/ratings.json').papers;
+const rows = index.questions.filter(r => index.papers[r.p].schoolId === 'tohoku');
+
+test('东北电气按实施场次分期，逐题核对题号、覆盖及小问分母', () => {
+  assert.equal(periodOf('tohoku-ee-2024-02-kiso'), 'late');
+  assert.equal(periodOf('tohoku-ee-2024-08'), 'new');
+  assert.equal(new Set(rows.map(r => index.papers[r.p].year)).size, 18);
+  assert.equal(new Set(rows.map(r => r.p)).size, 60);
+  assert.deepEqual(periods.map(p => {
+    const group = rows.filter(r => periodOf(r.p) === p.id);
+    const ids = slots(p).map(s => s.book + s.number);
+    const dates = new Set(group.map(r => r.p.slice(0, 17)));
+    for (const date of dates) {
+      assert.deepEqual(group.filter(r => r.p.startsWith(date)).map(slotOf).sort(), ids.slice().sort());
+    }
+    const parts = group.flatMap(r => {
+      assert.ok(r.k.length);
+      return ratings[r.p.slice(0, 17)].questions[r.q].parts;
+    });
+    return [group.length, parts.length];
+  }), [[24, 142], [24, 114], [208, 968], [104, 465], [26, 117]]);
+});
+
+test('工学研究科合卷 20 组，双册按卷首分开选，缺封面不提供组合', () => {
+  assert.deepEqual(periods.map(p => {
+    if (!p.choose) return 0;
+    const options = combinations(6, p.choose);
+    for (const digits of options) assert.equal(new Set(digits).size, p.choose);
+    return new Set(options).size * (p.size ? new Set(combinations(p.size, 2)).size : 1);
+  }), [20, 225, 0, 315, 0]);
+  assert.deepEqual(rows.filter(r => periodOf(r.p) === 'new' && r.n === '問題3').map(r => r.k),
+    [['computer.logic'], ['computer.logic'], ['computer.sequential'], ['computer.logic']]);
+});

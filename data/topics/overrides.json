@@ -2415,7 +2415,8 @@
     },
     "tohoku-ee-2025-08-q4": {
       "add": [
-        "computer.sequential"
+        "computer.discrete",
+        "computer.algo"
       ],
       "note": "画上下文无关文法的推导树，并按无二义分解求size与eval及字符串长度的形式"
     },
@@ -2479,6 +2480,42 @@
         "math.prob"
       ],
       "note": "看图：阶梯势的反射与透射，「概率流」是量子力学概念，不属概率统计。"
+    },
+    "tohoku-ee-2024-08-q3": {
+      "remove": [
+        "computer.arch"
+      ],
+      "add": [
+        "computer.logic"
+      ],
+      "note": "布尔代数证明、卡诺图化简与二输入门最少实现"
+    },
+    "tohoku-ee-2025-03-q3": {
+      "remove": [
+        "computer.arch"
+      ],
+      "add": [
+        "computer.logic"
+      ],
+      "note": "多值输入逻辑函数的真值表与最小积和形"
+    },
+    "tohoku-ee-2025-08-q3": {
+      "remove": [
+        "computer.arch"
+      ],
+      "add": [
+        "computer.sequential"
+      ],
+      "note": "用 JK 触发器激励表与无关项设计指定状态循环"
+    },
+    "tohoku-ee-2026-03-q3": {
+      "remove": [
+        "computer.arch"
+      ],
+      "add": [
+        "computer.logic"
+      ],
+      "note": "用全加器、逻辑门与多路选择器实现组合逻辑"
     },
     "sophia-scitec-2025-february-information-q2": {
       "add": ["computer"],
