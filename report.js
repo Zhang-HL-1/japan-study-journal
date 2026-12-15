@@ -49,7 +49,7 @@
   }
 
   function difficultyRow(name, group, index, ratings) {
-    const useParts = ['kobe', 'tohoku', 'science-tokyo', 'waseda', 'utokyo', 'osaka', 'kyushu'].includes(school.value) ||
+    const useParts = ['uec', 'kobe', 'tohoku', 'science-tokyo', 'waseda', 'utokyo', 'osaka', 'kyushu'].includes(school.value) ||
       group.rows.every(row => row.p.startsWith('tus-electrical-'));
     const stats = useParts && EEReport.distribution(group.rows, ratings);
     if (!stats?.total) return groupRow(name, score(group), group.mean / 10, group, index);
@@ -80,7 +80,7 @@
     const body = el('div', undefined, 'row-body');
     head.append(el('strong', label), el('b', value), stats ? partBar(stats) : bar(fraction));
     if (stats) head.append(el('span', '≥6 分 ' + stats.hard.length + '/' + stats.total +
-      (['kobe', 'tohoku'].includes(school.value) ? ' 问（' + Math.round(100 * stats.hard.length / stats.total) + '%）' : ' 问') + ' · 大题均分 ' + group.mean.toFixed(1), 'part-summary'));
+      (['uec', 'kobe', 'tohoku'].includes(school.value) ? ' 问（' + Math.round(100 * stats.hard.length / stats.total) + '%）' : ' 问') + ' · 大题均分 ' + group.mean.toFixed(1), 'part-summary'));
     head.append(
       el('small', group.rows.length + ' 题 · 已练 ' + group.done + ' · 已评分 ' + group.rated));
     details.append(head, body);
@@ -92,7 +92,7 @@
         body.append(el('p', '全部题目'));
       }
       for (const rule of group.rules || []) body.append(el('p', rule));
-      if (group.topic && group.years >= 2) {
+      if (group.topic && group.years >= 2 && school.value !== 'uec') {
         // 每年取列表中的第一题，避免同年多题挤掉另一个年份。
         const pair = [group.rows[0], group.rows.find(r => r.year !== group.rows[0].year)];
         const query = new URLSearchParams({ q: pair.map(r => r.q).join(','), topic: group.topic, school: school.value });
@@ -589,7 +589,7 @@
     const controls = $('eras');
     controls.replaceChildren();
     controls.hidden = school.value !== 'science-tokyo';
-    const hideProgram = !controls.hidden || ['kyushu', 'tohoku', 'kobe'].includes(school.value);
+    const hideProgram = !controls.hidden || ['kyushu', 'tohoku', 'kobe', 'uec'].includes(school.value);
     major.closest('label').hidden = hideProgram;
     document.querySelector('.filters').classList.toggle('ee-filters', hideProgram);
     span.disabled = false;
@@ -923,7 +923,7 @@
         section.append(el('p', '回路 B 的设问按卷内规则作答。' + dates.map(r => r.year + ' ' + rules[r.year]).join('，') +
           '。分布展示卷面全部已评分小问，包含备选设问。'));
       }
-      if (!limit) section.append(kobeComparison(groups, years, ratings, !!routes[id]));
+      if (!limit) section.append(subjectTable(groups, years, ratings, !!routes[id]));
       section.append(el('h3', '分科命题与难点'), el('p', '小问占比由浅至深为低于 4 分、4 至不足 6 分、6 分及以上。展开查看设问、解法与失分点。'));
       const subjectList = kobeSubjects(index, ratings, id, groups, topics, limit);
       const columns = el('div', undefined, 'columns');
@@ -1035,7 +1035,7 @@
     return subjectList;
   }
 
-  function kobeComparison(groups, years, ratings, known) {
+  function subjectTable(groups, years, ratings, known) {
     const panel = el('details', undefined, 'more ee-comparison');
     const choices = groups.filter(g => !g.required);
     const keys = new Set(choices.map(g => g.key));
@@ -1075,10 +1075,120 @@
     return panel;
   }
 
+  function uecPicker(picked, change) {
+    const panel = el('div', undefined, 'uec-picker');
+    panel.append(el('h2', '专业科目 · 11 选 4'),
+      el('p', '2019–2025 实施年均为 180 分钟，I 组至少选一科，无固定必答科。七套卷均允许这 315 种组合，原卷未标各科分值。'));
+    const note = el('p');
+    note.append(link('2027 年 4 月入学一般选拔要项 ↗', 'https://www.uec.ac.jp/education/graduate/admission/pdf/ie-p-gene-itn_2027.pdf#page=16'),
+      '　专业每科 100 分，共 400 分，外部英语另计 100 分。2026 年实施卷尚未收录。');
+    panel.append(note);
+    for (const group of ['I', 'II']) {
+      const box = el('fieldset');
+      box.append(el('legend', group === 'I' ? 'I 组 · 至少一科' : 'II 组 · 最多三科'));
+      for (const f of UECReport.fields.filter(f => f.group === group)) {
+        const label = el('label');
+        const input = el('input');
+        input.type = 'checkbox';
+        input.id = 'uec-' + f.key;
+        input.checked = picked.includes(f.key);
+        const next = input.checked ? picked.filter(k => k !== f.key) : [...picked, f.key];
+        input.disabled = !input.checked && !UECReport.selection(next.join(',')).length;
+        input.onchange = () => {
+          change(next.join(','));
+          $(input.id).focus({ preventScroll: true });
+        };
+        label.append(input, f.number + ' ' + f.name);
+        box.append(label);
+      }
+      panel.append(box);
+    }
+    const state = el('p', !picked.length ? '当前展示全部选考题，均分仅描述题库。' :
+      picked.length === 4 ? '已选 4 科 · 符合七年选考规则，组合均分按四科等权。' :
+        '已选 ' + picked.length + ' 科 · 仅作单科比较，尚未选满四科。');
+    const reset = el('button', '清空选择');
+    reset.type = 'button';
+    reset.disabled = !picked.length;
+    reset.onclick = () => { change(''); $('uec-circuit').focus({ preventScroll: true }); };
+    state.append(reset);
+    panel.append(state);
+    return panel;
+  }
+
+  function uecInsights(data, ratings, picked, index) {
+    const { years, total, topics } = data;
+    const groups = UECReport.fields.filter(f => !picked.length || picked.includes(f.key)).map(f => {
+      const rows = total.rows.filter(r => r.examSubject === f.key);
+      for (const r of rows) r.reference = f.group + ' 组 · ' + r.n;
+      return { ...f, name: f.number + ' ' + f.name, ...SchoolReport.stats(rows) };
+    });
+    const dist = EEReport.distribution(total.rows, ratings);
+    const summary = el('div', undefined, 'uec-summary');
+    const peak = dist.hard.filter(p => p.score === dist.peak);
+    summary.append(el('h3', dist.total + ' 个小问 · ≥6 分 ' + dist.hard.length + ' 问 · 最高 ' + dist.peak + '/10'));
+    if (!picked.length) {
+      summary.append(el('p', '2021 年难问最多（9/108），其中电磁、力学、无机与有机化学各占两问。2022 年回落到 7/110，但量子的窄阱极限和力学的碰撞约束都达到 7 分。2025 年仅回路 (2)(e) 达到 6 分。七年合看，量子／统计有 8/54 问、力学有 7/58 问达到 6 分，基础数学为 0/57。'));
+    } else if (peak.length) {
+      const note = el('p', '所选科目的最高分出现在 ');
+      for (const p of peak.slice(0, 3)) note.append(link(p.row.year + ' 年 ' + p.row.n + ' ' + p.label + ' ↗', TopicIndex.practiceURL(p.row, {})), '　');
+      if (peak.length > 3) note.append('等 ' + peak.length + ' 问。');
+      summary.append(note);
+    }
+    const errata = [['chem', '4(4)'], ['mechanics', '7(8)'], ['pchem', '10(1)']]
+      .filter(([key]) => !picked.length || picked.includes(key));
+    if (errata.length) summary.append(el('p', '2025 年科目 ' + errata.map(e => e[1]).join('、') + ' 有官方勘误，逐题页附原文。'));
+    summary.append(subjectTable(groups, years, ratings));
+    $('summary').append(summary);
+    $('breakdown').append(el('h2', '分科命题特点'), el('p', '按原卷科目统计。展开查看考点组合、跨年题型变化与难问。'));
+    appendFoldableRows($('breakdown'), groups.map(g => {
+      const item = difficultyRow(g.group + ' 组 · ' + g.name, g, index, ratings);
+      const intro = el('div', undefined, 'uec-method');
+      const hits = topics.map(t => ({ name: t.name, count: g.rows.filter(r => r.k.includes(t.topic)).length }))
+        .filter(t => t.count).sort((a,b) => b.count - a.count);
+      intro.append(el('p', hits.slice(0, 4).map(t => t.name + ' ' + t.count + '/' + g.years + ' 年').join('，')), el('p', g.note));
+      const pair = g.examples.map(y => g.rows.find(r => r.year === y));
+      for (const r of pair) {
+        const part = ratings[r.p].questions[r.q].parts.reduce((a,b) => a[1] >= b[1] ? a : b);
+        if (part[1] < 6) intro.append(el('p', r.year + ' ' + part[0] + ' · ' + part[1] + ' 分　' + part[2]));
+      }
+      const query = new URLSearchParams({ school: 'uec', q: pair.map(r => r.q).join(',') });
+      intro.append(link('对比 ' + g.examples.join(' 与 ') + ' 年原题 ↗', 'compare.html?' + query));
+      item.querySelector('summary').after(intro);
+      return item;
+    }), '科目');
+  }
+
+  function uecTopic(topic, item) {
+    const intro = el('div', undefined, 'uec-method');
+    const dates = new Set(topic.rows.map(r => r.year));
+    const recent = [...dates].filter(y => y >= 2023).length;
+    intro.append(el('p', '2019–2022 出现 ' + (dates.size - recent) + '/4 年，2023–2025 出现 ' + recent + '/3 年。'));
+    const subjects = [];
+    function compare(a, b) {
+      const params = new URLSearchParams({ school: 'uec', topic: topic.topic, q: a.q + ',' + b.q });
+      return link('对比 ' + a.year + ' 与 ' + b.year + ' ↗', 'compare.html?' + params);
+    }
+    for (const f of UECReport.fields) {
+      const rows = topic.rows.filter(r => r.examSubject === f.key);
+      if (!rows.length) continue;
+      subjects.push(f);
+      const line = el('p', f.group + ' 组选考 · ' + f.name + '　' + rows.map(r => r.year).join('、'));
+      if (rows.length > 1) line.append('　', compare(rows[0], rows[1]));
+      intro.append(line);
+    }
+    if (topic.rows.length > 1 && subjects.length === topic.rows.length) {
+      intro.append('跨科 ', compare(topic.rows[0], topic.rows.at(-1)));
+    }
+    item.querySelector('strong').append(el('span', subjects.length === 1 ? subjects[0].name + '选考' :
+      subjects.length + ' 门选考', 'ee-badge'));
+    item.querySelector('summary').after(intro);
+  }
+
   function render(index, ratings, choice, periodId) {
     eraControls(index, ratings);
     const id = school.value;
-    span.closest('label').hidden = id === 'tohoku' || id === 'kobe';
+    const uec = id === 'uec';
+    span.closest('label').hidden = uec || id === 'tohoku' || id === 'kobe';
     $('back').href = 'schools.html?school=' + encodeURIComponent(id);
     let records = {};
     try { records = QuestionBank.loadQuestionRecords(localStorage).records; } catch { /* Storage disabled */ }
@@ -1101,10 +1211,14 @@
       span.add(new Option(period.start === period.end ? period.start : period.start + '–' + period.end, 'period'));
       span.value = 'period';
     }
-    const query = new URLSearchParams({ school: id, major: major.value, span: period ? '0' : span.value });
+    const query = new URLSearchParams({ school: id, major: major.value, span: period || uec ? '0' : span.value });
     if (period) query.set('period', period.id);
 
-    const data = analyze(index, ratings, records, id, major.value, period ? 0 : Number(span.value), choice, period, report?.directions);
+    const picked = uec ? UECReport.selection(choice) : [];
+    if (picked.length) query.set('choice', picked.join(','));
+    const sample = picked.length ? { ...index, questions: index.questions.filter(r =>
+      index.papers[r.p].schoolId === id && picked.includes(ratings[r.p]?.questions[r.q]?.subject)) } : index;
+    const data = analyze(sample, ratings, records, id, major.value, period || uec ? 0 : Number(span.value), choice, period, report?.directions);
     if (data?.choice) query.set('choice', data.choice);
     history.replaceState(null, '', '?' + query);
     if (!data) {
@@ -1147,7 +1261,12 @@
       if (years.some(y => y.partial)) note.append(' 标为「部分收录」的年份只计已收录题目。');
       $('summary').append(note);
     }
+    if (uec) {
+      $('summary').append(uecPicker(picked, value => render(index, ratings, value)));
+      nav.append(link('分科命题特点 ↓', '#breakdown'));
+    }
     $('summary').append(metrics, nav);
+    if (uec) uecInsights(data, ratings, picked, index);
     if (id === 'kyushu' && data.tracks.length) $('summary').append(kyushuInsights(data, ratings));
     else if (data.tracks.length) $('summary').append(id === 'osaka' ? osakaInsights(data, ratings) : utokyoInsights(data, ratings));
     if (data.eps.length) $('summary').append(epsInsights(data, ratings));
@@ -1186,15 +1305,27 @@
         if (slots.size) marks.push('六题卷 · 第 ' + [...slots].sort().join('、') + ' 题');
       }
       const item = groupRow(t.name, t.years + ' / ' + years.length + ' 年', t.years / years.length, t, index);
+      if (uec) uecTopic(t, item);
       if (marks.length) item.querySelector('strong').append(el('span', (combined ? '新制·' : '') + marks.join(' / '), 'ee-badge'));
       return item;
     };
     appendFoldableRows($('topics'), topics.map(topicRow), '考点');
     if (!topics.length) $('topics').append(el('p', '暂无细分考点。'));
     $('years').append(el('h2', '历年题目难度'), el('p', '同年各场次合计，展开查看原卷和已收录的选答说明。'));
-    if (id === 'science-tokyo' || data.eps.length || data.tus.length || data.tracks.length) $('years').append(el('p', '颜色由浅到深表示小问占比，依次为低于 4 分、4 至不足 6 分、6 分及以上。展开可看难点。'));
-    const yearRows = years.map(y => difficultyRow(y.partial ? y.year + ' · 部分收录' : y.year, y, index, ratings));
+    if (uec || id === 'science-tokyo' || data.eps.length || data.tus.length || data.tracks.length) $('years').append(el('p', '颜色由浅到深表示小问占比，依次为低于 4 分、4 至不足 6 分、6 分及以上。展开可看难点。'));
+    const yearRows = years.map(y => {
+      const item = difficultyRow(y.partial ? y.year + ' · 部分收录' : y.year, y, index, ratings);
+      if (uec) {
+        const { hard } = EEReport.distribution(y.rows, ratings);
+        const counts = UECReport.fields.map(f => [f.name, hard.filter(p => p.row.examSubject === f.key).length])
+          .filter(([, count]) => count).sort((a, b) => b[1] - a[1]);
+        if (counts.length) item.querySelector('summary').after(el('p', '≥6 分小问分布　' +
+          counts.map(([name, count]) => name + ' ' + count + ' 问').join('、')));
+      }
+      return item;
+    });
     appendFoldableRows($('years'), yearRows, '年份');
+    if (uec) return;
     if (data.examSubjects.length) {
       if (data.tracks.length && id !== 'kyushu') $('breakdown').append(el('h2', '分方向难度'), el('p', '按主要内容归类，每道综合题只计一次。'));
       else $('breakdown').append(el('h2', '原卷科目'), el('p', '按试卷上的科目归属统计，每道题只计一次。'));
@@ -1207,7 +1338,7 @@
 
   async function start() {
     const [index, ratings] = await Promise.all([
-      fetch(TopicIndex.INDEX_PATH + '?v=20261215-kobe').then(r => {
+      fetch(TopicIndex.INDEX_PATH + '?v=20261216-uec').then(r => {
         if (!r.ok) throw new Error('index');
         return r.json();
       }), QuestionDifficulty.load()

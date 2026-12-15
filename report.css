@@ -234,3 +234,36 @@
 }
 .report :is(.tohoku-era, .kobe-era) h2, .report :is(.tohoku-count, .kobe-count) { text-wrap: balance; word-break: keep-all; }
 .report .kobe-era th small { display: block; font-size: .76rem; font-weight: normal; }
+
+.report .uec-picker fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.report .uec-picker legend { font-weight: 600; margin-bottom: 8px; }
+.report .uec-picker label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.report .uec-picker input { accent-color: var(--clay-ink); margin: 0; }
+.report .uec-picker label:has(:checked) { border-color: var(--clay); background: var(--clay-wash); }
+.report .uec-picker label:has(:disabled) { color: var(--muted); cursor: default; }
+.report .uec-picker button { border: 0; background: transparent; color: var(--clay-ink); font: inherit; cursor: pointer; padding: 6px 8px; }
+.report .uec-picker button:disabled { display: none; }
+.report .uec-summary { margin-bottom: 28px; }
+.report .uec-method { padding: 6px 14px 14px; background: var(--panel); }
+.report .uec-method p { color: var(--ink); margin: 8px 0; }
+@media (max-width: 600px) {
+  .report .uec-picker label { width: calc(50% - 4px); box-sizing: border-box; padding: 8px 5px; font-size: .8rem; }
+  .report .uec-summary .ee-comparison :is(td, th) { padding: 8px 3px; font-size: .78rem; }
+}
