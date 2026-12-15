@@ -42,14 +42,14 @@
   function hardQuestion(part) {
     const { row, label, score, reason } = part;
     const a = link('', TopicIndex.practiceURL(row, {}));
-    const partLabel = row.reference && /^\(.*\)$/.test(label) ? label : '（' + label + '）';
+    const partLabel = row.p.startsWith('hokkaido-joele-') ? label : row.reference && /^\(.*\)$/.test(label) ? label : '（' + label + '）';
     a.append(el('strong', row.year + ' · ' + (row.reference || (/^(waseda-eps|utokyo-ee)-/.test(row.p) ? row.n : row.t.split('：')[0] + ' ' + eeNumber(row))) +
       partLabel + ' · ' + score + '/10 ↗'), el('span', reason));
     return a;
   }
 
   function difficultyRow(name, group, index, ratings) {
-    const useParts = ['uec', 'kobe', 'tohoku', 'science-tokyo', 'waseda', 'utokyo', 'osaka', 'kyushu'].includes(school.value) ||
+    const useParts = ['hokkaido', 'uec', 'kobe', 'tohoku', 'science-tokyo', 'waseda', 'utokyo', 'osaka', 'kyushu'].includes(school.value) ||
       group.rows.every(row => row.p.startsWith('tus-electrical-'));
     const stats = useParts && EEReport.distribution(group.rows, ratings);
     if (!stats?.total) return groupRow(name, score(group), group.mean / 10, group, index);
@@ -80,7 +80,7 @@
     const body = el('div', undefined, 'row-body');
     head.append(el('strong', label), el('b', value), stats ? partBar(stats) : bar(fraction));
     if (stats) head.append(el('span', '≥6 分 ' + stats.hard.length + '/' + stats.total +
-      (['uec', 'kobe', 'tohoku'].includes(school.value) ? ' 问（' + Math.round(100 * stats.hard.length / stats.total) + '%）' : ' 问') + ' · 大题均分 ' + group.mean.toFixed(1), 'part-summary'));
+      (['hokkaido', 'uec', 'kobe', 'tohoku'].includes(school.value) ? ' 问（' + Math.round(100 * stats.hard.length / stats.total) + '%）' : ' 问') + ' · 大题均分 ' + group.mean.toFixed(1), 'part-summary'));
     head.append(
       el('small', group.rows.length + ' 题 · 已练 ' + group.done + ' · 已评分 ' + group.rated));
     details.append(head, body);
@@ -589,7 +589,7 @@
     const controls = $('eras');
     controls.replaceChildren();
     controls.hidden = school.value !== 'science-tokyo';
-    const hideProgram = !controls.hidden || ['kyushu', 'tohoku', 'kobe', 'uec'].includes(school.value);
+    const hideProgram = !controls.hidden || ['kyushu', 'tohoku', 'kobe', 'uec', 'hokkaido'].includes(school.value);
     major.closest('label').hidden = hideProgram;
     document.querySelector('.filters').classList.toggle('ee-filters', hideProgram);
     span.disabled = false;
@@ -855,6 +855,183 @@
     history.replaceState(null, '', '?' + url);
   }
 
+  function hokkaido(index, ratings, records, requested) {
+    const { books, selection, sample } = HokkaidoReport;
+    const mode = ['new', 'old'].includes(requested) ? requested : 'all';
+    const url = new URLSearchParams({ school: 'hokkaido', period: mode });
+    const current = new URLSearchParams(location.search);
+    const bank = index.questions.filter(r => r.p.startsWith('hokkaido-joele-'));
+    const controls = $('eras');
+    controls.hidden = false;
+    const choices = new Map();
+    for (const book of books) {
+      const picked = selection(book, current.get(book.id));
+      choices.set(book.id, picked);
+      if (picked.length) url.set(book.id, picked.join(','));
+    }
+    function refresh(key, value, focus) {
+      const top = $(focus).getBoundingClientRect().top;
+      if (value) url.set(key, value);
+      else url.delete(key);
+      history.replaceState(null, '', '?' + url);
+      render(index, ratings, null, url.get('period'));
+      $(focus).focus({ preventScroll: true });
+      if (key !== 'period') window.scrollBy({ top: $(focus).getBoundingClientRect().top - top, behavior: 'instant' });
+    }
+    for (const [id, label] of [['new', '只看新制'], ['old', '只看旧制'], ['all', '新旧合看']]) {
+      const button = el('button', label);
+      button.id = 'hokkaido-' + id;
+      button.setAttribute('aria-pressed', mode === id);
+      button.onclick = () => refresh('period', id, button.id);
+      controls.append(button);
+    }
+    history.replaceState(null, '', '?' + url);
+    $('status').textContent = '情報科学専攻 · 情報エレクトロニクスコース　按入学年度分册统计。只收录 2005、2012、2016、2019、2023、2024，2016 缺第一册。';
+    const summary = $('summary');
+    if (bank.some(r => !ratings[r.p]?.questions[r.q]?.parts?.length)) {
+      summary.append(el('p', '小问评分未完整加载，请刷新重试。'));
+      return;
+    }
+    const nav = el('div', undefined, 'related');
+    const source = 'https://www.ist.hokudai.ac.jp/examinfo/files/R09_Apr_master_Adm';
+    nav.append(link('2027 年 4 月一般选拔 ↗', source + '_Jp.pdf#page=10'),
+      link('第二次募集科目表 ↗', source + '_2nd_Jp.pdf#page=10'),
+      link('历年原卷 ↗', 'past-papers.html?school=hokkaido'), link('知识点热力图 ↗', 'topics.html?school=hokkaido'));
+    summary.append(el('p', '现行一般选拔专业两册各 120 分钟，分别 5 选 3、5 选 2，另有口试和外部英语成绩。原卷未印各题配分，按大题等权看单册，不合成全年分。'),
+      el('p', '2005、2016 卷面写作情報科学研究科・情報エレクトロニクス専攻，2019 已改为情報科学院・情報エレクトロニクスコース，2023 封面同时列明所属的情報科学専攻。2019 入学卷在 2018 年 11 月实施，已采用现行题数。新旧以收录卷的选题结构划分，缺卷期间不推定改革年份。'), nav);
+    const jump = el('div', undefined, 'related');
+    summary.append(jump);
+    if (mode === 'all') {
+      const links = el('details', undefined, 'more');
+      links.append(el('summary', '跨制度对照 · 同一知识点怎样换问法'));
+      const visible = new Set(books.flatMap(b => sample(b, bank, choices.get(b.id)).map(r => r.q)));
+      for (const [oldId, newId, name, note] of HokkaidoReport.pairs) {
+        const pair = [oldId, newId].map(key => 'hokkaido-joele-' + key);
+        if (!pair.every(q => visible.has(q))) continue;
+        const query = new URLSearchParams({ school: 'hokkaido', q: pair.join(',') });
+        links.append(link(name + ' · ' + oldId.slice(0, 4) + ' 与 ' + newId.slice(0, 4) + ' ↗', 'compare.html?' + query), el('p', note));
+      }
+      if (links.childElementCount > 1) summary.append(links);
+    }
+    for (const book of books) {
+      if (mode !== 'all' && (mode === 'new') !== book.modern) continue;
+      const { id, volume, fields, count } = book;
+      const picked = choices.get(id);
+      const pool = sample(book, bank, picked);
+      const data = analyze({ ...index, questions: pool }, ratings, records, 'hokkaido', program(index.papers[pool[0].p]), 0);
+      const { total, years, topics } = data;
+      for (const r of total.rows) {
+        r.field = fields[Number(r.q.split('-q')[1]) - 1];
+        r.reference = '第 ' + volume + ' 册 · ' + r.field.name + ' ' + r.n + ' ';
+      }
+      const section = el('section', undefined, 'hokkaido-era');
+      section.id = 'hokkaido-' + id;
+      jump.append(link(book.title + ' ↓', '#' + section.id));
+      section.append(el('h2', book.title));
+      const picker = el('div', undefined, 'book-picker');
+      const box = el('fieldset');
+      const rule = ratings[pool[0].p].minutes + ' 分钟 · ' + fields.length + ' 选 ' + count;
+      box.append(el('legend', rule + ' · ' + (picked.length === count ? '已选满本册' :
+        picked.length ? '仅比较所选 ' + picked.length + ' 题' : '全册浏览，可单看一题')));
+      for (const f of fields) {
+        const label = el('label');
+        const input = el('input');
+        input.type = 'checkbox';
+        input.id = section.id + '-' + f.number;
+        input.checked = picked.includes(f.number);
+        input.disabled = !input.checked && picked.length === count;
+        input.onchange = () => {
+          const next = input.checked ? [...picked, f.number] : picked.filter(n => n !== f.number);
+          refresh(id, next.join(','), input.id);
+        };
+        label.append(input, '[' + f.number + '] ' + f.name);
+        box.append(label);
+      }
+      picker.append(box);
+      if (picked.length) {
+        const clear = el('button', '清空本册选择');
+        clear.onclick = () => refresh(id, '', section.id + '-1');
+        picker.append(clear);
+      }
+      const stats = EEReport.distribution(total.rows, ratings);
+      section.append(picker, el('p', years.map(y => y.year).join('、') + ' · ' + total.rows.length + ' 题 · 已练 ' + total.done +
+        ' 题 · ' + stats.total + ' 个小问 · 最高 ' + stats.peak + '/10 · ≥6 分 ' + stats.hard.length + ' 问', 'hokkaido-count'));
+      if (!picked.length) section.append(el('p', book.note));
+      const groups = fields.map(f => ({ ...f, ...SchoolReport.stats(total.rows.filter(r => r.field === f)) })).filter(g => g.rows.length);
+      section.append(hokkaidoTable(groups, years));
+      section.append(el('h3', '选题特点与小问难度'),
+        el('p', '颜色由浅到深依次为低于 4 分、4 至不足 6 分、6 分及以上。全库没有达到 6 分的小问，展开可查看各题峰值和推导难点。'));
+      const subjects = el('div');
+      subjects.id = section.id + '-subjects';
+      appendFoldableRows(subjects, groups.map(g => {
+        const item = difficultyRow('[' + g.number + '] ' + g.name, g, index, ratings);
+        const intro = el('div', undefined, 'hokkaido-method');
+        if (g.note) intro.append(el('p', g.note));
+        const hits = topics.map(t => ({ name: t.name, n: t.rows.filter(r => r.field.number === g.number).length }))
+          .filter(t => t.n).sort((a, b) => b.n - a.n);
+        intro.append(el('p', hits.map(t => t.name + ' ' + t.n + '/' + years.length + ' 年').join('，')));
+        if (g.rows.length > 1) {
+          const pair = [g.rows[0], g.rows.at(-1)];
+          const query = new URLSearchParams({ school: 'hokkaido', q: pair.map(r => r.q).join(',') });
+          intro.append(link('对比 ' + pair[0].year + ' 与 ' + pair[1].year + ' 年原题 ↗', 'compare.html?' + query));
+        }
+        for (const row of g.rows) intro.append(hokkaidoPeak([row], ratings));
+        item.querySelector('summary').after(intro);
+        return item;
+      }), '选题');
+      const columns = el('div', undefined, 'columns');
+      const list = el('section'), annual = el('section');
+      list.id = section.id + '-topics';
+      annual.id = section.id + '-years';
+      list.append(el('h3', '高频考点'), el('p', years.length === 1 ? '仅有一年样本，按本册题数查看。' : '同年跨题只计一年，展开查看年份与真题。'));
+      appendFoldableRows(list, topics.map(t => {
+        const item = groupRow(t.name, t.years + ' / ' + years.length + ' 年', t.years / years.length, t, index);
+        const marks = [...new Set(t.rows.map(r => r.field.name))];
+        item.querySelector('strong').append(el('span', '选答 · ' + marks.join(' / '), 'ee-badge'));
+        const recent = book.modern ? '2023、2024 两年出现 ' + new Set(t.rows.filter(r => r.year >= 2023).map(r => r.year)).size +
+          '/2 年，2019 ' + (t.rows.some(r => r.year === 2019) ? '也有' : '未见') + '。' : '';
+        item.querySelector('summary').after(el('p', recent + '对应题号　' + t.rows.map(r => r.year + ' ' + r.n).join('、')));
+        return item;
+      }), '考点');
+      annual.append(el('h3', '历年本册难度'), el('p', '展开查看最高分小问示例、原卷选答说明和全部选中题目。'));
+      appendFoldableRows(annual, years.map(y => {
+        const item = difficultyRow(y.year + (y.year === 2016 ? ' · 仅第二册' : ''), y, index, ratings);
+        const dist = EEReport.distribution(y.rows, ratings);
+        item.querySelector('summary').after(el('p', '4 至不足 6 分　' + dist.counts[1] + '/' + dist.total + ' 问'), hokkaidoPeak(y.rows, ratings));
+        return item;
+      }), '年份');
+      columns.append(list, annual);
+      section.append(subjects, columns);
+      summary.append(section);
+    }
+  }
+
+  function hokkaidoPeak(rows, ratings) {
+    const parts = rows.flatMap(row => ratings[row.p].questions[row.q].parts.map(([label, score, reason]) =>
+      ({ row, label, score, reason })));
+    const example = el('div', undefined, 'part-overview');
+    example.append(hardQuestion(parts.reduce((a, b) => a.score >= b.score ? a : b)));
+    return example;
+  }
+
+  function hokkaidoTable(groups, years) {
+    const panel = el('details', undefined, 'more ee-comparison');
+    panel.append(el('summary', '逐题比较选答难度'), el('p', '每格为该大题的小问均分（满分 10），点分数看原题。单一评分体系下，0.2 分以内视为接近。'));
+    const table = el('table');
+    table.createTHead().insertRow().append(el('th', '选答题'), ...years.map(y => el('th', y.year)));
+    const body = table.createTBody();
+    for (const g of groups) {
+      const tr = body.insertRow();
+      tr.append(el('th', '[' + g.number + '] ' + g.name));
+      for (const year of years) {
+        const row = g.rows.find(r => r.year === year.year);
+        tr.insertCell().append(link(row.score.toFixed(2), TopicIndex.practiceURL(row, {})));
+      }
+    }
+    panel.append(table);
+    return panel;
+  }
+
   function kobe(index, ratings, records, requested) {
     const { periods, fields, routes, subject } = KobeReport;
     const mode = ['new', 'old'].includes(requested) ? requested : 'all';
@@ -1076,7 +1253,7 @@
   }
 
   function uecPicker(picked, change) {
-    const panel = el('div', undefined, 'uec-picker');
+    const panel = el('div', undefined, 'uec-picker book-picker');
     panel.append(el('h2', '专业科目 · 11 选 4'),
       el('p', '2019–2025 实施年均为 180 分钟，I 组至少选一科，无固定必答科。七套卷均允许这 315 种组合，原卷未标各科分值。'));
     const note = el('p');
@@ -1188,7 +1365,7 @@
     eraControls(index, ratings);
     const id = school.value;
     const uec = id === 'uec';
-    span.closest('label').hidden = uec || id === 'tohoku' || id === 'kobe';
+    span.closest('label').hidden = uec || id === 'hokkaido' || id === 'tohoku' || id === 'kobe';
     $('back').href = 'schools.html?school=' + encodeURIComponent(id);
     let records = {};
     try { records = QuestionBank.loadQuestionRecords(localStorage).records; } catch { /* Storage disabled */ }
@@ -1196,6 +1373,7 @@
     const name = school.selectedOptions[0].text;
     document.querySelector('.report h1').textContent = name + ' · 修考分析';
     document.title = name + '修考分析报告｜留日手记';
+    if (id === 'hokkaido') return hokkaido(index, ratings, records, periodId);
     if (id === 'kobe') return kobe(index, ratings, records, periodId);
     if (id === 'tohoku') return tohoku(index, ratings, records, periodId);
     const combined = major.value === combinedEE;
@@ -1338,7 +1516,7 @@
 
   async function start() {
     const [index, ratings] = await Promise.all([
-      fetch(TopicIndex.INDEX_PATH + '?v=20261216-uec').then(r => {
+      fetch(TopicIndex.INDEX_PATH + '?v=20261216-hokkaido').then(r => {
         if (!r.ok) throw new Error('index');
         return r.json();
       }), QuestionDifficulty.load()
