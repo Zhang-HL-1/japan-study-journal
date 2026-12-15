@@ -68,3 +68,7 @@ report-kobe.js 的组合按评分数据中的科目 ID 判定，不能按知识�
 ### 电气通信大学 · 基盤理工学専攻
 
 `report.html?school=uec` 统计 2019–2025 实施年的七套专业卷。按原题编号分 I、II 组，`report-uec.js` 校验 `choice` 中的科目 ID。空选看全库，一至三科用于对比，四科须含 I 组。按评分数据中的原卷科目筛选后再统计跨科标签，四科等权，小问分布按实际问数。全库均分不等同于 315 种组合的平均分。最新配分见[2027 年 4 月一般选拔要项](https://www.uec.ac.jp/education/graduate/admission/pdf/ie-p-gene-itn_2027.pdf#page=16)，不倒推旧卷配分。
+
+### 北海道大学 · 情報エレクトロニクスコース
+
+`report.html?school=hokkaido` 按入学年度、分册和题号筛选。2019、2023、2024 两册的选题结构与[2027 年 4 月一般选拔](https://www.ist.hokudai.ac.jp/examinfo/files/R09_Apr_master_Adm_Jp.pdf#page=10)一致。旧卷中 2012、2016 的第二册同为五选二，2016 缺第一册。2005 允许同一科选多题，按题号单列。参数 `period` 控制可见时期，`a` 至 `f` 分别记录六个分册区块的选题。跨制度对照只链接当前选中的原题，不汇总不同卷的分数。原评分最高 5.5，沿用 6 分难题线，另列各题峰值。
