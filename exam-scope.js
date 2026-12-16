@@ -161,16 +161,34 @@
     });
     actions.append(papers, back); detail.append(actions);
     if(window.StudyDeskControls)detail.append(window.StudyDeskControls.attach({type:'scope',id:record.id,title:record.department+(record.course?' · '+record.course:''),subtitle:university.name+' · '+record.graduateSchool+' · '+record.selectionName+' · '+record.entryYear,admission:state.admissionType,file:0}));
+    const previous = record.previousSyllabus;
+    if (previous) {
+      const guide = element('a', '打开本期募集要项 PDF ↗');
+      guide.href = core.sourceURL(record.sources[0]);
+      guide.target = '_blank';
+      guide.rel = 'noopener noreferrer';
+      detail.append(guide, element('p', '新版《問題一覧》预计 2027 年 1 月底更新。下方往年笔试科目和选答规则仅供参考。', 'scope-record-status'));
+    }
     const subjectHits = core.subjects.classify(record);
-    if (subjectHits.length) detail.append(element('p', '科目归类：' + subjectHits.map(hit => core.subjects.categories.find(category => category.id === hit.id).label + '（' + hit.term + '）').join('；'), 'scope-subject-evidence'));
+    if (subjectHits.length) detail.append(element('p', '科目归类：' + subjectHits.map(hit => core.subjects.categories.find(category => category.id === hit.id).label + '（' + (hit.historical ? '往年 · ' : '') + hit.term + '）').join('；'), 'scope-subject-evidence'));
     if (record.publicationStatus) detail.append(element('p', publicationLabel(record), 'scope-record-status'));
     if (record.internationalGeneral && state.admissionType === 'international') detail.append(element('p', '一般选拔入口：学校出愿资格包括符合条件的海外学历申请者。请先阅读官方资格与在留身份条件。', 'scope-route-note'));
     if (record.editorialNote) detail.append(element('p', record.editorialNote, 'scope-route-note'));
-    for (const [key, title] of [['subjectsOriginal','考试科目 · 官方原文'],['scopeOriginal','考试范围 · 官方原文'],['conditionsOriginal','选答及其他条件 · 官方原文']]) {
-      if (typeof record[key] === 'string' && record[key].trim()) {
-        const copy = element('p', record[key], 'original-text'); copy.lang = record.originalLanguage || 'ja';
-        detail.append(element('h4', title), copy);
-      }
+    function original(text, title) {
+      if (typeof text !== 'string' || !text.trim()) return;
+      const copy = element('p', text, 'original-text');
+      copy.lang = record.originalLanguage || 'ja';
+      detail.append(element('h4', title), copy);
+    }
+    original(record.subjectsOriginal, previous ? '本期选考方式 · 官方原文' : '考试科目 · 官方原文');
+    original(record.scopeOriginal, '考试范围 · 官方原文');
+    original(record.conditionsOriginal, previous ? '本期英语出愿条件 · 官方原文' : '选答及其他条件 · 官方原文');
+    if (previous) {
+      detail.append(element('h4', '往年参考 · ' + previous.entryYear + '入学'));
+      if (previous.editorialNote) detail.append(element('p', previous.editorialNote, 'scope-route-note'));
+      original(previous.subjectsOriginal, '往年考试科目 · 官方原文');
+      original(previous.scopeOriginal, '往年考试范围 · 官方原文');
+      original(previous.conditionsOriginal, '往年选答条件 · 官方原文');
     }
     if (!record.subjectsOriginal && !record.scopeOriginal) detail.append(element('p', record.publicationStatus === 'closed' ? '此条为修士招生停止通知。' : '考试科目、范围与选答条件请阅读下面的官方对应页。'));
     for (const source of record.sources) {
@@ -244,6 +262,7 @@
       button.setAttribute('aria-pressed', String(record.id === selectedId));
       button.append(element('span', universities.find(u => u.id === record.universityId).name + ' · ' + record.graduateSchool), element('strong', record.department + (record.course ? ' · ' + record.course : '')), element('span', record.selectionName + ' / ' + record.entryYear));
       button.append(element('small', '核对：' + record.verifiedAt, 'scope-kicker'));
+      if (record.previousSyllabus) button.append(element('span', '新要项已公布 · 笔试科目为往年参考', 'scope-record-status'));
       if (record.publicationStatus) button.append(element('span', publicationLabel(record, true), 'scope-record-status'));
       else if (record.internationalGeneral && state.admissionType === 'international') button.append(element('span', '一般选拔 · 含海外学历出愿资格', 'scope-route-note'));
       button.addEventListener('click', () => showDetail(record, true)); list.append(button);

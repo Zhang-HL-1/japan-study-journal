@@ -58,6 +58,13 @@ test('节点保留日期精度和同日事件，引用对应学校的文件', ()
     assert.ok(items.some(e => /笔试/.test(e.title)), school);
   }
   assert.deepEqual(events.filter(e => e.school === 'waseda' && /一般笔试|一般面试/.test(e.title)).map(e => e.date),
-    ['2026-07-11', '2026-07-12']);
+    ['2026-07-11', '2026-07-12', '2027-07-10', '2027-07-11']);
+  const waseda = events.filter(e => e.school === 'waseda');
+  const next = waseda.filter(e => e.date >= '2027-03-01');
+  assert.deepEqual(next.map(e => e.date), ['2027-03-24', '2027-05-24', '2027-06-03', '2027-07-05',
+    '2027-07-07', '2027-07-10', '2027-07-11', '2027-07-23']);
+  assert.ok(waseda.every(e => e.refs.every(([index]) => index === (next.includes(e) ? 1 : 0))));
+  assert.match(next[2].note, /17:00.*当日送达/);
+  assert.match(next.at(-1).note, /17:00 前邮件通知/);
   assert.equal(events.find(e => e.school === 'utokyo' && e.title === '常规口试').end, '2026-09-03');
 });

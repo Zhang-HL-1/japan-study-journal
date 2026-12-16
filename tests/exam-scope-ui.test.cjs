@@ -437,7 +437,10 @@ test('Waseda filters render original department scope and its official PDF page'
  a.ids['scope-department'].value='電子物理システム学専攻'; await a.ids['scope-department'].fire('change');
  assert.equal(a.ids['scope-results'].children.length,1); await a.ids['scope-results'].children[0].click();
  const record=catalog.records.find(record=>record.id==='waseda-electronic-physical');
- assert.equal(a.ids['scope-detail'].children.find(e=>e.className==='original-text'&&e.textContent===record.scopeOriginal).lang,'ja');
+ assert.equal(a.ids['scope-detail'].children.find(e=>e.className==='original-text'&&e.textContent===record.previousSyllabus.scopeOriginal).lang,'ja');
+ assert.ok(a.ids['scope-detail'].children.some(e=>e.textContent.includes('往年参考 · 2026年9月・2027年4月')));
+ assert.ok(a.ids['scope-detail'].children.some(e=>e.textContent.includes('2027 年 1 月底')));
+ assert.ok(a.ids['scope-detail'].children.some(e=>e.href===record.sources[0].url+'#page=3'));
  const source=a.ids['scope-detail'].children.find(e=>e.className==='scope-source');
  await source.children.find(e=>e.tag==='button').click();
  assert.ok(source.children.find(e=>e.tag==='iframe').src.endsWith('#page=3'));

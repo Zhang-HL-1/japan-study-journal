@@ -116,6 +116,15 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
       await view.keyboard.press('Escape');
       await picker.selectOption('');
       assert.deepEqual(await dots(), original);
+      await picker.selectOption('waseda');
+      assert.equal(await view.locator('.highlight[data-school="waseda"]').count(), 17);
+      for (const [date, file] of [['2027-02-26', '826800a47141627813e63bbc65b8189b.pdf#page=19'],
+        ['2027-07-23', '49a7e931a34fa66d6fbf7f8fd228a5ec.pdf#page=18']]) {
+        await view.locator('.highlight time[datetime="' + date + '"]').click();
+        assert.ok((await view.locator('dialog[open] a').first().getAttribute('href')).endsWith(file));
+        await view.keyboard.press('Escape');
+      }
+      await picker.selectOption('');
       await view.locator('.node').first().click();
       await view.waitForSelector('dialog[open] a');
       await view.keyboard.press('Escape');
