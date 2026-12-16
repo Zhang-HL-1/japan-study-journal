@@ -229,8 +229,11 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     await m.waitForSelector('#compare-grid img:visible');
     assert.equal(await m.locator('#compare-grid > *').count(), 2);
     await m.goBack();
-    await m.locator('#keio-new-years summary').first().click();
-    await m.locator('#keio-new-years a[href^="question-practice"]').first().click();
+    const keioLatest = m.locator('#keio-new-years details').first();
+    assert.match(await keioLatest.locator('summary').innerText(), /2024 年/);
+    await keioLatest.locator('summary').click();
+    // 2024 难题链接在展开时生成，不能先匹配到已渲染但折叠的 2023 峰值链接。
+    await keioLatest.locator('.row-body a[href^="question-practice"]').first().click();
     await m.waitForSelector('#question-content img');
     assert.match(m.url(), /keio-i-electrical-2024-i2/);
     await m.goto(origin + '/report.html?school=sophia');
