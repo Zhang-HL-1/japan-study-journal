@@ -49,7 +49,7 @@
   }
 
   function difficultyRow(name, group, index, ratings) {
-    const useParts = ['hokkaido', 'uec', 'kobe', 'tohoku', 'science-tokyo', 'waseda', 'utokyo', 'osaka', 'kyushu'].includes(school.value) ||
+    const useParts = ['sophia', 'hokkaido', 'uec', 'kobe', 'tohoku', 'science-tokyo', 'waseda', 'utokyo', 'osaka', 'kyushu'].includes(school.value) ||
       group.rows.every(row => row.p.startsWith('tus-electrical-'));
     const stats = useParts && EEReport.distribution(group.rows, ratings);
     if (!stats?.total) return groupRow(name, score(group), group.mean / 10, group, index);
@@ -80,7 +80,7 @@
     const body = el('div', undefined, 'row-body');
     head.append(el('strong', label), el('b', value), stats ? partBar(stats) : bar(fraction));
     if (stats) head.append(el('span', '≥6 分 ' + stats.hard.length + '/' + stats.total +
-      (['hokkaido', 'uec', 'kobe', 'tohoku'].includes(school.value) ? ' 问（' + Math.round(100 * stats.hard.length / stats.total) + '%）' : ' 问') + ' · 大题均分 ' + group.mean.toFixed(1), 'part-summary'));
+      (['sophia', 'hokkaido', 'uec', 'kobe', 'tohoku'].includes(school.value) ? ' 问（' + Math.round(100 * stats.hard.length / stats.total) + '%）' : ' 问') + ' · 大题均分 ' + group.mean.toFixed(1), 'part-summary'));
     head.append(
       el('small', group.rows.length + ' 题 · 已练 ' + group.done + ' · 已评分 ' + group.rated));
     details.append(head, body);
@@ -92,7 +92,7 @@
         body.append(el('p', '全部题目'));
       }
       for (const rule of group.rules || []) body.append(el('p', rule));
-      if (group.topic && group.years >= 2 && school.value !== 'uec') {
+      if (group.topic && group.years >= 2 && !['uec', 'sophia'].includes(school.value)) {
         // 每年取列表中的第一题，避免同年多题挤掉另一个年份。
         const pair = [group.rows[0], group.rows.find(r => r.year !== group.rows[0].year)];
         const query = new URLSearchParams({ q: pair.map(r => r.q).join(','), topic: group.topic, school: school.value });
@@ -588,8 +588,9 @@
   function eraControls(index, ratings) {
     const controls = $('eras');
     controls.replaceChildren();
+    controls.setAttribute('aria-label', '考试制度');
     controls.hidden = school.value !== 'science-tokyo';
-    const hideProgram = !controls.hidden || ['kyushu', 'tohoku', 'kobe', 'uec', 'hokkaido'].includes(school.value);
+    const hideProgram = !controls.hidden || ['kyushu', 'tohoku', 'kobe', 'uec', 'hokkaido', 'sophia'].includes(school.value);
     major.closest('label').hidden = hideProgram;
     document.querySelector('.filters').classList.toggle('ee-filters', hideProgram);
     span.disabled = false;
@@ -853,6 +854,205 @@
       summary.append(section);
     }
     history.replaceState(null, '', '?' + url);
+  }
+
+  function sophia(index, ratings, records, choice, requested) {
+    const { periods, select, choose } = SophiaReport;
+    const info = requested === 'info';
+    const mode = ['new', 'old', 'info'].includes(requested) ? requested : 'all';
+    const picked = info ? choose(choice) : [];
+    const url = new URLSearchParams({ school: 'sophia', period: mode });
+    if (picked.length) url.set('choice', picked.join(','));
+    history.replaceState(null, '', '?' + url);
+    const summary = $('summary');
+    const controls = $('eras');
+    controls.hidden = false;
+    controls.setAttribute('aria-label', '理工基础题群');
+    function change(period, values, focus) {
+      render(index, ratings, values.join(','), period);
+      $(focus).focus({ preventScroll: true });
+    }
+    function button(id, label, active, period) {
+      const b = el('button', label);
+      b.id = 'sophia-' + id;
+      b.setAttribute('aria-pressed', active);
+      b.onclick = () => { if (!active) change(period, [], b.id); };
+      return b;
+    }
+    controls.append(button('ee', '电气电子工学基础', !info, 'all'), button('info', '信息学基础', info, 'info'));
+    $('status').textContent = '理工学研究科 · 理工学専攻　按入学年度统计，9 月场在入学前一年，2 月场在入学当年。两场分别计题，同年度只计一年。';
+    const rule = el('p');
+    rule.append(link('2027 年一般入试要项 · 第 4 页 ↗', 'https://adm.sophia.ac.jp/assets/uploads/sites/2/2026/04/9_rikougakukenkyuuka_2027.pdf#page=4'),
+      '　出愿时从七个理工基础题群选一，笔试 9:30–12:00，另有口试与外语成绩要求。这里只分析有逐题的两个题群。历年原卷均为 150 分钟，未标题目配分。');
+    const nav = el('div', undefined, 'related');
+    nav.append(link('历年原卷 ↗', 'past-papers.html?school=sophia'), link('知识点热力图 ↗', 'topics.html?school=sophia'));
+    summary.append(rule, nav);
+    if (index.questions.some(r => r.p.startsWith('sophia-scitec-') && !ratings[r.p]?.questions[r.q]?.parts?.length)) {
+      summary.append(el('p', '小问评分未完整加载，请刷新重试。'));
+      return;
+    }
+    if (info) {
+      const picker = el('div', undefined, 'book-picker');
+      const box = el('fieldset');
+      box.append(el('legend', '2025 入学年度 · 每场七选五，不得多答'));
+      periods.info.fields.forEach(([name], i) => {
+        const n = i + 1;
+        const label = el('label'), input = el('input');
+        input.type = 'checkbox';
+        input.id = 'sophia-q' + n;
+        input.checked = picked.includes(n);
+        input.disabled = !input.checked && picked.length === 5;
+        input.onchange = () => change('info', input.checked ? [...picked, n] : picked.filter(k => k !== n), input.id);
+        label.append(input, n + ' ' + name);
+        box.append(label);
+      });
+      const reset = el('button', '清空选择');
+      reset.disabled = !picked.length;
+      reset.onclick = () => change('info', [], 'sophia-q1');
+      const state = el('p', !picked.length ? '当前展示全部备选题。每场有 21 种合法组合。' :
+        picked.length === 5 ? '已选满五题。两场按同一组合分别计算。' : '已选 ' + picked.length + ' 题，仅比较题目，未满五题。');
+      state.append(reset);
+      picker.append(box, state);
+      summary.append(picker);
+    } else {
+      const bar = el('div', undefined, 'ee-subjects');
+      for (const [id, name] of [['new', '只看新制'], ['old', '只看旧制'], ['all', '新旧合看']]) {
+        bar.append(button(id, name, mode === id, id));
+      }
+      summary.append(bar, el('p', '2016–2018 年度只收录 9 月场，数学两题。2025、2026 年度各有两场，数学合为一题，后续题号前移。2019–2024 年度缺卷，无法确定调整年份。各卷均全答，分制度统计。'));
+      if (mode === 'all') {
+        const bridges = el('details', undefined, 'more');
+        bridges.append(el('summary', '新旧题位对照 · 同一主题怎样换问法'));
+        for (const [a, b, label, note] of [
+          ['2017-september-electrical-q1', '2025-september-electrical-q1', '数学 1 → 1', '两题都有一阶线性方程。2017 还要匹配矩阵特征多项式，2025 则将过去第 2 题的傅里叶级数放进同一道题。'],
+          ['2018-september-electrical-q4', '2025-september-electrical-q3', '磁场 4 → 3', '两套都按环路所包围的电流分区。2018 外层导体要扣掉部分回流，2025 还要从分段曲线找最大值。'],
+          ['2018-september-electrical-q5', '2026-september-electrical-q4', '电子电路 5 → 4', '同为晶体管小信号增益，2018 保留反向电压反馈，2026 画完整等效图后才按题意略去该项。'],
+          ['2016-september-electrical-q6', '2025-february-electrical-q5', '暂态 6 → 5', '两题换接后都是无源 LC 振荡。电容电压和电感电流要从前一阶段取得，不能继续套用单一指数。']
+        ]) {
+          const query = new URLSearchParams({ school: 'sophia', q: [a,b].map(k => 'sophia-scitec-' + k).join(',') });
+          bridges.append(link(label + ' ↗', 'compare.html?' + query), el('p', note));
+        }
+        summary.append(bridges);
+      }
+    }
+    const keys = { info: ['info'], all: ['modern', 'legacy'], new: ['modern'], old: ['legacy'] };
+    for (const key of keys[mode]) {
+      const pool = select(index, key, picked);
+      const data = analyze({ ...index, questions: pool }, ratings, records, 'sophia', major.value, 0);
+      summary.append(sophiaSection(key, data, index, ratings, picked));
+    }
+  }
+
+  function sophiaSection(key, data, index, ratings, picked) {
+    const { session, periods } = SophiaReport;
+    const { fields, title, note } = periods[key];
+    const { total, topics, years } = data;
+    const info = key === 'info';
+    const section = el('section', undefined, 'sophia-era');
+    section.id = 'sophia-' + key + '-report';
+    const dist = EEReport.distribution(total.rows, ratings);
+    for (const row of total.rows) {
+      row.reference = session(row).split(' · ')[1] + '场 · ' + fields[row.n - 1][0] + ' 第 ' + row.n + ' 题';
+    }
+    const sessions = [...new Set(total.rows.map(r => r.p))].map(p => {
+      const rows = total.rows.filter(r => r.p === p);
+      return { p, label: session(rows[0]), rules: [ratings[p].selection], ...SchoolReport.stats(rows) };
+    });
+    section.append(el('h2', title), el('p', years.length + ' 年 · ' + sessions.length + ' 场 · ' + total.rows.length +
+      ' 题 · 已练 ' + total.done + ' 题 · ' + dist.total + ' 个小问 · ≥6 分 ' + dist.hard.length + ' 问 · 最高 ' + dist.peak + '/10', 'sophia-count'));
+    if (!picked.length) section.append(el('p', note));
+    else {
+      const peaks = sessions.map(s => {
+        const d = EEReport.distribution(s.rows, ratings);
+        return s.label + '场最高 ' + d.peak + ' 分，≥6 分 ' + d.hard.length + '/' + d.total + ' 问';
+      });
+      section.append(el('p', peaks.join('。') + '。只收录一个年度，两场差异不能推作年度趋势。'));
+    }
+    const groups = fields.map(([name, analysis], i) => ({ name, analysis, number: i + 1,
+      ...SchoolReport.stats(total.rows.filter(r => Number(r.n) === i + 1)) })).filter(g => g.rows.length);
+    const tableBox = el('details', undefined, 'more ee-comparison');
+    tableBox.append(el('summary', info ? '七选五 · 按题比较两场难度' : '逐场比较同一题位的难度'),
+      el('p', '列名为入学年度与场次，9 月场实际在前一年举行。按小问均分，满分 10。点击分数进入原题。单一评分体系下，相差 0.2 分以内视为接近。'));
+    const table = el('table');
+    table.createTHead().insertRow().append(el('th', '题号／年度'), ...sessions.map(s => el('th', s.label)));
+    const body = table.createTBody();
+    for (const g of groups) {
+      const tr = body.insertRow();
+      tr.append(el('th', g.number + ' ' + g.name));
+      for (const s of sessions) {
+        const row = g.rows.find(r => r.p === s.p);
+        tr.insertCell().append(link(row.score.toFixed(2), TopicIndex.practiceURL(row, {})));
+      }
+    }
+    tableBox.append(table);
+    if (info && (!picked.length || picked.length === 5)) {
+      tableBox.append(el('p', '两个题群只有 2025 年度可以同场比较。按大题等权，将电气电子全答与信息学' +
+        (picked.length ? '所选五题' : '全部 21 种组合的均值') + '对照。两科考查内容不同，分差不能直接换算为录取优势。'));
+      for (const s of sessions) {
+        const ee = ratings[s.p.replace('-information', '-electrical')];
+        tableBox.append(el('p', s.label + '场　电气电子 ' + ee.score.toFixed(2) + '　信息学 ' + s.mean.toFixed(2)));
+      }
+    }
+    section.append(tableBox, el('h3', '分题命题特点'), el('p', '分布条从浅到深表示小问低于 4 分、4 至不足 6 分、6 分及以上。展开查看具体设问和失分点。'));
+    function compare(rows, topic) {
+      const a = rows[0];
+      const b = rows.find(r => r.year !== a.year && r.n === a.n && r.p.includes('-february-') === a.p.includes('-february-')) ||
+        rows.find(r => r.p !== a.p && r.n === a.n) || rows.find(r => r.p !== a.p);
+      if (!b) return null;
+      const query = new URLSearchParams({ school: 'sophia', q: a.q + ',' + b.q });
+      if (topic) query.set('topic', topic);
+      return link('对比 ' + session(a) + ' 与 ' + session(b) + ' ↗', 'compare.html?' + query);
+    }
+    const list = el('div');
+    list.id = key + '-sophia-fields';
+    appendFoldableRows(list, groups.map(g => {
+      const item = difficultyRow('第 ' + g.number + ' 题 · ' + g.name, g, index, ratings);
+      const intro = el('div', undefined, 'sophia-method');
+      const hits = topics.map(t => ({ name: t.name, n: g.rows.filter(r => r.k.includes(t.topic)).length }))
+        .filter(t => t.n).sort((a,b) => b.n - a.n);
+      intro.append(el('p', hits.map(t => t.name + ' ' + t.n + '/' + sessions.length + ' 场').join('，')), el('p', g.analysis), compare(g.rows));
+      if (!EEReport.distribution(g.rows, ratings).hard.length) {
+        const parts = g.rows.flatMap(row => ratings[row.p].questions[row.q].parts.map(([label, score, reason]) => ({ row, label, score, reason })));
+        const peak = el('div', undefined, 'part-overview');
+        peak.append(hardQuestion(parts.reduce((a,b) => a.score >= b.score ? a : b)));
+        intro.append(peak);
+      }
+      item.querySelector('summary').after(intro);
+      return item;
+    }), '题位');
+    const columns = el('div', undefined, 'columns');
+    const freq = el('section'), annual = el('section');
+    freq.id = key + '-sophia-topics';
+    annual.id = key + '-sophia-years';
+    freq.append(el('h3', '高频考点'), el('p', info ? '仅一个入学年度，重点看两场是否重复。' : '按出现年度排序，场次和大题数另计。'));
+    appendFoldableRows(freq, topics.map(t => {
+      const item = groupRow(t.name, t.years + '/' + years.length + ' 年', t.years / years.length, t, index);
+      const count = new Set(t.rows.map(r => r.p)).size;
+      const marks = [...new Set(t.rows.map(r => r.n))].join('、');
+      item.querySelector('strong').append(el('span', (info ? '选答' : '必答') + ' ' + marks + ' · ' + count + '/' + sessions.length + ' 场', 'ee-badge'));
+      const intro = el('div', undefined, 'sophia-method');
+      if (key === 'modern') {
+        intro.append(el('p', years.map(y => y.year + ' 年度 ' +
+          new Set(t.rows.filter(r => r.year === y.year).map(r => r.p)).size + '/2 场').join('，')));
+      }
+      intro.append(el('p', t.rows.map(r => session(r) + ' 第' + r.n + '题').join('，')));
+      const pair = compare(t.rows, t.topic);
+      if (pair) intro.append(pair);
+      item.querySelector('summary').after(intro);
+      return item;
+    }), '考点');
+    annual.append(el('h3', '历年与场次难度'), el('p', '按入学年度标注。展开查看实施日、题目与评分。'));
+    for (const y of years) {
+      const sittings = sessions.filter(s => s.rows[0].year === y.year);
+      if (years.length > 1 && sittings.length > 1) {
+        const stats = EEReport.distribution(y.rows, ratings);
+        annual.append(el('p', y.year + ' 年度 · ≥6 分 ' + stats.hard.length + '/' + stats.total + ' 问 · 最高 ' + stats.peak + '/10'));
+      }
+      for (const s of sittings) annual.append(difficultyRow(s.label, s, index, ratings));
+    }
+    columns.append(freq, annual);
+    section.append(list, columns);
+    return section;
   }
 
   function hokkaido(index, ratings, records, requested) {
@@ -1365,7 +1565,7 @@
     eraControls(index, ratings);
     const id = school.value;
     const uec = id === 'uec';
-    span.closest('label').hidden = uec || id === 'hokkaido' || id === 'tohoku' || id === 'kobe';
+    span.closest('label').hidden = uec || id === 'sophia' || id === 'hokkaido' || id === 'tohoku' || id === 'kobe';
     $('back').href = 'schools.html?school=' + encodeURIComponent(id);
     let records = {};
     try { records = QuestionBank.loadQuestionRecords(localStorage).records; } catch { /* Storage disabled */ }
@@ -1373,6 +1573,7 @@
     const name = school.selectedOptions[0].text;
     document.querySelector('.report h1').textContent = name + ' · 修考分析';
     document.title = name + '修考分析报告｜留日手记';
+    if (id === 'sophia') return sophia(index, ratings, records, choice, periodId);
     if (id === 'hokkaido') return hokkaido(index, ratings, records, periodId);
     if (id === 'kobe') return kobe(index, ratings, records, periodId);
     if (id === 'tohoku') return tohoku(index, ratings, records, periodId);
@@ -1516,7 +1717,7 @@
 
   async function start() {
     const [index, ratings] = await Promise.all([
-      fetch(TopicIndex.INDEX_PATH + '?v=20261216-hokkaido').then(r => {
+      fetch(TopicIndex.INDEX_PATH + '?v=20261216-sophia').then(r => {
         if (!r.ok) throw new Error('index');
         return r.json();
       }), QuestionDifficulty.load()
