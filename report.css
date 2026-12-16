@@ -220,19 +220,19 @@
 }
 .report .kyushu-pair { display: block; width: 100%; margin-top: 8px; }
 
-.report :is(.tohoku-era, .kobe-era, .hokkaido-era) { margin: 30px 0 48px; padding-top: 22px; border-top: 1px solid var(--line); }
-.report :is(.tohoku-era, .kobe-era, .hokkaido-era) .columns { margin-top: 32px; }
+.report :is(.tohoku-era, .kobe-era, .hokkaido-era, .sophia-era) { margin: 30px 0 48px; padding-top: 22px; border-top: 1px solid var(--line); }
+.report :is(.tohoku-era, .kobe-era, .hokkaido-era, .sophia-era) .columns { margin-top: 32px; }
 .report .tohoku-filter { display: flex; flex-wrap: wrap; gap: 12px; }
 .report .tohoku-filter label { flex: 1 1 280px; }
-.report :is(.tohoku-count, .kobe-count, .hokkaido-count) { color: var(--clay-ink); font-weight: 600; }
-.report :is(.tohoku-method, .kobe-method, .hokkaido-method) { padding: 1px 14px 14px; background: var(--panel); }
-.report :is(.tohoku-method, .kobe-method, .hokkaido-method) p { color: var(--ink); }
-.report :is(.tohoku-era, .kobe-era, .hokkaido-era) table { margin-bottom: 16px; }
+.report :is(.tohoku-count, .kobe-count, .hokkaido-count, .sophia-count) { color: var(--clay-ink); font-weight: 600; }
+.report :is(.tohoku-method, .kobe-method, .hokkaido-method, .sophia-method) { padding: 1px 14px 14px; background: var(--panel); }
+.report :is(.tohoku-method, .kobe-method, .hokkaido-method, .sophia-method) p { color: var(--ink); }
+.report :is(.tohoku-era, .kobe-era, .hokkaido-era, .sophia-era) table { margin-bottom: 16px; }
 @media (max-width: 600px) {
-  .report :is(.tohoku-era, .kobe-era, .hokkaido-era) .ee-comparison :is(td, th) { padding: 8px 3px; font-size: .78rem; }
-  .report :is(.tohoku-era, .kobe-era, .hokkaido-era) th:first-child { width: 30%; }
+  .report :is(.tohoku-era, .kobe-era, .hokkaido-era, .sophia-era) .ee-comparison :is(td, th) { padding: 8px 3px; font-size: .78rem; }
+  .report :is(.tohoku-era, .kobe-era, .hokkaido-era, .sophia-era) th:first-child { width: 30%; }
 }
-.report :is(.tohoku-era, .kobe-era, .hokkaido-era) h2, .report :is(.tohoku-count, .kobe-count, .hokkaido-count) { text-wrap: balance; word-break: keep-all; }
+.report :is(.tohoku-era, .kobe-era, .hokkaido-era, .sophia-era) h2, .report :is(.tohoku-count, .kobe-count, .hokkaido-count, .sophia-count) { text-wrap: balance; word-break: keep-all; }
 .report .kobe-era th small { display: block; font-size: .76rem; font-weight: normal; }
 
 .report .book-picker fieldset {
@@ -270,3 +270,6 @@
 
 .report .hokkaido-era { scroll-margin-top: 16px; }
 .report .hokkaido-method .part-overview { margin-top: 12px; }
+
+.report .sophia-method .part-overview { margin-top: 12px; }
+.report .sophia-era .ee-comparison th { text-wrap: balance; }

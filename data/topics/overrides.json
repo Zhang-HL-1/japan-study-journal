@@ -2581,27 +2581,33 @@
       ],
       "note": "用全加器、逻辑门与多路选择器实现组合逻辑"
     },
-    "sophia-scitec-2025-february-information-q2": {
-      "add": ["computer"],
-      "remove": ["computer.algo", "computer.sequential"],
-      "note": "题面考查编译各阶段、变量生命周期与类型及中间语言，按信息·计算机归类。"
-    },
+    "sophia-scitec-2016-september-electrical-q2": {"add": ["math.numbers"], "remove": ["signal.systems"], "note": "复数模、共轭和极形式与傅里叶级数、帕塞瓦尔等式。"},
+    "sophia-scitec-2016-september-electrical-q7": {"remove": ["circuit.transient"], "note": "并联电路的正弦稳态与谐振条件，不考换路暂态。"},
+    "sophia-scitec-2017-september-electrical-q2": {"add": ["math.numbers"], "remove": ["signal.systems"], "note": "解复数方程与矩形脉冲的傅里叶变换，未问系统响应。"},
+    "sophia-scitec-2018-september-electrical-q2": {"add": ["math.numbers"], "note": "从复平面读辐角与轨迹，再求周期函数的傅里叶级数。"},
+    "sophia-scitec-2018-september-electrical-q7": {"remove": ["circuit.transient"], "note": "并联电路的正弦稳态与谐振条件，不考换路暂态。"},
+    "sophia-scitec-2016-september-electrical-q1": {"remove": ["math.vector"], "note": "矩阵的迹内积与分块正交性，不涉及向量场微积分。"},
+    "sophia-scitec-2017-september-electrical-q3": {"add": ["em.capacitance"], "note": "由同轴电缆径向电场和电位差求单位长度电容。"},
+    "sophia-scitec-2017-september-electrical-q5": {"add": ["electronic.diode"], "note": "由负载线和二极管特性曲线确定工作点。"},
+    "sophia-scitec-2018-september-electrical-q1": {"add": ["math.calculus"], "remove": ["math.complex"], "note": "分割实轴区间求广义积分，不用复变函数或留数。"},
+    "sophia-scitec-2018-september-electrical-q3": {"remove": ["em.magnetostatics"], "note": "同轴电极的电阻与电容关系，未计算磁场。"},
+    "sophia-scitec-2025-september-electrical-q3": {"remove": ["em.electrostatics"], "note": "同轴双层圆筒的包围电流与分段磁场，未求静电场。"},
+    "sophia-scitec-2025-february-electrical-q5": {"remove": ["circuit.ac"], "note": "RC 充电后切入无源 LC，考初值与自由响应，无正弦稳态。"},
+    "sophia-scitec-2026-february-electrical-q1": {"add": ["math.numbers"], "note": "有限等比和代入非平凡单位根求和。"},
+    "sophia-scitec-2026-february-electrical-q2": {"add": ["em.electrostatics"], "note": "三平板间电场与两侧面电荷分配。"},
+    "sophia-scitec-2026-february-electrical-q3": {"remove": ["em.electrostatics"], "note": "转动电荷形成电流，要求磁通密度，并未计算静电场。"},
+    "sophia-scitec-2026-february-electrical-q4": {"add": ["electronic.bjt"], "remove": ["device.junction"], "note": "两只双极晶体管达林顿连接的总电流增益，不考结物理。"},
+    "sophia-scitec-2025-february-information-q2": {"add": ["computer.languages"], "remove": ["computer.algo", "computer.sequential"], "note": "编译各阶段、变量生命周期与类型及中间语言。"},
+    "sophia-scitec-2025-february-information-q6": {"add": ["computer.database"], "remove": ["computer.arch", "computer.algo"], "note": "数据库事务、规范化与一致性哈希分片。"},
+    "sophia-scitec-2025-september-information-q2": {"add": ["computer.languages"], "note": "逆波兰式栈求值、参数传递和虚拟机执行。"},
+    "sophia-scitec-2025-september-information-q6": {"add": ["computer.database"], "remove": ["computer.arch"], "note": "数据库可串行化、死锁防止与 NoSQL。"},
     "sophia-scitec-2025-february-information-q4": {
       "remove": ["control.freq"],
       "note": "由离散矩形脉冲响应求 Z 变换和频响，属于数字信号处理。"
     },
-    "sophia-scitec-2025-february-information-q6": {
-      "remove": ["computer.arch"],
-      "note": "题面考查数据库事务、规范化与一致性哈希。"
-    },
     "sophia-scitec-2025-september-information-q4": {
       "remove": ["control.freq"],
       "note": "由离散三点移动平均求冲激响应、Z 变换与幅频特性。"
-    },
-    "sophia-scitec-2025-september-information-q6": {
-      "add": ["computer"],
-      "remove": ["computer.arch"],
-      "note": "题面考查数据库可串行化、死锁防止与 NoSQL，按信息·计算机归类。"
     },
     "uec-fundamental-2020-mechanics": {
       "remove": ["circuit.ac"],
