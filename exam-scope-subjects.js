@@ -95,6 +95,11 @@
         if (match && !hits.has(id)) hits.set(id,{id,field:'conditionsOriginal',term:match[0]});
       }
     }
+    if (record.previousSyllabus) {
+      for (const hit of classify(record.previousSyllabus)) {
+        if (!hits.has(hit.id)) hits.set(hit.id, { ...hit, historical: true });
+      }
+    }
     for (const [parent,children] of Object.entries(families)) {
       if (!hits.has(parent)) {
         const child = children.map(id=>hits.get(id)).find(Boolean);

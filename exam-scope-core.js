@@ -31,7 +31,8 @@
       if (!subjects.matches(record, state.subjectIds, state.subjectMode)) return false;
       const university = universities.find(u => u.id === record.universityId);
       const text = normalize([university?.name, ...(university?.aliases || []), ...(record.searchAliases || []), record.graduateSchool, record.department, record.course, record.selectionName,
-        record.subjectsOriginal, record.scopeOriginal, record.conditionsOriginal, record.entryYear].join(' '));
+        record.subjectsOriginal, record.scopeOriginal, record.conditionsOriginal, record.entryYear,
+        record.previousSyllabus?.subjectsOriginal, record.previousSyllabus?.scopeOriginal, record.previousSyllabus?.conditionsOriginal].join(' '));
       return terms.every(term => text.includes(term));
     });
   }
