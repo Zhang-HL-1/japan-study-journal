@@ -49,7 +49,7 @@
   }
 
   function difficultyRow(name, group, index, ratings) {
-    const useParts = ['sophia', 'hokkaido', 'uec', 'kobe', 'tohoku', 'science-tokyo', 'waseda', 'utokyo', 'osaka', 'kyushu'].includes(school.value) ||
+    const useParts = ['keio', 'sophia', 'hokkaido', 'uec', 'kobe', 'tohoku', 'science-tokyo', 'waseda', 'utokyo', 'osaka', 'kyushu'].includes(school.value) ||
       group.rows.every(row => row.p.startsWith('tus-electrical-'));
     const stats = useParts && EEReport.distribution(group.rows, ratings);
     if (!stats?.total) return groupRow(name, score(group), group.mean / 10, group, index);
@@ -80,7 +80,7 @@
     const body = el('div', undefined, 'row-body');
     head.append(el('strong', label), el('b', value), stats ? partBar(stats) : bar(fraction));
     if (stats) head.append(el('span', '≥6 分 ' + stats.hard.length + '/' + stats.total +
-      (['sophia', 'hokkaido', 'uec', 'kobe', 'tohoku'].includes(school.value) ? ' 问（' + Math.round(100 * stats.hard.length / stats.total) + '%）' : ' 问') + ' · 大题均分 ' + group.mean.toFixed(1), 'part-summary'));
+      (['keio', 'sophia', 'hokkaido', 'uec', 'kobe', 'tohoku'].includes(school.value) ? ' 问（' + Math.round(100 * stats.hard.length / stats.total) + '%）' : ' 问') + ' · 大题均分 ' + group.mean.toFixed(1), 'part-summary'));
     head.append(
       el('small', group.rows.length + ' 题 · 已练 ' + group.done + ' · 已评分 ' + group.rated));
     details.append(head, body);
@@ -590,7 +590,7 @@
     controls.replaceChildren();
     controls.setAttribute('aria-label', '考试制度');
     controls.hidden = school.value !== 'science-tokyo';
-    const hideProgram = !controls.hidden || ['kyushu', 'tohoku', 'kobe', 'uec', 'hokkaido', 'sophia'].includes(school.value);
+    const hideProgram = !controls.hidden || ['kyushu', 'tohoku', 'kobe', 'uec', 'hokkaido', 'sophia', 'keio'].includes(school.value);
     major.closest('label').hidden = hideProgram;
     document.querySelector('.filters').classList.toggle('ee-filters', hideProgram);
     span.disabled = false;
@@ -854,6 +854,161 @@
       summary.append(section);
     }
     history.replaceState(null, '', '?' + url);
+  }
+
+  function keio(index, ratings, records, choice, requested) {
+    const mode = ['new', 'old'].includes(requested) ? requested : 'all';
+    const picked = mode !== 'new' && KeioReport.choices.includes(choice) ? choice : '';
+    const url = new URLSearchParams({ school: 'keio', period: mode });
+    if (picked) url.set('choice', picked);
+    history.replaceState(null, '', '?' + url);
+    const controls = $('eras'), summary = $('summary');
+    controls.hidden = false;
+    function change(period, value, focus) {
+      render(index, ratings, value, period);
+      $(focus).focus({ preventScroll: true });
+    }
+    for (const [key, name] of [['new', '只看新制'], ['old', '只看旧制'], ['all', '新旧合看']]) {
+      const button = el('button', name);
+      button.id = 'keio-' + key;
+      button.setAttribute('aria-pressed', mode === key);
+      button.onclick = () => change(key, picked, button.id);
+      controls.append(button);
+    }
+    $('status').textContent = '理工学研究科 · I 電気電子工学　按 8 月实施年统计。四卷均须回答 I1–I4，前三题固定为电气回路、信息工学、物性工学。I4 从 2021 年小论文换为 2022 年电气信息数学，2023、2024 年题名为数学。';
+    const rule = el('details', undefined, 'more');
+    const source = 'https://www.keio.ac.jp/files/eabf02ff6d7086df662f583a7517435fc1fa8511d4b8709b5b64da204ac26a09';
+    rule.append(el('summary', '2026 年度改组后的分野、时间与考试范围'),
+      el('p', '现行総合デザイン工学専攻 H「電気情報工学」按志愿导师所属分野报考，不能沿用旧卷字母 I。2026 年 8 月 26 日笔试 10:00–12:00，电气回路、信息工学、物性工学（含量子力学基础）、数学各一题，全答。另有口试及外部英语成绩要求。现行分野与旧卷按领域对应，不推定为一对一改名。'),
+      link('庆应官方要项 · 第 18–19 页 ↗', source + '#page=18'), '　',
+      link('新旧年度课程说明 ↗', 'https://www.students.keio.ac.jp/yg/gsst/class/registration/index.html'));
+    const nav = el('nav', undefined, 'related');
+    nav.append(link('历年原卷 ↗', 'past-papers.html?school=keio'), link('知识点热力图 ↗', 'topics.html?school=keio'));
+    summary.append(rule, nav, el('p', '历史卷未标时长和配分。难度为站内十分制，按大题等权估算，单一评分体系下相差 0.2 分以内视为接近。'));
+    if (index.questions.some(r => r.p.startsWith('keio-i-electrical-') && !ratings[r.p]?.questions[r.q]?.parts?.length)) {
+      summary.append(el('p', '小问评分不完整，暂无法生成分卷分析。'));
+      return;
+    }
+    if (mode === 'all') {
+      const bridge = el('details', undefined, 'more');
+      bridge.append(el('summary', '跨卷型对照 · 前三题哪些设问反复出现？'));
+      for (const [n, year, note] of [
+        [1, 2024, '四年都是交流与暂态配对。两端年份考 RL，中间两年考 RC，电阻网络改变后时间常数也随之改变。'],
+        [2, 2023, '两次从码串数量求每秒容量。2021 要按不等时长分支递推，2023 每个符号都用两秒，可按相同长度分组。'],
+        [3, 2024, '2021 由复合动力学讨论少子，2024 用平衡浓度连接掺杂与势垒。同属载流子问题，前者求随时间的变化，后者求空间两侧的差异。']
+      ]) {
+        const q = [2021, year].map(y => 'keio-i-electrical-' + y + '-i' + n).join(',');
+        bridge.append(link('I' + n + ' · 对比 2021 与 ' + year + ' ↗', 'compare.html?' + new URLSearchParams({ school: 'keio', q })), el('p', note));
+      }
+      summary.append(bridge);
+    }
+    for (const key of mode === 'all' ? ['new', 'old'] : [mode]) {
+      const pool = KeioReport.sample(index, ratings, key, picked);
+      const data = analyze({ ...index, questions: pool.questions }, pool.ratings, records, 'keio', major.value, 0);
+      const section = el('section', undefined, 'keio-era');
+      section.id = 'keio-' + key + '-report';
+      section.append(el('h2', key === 'new' ? '2022–2024 · 数学卷' : '2021 · 小论文卷'));
+      if (key === 'old') {
+        const label = el('label', 'I4 小论文 · 每篇 350–500 个日文字符');
+        const select = el('select');
+        select.id = 'keio-essay';
+        select.add(new Option('全部三个设问（实际答两篇）', ''));
+        for (const pair of KeioReport.choices) {
+          select.add(new Option(Array.from(pair, n => n + ' ' + KeioReport.prompts[n - 1][0]).join(' ＋ '), pair));
+        }
+        select.value = picked;
+        select.onchange = () => change(mode, select.value, select.id);
+        label.append(select);
+        section.append(label);
+        const box = el('details', undefined, 'more ee-comparison');
+        box.append(el('summary', '三种组合对比 · 仅 2021 年有选答'));
+        const table = el('table');
+        table.createTHead().insertRow().append(...['选题', '单篇分', '两篇均分', '全卷均分'].map(t => el('th', t)));
+        const body = table.createTBody();
+        for (const pair of KeioReport.choices) {
+          const sample = KeioReport.sample(index, ratings, key, pair);
+          const scores = sample.ratings[data.total.rows[0].p].questions;
+          const essay = Object.values(scores).find(q => q.subject === 'essay');
+          const mean = SchoolReport.stats(sample.questions.map(r => ({ score: scores[r.q].score }))).mean;
+          body.insertRow().append(el('th', pair.split('').join('＋') + (picked === pair ? ' ✓' : '')),
+            el('td', essay.parts.map(p => p[1]).join(' / ')), el('td', essay.score.toFixed(2)), el('td', mean.toFixed(2)));
+        }
+        box.append(table, el('p', '① 高频回路　② 傅里叶级数　③ 载流子极性。仅①达到 6 分。两篇均分最大相差 0.75 分，加入共同必答后差距不足 0.2 分。只有一场，不能推断跨年优势。'));
+        section.append(box);
+      }
+      keioSection(section, key, data, index, pool.ratings, picked);
+      summary.append(section);
+    }
+  }
+
+  function keioSection(section, key, data, index, ratings, picked) {
+    const { total, topics, years } = data;
+    const modern = key === 'new';
+    const fields = KeioReport.fields[key];
+    for (const r of total.rows) r.reference = r.n + ' · ' + fields[r.n[1] - 1][0] + ' ';
+    const dist = EEReport.distribution(total.rows, ratings);
+    section.append(el('p', years.length + ' 年 · ' + total.rows.length + ' 题 · 已练 ' + total.done + ' 题 · 最高 ' +
+      dist.peak + '/10 · 难题占 ' + (100 * dist.hard.length / dist.total).toFixed(1) + '%', 'keio-count'),
+      el('p', modern ? '2022 年有四问达到 5 分或以上，集中在 I1、I2。2023 年虽有 27 问，但 I4 的七条判断都不超过 2 分，全卷最高仅 4.5。2024 年唯一达到 6 分的是 I2 末问，难在同时处理非对称信道与偶校验。' :
+        (picked ? '按已选两篇统计。' : '分布计入全部三个备选设问，实际作答 17 问。I4 均分按三种组合等权估算。') + '前三题最高 5.5 分，分别在 I2 容量递推和 I3 有效质量推导。'));
+    appendDistribution(section, data, ratings);
+    section.append(el('h3', '分科命题特点'), el('p', '展开查看常见设问与失分点。下方分布条沿用上方三档小问难度。'));
+    function addPeaks(intro, rows) {
+      const dist = EEReport.distribution(rows, ratings);
+      if (dist.hard.length) return; // 共用难度行会自动列出 ≥6 分小问。
+      const peak = el('div', undefined, 'part-overview');
+      for (const row of rows) {
+        const part = ratings[row.p].questions[row.q].parts.find(p => p[1] === dist.peak);
+        if (part) peak.append(hardQuestion({ row, label: part[0], score: part[1], reason: part[2] }));
+      }
+      intro.append(peak);
+    }
+    fields.forEach(([name, note], i) => {
+      const rows = total.rows.filter(r => r.n === 'I' + (i + 1));
+      const item = difficultyRow(rows[0].n + ' · ' + name, SchoolReport.stats(rows), index, ratings);
+      const intro = el('div', undefined, 'keio-method');
+      intro.append(el('p', note));
+      if (!modern && i === 3) {
+        for (const [label, score, reason] of ratings[rows[0].p].questions[rows[0].q].parts) {
+          if (score < 6) intro.append(el('p', label + ' ' + score + ' 分 · ' + reason));
+        }
+      } else {
+        if (modern) intro.append(el('p', rows.map(r => r.year + ' 最高 ' + EEReport.distribution([r], ratings).peak + ' 分').join('　')));
+        addPeaks(intro, rows);
+      }
+      item.querySelector('summary').after(intro);
+      section.append(item);
+    });
+    const columns = el('div', undefined, 'columns');
+    const freq = el('section'), annual = el('section');
+    freq.id = 'keio-' + key + '-topics';
+    annual.id = 'keio-' + key + '-years';
+    freq.append(el('h3', '高频考点'), el('p', modern ? '按出现年数排序，一题可含多个考点。' : '仅一卷。I4 按备选设问标记，同年重复只计一年。'));
+    appendFoldableRows(freq, topics.map(t => {
+      const item = groupRow(t.name, t.years + '/' + years.length + ' 年 · ' + Math.round(t.years * 100 / years.length) + '%', t.years / years.length, t, index);
+      const marks = t.rows.map(r => !modern && r.n === 'I4' ? '选答 I4(' +
+        (KeioReport.prompts.findIndex(p => p[1] === t.topic) + 1) + ')' : '必答 ' + r.n);
+      item.querySelector('strong').append(el('span', [...new Set(marks)].join('、'), 'ee-badge'));
+      const intro = el('div', undefined, 'keio-method');
+      const examples = el('div', undefined, 'part-overview');
+      for (const row of t.rows) {
+        const part = KeioReport.example(row, t.topic, ratings);
+        if (part) examples.append(hardQuestion(part));
+      }
+      intro.append(examples);
+      item.querySelector('summary').after(intro);
+      return item;
+    }), '考点');
+    annual.append(el('h3', '历年难度'), el('p', '按 8 月考试年份。展开查看评分依据与原题。'));
+    appendFoldableRows(annual, years.map(y => {
+      const item = difficultyRow(y.year + ' 年', y, index, ratings);
+      const intro = el('div', undefined, 'keio-method');
+      addPeaks(intro, y.rows);
+      if (intro.childElementCount) item.querySelector('summary').after(intro);
+      return item;
+    }), '年份');
+    columns.append(freq, annual);
+    section.append(columns);
   }
 
   function sophia(index, ratings, records, choice, requested) {
@@ -1565,7 +1720,7 @@
     eraControls(index, ratings);
     const id = school.value;
     const uec = id === 'uec';
-    span.closest('label').hidden = uec || id === 'sophia' || id === 'hokkaido' || id === 'tohoku' || id === 'kobe';
+    span.closest('label').hidden = uec || id === 'keio' || id === 'sophia' || id === 'hokkaido' || id === 'tohoku' || id === 'kobe';
     $('back').href = 'schools.html?school=' + encodeURIComponent(id);
     let records = {};
     try { records = QuestionBank.loadQuestionRecords(localStorage).records; } catch { /* Storage disabled */ }
@@ -1573,6 +1728,7 @@
     const name = school.selectedOptions[0].text;
     document.querySelector('.report h1').textContent = name + ' · 修考分析';
     document.title = name + '修考分析报告｜留日手记';
+    if (id === 'keio') return keio(index, ratings, records, choice, periodId);
     if (id === 'sophia') return sophia(index, ratings, records, choice, periodId);
     if (id === 'hokkaido') return hokkaido(index, ratings, records, periodId);
     if (id === 'kobe') return kobe(index, ratings, records, periodId);
@@ -1717,7 +1873,7 @@
 
   async function start() {
     const [index, ratings] = await Promise.all([
-      fetch(TopicIndex.INDEX_PATH + '?v=20261216-sophia').then(r => {
+      fetch(TopicIndex.INDEX_PATH + '?v=20261217-keio').then(r => {
         if (!r.ok) throw new Error('index');
         return r.json();
       }), QuestionDifficulty.load()
