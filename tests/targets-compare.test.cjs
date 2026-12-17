@@ -58,3 +58,19 @@ test('三校覆盖按年去重，各组互斥，综合题只进一次题单且�
   assert.ok(four.columns.every(c => c.years.length === 3));
   assert.ok(C.sheet(four,{}).every(item => item.row.k.some(k => four.columns.every(c => c.topics.has(k)))));
 });
+
+test('默认各校取同样多的收录年，排除不选答科目后只按其余标签计入', () => {
+  const recent = C.compare(index,sample,5);
+  assert.ok(recent.columns.every(c => c.years.length === 5));
+  assert.deepEqual([3,2,1].map(n => recent.topics.filter(t => t.count === n).length),[18,14,13]);
+  assert.equal(C.sheet(recent,{}).length,91);
+  const skip = new Set(['physics','device']);
+  const model = C.compare(index,sample,5,'',skip);
+  assert.ok(model.topics.every(t => !skip.has(t.id.split('.')[0])));
+  assert.deepEqual(model.columns.map(c => c.rows.length),recent.columns.map(c => c.rows.length));
+  const sheet = C.sheet(model,{});
+  assert.equal(sheet.length,66);
+  // 跨科题只要还有共同考点就保留，且不再列出被排除的考点
+  assert.ok(sheet.every(item => item.topics.length && item.row.k.some(k => !skip.has(k.split('.')[0]))));
+  assert.ok(sheet.some(item => item.row.k.some(k => skip.has(k.split('.')[0]))));
+});
