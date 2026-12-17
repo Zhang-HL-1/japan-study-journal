@@ -445,7 +445,9 @@ dialog.shortcut-dialog[open] { animation: rise-in .25s var(--ease) both; }
 .search-item[aria-selected="true"] .search-link { background: var(--clay-wash); }
 .search-type { grid-area: type; align-self: start; margin-top: .15rem; font-size: .68rem; padding: .1rem .45rem; border-radius: 99px; background: var(--panel); color: var(--muted); white-space: nowrap; }
 .search-type--school, .search-type--topic { background: var(--clay-wash); color: var(--clay-ink); }
+.search-type--question { background: var(--clay-ink); color: var(--paper); }
 .search-item[aria-selected="true"] .search-type { background: var(--surface); }
+.search-item[aria-selected="true"] .search-type--question { background: var(--clay-ink); }
 .search-title { grid-area: title; font-size: .95rem; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .search-sub { grid-area: sub; font-size: .76rem; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 760px) {

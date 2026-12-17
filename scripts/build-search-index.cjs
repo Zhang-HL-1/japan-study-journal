@@ -77,18 +77,94 @@ function build() {
   return { text: lines.join('\n'), count: entries.length };
 }
 
-if (require.main === module) {
-  const { text, count } = build();
-  const target = path.join(root, OUT);
-  if (process.argv.includes('--check')) {
-    if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== text) {
-      console.error('搜索索引已过期，请运行 node scripts/build-search-index.cjs');
-      process.exit(1);
+// 组合搜索用的逐题表：学校、年份、知识点和难度。只在搜索词里出现筛选条件时才下载。
+const QUESTIONS_OUT = 'data/search-questions.json';
+// 分类表名称之外的常用叫法，只收不会误伤其他科目的词。
+const SYNONYMS = {
+  circuit: ['电路', '回路', '电气电路', '電気回路'],
+  em: ['电磁', '电磁气', '电磁気学', '電磁気'],
+  electronic: ['电子电路', '模电'],
+  control: ['控制', '自控'],
+  signal: ['信号', '通信'],
+  computer: ['计算机', '信息', '情報'],
+  math: ['数学'],
+  device: ['半导体', '物性', '电子物性'],
+  power: ['电力', '电机'],
+  'math.linalg': ['线代', '线性代数', '線形代数'],
+  'physics.quantum': ['量子'],
+  'electronic.opamp': ['运放'],
+};
+
+function buildQuestions() {
+  const { normalizeSearch } = require('../text-normalize.js');
+  const { summarize } = require('../question-difficulty.js');
+  const hub = require('../school-hub-data.js');
+  const taxonomy = JSON.parse(fs.readFileSync(path.join(root, 'data/topics/taxonomy.json'), 'utf8'));
+  const topics = JSON.parse(fs.readFileSync(path.join(root, 'data/topics/topic-index.json'), 'utf8'));
+  const raw = JSON.parse(fs.readFileSync(path.join(root, 'data/difficulty/ratings.json'), 'utf8')).papers;
+  const ratings = {};
+  for (const [id, paper] of Object.entries(raw)) {
+    const exam = summarize(paper);
+    for (const key of paper.paperIds || [id]) ratings[key] = exam;
+  }
+  const used = new Set(Object.values(topics.papers).map(p => p.schoolId));
+  const full = new Map(hub.schools.map(s => [s.id, [s.name, s.id, ...(s.aliases || [])].map(normalizeSearch).filter(Boolean)]));
+  // 去掉“大学”“大”的简称（早稲田、東北），但不收会成为别校名字开头的简称（如“東京”）。
+  const schools = hub.schools.filter(s => used.has(s.id)).map(s => {
+    const own = full.get(s.id);
+    const short = own.map(w => w.replace(/大学$|大$/, '')).filter(w => w.length >= 2 &&
+      ![...full].some(([id, words]) => id !== s.id && words.some(x => x.startsWith(w))));
+    return [s.id, s.name, [...new Set([...own, ...short])]];
+  });
+
+  const terms = new Map();
+  const add = (word, id) => {
+    const key = normalizeSearch(word);
+    if (key.length >= 2 && !terms.has(key)) terms.set(key, id);
+  };
+  for (const s of taxonomy.subjects) {
+    for (const t of s.topics) {
+      add(t.name, t.id);
+      if (t.ja) add(t.ja, t.id);
     }
-    console.log(`search index up to date: ${count} entries`);
-  } else {
-    fs.writeFileSync(target, text);
-    console.log(`wrote ${OUT}: ${count} entries`);
+    add(s.name, s.id);
+    if (s.ja) add(s.ja, s.id);
+  }
+  for (const [id, words] of Object.entries(SYNONYMS)) for (const w of words) add(w, id);
+  for (const s of taxonomy.subjects) for (const t of s.topics) {
+    for (const part of t.name.split('·')) add(part, t.id);
+    for (const w of t.match || []) if (!/^(re|all):/.test(w)) add(w.replace(/^=/, ''), t.id);
+  }
+  const names = new Map(taxonomy.subjects.flatMap(s => [[s.id, s.name], ...s.topics.map(t => [t.id, t.name])]));
+
+  const questions = topics.questions.map(row => {
+    const paper = topics.papers[row.p];
+    const score = ratings[row.p]?.questions?.[row.q]?.score;
+    return [row.p, row.q, paper.schoolId, paper.year, (row.n + ' ' + row.t).trim(), row.k.join(' '),
+      Number.isFinite(score) ? Math.round(score * 10) / 10 : null];
+  });
+  const lines = ['{', '  "version": 1,', '  "generatedBy": "scripts/build-search-index.cjs",',
+    '  "schools": ' + JSON.stringify(schools) + ',',
+    '  "names": ' + JSON.stringify(Object.fromEntries(names)) + ',',
+    '  "terms": ' + JSON.stringify([...terms]) + ',',
+    '  "questions": [', questions.map(r => '    ' + JSON.stringify(r)).join(',\n'), '  ]', '}', ''];
+  return { text: lines.join('\n'), count: questions.length };
+}
+
+if (require.main === module) {
+  const outputs = [[OUT, build(), 'entries'], [QUESTIONS_OUT, buildQuestions(), 'questions']];
+  for (const [file, { text, count }, unit] of outputs) {
+    const target = path.join(root, file);
+    if (process.argv.includes('--check')) {
+      if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== text) {
+        console.error(file + ' 已过期，请运行 node scripts/build-search-index.cjs');
+        process.exit(1);
+      }
+      console.log(`${file} up to date: ${count} ${unit}`);
+    } else {
+      fs.writeFileSync(target, text);
+      console.log(`wrote ${file}: ${count} ${unit}`);
+    }
   }
 }
-module.exports = { build };
+module.exports = { build, buildQuestions };

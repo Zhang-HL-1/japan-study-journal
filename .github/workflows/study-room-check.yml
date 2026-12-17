@@ -32,6 +32,8 @@ on:
       - 'resume.js'
       - 'text-normalize.js'
       - 'data/search-index.json'
+      - 'data/search-questions.json'
+      - 'data/difficulty/**'
       - 'scripts/build-search-index.cjs'
       - 'question-bank.js'
       - 'question-bank-index.json'
