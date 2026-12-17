@@ -85,13 +85,13 @@ jobs:
         run: |
           node tests/question-demo.browser.cjs
           node tests/question-year-nav.browser.cjs
-          node tests/mobile-compact.browser.cjs
           node tests/waseda-eps.browser.cjs
           node tests/paper-practice.browser.cjs
           node tests/study-room.browser.cjs
           node tests/navigation.browser.cjs
           node tests/school-hub.browser.cjs
           node tests/study-desk.browser.cjs
+          node tests/mobile-compact.browser.cjs
           node tests/github-sync.browser.cjs
           node tests/topics.browser.cjs
           node tests/targets.browser.cjs
