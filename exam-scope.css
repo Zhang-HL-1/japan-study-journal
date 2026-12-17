@@ -138,3 +138,15 @@
 .scope-subject-selected button { border: 1px solid var(--line); border-radius: .3rem; padding: .4rem .5rem; background: #f2efe6; font-size: .72rem; text-align: left; cursor: pointer; }
 .scope-subject-evidence { color: var(--muted); font-size: .78rem; line-height: 1.8; overflow-wrap: anywhere; }
 #scope-subject-schools { margin: .2rem 0 1rem; }
+/* 手机端紧凑化：筛选是这页的主角，开头只留标题和一句说明 */
+@media (max-width: 700px) {
+  .scope-main .scope-hero { gap: 1rem; padding: 1.4rem 0 .6rem; }
+  .scope-main .scope-hero h1 { font-size: clamp(2.1rem, 9.5vw, 2.6rem); margin: .6rem 0 .5rem; }
+  .scope-main .scope-hero h1 br { display: none; }
+  .scope-main .scope-hero-copy > p { margin: 0; }
+  .scope-main .scope-hero .scope-jump, .scope-main .scope-principles { display: none; }
+  .scope-main .scope-catalog { padding-top: 1.2rem; border-top: 1px solid var(--line); }
+  .scope-main .scope-section-heading { gap: .2rem; margin-bottom: .9rem; }
+  .scope-main .scope-section-heading h2 { font-size: 1.6rem; margin: .2rem 0 0; }
+  .scope-main .scope-status { margin-bottom: .8rem; font-size: .74rem; line-height: 1.65; padding: .75rem .85rem; }
+}
