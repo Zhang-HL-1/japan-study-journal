@@ -4,12 +4,14 @@
   const catalog = C.available(EXAM_SCOPE_DATA);
   const schools = EXAM_SCOPE_DATA.universities.filter(s => catalog.some(r => r.universityId === s.id));
   const names = new Map(schools.map(s => [s.id, s.name]));
+  const banked = new Set(catalog.filter(r => C.routes.has(r.id)).map(r => r.universityId));
   const out = $('content'), params = new URLSearchParams(location.search);
   const tabs = ['topics','scope','sheet'];
   let index, failed = false, model, selected = [], progress = {};
   let tab = tabs.includes(params.get('view')) ? params.get('view') : 'topics';
   let bucket = params.get('show') || 'all', onlyTodo = params.get('todo') === '1';
   let single = params.get('topic') || '';
+  const skip = new Set((params.get('skip') || '').split(',').filter(Boolean));
   let limit = Math.max(20, Math.min(3000, Number(params.get('limit')) || 20));
   function el(tag, text, cls) {
     const node = document.createElement(tag);
@@ -68,20 +70,32 @@
       const school = el('select'), course = el('select');
       school.setAttribute('aria-label','学校 ' + (i+1));
       course.setAttribute('aria-label',name(r) + ' 专攻与选拔');
+      const withBank = el('optgroup'), scopeOnly = el('optgroup');
+      withBank.label = '有逐题真题';
+      scopeOnly.label = '仅有招生资料';
       for (const s of schools) {
-        if (s.id === r.universityId || !selected.some(a => a.universityId === s.id)) school.add(new Option(s.name,s.id));
+        if (s.id !== r.universityId && selected.some(a => a.universityId === s.id)) continue;
+        (banked.has(s.id) ? withBank : scopeOnly).append(new Option(s.name,s.id));
       }
+      school.append(...[withBank,scopeOnly].filter(g => g.children.length));
       school.value = r.universityId;
       school.onchange = () => edit(i,C.preferred(catalog,school.value));
       const groups = new Map();
-      for (const a of catalog.filter(a => a.universityId === r.universityId)) {
+      const linked = catalog.filter(a => a.universityId === r.universityId && C.routes.has(a.id));
+      if (linked.length) {
+        const group = el('optgroup');
+        group.label = '有逐题真题';
+        for (const a of linked) group.append(new Option('● ' + program(a) + ' · ' + a.selectionName + ' · ' + a.entryYear,a.id));
+        course.append(group);
+      }
+      for (const a of catalog.filter(a => a.universityId === r.universityId && !C.routes.has(a.id))) {
         if (!groups.has(a.graduateSchool)) {
           const group = el('optgroup');
           group.label = a.graduateSchool;
           course.append(group);
           groups.set(a.graduateSchool,group);
         }
-        groups.get(a.graduateSchool).append(new Option((C.routes.has(a.id) ? '● ' : '') + program(a) + ' · ' + a.selectionName + ' · ' + a.entryYear,a.id));
+        groups.get(a.graduateSchool).append(new Option(program(a) + ' · ' + a.selectionName + ' · ' + a.entryYear,a.id));
       }
       course.value = r.id;
       course.onchange = () => edit(i,catalog.find(a => a.id === course.value));
@@ -107,9 +121,10 @@
   }
   function updateURL() {
     const u = new URLSearchParams({ records:selected.map(r => r.id).join(','), view:tab });
-    if ($('span').value !== '0') u.set('span',$('span').value);
+    if ($('span').value !== '5') u.set('span',$('span').value);
     if (!$('group-picker').hidden && $('group').value) u.set('group',$('group').value);
     if (bucket !== 'all') u.set('show',bucket);
+    if (skip.size) u.set('skip',[...skip].join(','));
     if (tab === 'sheet' && onlyTodo) u.set('todo','1');
     if (tab === 'sheet' && limit > 20) u.set('limit',limit);
     if (tab === 'sheet' && single) u.set('topic',single);
@@ -303,18 +318,49 @@
       const missing = selected.filter((r,i) => !model.columns[i]);
       out.append(el('p',missing.map(name).join('、') + '所选专攻暂无对应逐题样本。请改选带 ● 的项目或移除该校，当前不计算交集。'),action('查看考试科目与要求 →',() => $('scope').click()));
     } else {
-      out.append(el('p','按历年真题标签统计，含选答和旧制题。交集不等于本期共同必考范围。各校按收录年份独立计算，同年多场只计一年。'));
+      out.append(el('p',($('span').value === '0'
+        ? '各校收录年份长短不一，含旧制和早期试卷，适合查全不适合排优先级。'
+        : '各校各取最近 ' + $('span').value + ' 个收录年，时间窗口一致。') +
+        '按真题标签统计，含选答题。交集不等于本期共同必考范围。同年多场只计一年。'));
+      if (skip.size) out.append(el('small','不计入：' + index.subjects.filter(x => skip.has(x.id)).map(x => x.name).join('、') + '。跨科题按其余标签保留。'));
       for (const r of selected) {
         const note = C.routes.get(r.id).note;
-        if (note) out.append(el('small',name(r) + ' · ' + note));
+        // 旧制、早期分册的说明只在全部年份时相关
+        if (note && ($('span').value === '0' || !/旧制|早期|不完整/.test(note))) out.append(el('small',name(r) + ' · ' + note));
       }
       if (tab === 'sheet') sheet(); else topics();
     }
     updateURL();
   }
+  // 只列出当前样本里出现过的科目，勾选后不计入共同考点和题单。
+  function skipPicker() {
+    const box = $('skip'), wrap = $('skip-box');
+    wrap.hidden = !index || !model?.columns.every(Boolean);
+    if (wrap.hidden) return;
+    $('skip-count').textContent = skip.size ? '（已排除 ' + skip.size + ' 科）' : '';
+    if (skip.size) wrap.open = true;
+    const present = new Set(model.columns.flatMap(c => [...c.rows.flatMap(r => r.k.map(k => k.split('.')[0]))]));
+    for (const id of skip) present.add(id);
+    box.querySelectorAll('label').forEach(l => l.remove());
+    for (const subject of index.subjects.filter(x => present.has(x.id))) {
+      const label = el('label'), input = el('input');
+      input.type = 'checkbox';
+      input.value = subject.id;
+      input.checked = skip.has(subject.id);
+      input.onchange = () => {
+        if (input.checked) skip.add(subject.id); else skip.delete(subject.id);
+        limit = 20;
+        render();
+        $('skip').querySelector('input[value="' + subject.id + '"]').focus({preventScroll:true});
+      };
+      label.append(input,subject.name);
+      box.append(label);
+    }
+  }
   function render() {
     $('group-picker').hidden = !selected.some(r => r.universityId === 'sophia' && C.routes.has(r.id));
-    if (index) model = C.compare(index,selected,Number($('span').value),$('group').value);
+    if (index) model = C.compare(index,selected,Number($('span').value),$('group').value,skip);
+    skipPicker();
     cards();
     results();
   }
@@ -329,7 +375,7 @@
     if (initial.length === StudyTargets.MAX) break;
   }
   if (initial.length) load(initial,'已按网址恢复对比。'); else desk();
-  if (['3','5'].includes(params.get('span'))) $('span').value = params.get('span');
+  if (['0','3','5'].includes(params.get('span'))) $('span').value = params.get('span');
   if (['information','electrical'].includes(params.get('group'))) $('group').value = params.get('group');
   $('restore').onclick = () => { desk(); reset(); };
   $('example').onclick = () => { load([],'三校示例。'); reset(); };
@@ -347,5 +393,9 @@
   fetch(TopicIndex.INDEX_PATH).then(r => {
     if (!r.ok) throw new Error('index');
     return r.json();
-  }).then(data => { index=data; render(); }).catch(() => { failed=true; results(); });
+  }).then(data => {
+    index = data;
+    for (const id of skip) if (!data.subjects.some(x => x.id === id)) skip.delete(id);
+    render();
+  }).catch(() => { failed=true; results(); });
 })();

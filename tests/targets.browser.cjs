@@ -65,6 +65,21 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     assert.equal(await page.locator('#choices section').count(), 2);
     assert.equal(await page.locator('#choices section > select').first().inputValue(), 'tohoku-eng-electrical-energy-general');
     await page.click('#example');
+    // 默认各校最近 5 个收录年，时间窗口一致
+    assert.equal(await page.inputValue('#span'), '5');
+    assert.equal(await page.innerText('#all strong'), '18');
+    assert.equal(await page.locator('#choices section > select').first().locator('optgroup').first().getAttribute('label'), '有逐题真题');
+    assert.equal(await page.locator('#choices section > select').nth(1).locator('optgroup').first().getAttribute('label'), '有逐题真题');
+    assert.deepEqual(await page.locator('#choices .tc-head select').first().locator('optgroup').evaluateAll(g => g.map(x => x.label)), ['有逐题真题', '仅有招生资料']);
+    await page.click('#skip-box summary');
+    await page.locator('#skip input[value="physics"]').check();
+    await page.locator('#skip input[value="device"]').check();
+    assert.equal(await page.innerText('#all strong'), '15');
+    assert.match(page.url(), /skip=physics%2Cdevice|skip=physics,device/);
+    await page.locator('#skip input[value="physics"]').uncheck();
+    await page.locator('#skip input[value="device"]').uncheck();
+    assert.equal(await page.innerText('#all strong'), '18');
+    await page.selectOption('#span','0');
     assert.equal(await page.innerText('#all strong'), '30');
     await page.click('#some');
     assert.equal(await page.locator('#content > details').count(), 15);

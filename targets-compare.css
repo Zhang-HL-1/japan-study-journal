@@ -79,3 +79,11 @@
   .tc th,.tc td { padding: 9px 3px; font-size: .78rem; }
   .tc th:first-child { width: 18%; }
 }
+
+.tc #skip-box { flex-basis: 100%; }
+.tc #skip-box[hidden] { display: none; }
+.tc #skip-box > summary { cursor: pointer; color: var(--clay-ink); width: fit-content; }
+.tc #skip { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; border: 0; min-width: 0; }
+.tc #skip label { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); cursor: pointer; }
+.tc #skip label:has(input:checked) { background: var(--paper-deep); color: var(--muted); text-decoration: line-through; }
+.tc #skip input { margin: 0; accent-color: var(--clay); }

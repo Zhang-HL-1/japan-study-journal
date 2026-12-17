@@ -10,15 +10,15 @@
   <link rel="stylesheet" href="editorial.css?v=20261021-desk" />
   <link rel="stylesheet" href="study-room.css?v=20261016-answers" />
   <link rel="stylesheet" href="theme.css?v=20261125-dismiss">
-  <link rel="stylesheet" href="targets-compare.css?v=20261217">
+  <link rel="stylesheet" href="targets-compare.css?v=20261217-skip">
   <script src="targets-core.js?v=20261125-targets" defer></script>
   <script src="question-bank.js?v=20261212-ut" defer></script>
   <script src="topics-core.js?v=20261129-difficulty" defer></script>
   <script src="exam-scope-data.js?v=20261216-waseda" defer></script>
   <script src="exam-scope-subjects.js?v=20261216-waseda" defer></script>
   <script src="exam-scope-core.js?v=20261216-waseda" defer></script>
-  <script src="targets-compare-core.js?v=20261217" defer></script>
-  <script src="targets-compare.js?v=20261217" defer></script>
+  <script src="targets-compare-core.js?v=20261217-skip" defer></script>
+  <script src="targets-compare.js?v=20261217-skip" defer></script>
   <script src="script.js" defer></script>
   <script src="text-normalize.js?v=20261125-search" defer></script><script src="site-search.js?v=20261125-search" defer></script>
   <script src="site-nav.js?v=20261125-nav" defer></script>
@@ -76,8 +76,9 @@
       <button id="topics">共同考点</button><button id="scope">考试科目与要求</button><button id="sheet">共同题单</button>
     </nav>
     <div id="filters">
-      <label>逐题样本 <select id="span"><option value="0">全部收录年份</option><option value="5">各校最近 5 个收录年</option><option value="3">各校最近 3 个收录年</option></select></label>
+      <label>逐题样本 <select id="span"><option value="5">各校最近 5 个收录年</option><option value="3">各校最近 3 个收录年</option><option value="0">全部收录年份（含旧制）</option></select></label>
       <label hidden id="group-picker">上智题群 <select id="group"><option value="">全部收录题群</option><option value="electrical">电气电子</option><option value="information">信息学</option></select></label>
+      <details id="skip-box" hidden><summary>不选答的科目 <span id="skip-count"></span></summary><fieldset id="skip"><legend class="sr-only">不选答的科目</legend></fieldset></details>
     </div>
     <div id="content" aria-live="polite">正在读取逐题索引…</div>
     <noscript>请启用 JavaScript 查看多校对比。</noscript>
