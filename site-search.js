@@ -9,6 +9,7 @@
     scope: { label: '考试范围', weight: 3 },
     practice: { label: '逐题练习', weight: 2 },
     paper: { label: '过去问', weight: 1 },
+    question: { label: '真题', weight: 0 },
   };
   const normalize = text => (root.TextNormalize || require('./text-normalize.js')).normalizeSearch(text);
 
@@ -40,20 +41,128 @@
     return out.slice(0, limit);
   }
 
-  const api = { INDEX_PATH, TYPES, prepare, search };
+  // ---------- 组合搜索：学校、年份、近 N 年、科目或知识点、难度 ----------
+  const QUESTIONS_PATH = 'data/search-questions.json';
+  const NUMERALS = { 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
+  // 题目之外的常见附加词，出现时不影响筛选。
+  const FILLERS = ['真题', '过去问', '过去题', '题目', '大学院', '的', '题', '年'].map(normalize).sort((a, b) => b.length - a.length);
+
+  function numeral(text) {
+    if (/^\d+$/.test(text)) return Number(text);
+    if (text === '十') return 10;
+    if (text.length === 2 && text[0] === '十') return 10 + (NUMERALS[text[1]] || 0);
+    return NUMERALS[text] || 0;
+  }
+
+  // 解析不了的词留在 rest 里，此时不进入真题筛选，交给普通搜索。
+  function parseFilters(data, query) {
+    let text = String(query || '').normalize('NFKC').toLowerCase();
+    const take = (pattern, fn) => { text = text.replace(pattern, (...m) => { fn(m); return ' '; }); };
+    const filters = { schools: [], topics: [], years: null, recent: 0, difficulty: null };
+    take(/(?:难度|難度|难|難|difficulty)\s*(≥|>=|>|≧)?\s*(\d+(?:\.\d+)?)(?:\s*(?:-|~|〜|–|到|至)\s*(\d+(?:\.\d+)?))?\s*(以上|以下|\+)?/, m => {
+      const a = Number(m[2]), b = m[3] && Number(m[3]);
+      if (b) filters.difficulty = { min: Math.min(a, b), max: Math.max(a, b), label: '难度 ' + Math.min(a, b) + '–' + Math.max(a, b) };
+      else if (m[1] || m[4] === '以上' || m[4] === '+') filters.difficulty = { min: a, max: 10, label: '难度 ' + a + ' 以上' };
+      else if (m[4] === '以下') filters.difficulty = { min: 0, max: a, label: '难度 ' + a + ' 以下' };
+      else filters.difficulty = { min: a - 0.5, max: a + 0.49, label: '难度约 ' + a };
+    });
+    take(/(?:最近|近|过去|過去)\s*(\d+|[一二两三四五六七八九十]+)\s*年/, m => { filters.recent = numeral(m[1]); });
+    take(/(?<!\d)((?:19|20)\d\d)\s*(?:-|~|〜|–|到|至)\s*((?:19|20)\d\d)(?!\d)/g, m => {
+      filters.years = filters.years || new Set();
+      const [a, b] = [Number(m[1]), Number(m[2])].sort((x, y) => x - y);
+      for (let y = a; y <= b && y - a < 50; y++) filters.years.add(y);
+    });
+    take(/(?<!\d)((?:19|20)\d\d)(?!\d)/g, m => { (filters.years = filters.years || new Set()).add(Number(m[1])); });
+    let rest = normalize(text);
+    // 每轮取最长的校名或知识点词，避免“电磁”先吃掉“电磁学”这类重叠。
+    const words = [...data.schools.flatMap(([id, , aliases]) => aliases.map(w => [w, 'school', id])),
+      ...data.terms.map(([w, id]) => [w, 'topic', id])].sort((a, b) => b[0].length - a[0].length);
+    for (let found = true; found && rest;) {
+      found = false;
+      for (const [word, kind, id] of words) {
+        const at = rest.indexOf(word);
+        if (at < 0) continue;
+        const list = kind === 'school' ? filters.schools : filters.topics;
+        if (!list.includes(id)) list.push(id);
+        rest = rest.slice(0, at) + rest.slice(at + word.length);
+        found = true;
+        break;
+      }
+    }
+    for (const word of FILLERS) rest = rest.split(word).join('');
+    filters.rest = rest;
+    filters.count = filters.schools.length + filters.topics.length + (filters.years ? 1 : 0) + (filters.recent ? 1 : 0) + (filters.difficulty ? 1 : 0);
+    filters.active = !rest && (filters.count >= 2 || Boolean(filters.difficulty));
+    return filters;
+  }
+
+  function filterQuestions(data, filters) {
+    const recent = new Map();
+    if (filters.recent) {
+      const bySchool = new Map();
+      for (const row of data.questions) {
+        if (!bySchool.has(row[2])) bySchool.set(row[2], new Set());
+        bySchool.get(row[2]).add(row[3]);
+      }
+      for (const [id, years] of bySchool) recent.set(id, new Set([...years].sort((a, b) => b - a).slice(0, filters.recent)));
+    }
+    const order = new Map(data.schools.map(([id], i) => [id, i]));
+    return data.questions.filter(([, , school, year, , topics, score]) => {
+      if (filters.schools.length && !filters.schools.includes(school)) return false;
+      if (filters.years && !filters.years.has(year)) return false;
+      if (filters.recent && !recent.get(school)?.has(year)) return false;
+      if (filters.difficulty && !(score != null && score >= filters.difficulty.min && score <= filters.difficulty.max)) return false;
+      const tags = topics ? topics.split(' ') : [];
+      return filters.topics.every(id => id.includes('.') ? tags.includes(id) : tags.some(t => t.startsWith(id + '.')));
+    }).sort((a, b) => b[3] - a[3] || order.get(a[2]) - order.get(b[2]) || a[1].localeCompare(b[1]));
+  }
+
+  function describe(data, filters) {
+    const names = new Map(data.schools.map(([id, name]) => [id, name]));
+    const parts = [...filters.schools.map(id => names.get(id))];
+    if (filters.years) {
+      const years = [...filters.years].sort((a, b) => a - b);
+      parts.push(years.length > 2 && years.at(-1) - years[0] === years.length - 1 ? years[0] + '–' + years.at(-1) : years.join('、'));
+    }
+    if (filters.recent) parts.push('各校最近 ' + filters.recent + ' 个收录年');
+    parts.push(...filters.topics.map(id => data.names[id] || id));
+    if (filters.difficulty) parts.push(filters.difficulty.label);
+    return parts.join(' · ');
+  }
+
+  function questionItems(data, rows) {
+    const names = new Map(data.schools.map(([id, name]) => [id, name]));
+    return rows.map(([paper, q, school, year, title, topics, score]) => ({
+      type: 'question', url: 'question-practice.html?' + new URLSearchParams({ paper, q }),
+      title: names.get(school) + ' ' + year + ' · ' + title,
+      sub: [score != null ? '难度 ' + score + '/10' : '未评分', ...(topics ? topics.split(' ').slice(0, 3).map(id => data.names[id] || id) : [])].join(' · '),
+    }));
+  }
+
+  const api = { INDEX_PATH, QUESTIONS_PATH, TYPES, prepare, search, parseFilters, filterQuestions, describe, questionItems };
   root.SiteSearch = api;
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   if (!root.document) return;
 
   // ---------- 页面上的搜索框 ----------
   const doc = root.document;
-  let prepared = null, loading = null, results = [], active = -1, dialog, input, list, statusLine, opener = null;
+  let prepared = null, loading = null, questions = null, questionLoading = null, results = [], active = -1, dialog, input, list, statusLine, opener = null;
 
   function el(tag, className, text) { const n = doc.createElement(tag); if (className) n.className = className; if (text != null) n.textContent = text; return n; }
 
   function load() {
     if (!loading) loading = fetch(INDEX_PATH).then(r => { if (!r.ok) throw new Error('index'); return r.json(); }).then(data => { prepared = prepare(data); }).catch(err => { loading = null; throw err; });
     return loading;
+  }
+
+  function loadQuestions() {
+    if (!questionLoading) questionLoading = fetch(QUESTIONS_PATH).then(r => { if (!r.ok) throw new Error('questions'); return r.json(); }).then(data => { questions = data; }).catch(err => { questionLoading = null; throw err; });
+    return questionLoading;
+  }
+
+  // 只有像组合条件的输入才下载逐题表：多个词、数字、难度或“近 N 年”。
+  function wantsQuestions(query) {
+    return /\s\S/.test(query.trim()) || /\d|难|難|近|最近/.test(query);
   }
 
   function highlight(item, i) {
@@ -79,13 +188,28 @@
 
   function run() {
     const query = input.value;
-    if (!query.trim()) { results = []; list.replaceChildren(); statusLine.textContent = '可以搜学校、研究科、专攻、年份或知识点，例如「东北 电气」「运放」「早稻田 2024」。'; return; }
+    if (!query.trim()) { results = []; list.replaceChildren(); statusLine.textContent = '可以搜学校、研究科、专攻、年份或知识点，例如「东北 电气」「运放」。组合条件可直接列出真题，例如「东大 2024 电磁学」「东北大 电路 近五年」「阪大 难度 4」。'; return; }
     if (!prepared) { statusLine.textContent = '正在载入搜索索引……'; load().then(run).catch(() => { statusLine.textContent = '搜索索引加载失败，请检查网络后重试。'; }); return; }
-    results = search(prepared, query);
+    if (wantsQuestions(query) && !questions) {
+      loadQuestions().then(() => { if (input.value === query) run(); }).catch(() => {});
+    }
+    const filters = questions && wantsQuestions(query) ? parseFilters(questions, query) : null;
+    const matched = filters?.active ? filterQuestions(questions, filters) : [];
+    const shown = questionItems(questions || { schools: [], names: {} }, matched.slice(0, 20));
+    const plain = search(prepared, query, filters?.active ? 10 : 30);
+    results = [...shown, ...plain];
     active = results.length ? 0 : -1;
     list.replaceChildren(...results.map(highlight));
     mark();
-    statusLine.textContent = results.length ? `${results.length >= 30 ? '前 30' : results.length} 条结果 · ↑↓ 选择，Enter 打开` : '没有找到。换个写法试试：校名、专攻名或知识点名。';
+    const keys = '↑↓ 选择，Enter 打开';
+    if (filters?.active) {
+      const head = matched.length
+        ? `${describe(questions, filters)}：${matched.length} 道真题${matched.length > 20 ? '，显示前 20 道' : ''}`
+        : `${describe(questions, filters)}：没有符合条件的真题`;
+      statusLine.textContent = head + (plain.length ? `；另有 ${plain.length} 条相关条目` : '') + (results.length ? ' · ' + keys : '');
+    } else {
+      statusLine.textContent = results.length ? `${results.length >= 30 ? '前 30' : results.length} 条结果 · ${keys}` : '没有找到。换个写法试试：校名、专攻名或知识点名。';
+    }
   }
 
   function build() {
