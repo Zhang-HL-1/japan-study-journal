@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="对照目标院校的考试科目，比较历年真题覆盖的知识点并生成共同考点题单。" />
+  <meta name="theme-color" content="#faf9f5" />
+  <title>多校横向对比 · 留日手记</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="editorial.css?v=20261021-desk" />
+  <link rel="stylesheet" href="study-room.css?v=20261016-answers" />
+  <link rel="stylesheet" href="theme.css?v=20261125-dismiss">
+  <link rel="stylesheet" href="targets-compare.css?v=20261217">
+  <script src="targets-core.js?v=20261125-targets" defer></script>
+  <script src="question-bank.js?v=20261212-ut" defer></script>
+  <script src="topics-core.js?v=20261129-difficulty" defer></script>
+  <script src="exam-scope-data.js?v=20261216-waseda" defer></script>
+  <script src="exam-scope-subjects.js?v=20261216-waseda" defer></script>
+  <script src="exam-scope-core.js?v=20261216-waseda" defer></script>
+  <script src="targets-compare-core.js?v=20261217" defer></script>
+  <script src="targets-compare.js?v=20261217" defer></script>
+  <script src="script.js" defer></script>
+  <script src="text-normalize.js?v=20261125-search" defer></script><script src="site-search.js?v=20261125-search" defer></script>
+  <script src="site-nav.js?v=20261125-nav" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>留日手记</span></a>
+      <nav class="main-nav" aria-label="主要导航">
+        <a href="index.html">首页</a>
+        <div class="nav-group is-active">
+          <button class="nav-group-button" type="button" aria-expanded="false" aria-controls="nav-schools">院校<span class="nav-caret" aria-hidden="true"></span></button>
+          <div class="nav-menu" id="nav-schools" hidden>
+            <a href="schools.html"><span>院校资料</span><small>按地区和学校浏览</small></a>
+            <a href="targets-compare.html" aria-current="page"><span>多校横向对比</span><small>考试科目与共同考点</small></a>
+            <a href="exam-scope.html"><span>考试范围</span><small>募集要项与科目</small></a>
+            <a href="campus-map.html"><span>大学院地图</span><small>校区在哪里</small></a>
+            <a href="timeline.html"><span>修考时间线</span><small>出愿、笔试与面试</small></a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button class="nav-group-button" type="button" aria-expanded="false" aria-controls="nav-practice">练习<span class="nav-caret" aria-hidden="true"></span></button>
+          <div class="nav-menu" id="nav-practice" hidden>
+            <a href="practice.html"><span>练习室</span><small>所有练习入口</small></a>
+            <a href="topics.html"><span>按知识点练</span><small>各校同类题一起练</small></a>
+            <a href="drill.html"><span>刷题练习</span><small>按学校和年份刷题</small></a>
+            <a href="past-papers.html"><span>过去问</span><small>历年真题原卷</small></a>
+            <a href="answers.html"><span>答案书架</span><small>练习册答案</small></a>
+          </div>
+        </div>
+        <a href="desk.html">我的书桌</a>
+      </nav>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav"><span class="sr-only">打开导航</span><span></span><span></span></button>
+  </header>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
+        <a href="index.html">首页</a>
+        <a href="schools.html">院校资料</a>
+        <a href="exam-scope.html">考试范围</a>
+        <a href="campus-map.html">大学院地图</a>
+        <a href="timeline.html">修考时间线</a>
+        <a href="practice.html">练习室</a>
+        <a href="topics.html">按知识点练</a>
+        <a href="drill.html">刷题练习</a>
+        <a href="past-papers.html">过去问</a>
+        <a href="answers.html">答案书架</a>
+        <a href="desk.html">我的书桌</a>
+</nav>
+  <main class="tc" id="main">
+    <div class="tc-top"><a href="desk.html#target-panel">← 我的目标学校</a><button id="restore">载入书桌目标</button></div>
+    <h1>多校横向对比</h1>
+    <p id="origin" role="status"></p>
+    <div id="choices"></div>
+    <div class="tc-tools"><button id="add">＋ 添加学校</button><button id="example">查看三校示例</button></div>
+    <nav aria-label="对比内容" id="views">
+      <button id="topics">共同考点</button><button id="scope">考试科目与要求</button><button id="sheet">共同题单</button>
+    </nav>
+    <div id="filters">
+      <label>逐题样本 <select id="span"><option value="0">全部收录年份</option><option value="5">各校最近 5 个收录年</option><option value="3">各校最近 3 个收录年</option></select></label>
+      <label hidden id="group-picker">上智题群 <select id="group"><option value="">全部收录题群</option><option value="electrical">电气电子</option><option value="information">信息学</option></select></label>
+    </div>
+    <div id="content" aria-live="polite">正在读取逐题索引…</div>
+    <noscript>请启用 JavaScript 查看多校对比。</noscript>
+  </main>
+</body>
+</html>

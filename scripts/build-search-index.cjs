@@ -27,6 +27,7 @@ function build() {
     ['past-papers.html', '过去问题库', '历年真题原卷', 'past paper 过去问 真题 原卷'],
     ['answers.html', '答案书架', '练习册答案', 'answer 答案 解答'],
     ['exam-scope.html', '考试科目与范围', '募集要项、科目与出题范围', 'scope 范围 要项 出願'],
+    ['targets-compare.html', '多校横向对比', '比较目标专攻与考试科目，生成共同考点题单', '目标学校 共同备考范围 院校对比'],
     ['schools.html', '院校资料', '按地区和学校浏览', 'school 院校 大学'],
     ['campus-map.html', '大学院地图', '校区位置地图', 'map 地图 校区'],
     ['desk.html', '我的书桌', '收藏、目标学校与同步', 'desk 书桌 收藏 目标 倒计时'],
