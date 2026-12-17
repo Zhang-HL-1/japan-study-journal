@@ -32,7 +32,7 @@
     return heading;
   }
   document.getElementById('guides').onclick = () => {
-    const items = [el('p', '按 2027 入学募集要项及追加公告整理。区间按首日排列，时间均为日本时间。个别面试场次以学校通知为准。')];
+    const items = [el('p', '按 2027 入学募集要项及追加公告整理，下一轮（2027 年 9 月／2028 年 4 月入学）按已公布的要项或日程预告补充。区间按首日排列，时间均为日本时间。个别面试场次以学校通知为准。')];
     for (const [id, school] of Object.entries(schools)) {
       const count = dates.filter(d => d.school === id).length;
       const section = document.createElement('section');
@@ -64,6 +64,8 @@
     button.onclick = () => {
       const links = event.refs.map(([index, page]) => {
         const source = school.sources[index];
+        // 官网网页公告没有页码，直接链接原网页
+        if (source.notice) return link({ label: source.label + ' · 官网公告', url: source.url });
         return link({ label: source.label + ' · PDF 第 ' + page + ' 页', url: source.url.split('#')[0] + '#page=' + page });
       });
       show(year + ' · ' + stamp + '　' + event.title,
