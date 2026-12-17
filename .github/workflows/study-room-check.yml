@@ -98,6 +98,7 @@ jobs:
           node tests/navigation.browser.cjs
           node tests/school-hub.browser.cjs
           node tests/study-desk.browser.cjs
+          node tests/mobile-compact.browser.cjs
           node tests/github-sync.browser.cjs
           node tests/topics.browser.cjs
           node tests/targets.browser.cjs

@@ -17,3 +17,5 @@
 .desk-backup { margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line); }.desk-backup h2 { font-size:1.5rem;font-weight:500; }.desk-backup details { margin:1.5rem 0; }.desk-backup summary { cursor:pointer;padding:.6rem 0; }
 .desk-main :focus-visible { outline:2px solid var(--accent);outline-offset:3px; }.desk-main [hidden] { display:none!important; }
 @media(max-width:700px){.desk-main{width:calc(100% - 2rem)}.desk-intro{padding-top:2rem}.desk-filters,.desk-list{grid-template-columns:1fr}.desk-entry>*{flex:1 1 auto;text-align:center}.desk-empty{padding:1.2rem}}
+/* 手机端紧凑化：标题一行、说明收紧，目标学校表单更早出现 */
+@media(max-width:700px){.desk-main .desk-intro{padding:1.4rem 0 .3rem}.desk-main .desk-intro h1{font-size:clamp(1.7rem,7.6vw,2.1rem);line-height:1.3;margin:.5rem 0}.desk-main .desk-intro h1 br{display:none}.desk-main .desk-intro>p:last-child{margin:0}.desk-main .desk-notice{font-size:.8rem;line-height:1.7;padding:.7rem .9rem;margin:.8rem 0 1.2rem}}
