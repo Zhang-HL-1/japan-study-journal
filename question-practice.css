@@ -87,3 +87,28 @@
     animation: none;
   }
 }
+/* 题号跳转 */
+.question-nav .jump { display:flex; align-items:center; gap:10px; min-width:0; }
+#question-jump { max-width:15em; min-width:0; font:inherit; font-size:12px; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:8px; padding:6px 8px; min-height:36px; text-overflow:ellipsis; }
+/* 宽屏专注模式：题目在左，笔记在右侧常驻 */
+@media (min-width:1200px) {
+  .is-focused .layout { max-width:1320px; }
+  .is-focused .question-card { display:grid; grid-template-columns:minmax(0,1fr) 300px; column-gap:32px; }
+  .is-focused .question-card > * { grid-column:1; }
+  .is-focused .question-card > .notes { grid-column:2; grid-row:1 / span 12; align-self:start; position:sticky; top:72px; border-top:0; border-left:1px solid var(--line); padding:0 0 0 24px; }
+  .is-focused .notes textarea { min-height:50vh; }
+}
+/* 手机：笔记按钮与底部抽屉 */
+.notes-fab { display:none; }
+@media (max-width:800px) {
+  .notes-fab { display:block; position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:25; border-radius:999px; background:var(--ink); color:#fff; border-color:var(--ink); padding:10px 18px; box-shadow:0 6px 18px #1d211a33; }
+  .notes-fab:hover { background:var(--ink); color:#fff; }
+  .notes-sheet .notes-fab { display:none; }
+  .notes-sheet #notes { position:fixed; left:0; right:0; bottom:0; z-index:30; margin:0; background:#fff; border:1px solid var(--line); border-radius:16px 16px 0 0; padding:14px 16px calc(16px + env(safe-area-inset-bottom)); box-shadow:0 -10px 30px #1d211a26; max-height:55dvh; overflow:auto; }
+  .notes-sheet #notes textarea { min-height:28dvh; }
+  .notes-sheet .question-card { padding-bottom:45dvh; }
+  .question-nav .jump { flex-direction:column; gap:4px; }
+  #question-jump { max-width:9.5em; }
+}
+@media (prefers-reduced-motion:no-preference) { .notes-sheet #notes { animation:sheet-up .2s ease-out; } }
+@keyframes sheet-up { from { transform:translateY(30px); opacity:0; } to { transform:none; opacity:1; } }
