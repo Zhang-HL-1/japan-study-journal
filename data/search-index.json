@@ -8,6 +8,7 @@
     ["page","刷题练习","按学校、年份和科目刷题","drill.html","drill 刷题 错题"],
     ["page","过去问题库","历年真题原卷","past-papers.html","past paper 过去问 真题 原卷"],
     ["page","答案书架","练习册答案","answers.html","answer 答案 解答"],
+    ["page","题库收录进度","各校各年已拆题、仅有原卷与未收录","coverage.html","coverage 收录 进度 覆盖 拆题"],
     ["page","考试科目与范围","募集要项、科目与出题范围","exam-scope.html","scope 范围 要项 出願"],
     ["page","多校横向对比","比较目标专攻与考试科目，生成共同考点题单","targets-compare.html","目标学校 共同备考范围 院校对比"],
     ["page","院校资料","按地区和学校浏览","schools.html","school 院校 大学"],

@@ -48,7 +48,8 @@
     return options.find(r => routes.has(r.id)) || options.find(r => r.admissionType === 'general') || options[0];
   }
 
-  function groups(index, record, span, paperGroup) {
+  // skip 为考生不打算选答的知识点科目。只去掉这些科目的标签，跨科题仍按其余标签计入。
+  function groups(index, record, span, paperGroup, skip = new Set()) {
     const route = routes.get(record.id);
     if (!route) return null;
     const rows = index.questions.filter(r => {
@@ -64,6 +65,7 @@
     const topics = new Map();
     for (const row of sample) {
       for (const id of new Set(row.k)) {
+        if (skip.has(id.split('.')[0])) continue;
         if (!topics.has(id)) topics.set(id, { years: new Set(), rows: [] });
         const hit = topics.get(id);
         hit.years.add(year(row));
@@ -73,12 +75,13 @@
     return { record, years, rows: sample, topics };
   }
 
-  function compare(index, records, span = 0, paperGroup = '') {
-    const columns = records.map(r => groups(index, r, span, paperGroup));
+  function compare(index, records, span = 0, paperGroup = '', skip = new Set()) {
+    const columns = records.map(r => groups(index, r, span, paperGroup, skip));
     // 缺题库时不缩小分母，也不把缺失列当作未出题。
     if (columns.length < 2 || columns.includes(null)) return { columns, topics: null };
     const topics = [];
     for (const subject of index.subjects) for (const { id, name } of subject.topics) {
+      if (skip.has(subject.id)) continue;
       const hits = columns.map(c => c.topics.get(id));
       const count = hits.filter(Boolean).length;
       if (!count) continue;
