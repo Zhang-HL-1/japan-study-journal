@@ -14,6 +14,28 @@
   function current() { return paper.questions[index]; }
   function yearPhrase(source) { return window.QuestionBank.yearPhrase(source); }
   function record(q = current()) { return records[q.id] || {}; }
+  // 阅读偏好（放大比例）只是本机便利，存在独立的键里，读写失败时用默认值。
+  const READER_KEY = 'japan-study-journal:reader:v1';
+  function readerPrefs() {
+    try { const value = JSON.parse(localStorage.getItem(READER_KEY) || '{}'); return value && typeof value === 'object' ? value : {}; }
+    catch { return {}; }
+  }
+  function saveReaderPrefs(change) {
+    try { localStorage.setItem(READER_KEY, JSON.stringify({ ...readerPrefs(), ...change })); } catch { /* 存储不可用时只在本次生效 */ }
+  }
+  // 预取前后两题的题图，切题时不用等图下载。
+  const preloaded = new Set();
+  function preloadNeighbors() {
+    for (const q of [paper.questions[index + 1], paper.questions[index - 1]]) {
+      if (!q) continue;
+      for (const part of [...window.QuestionBank.commonPartsForQuestion(paper, q), ...q.parts]) {
+        if (preloaded.has(part.src)) continue;
+        preloaded.add(part.src);
+        const img = new Image(); img.decoding = 'async'; img.src = part.src;
+      }
+    }
+  }
+  const wideNotes = () => focused && matchMedia('(min-width: 1200px)').matches;
   function save() {
     if (!storageWritable) return;
     try { window.QuestionBank.saveQuestionRecords(localStorage, records, recordState); }
@@ -118,7 +140,8 @@
       if (lower === 'f') return act(() => $('bookmark').click());
       if (lower === 'd') return act(() => $('complete').click());
       if (lower === 'z') return act(() => $('enlarge').click());
-      if (lower === 'n') return act(() => { $('notes').open = true; $('question-note').focus(); });
+      if (lower === 'n') return act(openNotes);
+      if (/^[1-9]$/.test(key) && Number(key) <= paper.questions.length) return act(() => navigate(Number(key) - 1));
       if (key === '?') return act(() => $('shortcut-dialog').showModal());
     });
     $('show-shortcuts').addEventListener('click', () => $('shortcut-dialog').showModal());
@@ -224,13 +247,15 @@
     $('question-source').textContent = `${paper.source.school} · ${yearPhrase(paper.source)} · ${file.displaySubject || file.originalSubject} · 原卷第 ${pages.join('、')} 页`;
     $('original-link').href = file.pdf + '#page=' + pages[0];
     $('question-content').replaceChildren(...questionParts(q));
-    $('question-note').value = r.note || ''; $('notes').open = Boolean(r.note);
+    $('question-note').value = r.note || ''; $('notes').open = Boolean(r.note) || wideNotes() || document.body.classList.contains('notes-sheet');
+    if ($('question-jump').value !== String(index)) $('question-jump').value = String(index);
     $('note-status').textContent = r.note ? '已有笔记' : '';
     $('previous').disabled = index === 0; $('next').disabled = index === paper.questions.length-1;
     updateTopicBar();
     renderTopicLinks();
     refresh();
     document.title = q.number + ' · ' + paper.title + ' · 留日手记';
+    (window.requestIdleCallback || (fn => setTimeout(fn, 200)))(preloadNeighbors);
   }
   function navigate(next, historyMode = 'pushState') {
     if (!Number.isInteger(next) || next < 0 || next >= paper.questions.length) return;
@@ -327,11 +352,32 @@
     $('back-to-practice').href = 'drill.html#question-card'; $('back-to-practice').textContent = '← 返回刷题目录';
     render(); saveResume();
   }
+  function setFocused(value) {
+    focused = value;
+    document.body.classList.toggle('is-focused', focused);
+    $('focus-mode').setAttribute('aria-pressed', String(focused));
+    $('focus-mode').textContent = focused ? '退出专注' : '专注模式';
+    if (wideNotes()) $('notes').open = true;
+  }
+  // 手机上笔记做成底部抽屉，写笔记时仍能看到题图；宽屏直接展开。
+  function openNotes() {
+    if (matchMedia('(max-width: 800px)').matches) {
+      document.body.classList.add('notes-sheet');
+      $('notes-fab').setAttribute('aria-expanded', 'true');
+    }
+    $('notes').open = true;
+    $('question-note').focus({ preventScroll: true });
+  }
+  function closeNotesSheet() {
+    document.body.classList.remove('notes-sheet');
+    $('notes-fab').setAttribute('aria-expanded', 'false');
+    $('notes-fab').focus({ preventScroll: true });
+  }
   function applyZoom() { $('zoom-content').style.width = Math.round(Math.max(760, Math.min(1100, innerWidth-100))*zoom/100) + 'px'; $('zoom-level').textContent = zoom + '%'; $('zoom-out').disabled = zoom <= 75; $('zoom-in').disabled = zoom >= 200; }
   function openZoom(part) {
     $('zoom-title').textContent = current().number + ' · 原题放大阅读';
     const content = part ? [image(part)] : [...window.QuestionBank.commonPartsForQuestion(paper,current()).map(image), ...questionParts(current(), false)];
-    $('zoom-content').replaceChildren(...content); zoom = 100; applyZoom(); $('image-dialog').showModal(); $('zoom-scroll').scrollTo(0,0);
+    $('zoom-content').replaceChildren(...content); applyZoom(); $('image-dialog').showModal(); $('zoom-scroll').scrollTo(0,0);
   }
   let yearTargets = { previous: null, next: null };
   function yearLabel(target) { return target ? yearPhrase({ year: target.year, yearBasis: target.yearBasis }) : ''; }
@@ -429,6 +475,8 @@
     $('source-note').textContent = paper.source.note;
     $('catalog-link').href = 'past-papers.html?' + new URLSearchParams({school:paper.source.schoolId,paper:paper.source.catalogId});
     $('chooser').hidden = true; $('load-status').hidden = true; $('app').hidden = false;
+    const prefs = readerPrefs();
+    if ([75, 100, 125, 150, 175, 200].includes(prefs.zoom)) zoom = prefs.zoom;
     const start = paper.questions.findIndex(q => q.id === (params.get('q') || aliasQuestion));
     navigate(Math.max(0,start),'replaceState');
     loadTopicMode();
@@ -443,11 +491,17 @@
     $('next-paper').addEventListener('click', () => openNeighbor('next'));
     loadYearNav(catalog);
     bindShortcuts(); bindSwipe();
-    $('focus-mode').addEventListener('click', () => { focused = !focused; document.body.classList.toggle('is-focused',focused); $('focus-mode').setAttribute('aria-pressed',String(focused)); $('focus-mode').textContent = focused ? '退出专注' : '专注模式'; });
+    $('focus-mode').addEventListener('click', () => setFocused(!focused));
+    $('question-jump').replaceChildren(...paper.questions.map((q, i) => new Option((i + 1) + ' · ' + q.number + '　' + q.title, String(i))));
+    $('question-jump').value = String(index);
+    $('question-jump').addEventListener('change', () => navigate(Number($('question-jump').value)));
+    $('notes-fab').addEventListener('click', () => document.body.classList.contains('notes-sheet') ? closeNotesSheet() : openNotes());
+    $('notes').addEventListener('toggle', () => { if (!$('notes').open && document.body.classList.contains('notes-sheet')) closeNotesSheet(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && document.body.classList.contains('notes-sheet') && !document.querySelector('dialog[open]')) closeNotesSheet(); });
     $('enlarge').addEventListener('click', () => openZoom());
     $('close-zoom').addEventListener('click', () => $('image-dialog').close());
-    $('zoom-out').addEventListener('click', () => { zoom = Math.max(75,zoom-25); applyZoom(); });
-    $('zoom-in').addEventListener('click', () => { zoom = Math.min(200,zoom+25); applyZoom(); });
+    $('zoom-out').addEventListener('click', () => { zoom = Math.max(75,zoom-25); applyZoom(); saveReaderPrefs({ zoom }); });
+    $('zoom-in').addEventListener('click', () => { zoom = Math.min(200,zoom+25); applyZoom(); saveReaderPrefs({ zoom }); });
     $('export-records').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify({version:1,records},null,2)],{type:'application/json'});
       const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = '逐题练习记录.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url),1000);
