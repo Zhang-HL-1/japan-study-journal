@@ -59,6 +59,52 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     assert.match(await gap.getAttribute('href'), /topics\.html\?topic=[a-z.]+&school=tohoku/);
     await shot(page, 'targets-desk');
 
+    const saved = await page.evaluate(() => localStorage.getItem('japan-study-journal:targets:v1'));
+    await page.locator('#target-panel a[href="targets-compare.html"]').click();
+    await page.waitForSelector('.tc-counts');
+    assert.equal(await page.locator('#choices section').count(), 2);
+    assert.equal(await page.locator('#choices section > select').first().inputValue(), 'tohoku-eng-electrical-energy-general');
+    await page.click('#example');
+    assert.equal(await page.innerText('#all strong'), '30');
+    await page.click('#some');
+    assert.equal(await page.locator('#content > details').count(), 15);
+    await page.click('#one');
+    assert.equal(await page.locator('#content > details').count(), 4);
+    await page.click('#all');
+    await page.selectOption('#span','3');
+    assert.equal(await page.innerText('#all strong'), '11');
+    await page.locator('#content details summary').first().click();
+    await page.locator('#content details details summary').nth(1).click();
+    assert.match(await page.locator('#content details[open] details[open] a').first().getAttribute('href'), /compare.html/);
+    await page.click('.tc-primary');
+    assert.match(await page.innerText('#content h2'), /44 题/);
+    await page.locator('#content > button').click();
+    assert.equal(await page.locator('.tc-sheet li').count(),40);
+    await page.reload();
+    await page.waitForSelector('.tc-sheet');
+    assert.equal(await page.locator('.tc-sheet li').count(),40);
+    await page.locator('.tc-sheet a').nth(1).click();
+    await page.waitForSelector('#question-content img');
+    assert.match(page.url(), /science-tokyo-ee-2025-em-2/);
+    await page.goBack();
+    await page.waitForSelector('.tc-sheet');
+    await page.click('#scope');
+    assert.deepEqual(await page.locator('tr').filter({hasText:'电磁学'}).first().locator('td').allTextContents(), ['选考','必答','选考']);
+    await page.click('#add');
+    assert.ok(await page.isDisabled('#add'));
+    for (const width of [320,390,768]) {
+      await page.setViewportSize({width,height:900});
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true);
+    }
+    await page.click('#topics');
+    await page.locator('#choices section > select').first().selectOption('utokyo-eng-me');
+    assert.match(await page.innerText('#content'),/暂无对应逐题样本/);
+    assert.equal(await page.locator('.tc-counts').count(),0);
+    await page.click('#restore');
+    assert.equal(await page.locator('#choices section').count(),2);
+    assert.equal(await page.evaluate(() => localStorage.getItem('japan-study-journal:targets:v1')),saved);
+    await page.setViewportSize({width:1440,height:1000});
+
     // 首页倒计时指向最近的未来日期
     await page.goto(origin + '/index.html');
     const countdown = page.locator('[data-target-countdown]');
