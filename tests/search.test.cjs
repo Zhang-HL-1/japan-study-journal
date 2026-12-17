@@ -5,7 +5,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const S = require('../site-search.js');
 const N = require('../text-normalize.js');
-const { build } = require('../scripts/build-search-index.cjs');
+const { build, buildQuestions } = require('../scripts/build-search-index.cjs');
+const questions = require('../data/search-questions.json');
 const index = require('../data/search-index.json');
 const prepared = S.prepare(index);
 const top = (q, n = 3) => S.search(prepared, q, n).map(r => `${r.type}:${r.title}`);
@@ -44,4 +45,46 @@ test('every word must match, and results are capped', () => {
 test('search-only characters never change topic classification', () => {
   assert.equal(N.normalize('东北'), '东北', 'base table keeps 东 unchanged');
   assert.equal(N.normalizeSearch('东北'), '東北');
+});
+
+test('组合搜索的逐题表是最新的，并与知识点索引逐题对应', () => {
+  assert.equal(fs.readFileSync(path.join(__dirname, '../data/search-questions.json'), 'utf8'), buildQuestions().text, 'run node scripts/build-search-index.cjs');
+  const topics = require('../data/topics/topic-index.json');
+  assert.equal(questions.questions.length, topics.questions.length);
+  assert.ok(questions.questions.every(r => r[6] === null || (r[6] >= 0 && r[6] <= 10)));
+});
+
+test('组合搜索识别学校简称、年份、近 N 年、科目和难度', () => {
+  const parse = q => S.parseFilters(questions, q);
+  const run = q => { const f = parse(q); return f.active ? S.filterQuestions(questions, f) : null; };
+
+  const ut = parse('东大 2024 电磁学');
+  assert.deepEqual([ut.active, ut.schools, ut.topics, [...ut.years]], [true, ['utokyo'], ['em'], [2024]]);
+  assert.ok(run('东大 2024 电磁学').every(r => r[2] === 'utokyo' && r[3] === 2024 && r[5].split(' ').some(k => k.startsWith('em.'))));
+  assert.equal(S.describe(questions, ut), '東京大学 · 2024 · 电磁学');
+
+  // 近五年按各校自己的收录年计算
+  const recent = parse('东北大 电路 近五年');
+  assert.equal(recent.recent, 5);
+  const years = [...new Set(questions.questions.filter(r => r[2] === 'tohoku').map(r => r[3]))].sort((a, b) => b - a).slice(0, 5);
+  assert.ok(run('东北大 电路 近五年').length > 0);
+  assert.ok(run('东北大 电路 近五年').every(r => years.includes(r[3]) && r[5].includes('circuit.')));
+  assert.deepEqual(parse('東北 回路 最近5年').schools, ['tohoku']);
+
+  assert.deepEqual(parse('早稻田 线性代数').topics, ['math.linalg']);
+  assert.deepEqual(parse('早稻田 2024').schools, ['waseda']);
+  assert.ok(run('九大 2020-2022 复变').every(r => r[2] === 'kyushu' && r[3] >= 2020 && r[3] <= 2022));
+
+  const around = run('大阪大学 难度4');
+  assert.ok(around.length > 0 && around.every(r => r[2] === 'osaka' && r[6] >= 3.5 && r[6] < 4.5));
+  assert.ok(run('阪大 难度 6以上').every(r => r[6] >= 6));
+  assert.ok(run('难度5-6').every(r => r[6] >= 5 && r[6] <= 6));
+  assert.ok(run('运放 近3年').every(r => r[5].split(' ').includes('electronic.opamp')));
+
+  // 认不出的词交给普通搜索；会和别校混淆的“东京”不当作校名
+  assert.equal(parse('东北 电气').active, false);
+  assert.equal(parse('东京 电路').active, false);
+  assert.equal(parse('运放').active, false, '单个知识点仍走普通搜索');
+  const items = S.questionItems(questions, run('东大 2024 电磁学'));
+  assert.ok(items.every(i => i.type === 'question' && /^question-practice\.html\?paper=utokyo-ee-2024&q=/.test(i.url)));
 });

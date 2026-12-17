@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="各校历年过去问的收录情况：哪些年份已拆成逐题，哪些只有原卷。" />
+  <meta name="theme-color" content="#faf9f5" />
+  <title>题库收录进度 · 留日手记</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="editorial.css?v=20261021-desk" />
+  <link rel="stylesheet" href="theme.css?v=20261217-search">
+  <link rel="stylesheet" href="coverage.css?v=20261217">
+  <script src="coverage.js?v=20261217" defer></script>
+  <script src="script.js" defer></script>
+  <script src="text-normalize.js?v=20261125-search" defer></script><script src="site-search.js?v=20261217-questions" defer></script>
+  <script src="site-nav.js?v=20261125-nav" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>留日手记</span></a>
+      <nav class="main-nav" aria-label="主要导航">
+        <a href="index.html">首页</a>
+        <div class="nav-group">
+          <button class="nav-group-button" type="button" aria-expanded="false" aria-controls="nav-schools">院校<span class="nav-caret" aria-hidden="true"></span></button>
+          <div class="nav-menu" id="nav-schools" hidden>
+            <a href="schools.html"><span>院校资料</span><small>按地区和学校浏览</small></a>
+            <a href="exam-scope.html"><span>考试范围</span><small>募集要项与科目</small></a>
+            <a href="campus-map.html"><span>大学院地图</span><small>校区在哪里</small></a>
+            <a href="timeline.html"><span>修考时间线</span><small>出愿、笔试与面试</small></a>
+          </div>
+        </div>
+        <div class="nav-group is-active">
+          <button class="nav-group-button" type="button" aria-expanded="false" aria-controls="nav-practice">练习<span class="nav-caret" aria-hidden="true"></span></button>
+          <div class="nav-menu" id="nav-practice" hidden>
+            <a href="practice.html"><span>练习室</span><small>所有练习入口</small></a>
+            <a href="topics.html"><span>按知识点练</span><small>各校同类题一起练</small></a>
+            <a href="drill.html"><span>刷题练习</span><small>按学校和年份刷题</small></a>
+            <a href="past-papers.html"><span>过去问</span><small>历年真题原卷</small></a>
+            <a href="answers.html"><span>答案书架</span><small>练习册答案</small></a>
+          </div>
+        </div>
+        <a href="desk.html">我的书桌</a>
+      </nav>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav"><span class="sr-only">打开导航</span><span></span><span></span></button>
+  </header>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
+        <a href="index.html">首页</a>
+        <a href="schools.html">院校资料</a>
+        <a href="exam-scope.html">考试范围</a>
+        <a href="campus-map.html">大学院地图</a>
+        <a href="timeline.html">修考时间线</a>
+        <a href="practice.html">练习室</a>
+        <a href="topics.html">按知识点练</a>
+        <a href="drill.html">刷题练习</a>
+        <a href="past-papers.html">过去问</a>
+        <a href="answers.html">答案书架</a>
+        <a href="desk.html">我的书桌</a>
+</nav>
+  <main class="coverage" id="main">
+    <div class="trail"><a href="practice.html">练习室</a>　/　题库收录进度</div>
+    <h1>题库收录进度</h1>
+    <p class="lede">每格是一所学校一年的过去问。已拆题可以逐题练、看难度和考点；仅有原卷可以按整套 PDF 练习。</p>
+    <div id="summary" class="cv-summary" aria-live="polite">正在读取收录数据…</div>
+    <div class="cv-tools">
+      <div role="group" aria-label="年份范围" id="range">
+        <button type="button" value="10" aria-pressed="true">近 10 年</button><button type="button" value="0" aria-pressed="false">全部年份</button>
+      </div>
+      <ul class="cv-legend" aria-label="图例">
+        <li><span class="cv-dot is-split" aria-hidden="true"></span>已拆题</li>
+        <li><span class="cv-dot is-paper" aria-hidden="true"></span>仅有原卷</li>
+        <li><span class="cv-dot" aria-hidden="true"></span>未收录</li>
+      </ul>
+    </div>
+    <div class="cv-scroll" tabindex="0" role="region" aria-label="各校各年收录情况，可横向滚动">
+      <table id="matrix"></table>
+    </div>
+    <p class="notes">年份按过去问目录标注，学校名下注明是实施年还是入学年度。同一份 PDF 收录多年试卷时，逐题卷按各自标注的年份计入。点格子进入当年的原卷目录。原卷包含全部研究科，不只电气方向。</p>
+  </main>
+  <footer class="site-footer"><a class="brand brand--footer" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>留日手记</span></a><p>一次一点，把理解留住。</p><p class="copyright">© <span id="year">2026</span></p></footer>
+</body>
+</html>

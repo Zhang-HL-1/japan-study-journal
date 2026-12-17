@@ -24,11 +24,16 @@ on:
       - 'question-practice*'
       - 'topics*'
       - 'targets*'
+      - 'coverage*'
+      - 'data/coverage.json'
+      - 'scripts/build-coverage.cjs'
       - 'site-search.js'
       - 'site-nav.js'
       - 'resume.js'
       - 'text-normalize.js'
       - 'data/search-index.json'
+      - 'data/search-questions.json'
+      - 'data/difficulty/**'
       - 'scripts/build-search-index.cjs'
       - 'question-bank.js'
       - 'question-bank-index.json'
@@ -73,6 +78,7 @@ jobs:
           node scripts/build-question-collections.cjs --check
           node scripts/build-topic-index.cjs --check
           node scripts/build-search-index.cjs --check
+          node scripts/build-coverage.cjs --check
           node --test --test-reporter=dot tests/*.test.cjs
       - name: Install isolated browser test dependencies
         run: |
@@ -85,6 +91,7 @@ jobs:
         run: |
           node tests/question-demo.browser.cjs
           node tests/question-year-nav.browser.cjs
+          node tests/reader.browser.cjs
           node tests/waseda-eps.browser.cjs
           node tests/paper-practice.browser.cjs
           node tests/study-room.browser.cjs
@@ -98,6 +105,7 @@ jobs:
           node tests/search.browser.cjs
           node tests/site-nav.browser.cjs
           node tests/resume.browser.cjs
+          node tests/coverage.browser.cjs
       - name: Save desktop and mobile screenshots
         if: always()
         uses: actions/upload-artifact@v4

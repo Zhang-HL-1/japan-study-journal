@@ -18,7 +18,8 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     page.on('pageerror', e => errors.push(String(e)));
     let indexRequests = 0;
-    page.on('request', r => { if (r.url().includes('search-index.json')) indexRequests++; });
+    let questionRequests = 0;
+    page.on('request', r => { if (r.url().includes('search-index.json')) indexRequests++; if (r.url().includes('search-questions.json')) questionRequests++; });
 
     // 每个主要页面都有搜索按钮；打开前不下载索引
     for (const p of ['index.html', 'practice.html', 'topics.html', 'drill.html', 'past-papers.html', 'answers.html', 'exam-scope.html', 'schools.html', 'campus-map.html', 'desk.html', 'compare.html', 'question-practice.html?paper=utokyo-ee-2023']) {
@@ -52,6 +53,18 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     assert.equal(await page.locator('.search-dialog').evaluate(d => d.open), true);
     await page.fill('.search-input', '完全不存在的词');
     await page.waitForFunction(() => /没有找到/.test(document.querySelector('.search-status').textContent));
+    // 组合条件：先列真题，再列普通结果
+    await page.fill('.search-input', '东大 2024 电磁学');
+    await page.waitForSelector('.search-type--question');
+    assert.match(await page.locator('.search-status').textContent(), /東京大学 · 2024 · 电磁学：\d+ 道真题/);
+    assert.match(await page.locator('.search-item').first().textContent(), /真题東京大学 2024/);
+    await page.fill('.search-input', '阪大 难度 6以上');
+    await page.waitForFunction(() => /大阪大学 · 难度 6 以上：\d+ 道真题/.test(document.querySelector('.search-status').textContent));
+    assert.ok(await page.locator('.search-item .search-type--question').count() > 0);
+    await page.keyboard.press('Enter');
+    await page.waitForURL(/question-practice\.html\?paper=osaka-/);
+    assert.ok(questionRequests >= 1);
+    await page.keyboard.press('Control+k');
     await page.keyboard.press('Escape');
     await page.goto(origin + '/desk.html');
     await page.focus('#desk-query');

@@ -34,6 +34,7 @@ node scripts/build-school-index.cjs --check
 node scripts/build-paper-practice.cjs --check
 node scripts/build-question-collections.cjs --check
 node scripts/build-topic-index.cjs --check
+node scripts/build-coverage.cjs --check
 node --test tests/*.test.cjs
 ```
 
@@ -47,6 +48,7 @@ node --test tests/*.test.cjs
 |---|---|
 | `data/topics/topic-index.json`、`docs/topic-review.md` | `node scripts/build-topic-index.cjs` |
 | 学校索引、整卷练习数据、题目合集 | 对应的 `scripts/build-*.cjs` |
+| `data/coverage.json`（题库收录进度） | `node scripts/build-coverage.cjs`，新增原卷或拆题后重新生成 |
 
 ## 知识点分类
 
