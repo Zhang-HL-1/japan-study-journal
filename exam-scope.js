@@ -173,6 +173,16 @@
     if (subjectHits.length) detail.append(element('p', '科目归类：' + subjectHits.map(hit => core.subjects.categories.find(category => category.id === hit.id).label + '（' + (hit.historical ? '往年 · ' : '') + hit.term + '）').join('；'), 'scope-subject-evidence'));
     if (record.publicationStatus) detail.append(element('p', publicationLabel(record), 'scope-record-status'));
     if (record.internationalGeneral && state.admissionType === 'international') detail.append(element('p', '一般选拔入口：学校出愿资格包括符合条件的海外学历申请者。请先阅读官方资格与在留身份条件。', 'scope-route-note'));
+    if (record.sources.some(s => s.url.includes('www.fse.ynu.ac.jp/exam/exam/master/202610-202704-01/'))) {
+      const notice = element('p','2026 年 12 月核查时，本轮理工学府募集页面及 PDF 已无法访问。下方保留历史出处，其他轮次的考试范围可能不同。','scope-route-note');
+      const current = element('a','查看官网硕士入试目录 ↗');
+      current.href = 'https://www.fse.ynu.ac.jp/exam/exam/master.html';
+      notice.append(current);
+      detail.append(notice);
+    }
+    if (record.sources.some(s => s.url.startsWith('https://www.sds.hit-u.ac.jp/'))) {
+      detail.append(element('p','2026 年 12 月核查时，社会数据科学研究科官网暂时无法访问（503）。请稍后再试。','scope-route-note'));
+    }
     if (record.editorialNote) detail.append(element('p', record.editorialNote, 'scope-route-note'));
     function original(text, title) {
       if (typeof text !== 'string' || !text.trim()) return;

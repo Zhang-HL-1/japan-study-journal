@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "note": "逐题修正自动归类：add 增加、remove 去掉知识点或科目 id，note 写原因。只影响知识点索引，不改原题数据。",
   "questions": {
+    "osaka-ee-2005-denjien-q4": {"add": ["physics.nuclear"], "note": "由质量亏损计算平均结合能，读图判断核聚变释放的能量。"},
+    "osaka-ee-2007-denjien-q6": {"add": ["chemistry.physical"], "remove": ["physics"], "note": "水的解离平衡受温度跃迁扰动，线性化可逆反应速率式，以弛豫时间求速率常数。"},
     "keio-i-electrical-2021-i2": {"remove": ["signal.discrete"], "note": "血型信源编码和不等时长码串计数，不考离散时间信号。"},
     "keio-i-electrical-2021-i3": {"add": ["device.solid"], "note": "由能带色散关系推导有效质量。"},
     "keio-i-electrical-2021-i4": {"add": ["circuit.highfreq"], "note": "选题（1）要求解释高频回路的设计问题与对策。"},

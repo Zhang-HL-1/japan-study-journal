@@ -10,17 +10,19 @@
   <link rel="stylesheet" href="editorial.css?v=20261021-desk" />
   <link rel="stylesheet" href="study-room.css?v=20261016-answers" />
   <link rel="stylesheet" href="theme.css?v=20261217-search">
-  <link rel="stylesheet" href="targets-compare.css?v=20261217-skip">
+  <link rel="stylesheet" href="targets-compare.css?v=20261218-choice">
   <script src="targets-core.js?v=20261125-targets" defer></script>
   <script src="question-bank.js?v=20261212-ut" defer></script>
   <script src="topics-core.js?v=20261129-difficulty" defer></script>
-  <script src="exam-scope-data.js?v=20261216-waseda" defer></script>
+  <script src="exam-scope-data.js?v=20261219-isct" defer></script>
   <script src="exam-scope-subjects.js?v=20261216-waseda" defer></script>
   <script src="exam-scope-core.js?v=20261216-waseda" defer></script>
-  <script src="targets-compare-core.js?v=20261217-skip" defer></script>
-  <script src="targets-compare.js?v=20261217-skip" defer></script>
+  <script src="targets-compare-core.js?v=20261219-sessions" defer></script>
+  <script src="question-difficulty.js?v=20261218" defer></script>
+  <script src="choice-plans.js?v=20261218" defer></script>
+  <script src="targets-compare.js?v=20261218-choice" defer></script>
   <script src="script.js" defer></script>
-  <script src="text-normalize.js?v=20261125-search" defer></script><script src="site-search.js?v=20261217-questions" defer></script>
+  <script src="text-normalize.js?v=20261125-search" defer></script><script src="site-search.js?v=20261218-choice" defer></script>
   <script src="site-nav.js?v=20261125-nav" defer></script>
 </head>
 <body>
@@ -58,6 +60,7 @@
         <a href="schools.html">院校资料</a>
         <a href="exam-scope.html">考试范围</a>
         <a href="campus-map.html">大学院地图</a>
+        <a href="targets-compare.html" aria-current="page">多校横向对比</a>
         <a href="timeline.html">修考时间线</a>
         <a href="practice.html">练习室</a>
         <a href="topics.html">按知识点练</a>
@@ -73,11 +76,12 @@
     <div id="choices"></div>
     <div class="tc-tools"><button id="add">＋ 添加学校</button><button id="example">查看三校示例</button></div>
     <nav aria-label="对比内容" id="views">
-      <button id="topics">共同考点</button><button id="scope">考试科目与要求</button><button id="sheet">共同题单</button>
+      <button id="topics">共同考点</button><button id="plans">选考组合</button><button id="scope">考试科目与要求</button><button id="sheet">共同题单</button>
     </nav>
     <div id="filters">
       <label>逐题样本 <select id="span"><option value="5">各校最近 5 个收录年</option><option value="3">各校最近 3 个收录年</option><option value="0">全部收录年份（含旧制）</option></select></label>
       <label hidden id="group-picker">上智题群 <select id="group"><option value="">全部收录题群</option><option value="electrical">电气电子</option><option value="information">信息学</option></select></label>
+      <label id="same-system" hidden><input id="verified" type="checkbox"> 仅看选考组合所用制度</label>
       <details id="skip-box" hidden><summary>不选答的科目 <span id="skip-count"></span></summary><fieldset id="skip"><legend class="sr-only">不选答的科目</legend></fieldset></details>
     </div>
     <div id="content" aria-live="polite">正在读取逐题索引…</div>

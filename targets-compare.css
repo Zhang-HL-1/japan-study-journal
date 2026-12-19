@@ -62,8 +62,8 @@
   .tc #choices { display: block; margin-top: 12px; }
   .tc #choices section { margin-bottom: 6px; padding: 9px 12px; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; }
   .tc #choices .tc-head,.tc #choices section > select { grid-column: 1/-1; }
-  .tc #choices small { font-size: .74rem; }
-  .tc #choices .tc-sample { margin-left: 8px; }
+  .tc #choices small { grid-column:1/-1; font-size: .74rem; }
+  .tc #choices .tc-sample { margin:2px 0 0; }
   .tc #choices section > select { margin: 5px 0 0; padding: 5px; }
   .tc #views { justify-content: space-between; gap: 4px; margin: 8px 0 12px; }
   .tc #views button { font-size: clamp(.8rem,3.7vw,.96rem); }
@@ -87,3 +87,23 @@
 .tc #skip label { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); cursor: pointer; }
 .tc #skip label:has(input:checked) { background: var(--paper-deep); color: var(--muted); text-decoration: line-through; }
 .tc #skip input { margin: 0; accent-color: var(--clay); }
+
+.tc .plan-grid { display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:14px; margin:18px 0; }
+.tc .plan-grid section { display:flex; flex-direction:column; gap:8px; padding:14px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+.tc .plan-grid select { width:100%; margin-top:auto; font-size:.9rem; }
+.tc .plan-item { margin-top:12px; }
+.tc .plan-item > summary { align-items:center; line-height:1.8; font-size:.94rem; }
+.tc .plan-item span span { display:block; }
+.tc .plan-item > summary > span:last-child { margin-left:auto; text-align:right; color:var(--clay-ink); }
+.tc .plan-item small { display:block; }
+@media (max-width:900px) {
+  .tc .plan-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:650px) {
+  .tc .plan-grid { grid-template-columns:minmax(0,1fr); gap:8px; }
+  .tc .plan-grid section { gap:4px; padding:10px; }
+  .tc .plan-item > summary { display:grid; grid-template-columns:minmax(0,1fr) auto; }
+  .tc .plan-item > summary > span:last-child { grid-row:2; margin-left:0; text-align:left; }
+  .tc .plan-item > summary small { text-align:left; }
+  .tc #views button { font-size:clamp(.74rem,3.5vw,.94rem); }
+}

@@ -348,7 +348,7 @@ I-CEEC与SDTM采用2026年9月28日公布的2027年10月文件，独立修士入
 | 理工学研究科／理工学専攻／機械工学領域 | 保留 | [官方领域](https://fst.sophia.ac.jp/graduate/me)及[2027理工要项](https://adm.sophia.ac.jp/assets/uploads/sites/2/2026/04/9_rikougakukenkyuuka_2027.pdf)：机械、控制、制造工程 |
 | 理工学研究科／理工学専攻／電気・電子工学領域 | 保留 | [官方领域](https://fst.sophia.ac.jp/graduate/ee)：半导体、能源、信息通信；同一修士要项 |
 | 理工学研究科／理工学専攻／情報学領域 | 保留 | [官方领域](https://fst.sophia.ac.jp/graduate/is)：信息系统、软件、电子信息；同一修士要项 |
-| 応用データサイエンス学位プログラム（独立修士） | 保留 | [2027官方案内](https://ds.sophia.ac.jp/news/20260508/post-1290)及[项目要项](https://adm.sophia.ac.jp/assets/uploads/sites/2/2026/04/11_ouyoudsprogram_2027.pdf)；研究科相当项目，不虚构理工学研究科下的数据科学专攻 |
+| 応用データサイエンス学位プログラム（独立修士） | 保留 | [入试公告目录](https://ds.sophia.ac.jp/news/tag/admissions)及[项目要项](https://adm.sophia.ac.jp/assets/uploads/sites/2/2026/04/11_ouyoudsprogram_2027.pdf)；研究科相当项目，不虚构理工学研究科下的数据科学专攻 |
 | 理工学専攻／応用化学・化学・数学・物理学 | 跳过 | [现行组织](https://fst.sophia.ac.jp/graduate)及理工要项；按后续学校化学、纯数学、纯物理排除规则 |
 | 理工学専攻／生物科学領域 | 跳过 | 生物科学主体，不属于本次优先工程信息培养范围 |
 | 理工学専攻／グリーンサイエンス・エンジニアリング領域（GSE英语） | 跳过并说明 | [官方介绍](https://fst.sophia.ac.jp/en/graduate/igp)及[2027英语要项](https://adm.sophia.ac.jp/assets/uploads/sites/2/2026/05/GPST_2027_ApplicationProcedure-1.pdf)实际第3／5页：环境与可持续性主体的混合领域，招生未划出独立工程课程；按混合专业无法分离规则省略，不按导师自创正式课程 |
@@ -715,7 +715,7 @@ ifgs-guide SHA256：`fd78b7af74f5540574e8f9b9f309017c4e836366995d19c12a9863661b5
 | --- | --- | --- |
 | [sst.pdf](https://www.meiji.ac.jp/sst/grad/examination/6t5h7p000000lcz2-att/a1774322750464.pdf) | 5, 6, 12, 13, 14, 29, 30 | `24d976e67e33d00fec4f46941575eeb57489eca2a062c7b302ad81ee937ca986` |
 | [sst-guides.html](https://www.meiji.ac.jp/sst/grad/examination/youkou.html) | HTML | `b39e01e38899ce4fcdd129ac45a32135a0135bbf8da6458b0c40d1050d590f2e` |
-| [ams.pdf](https://www.meiji.ac.jp/ams/exam/6t5h7p00003fm90v-att/a1778809689243.pdf) | 3, 5, 6, 11, 12, 13, 14, 26, 27 | `b32d8bd296a7d941e6ca97a46c3951ecc175f477a4bb082c60cfacd89c1650fc` |
+| [ams.pdf](https://www.meiji.ac.jp/ams/exam/6t5h7p00003fm90v-att/a1791854366734.pdf) | 3, 5, 6, 11, 12, 13, 14, 26, 27 | `7db585cabf88cea79142cae87e064f2b00bfbe0c31a8876c700fc66a5e305f42` |
 | [ams-criteria.pdf](https://www.meiji.ac.jp/ams/exam/6t5h7p00003fm90v-att/a1783037588270.pdf) | 1 | `602a5b86982bf81621c0ba6f538bf8cc701a70ea1ee65afe6bb4d1665fee6af6` |
 | [ams-guides.html](https://www.meiji.ac.jp/ams/exam/MDMix.html) | HTML | `9d1ded3752f6dfa1b69e482669d4d4e219ecb4d47c81b6d71d66ad7662a76005` |
 | [sst-autumn.pdf](https://www.meiji.ac.jp/sst/grad/examination/6t5h7p000000lcz2-att/a1774322789705.pdf) | 1, 4 | `9e0865deee5ddc9ee419cc58c57eb02c7c7db0e2bb24d4e364cda4821bfb1b63` |
@@ -768,7 +768,7 @@ ifgs-guide SHA256：`fd78b7af74f5540574e8f9b9f309017c4e836366995d19c12a9863661b5
 
 已添加中央大学2027年4月考试科目与范围（核对2026-10-10）：理工学研究科的精密工学、电气电子信息通信工学、商业数据科学、信息工学，以及国際情報研究科国際情報専攻，共8条已核验一般要求、4条外国人待核验入口。保留夏季／春季、第2／3期、校内英语／外部英语、专业6选4与希望导师限定选科。国際情報为信息学与信息法交叉专攻，保留其理論情報学／実践情報学可选入口，不虚构独立工程课程。当年要项未列的详细知识章目不推导。外国人官网当年PDF已公布，但当前读取工具不能解析2027年4月PDF链接，4条只保留官网与当年日程来源，不填一般范围；不误用2026年9月仅都市人間環境学的外国人要项。夏季一般已结束；精密、电气一般仅夏季，信息与数据科学另有春季。未收录社会人、推荐、SGU或博士后期。
 
-官方来源：[理工一般要项](https://www.chuo-u.ac.jp/media/admission/gschool/exam/science/science02/science02_01_20260515.pdf)实际6／7／9／11页；[国際情報要项](https://www.chuo-u.ac.jp/media/admission/gschool/exam/itl/itl2027-01_01_20260430.pdf)实际4／5／6／7／21页；[外国人官网](https://www.chuo-u.ac.jp/admission/gschool/exam/science/science04/)及[当年理工日程](https://www.chuo-u.ac.jp/uploads/2026/02/academics_graduateschool_science_admission_schedule2027.pdf)实际1页。来源白名单加入`chuo-u.ac.jp`，新增学校目录与来源入口同步。
+官方来源：[理工一般要项](https://www.chuo-u.ac.jp/media/admission/gschool/exam/science/science02/science02_01_20260515.pdf)实际6／7／9／11页；[国際情報要项](https://www.chuo-u.ac.jp/media/admission/gschool/exam/itl/itl2027-01_01_20261109.pdf)实际4／5／6／7／21页；[外国人官网](https://www.chuo-u.ac.jp/admission/gschool/exam/science/science04/)及[当年理工日程](https://www.chuo-u.ac.jp/uploads/2026/02/academics_graduateschool_science_admission_schedule2027.pdf)实际1页。来源白名单加入`chuo-u.ac.jp`，新增学校目录与来源入口同步。
 
 
 

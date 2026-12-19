@@ -88,3 +88,16 @@ test('组合搜索识别学校简称、年份、近 N 年、科目和难度', ()
   const items = S.questionItems(questions, run('东大 2024 电磁学'));
   assert.ok(items.every(i => i.type === 'question' && /^question-practice\.html\?paper=utokyo-ee-2024&q=/.test(i.url)));
 });
+
+test('东科大简称、中文年数及严格难度边界', () => {
+  const run = text => {
+    const f = S.parseFilters(questions,text);
+    assert.ok(f.active,text);
+    return S.filterQuestions(questions,f);
+  };
+  assert.deepEqual(run('东科大 电路 近二十年'),run('东科 电路 近20年'));
+  assert.equal(S.parseFilters(questions,'近二十一年 数学').recent,21);
+  for (const [op,match] of [['>',n=>n>4],['>=',n=>n>=4],['<',n=>n<4],['≤',n=>n<=4]]) {
+    assert.deepEqual(run('难度'+op+'4').map(r=>r[1]).sort(),questions.questions.filter(r=>r[6]!=null && match(r[6])).map(r=>r[1]).sort());
+  }
+});

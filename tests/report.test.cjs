@@ -293,7 +293,7 @@ test('阪大六个时期覆盖两类分册，选题、解法分组、难度和�
   assert.equal(all.years.length, 22);
   assert.equal(all.tracks.length, 8);
   assert.equal(all.total.rated, 476);
-  assert.equal(all.tagged, 474);
+  assert.equal(all.tagged, 476);
   assert.equal(distribution(all.total.rows, ratings).total, 4510);
   assert.deepEqual(ids(all.total.rows), new Set(osaka.directions.keys()));
   const periods = osaka.periods.map(p => run(p));

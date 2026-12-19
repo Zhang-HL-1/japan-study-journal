@@ -6,7 +6,7 @@
   const names = new Map(schools.map(s => [s.id, s.name]));
   const banked = new Set(catalog.filter(r => C.routes.has(r.id)).map(r => r.universityId));
   const out = $('content'), params = new URLSearchParams(location.search);
-  const tabs = ['topics','scope','sheet'];
+  const tabs = ['topics','scope','sheet','plans'];
   let index, failed = false, model, selected = [], progress = {};
   let tab = tabs.includes(params.get('view')) ? params.get('view') : 'topics';
   let bucket = params.get('show') || 'all', onlyTodo = params.get('todo') === '1';
@@ -48,6 +48,7 @@
     if (!selected.length) selected = C.examples.map(id => catalog.find(r => r.id === id));
   }
   function reset() {
+    locks.clear();
     bucket = 'all';
     single = '';
     limit = 20;
@@ -108,7 +109,7 @@
       const col = model?.columns[i];
       course.title = course.selectedOptions[0].text;
       const stamp = col && (index.papers[col.rows[0].p].yearBasis === 'exam' ? '实施年' : '年度');
-      const years = col && (col.years.length === 1 ? col.years[0] : col.years.at(-1) + '–' + col.years[0]);
+      const years = col && (col.years.length <= 5 ? col.years.join('、') : col.years.at(-1) + '–' + col.years[0]);
       card.append(head,course,el('small', r.graduateSchool + ' · ' + r.selectionName + ' · ' + r.entryYear));
       if (index) {
         const line = el('small', col ? years + ' ' + stamp + ' · ' + col.years.length + ' 年 / ' + col.rows.length + ' 题' : '暂无对应逐题样本','tc-sample');
@@ -124,10 +125,15 @@
     if ($('span').value !== '5') u.set('span',$('span').value);
     if (!$('group-picker').hidden && $('group').value) u.set('group',$('group').value);
     if (bucket !== 'all') u.set('show',bucket);
+    if ($('verified').checked) u.set('verified','1');
     if (skip.size) u.set('skip',[...skip].join(','));
     if (tab === 'sheet' && onlyTodo) u.set('todo','1');
     if (tab === 'sheet' && limit > 20) u.set('limit',limit);
     if (tab === 'sheet' && single) u.set('topic',single);
+    if (tab === 'plans') {
+      u.set('order',order);
+      for (const r of selected) if (locks.get(r.id)) u.set(r.id,locks.get(r.id));
+    }
     history.replaceState(null,'','?' + u);
   }
 
@@ -306,27 +312,135 @@
     append();
     out.append(list,more);
   }
+  let planRatings, loading = false;
+  const locks = new Map([...C.routes.keys()].map(id => [id,params.get(id)]));
+  let order = params.get('order') || 'overlap';
+  const percent = (n,d) => d ? (100*n/d).toFixed(1) + '%' : '—';
+  function planDetail(box, plan) {
+    const names = new Map(index.subjects.flatMap(s => s.topics.map(t => [t.id,t.name])));
+    const topics = list => list.map(t => names.get(t)).join('、') || '无';
+    box.append(el('p','共同考点 · ' + topics(plan.common)));
+    plan.parts.forEach((part,i) => {
+      const school = el('details');
+      const rows = part.rows;
+      school.append(el('summary', name(selected[i]) + ' · 已练 ' + part.done + '/' + rows.length + ' 题 · 难问 ' + part.hard + '/' + part.total));
+      school.append(el('p','本校涉及的额外考点 · ' + topics(plan.extra.filter(t => part.topics.has(t)))));
+      for (const session of new Set(rows.map(r => r.session))) {
+        const group = rows.filter(r => r.session === session);
+        const stats = ChoicePlans.stats(group);
+        const year = el('details');
+        year.append(el('summary',session + ' · 小问均值 ' + stats.mean.toFixed(1) + ' / 峰值 ' + stats.peak +
+          ' · 难问 ' + stats.hard + '/' + stats.total + '（' + percent(stats.hard,stats.total) + '）'));
+        for (const r of group) {
+          const a = question(r);
+          const hard = planRatings[r.p].questions[r.q].parts.filter(p => p[1] >= 6);
+          if (hard.length) a.append(el('small','难问 ' + hard.map(([n,s]) => n + ' ' + s + '分').join('、')));
+          year.append(a);
+        }
+        school.append(year);
+      }
+      box.append(school);
+    });
+  }
+  function plans() {
+    const unsupported = selected.filter(r => !ChoicePlans.rules[r.universityId]);
+    if (unsupported.length) {
+      out.append(el('p',unsupported.map(name).join('、') + '所选项目暂未建立可核实的选答组合。请换选东大、东科大、东北大、北海道大学、九大、阪大、电通大或神户大的逐题项目。'),
+        action('查看三校示例', () => $('example').click()));
+      return;
+    }
+    if (!planRatings) {
+      out.append(el('p','正在读取小问评分…'));
+      if (!loading) {
+        loading = true;
+        QuestionDifficulty.load().then(data => { planRatings = data; if (tab === 'plans') results(); });
+      }
+      return;
+    }
+    const lists = model.columns.map(c => ChoicePlans.options(c,index,planRatings,progress));
+    if (lists.some(list => !list.length)) {
+      out.append(el('p','缺少对应的完整试卷或小问评分，暂不排名。请刷新后重试。'));
+      return;
+    }
+    out.append(el('p','先按下列制度筛选，再取所选收录年。按原卷题位选答，包含必答题。共同考点页的科目排除不用于组合。'));
+    const grid = el('div',null,'plan-grid');
+    const filtered = lists.map((list,i) => {
+      const r = selected[i], card = el('section'), select = el('select');
+      const sessions = [...new Set(list[0].rows.map(x => x.session))];
+      const basis = index.papers[list[0].rows[0].p].yearBasis === 'exam' ? '实施年' : '年度';
+      card.append(link(name(r) + ' · 查要项 ↗',scopeURL(r)),el('small',ChoicePlans.rules[r.universityId][0]),
+        el('small',basis + ' ' + sessions.join('、')));
+      select.setAttribute('aria-label',name(r) + '选考方案');
+      select.add(new Option('全部 ' + list.length + ' 种方案',''));
+      for (const option of list) select.add(new Option(option.label,option.id));
+      const locked = list.find(o => o.id === locks.get(r.id));
+      select.value = locked?.id || '';
+      select.onchange = () => { locks.set(r.id,select.value); results(); gridFocus(i); };
+      card.append(select);
+      grid.append(card);
+      return locked ? [locked] : list;
+    });
+    function gridFocus(i) { out.querySelectorAll('.plan-grid select')[i]?.focus({preventScroll:true}); }
+    out.append(grid);
+    const count = filtered.reduce((n,list) => n*list.length,1);
+    if (count > 40000) {
+      out.append(el('p','共 ' + count.toLocaleString() + ' 种组合。请在上方固定部分学校的选答方案，将范围缩小至 40,000 种以内再排名。'));
+      return;
+    }
+    const control = el('div',null,'tc-tools'), sort = el('select');
+    sort.id = 'plan-order';
+    sort.setAttribute('aria-label','组合排序');
+    for (const [id,title] of [['overlap','重合度最高'],['extra','额外考点最少'],['hard','难问占比最低'],['progress','已练考点占比最高']]) sort.add(new Option(title,id));
+    sort.value = order;
+    if (!sort.value) order = sort.value = 'overlap';
+    sort.onchange = () => { order = sort.value; results(); $('plan-order').focus({preventScroll:true}); };
+    control.append(el('h2',count.toLocaleString() + ' 种组合'),sort);
+    const ranked = ChoicePlans.rank(filtered,order);
+    out.append(control,el('small','重合度为各校共有考点数 ÷ 去重总数，其余算额外考点。已练指本机至少完成一道入选关联题，不能据此判断正确率。难问按所有所选小问中 ≥6 分的比例统计，题量多的场次权重更高。本站估分差 0.2 以内不宜区分优劣。'));
+    let shown = 0;
+    const more = action('继续展开',append);
+    function append() {
+      for (const plan of ranked.slice(shown,shown+8)) {
+        const box = el('details',null,'plan-item'), title = el('summary');
+        const lines = el('span');
+        plan.parts.forEach((p,i) => lines.append(el('span',name(selected[i]) + '　' + p.label)));
+        const metrics = el('span');
+        metrics.append(el('strong','重合 ' + percent(plan.common.length,plan.size) + ' · 共同 ' + plan.common.length + ' · 额外 ' + plan.extra.length),
+          el('small','已练考点 ' + plan.practiced + '/' + plan.size + ' · 难问 ' + plan.hard + '/' + plan.total + '（' + percent(plan.hard,plan.total) + '）'));
+        title.append(lines,metrics);
+        box.append(title);
+        box.addEventListener('toggle',() => { if (box.open && box.children.length === 1) planDetail(box,plan); });
+        out.append(box);
+        shown++;
+      }
+      more.hidden = shown >= count;
+      out.append(more);
+    }
+    append();
+  }
   function results() {
     out.replaceChildren();
     out.style.setProperty('--n',selected.length);
     for (const id of tabs) $(id).setAttribute('aria-pressed',String(tab === id));
     $('filters').hidden = tab === 'scope';
+    $('same-system').hidden = tab === 'plans' || !selected.every(r => C.routes.has(r.id) && ChoicePlans.rules[r.universityId]);
+    for (const line of document.querySelectorAll('.tc-sample')) line.hidden = tab === 'plans';
+    $('skip-box').hidden = tab === 'plans' || !model?.columns.every(Boolean);
     if (tab === 'scope') scope();
     else if (!index) out.append(el('p',failed ? '逐题索引加载失败，请刷新。仍可查看考试科目与要求。' : '正在读取逐题索引…'));
     else if (selected.length < 2) out.append(el('p','请再添加一所学校，查看共同考点。'));
     else if (!model.topics) {
       const missing = selected.filter((r,i) => !model.columns[i]);
       out.append(el('p',missing.map(name).join('、') + '所选专攻暂无对应逐题样本。请改选带 ● 的项目或移除该校，当前不计算交集。'),action('查看考试科目与要求 →',() => $('scope').click()));
-    } else {
-      out.append(el('p',($('span').value === '0'
-        ? '各校收录年份长短不一，含旧制和早期试卷，适合查全不适合排优先级。'
-        : '各校各取最近 ' + $('span').value + ' 个收录年，时间窗口一致。') +
-        '按真题标签统计，含选答题。交集不等于本期共同必考范围。同年多场只计一年。'));
+    } else if (tab === 'plans') plans();
+    else {
+      out.append(el('p',$('verified').checked
+        ? '仅统计选考组合对应的同制卷，先筛制度再取最近收录年。含全部选答题，同年多场计一年。'
+        : '各校独立取样，年份可能不连续。此处合看所选年份所有卷（含选答），交集不等于共同必考。同年多场计一年。选考组合页单独按同制卷计算。'));
       if (skip.size) out.append(el('small','不计入：' + index.subjects.filter(x => skip.has(x.id)).map(x => x.name).join('、') + '。跨科题按其余标签保留。'));
-      for (const r of selected) {
-        const note = C.routes.get(r.id).note;
-        // 旧制、早期分册的说明只在全部年份时相关
-        if (note && ($('span').value === '0' || !/旧制|早期|不完整/.test(note))) out.append(el('small',name(r) + ' · ' + note));
+      for (const col of model.columns) {
+        const note = ChoicePlans.warning(col);
+        if (note) out.append(el('small',name(col.record) + ' · ' + note));
       }
       if (tab === 'sheet') sheet(); else topics();
     }
@@ -359,7 +473,10 @@
   }
   function render() {
     $('group-picker').hidden = !selected.some(r => r.universityId === 'sophia' && C.routes.has(r.id));
-    if (index) model = C.compare(index,selected,Number($('span').value),$('group').value,skip);
+    if (!selected.every(r => C.routes.has(r.id) && ChoicePlans.rules[r.universityId])) $('verified').checked = false;
+    const filterRegime = $('verified').checked || (tab === 'plans' && selected.every(r => ChoicePlans.rules[r.universityId]));
+    if (index) model = C.compare(index,selected,Number($('span').value),$('group').value,skip,
+      filterRegime ? ChoicePlans.eligible : null);
     skipPicker();
     cards();
     results();
@@ -385,8 +502,9 @@
     edit(selected.length,records.find(r => C.routes.has(r.id)) || records[0]);
     $('choices').lastElementChild.querySelector('select').focus();
   };
-  for (const id of tabs) $(id).onclick = () => { tab = id; single = ''; results(); };
-  $('span').onchange = $('group').onchange = () => { limit = 20; render(); };
+  for (const id of tabs) $(id).onclick = () => { tab = id; single = ''; render(); };
+  $('verified').checked = params.get('verified') === '1';
+  $('verified').onchange = $('span').onchange = $('group').onchange = () => { limit = 20; render(); };
   readProgress();
   render();
   window.addEventListener('pageshow',e => { if (e.persisted) { readProgress(); render(); } });

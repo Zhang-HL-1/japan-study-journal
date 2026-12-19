@@ -21,6 +21,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     const expected = { 'index.html': '首页', 'schools.html': '院校', 'exam-scope.html': '院校', 'campus-map.html': '院校', 'practice.html': '练习', 'topics.html': '练习', 'drill.html': '练习', 'past-papers.html': '练习', 'answers.html': '练习', 'desk.html': '我的书桌' };
     for (const [file, label] of Object.entries(expected)) {
       await page.goto(origin + '/' + file);
+      for (const nav of ['#nav-schools','#mobile-nav']) assert.equal(await page.locator(nav+' a[href="targets-compare.html"]').count(),1,file);
       assert.equal(await page.locator('.main-nav > a, .main-nav > .nav-group').count(), 4, file);
       const active = label.length === 2 && label !== '首页'
         ? await page.locator('.nav-group.is-active .nav-group-button').textContent()
@@ -81,6 +82,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     for (const view of [m, page]) {
       if (view === page) await view.goto(origin + '/timeline.html');
       await view.waitForSelector('#line[d]');
+      assert.match(await view.locator('time[datetime="2027-07-09"]').textContent(),/07.09–10、12–14/);
       assert.equal(await view.locator('.node').count(), events.length);
       assert.equal(await view.evaluate(() => {
         const path = document.getElementById('line');

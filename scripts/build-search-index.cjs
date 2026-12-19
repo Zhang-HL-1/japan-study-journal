@@ -28,7 +28,7 @@ function build() {
     ['answers.html', '答案书架', '练习册答案', 'answer 答案 解答'],
     ['coverage.html', '题库收录进度', '各校各年已拆题、仅有原卷与未收录', 'coverage 收录 进度 覆盖 拆题'],
     ['exam-scope.html', '考试科目与范围', '募集要项、科目与出题范围', 'scope 范围 要项 出願'],
-    ['targets-compare.html', '多校横向对比', '比较目标专攻与考试科目，生成共同考点题单', '目标学校 共同备考范围 院校对比'],
+    ['targets-compare.html', '多校横向对比', '比较选考组合与考试科目，生成共同考点题单', '目标学校 共同备考范围 院校对比'],
     ['schools.html', '院校资料', '按地区和学校浏览', 'school 院校 大学'],
     ['campus-map.html', '大学院地图', '校区位置地图', 'map 地图 校区'],
     ['desk.html', '我的书桌', '收藏、目标学校与同步', 'desk 书桌 收藏 目标 倒计时'],
@@ -112,6 +112,7 @@ function buildQuestions() {
   // 去掉“大学”“大”的简称（早稲田、東北），但不收会成为别校名字开头的简称（如“東京”）。
   const schools = hub.schools.filter(s => used.has(s.id)).map(s => {
     const own = full.get(s.id);
+    if (s.id === 'science-tokyo') own.push(normalizeSearch('东科大'));
     const short = own.map(w => w.replace(/大学$|大$/, '')).filter(w => w.length >= 2 &&
       ![...full].some(([id, words]) => id !== s.id && words.some(x => x.startsWith(w))));
     return [s.id, s.name, [...new Set([...own, ...short])]];

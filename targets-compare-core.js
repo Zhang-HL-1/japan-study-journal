@@ -49,14 +49,15 @@
   }
 
   // skip 为考生不打算选答的知识点科目。只去掉这些科目的标签，跨科题仍按其余标签计入。
-  function groups(index, record, span, paperGroup, skip = new Set()) {
+  function groups(index, record, span, paperGroup, skip = new Set(), eligible) {
     const route = routes.get(record.id);
     if (!route) return null;
-    const rows = index.questions.filter(r => {
+    let rows = index.questions.filter(r => {
       const p = index.papers[r.p];
       return p && p.schoolId === record.universityId && route.pattern.test(r.p) &&
         (!paperGroup || record.universityId !== 'sophia' || r.p.endsWith('-' + paperGroup));
     });
+    if (eligible) rows = rows.filter(r => eligible(index.papers[r.p],r.p));
     if (!rows.length) return null;
     const year = r => index.papers[r.p].year;
     const years = [...new Set(rows.map(year))].sort((a,b) => b-a);
@@ -75,8 +76,8 @@
     return { record, years, rows: sample, topics };
   }
 
-  function compare(index, records, span = 0, paperGroup = '', skip = new Set()) {
-    const columns = records.map(r => groups(index, r, span, paperGroup, skip));
+  function compare(index, records, span = 0, paperGroup = '', skip = new Set(), eligible) {
+    const columns = records.map(r => groups(index, r, span, paperGroup, skip, eligible));
     // 缺题库时不缩小分母，也不把缺失列当作未出题。
     if (columns.length < 2 || columns.includes(null)) return { columns, topics: null };
     const topics = [];

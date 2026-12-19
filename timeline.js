@@ -50,9 +50,10 @@
     const school = schools[event.school];
     const [year, month, day] = event.date.split('-');
     const until = event.end && (event.end.slice(5, 7) === month ? event.end.slice(-2) : event.end.slice(5).replace('-', '.'));
-    const stamp = month + '.' + day + (until ? '–' + until : '');
+    const stamp = event.schedule || month + '.' + day + (until ? '–' + until : '');
     const date = el('time', stamp, 'date');
     date.dateTime = event.date;
+    if (event.schedule) date.classList.add('split-date');
     date.prepend(el('small', year));
     const dot = el('span', '', 'dot');
     const label = el('span', event.title, 'label');
