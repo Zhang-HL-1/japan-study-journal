@@ -65,12 +65,37 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     assert.equal(await page.locator('#choices section').count(), 2);
     assert.equal(await page.locator('#choices section > select').first().inputValue(), 'tohoku-eng-electrical-energy-general');
     await page.click('#example');
-    // 默认各校最近 5 个收录年，时间窗口一致
+    // 默认各校最近 5 个收录年，实际年份可能不同
     assert.equal(await page.inputValue('#span'), '5');
     assert.equal(await page.innerText('#all strong'), '18');
     assert.equal(await page.locator('#choices section > select').first().locator('optgroup').first().getAttribute('label'), '有逐题真题');
     assert.equal(await page.locator('#choices section > select').nth(1).locator('optgroup').first().getAttribute('label'), '有逐题真题');
     assert.deepEqual(await page.locator('#choices .tc-head select').first().locator('optgroup').evaluateAll(g => g.map(x => x.label)), ['有逐题真题', '仅有招生资料']);
+    await page.check('#verified');
+    assert.match(await page.locator('#choices .tc-sample').last().innerText(),/3 年 \/ 24 题/);
+    assert.match(page.url(),/verified=1/);
+    await page.uncheck('#verified');
+    await page.click('#plans');
+    await page.waitForSelector('.plan-item');
+    assert.match(await page.innerText('#content h2'),/600 种组合/);
+    await shot(page,'choice-desktop');
+    await page.setViewportSize({width:390,height:844});
+    await page.locator('#content h2').scrollIntoViewIfNeeded();
+    await page.locator('#content h2').evaluate(el=>el.scrollIntoView({block:'center'}));
+    if (process.env.STUDY_ROOM_SCREENSHOTS) await page.screenshot({path:path.join(process.env.STUDY_ROOM_SCREENSHOTS,'choice-mobile.png')});
+    await page.locator('.plan-item > summary').first().click();
+    await page.locator('.plan-item details > summary').first().click();
+    await page.locator('.plan-item details details > summary').first().click();
+    assert.match(await page.locator('.plan-item a').first().getAttribute('href'),/question-practice/);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.locator('.plan-grid select').first().selectOption({index:1});
+    await page.selectOption('#plan-order','extra');
+    await page.reload();
+    await page.waitForSelector('.plan-item');
+    assert.match(await page.innerText('#content h2'),/40 种组合/);
+    assert.equal(await page.inputValue('#plan-order'),'extra');
+    await page.setViewportSize({width:1440,height:1000});
+    await page.click('#topics');
     await page.click('#skip-box summary');
     await page.locator('#skip input[value="physics"]').check();
     await page.locator('#skip input[value="device"]').check();

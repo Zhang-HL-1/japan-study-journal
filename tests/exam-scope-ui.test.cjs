@@ -504,7 +504,7 @@ test('Meiji school and subject multiselect keep real scopes, international rules
  const r=a.ids['scope-results'].children.find(e=>e.dataset.id==='meiji-ams-network-international-ii');await r.click();
  assert.ok(a.ids['scope-detail'].children.some(e=>e.className==='original-text'&&e.lang==='ja'&&e.textContent.includes('情報基礎・回路理論')));
  assert.ok(a.ids['scope-detail'].children.some(e=>e.className==='original-text'&&e.textContent.includes('解答を英語でも可')));
- const source=a.ids['scope-detail'].children.find(e=>e.className==='scope-source');await source.children.find(e=>e.tag==='button').click();assert.ok(source.children.find(e=>e.tag==='iframe').src.endsWith('a1778809689243.pdf#page=14'));
+ const source=a.ids['scope-detail'].children.find(e=>e.className==='scope-source');await source.children.find(e=>e.tag==='button').click();assert.ok(source.children.find(e=>e.tag==='iframe').src.endsWith('a1791854366734.pdf#page=14'));
  assert.equal(a.ids['scope-subject-mode'],undefined);
  await a.ids['scope-subject-clear'].click();assert.equal(a.ids['scope-results'].children.length,24);
 });

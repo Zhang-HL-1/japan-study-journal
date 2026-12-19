@@ -42,15 +42,15 @@
   }
 
   // ---------- 组合搜索：学校、年份、近 N 年、科目或知识点、难度 ----------
-  const QUESTIONS_PATH = 'data/search-questions.json';
+  const QUESTIONS_PATH = 'data/search-questions.json?v=20261218';
   const NUMERALS = { 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
   // 题目之外的常见附加词，出现时不影响筛选。
   const FILLERS = ['真题', '过去问', '过去题', '题目', '大学院', '的', '题', '年'].map(normalize).sort((a, b) => b.length - a.length);
 
   function numeral(text) {
     if (/^\d+$/.test(text)) return Number(text);
-    if (text === '十') return 10;
-    if (text.length === 2 && text[0] === '十') return 10 + (NUMERALS[text[1]] || 0);
+    const tens = /^([一二两三四五六七八九]?)十([一二三四五六七八九]?)$/.exec(text);
+    if (tens) return (NUMERALS[tens[1]] || 1) * 10 + (NUMERALS[tens[2]] || 0);
     return NUMERALS[text] || 0;
   }
 
@@ -59,9 +59,12 @@
     let text = String(query || '').normalize('NFKC').toLowerCase();
     const take = (pattern, fn) => { text = text.replace(pattern, (...m) => { fn(m); return ' '; }); };
     const filters = { schools: [], topics: [], years: null, recent: 0, difficulty: null };
-    take(/(?:难度|難度|难|難|difficulty)\s*(≥|>=|>|≧)?\s*(\d+(?:\.\d+)?)(?:\s*(?:-|~|〜|–|到|至)\s*(\d+(?:\.\d+)?))?\s*(以上|以下|\+)?/, m => {
+    take(/(?:难度|難度|难|難|difficulty)\s*(≥|>=|>|≧|≤|<=|<|≦)?\s*(\d+(?:\.\d+)?)(?:\s*(?:-|~|〜|–|到|至)\s*(\d+(?:\.\d+)?))?\s*(以上|以下|\+)?/, m => {
       const a = Number(m[2]), b = m[3] && Number(m[3]);
       if (b) filters.difficulty = { min: Math.min(a, b), max: Math.max(a, b), label: '难度 ' + Math.min(a, b) + '–' + Math.max(a, b) };
+      else if (m[1] === '>') filters.difficulty = { min: a, max: 10, above: true, label: '难度 > ' + a };
+      else if (m[1] === '<') filters.difficulty = { min: 0, max: a, below: true, label: '难度 < ' + a };
+      else if (['≤','<=','≦'].includes(m[1])) filters.difficulty = { min: 0, max: a, label: '难度 ' + a + ' 以下' };
       else if (m[1] || m[4] === '以上' || m[4] === '+') filters.difficulty = { min: a, max: 10, label: '难度 ' + a + ' 以上' };
       else if (m[4] === '以下') filters.difficulty = { min: 0, max: a, label: '难度 ' + a + ' 以下' };
       else filters.difficulty = { min: a - 0.5, max: a + 0.49, label: '难度约 ' + a };
@@ -111,7 +114,9 @@
       if (filters.schools.length && !filters.schools.includes(school)) return false;
       if (filters.years && !filters.years.has(year)) return false;
       if (filters.recent && !recent.get(school)?.has(year)) return false;
-      if (filters.difficulty && !(score != null && score >= filters.difficulty.min && score <= filters.difficulty.max)) return false;
+      const d = filters.difficulty;
+      if (d && (score == null || (d.above ? score <= d.min : score < d.min) ||
+        (d.below ? score >= d.max : score > d.max))) return false;
       const tags = topics ? topics.split(' ') : [];
       return filters.topics.every(id => id.includes('.') ? tags.includes(id) : tags.some(t => t.startsWith(id + '.')));
     }).sort((a, b) => b[3] - a[3] || order.get(a[2]) - order.get(b[2]) || a[1].localeCompare(b[1]));

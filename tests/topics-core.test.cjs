@@ -32,7 +32,14 @@ test('a subject id covers its topics plus the questions only classified to the s
   const subject = index.subjects.find(s => s.id === 'physics');
   const rows = T.queue(index, { topic: 'physics' });
   assert.equal(rows.length, subject.count);
-  assert.ok(rows.some(r => !r.k.length && (r.s || []).includes('physics')));
+  assert.ok(rows.some(r => r.q === 'osaka-ee-2005-denjien-q4' && r.k.includes('physics.nuclear')));
+  assert.ok(T.queue(index,{topic:'chemistry.physical'}).some(r=>r.q==='osaka-ee-2007-denjien-q6'));
+  assert.ok(index.questions.every(r=>r.k.length));
+  // 目前全库已细分。用一条只有科目的样本继续覆盖回退逻辑。
+  const fixture = { ...index, questions:[...index.questions,{...rows[0],q:'subject-only',k:[],s:['physics']}] };
+  const expanded = T.queue(fixture,{topic:'physics'});
+  assert.equal(expanded.length,rows.length+1);
+  assert.ok(expanded.some(r => r.q==='subject-only' && !r.k.length && r.s.includes('physics')));
   assert.deepEqual(T.queue(index, {}), []);
 });
 

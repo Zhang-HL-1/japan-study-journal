@@ -9,7 +9,7 @@
 | 我想做什么 | 入口 | 可以查到什么 |
 | --- | --- | --- |
 | 确定报考方向 | [大学院地图](https://zhang-hl-1.github.io/japan-study-journal/campus-map.html) | 按地区、学校和研究科找校区及研究基地 |
-| 比较目标校 | [多校横向对比](https://zhang-hl-1.github.io/japan-study-journal/targets-compare.html) | 选择 2–4 校的专攻和选拔，核对考试要求，按真题年份覆盖率生成共同考点题单 |
+| 比较目标校 | [多校横向对比](https://zhang-hl-1.github.io/japan-study-journal/targets-compare.html) | 选择 2–4 校的专攻和选拔，核对考试要求，按真题年份覆盖率生成共同考点题单，比较[选考组合](https://zhang-hl-1.github.io/japan-study-journal/targets-compare.html?view=plans) |
 | 确认考哪些科目 | [考试科目与范围](https://zhang-hl-1.github.io/japan-study-journal/exam-scope.html) | 选拔方式、适用年度、官方日文原文及 PDF 出处 |
 | 看收录到哪一年 | [题库收录进度](https://zhang-hl-1.github.io/japan-study-journal/coverage.html) | 各校每年是已拆题、仅有原卷还是未收录 |
 | 找一份历年试卷 | [过去问题库](https://zhang-hl-1.github.io/japan-study-journal/past-papers.html) | 按院校、专攻和年份查看或下载原卷 |
@@ -23,18 +23,20 @@
 
 ## 收录范围
 
-截至 2026 年 12 月 12 日，按仓库中的资料和题库索引统计。
+截至 2026 年 12 月 19 日，按仓库中的资料和题库索引统计。
 
 | 内容 | 覆盖范围 |
 | --- | --- |
 | 院校与考试资料 | 23 所大学，55 处校区及研究基地，1,058 条考试资料入口 |
 | 整卷练习 | 13 所大学，929 组原卷练习 |
 | 逐题练习 | 12 所大学，401 份逐题卷，2,491 个练习条目 |
-| 知识点 | 13 个科目，64 个知识点 |
+| 知识点 | 13 个科目，65 个知识点 |
 
 同一场考试可能同时提供整卷和逐题练习，两类数量不能相加。修考报告只统计已拆题的资料。考点频率按实际有题的年份计算，难度为[本站估算](docs/difficulty-rubric.md)。
 
 > 报考前请核对目标入学年度及选拔方式，以大学最新发布的募集要项为准。真题年份可能是考试实施年或入学年度，具体口径见各校报告。
+
+数据检查结果见[题库与链接审计](docs/bank-audit.md)。
 
 ## 保存进度
 
@@ -72,6 +74,7 @@ node scripts/build-paper-practice.cjs --check
 node scripts/build-question-collections.cjs --check
 node scripts/build-topic-index.cjs --check
 node scripts/build-search-index.cjs --check
+node scripts/build-coverage.cjs --check
 node --test tests/*.test.cjs
 ```
 

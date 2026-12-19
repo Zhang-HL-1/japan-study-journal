@@ -50,3 +50,4 @@ dialog a:hover { text-decoration: underline; }
   #guides { font-size: 13px; }
   #route { margin-top: 0; }
 }
+.date.split-date { font-size: 16px; text-wrap: balance; }

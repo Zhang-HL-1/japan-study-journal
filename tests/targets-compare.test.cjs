@@ -74,3 +74,40 @@ test('默认各校取同样多的收录年，排除不选答科目后只按其�
   assert.ok(sheet.every(item => item.topics.length && item.row.k.some(k => !skip.has(k.split('.')[0]))));
   assert.ok(sheet.some(item => item.row.k.some(k => skip.has(k.split('.')[0]))));
 });
+
+const P = require('../choice-plans');
+const ratings = {};
+for (const [id,p] of Object.entries(require('../data/difficulty/ratings.json').papers))
+  for (const key of p.paperIds || [id]) ratings[key] = p;
+test('选考按真实题位组合并排除异制、不完整和无规则样本', () => {
+  const counts = {utokyo:15,'science-tokyo':2,tohoku:20,kyushu:20,osaka:6,uec:315,hokkaido:100};
+  for (const r of catalog.filter(r=>C.routes.has(r.id))) {
+    const c = C.compare(index,[r]).columns[0];
+    const list = P.options(c,index,ratings,{});
+    assert.equal(list.length, r.universityId==='kobe' ? (r.id.includes('physics') ? 1 : 4) : counts[r.universityId] || 0,r.id);
+    assert.equal(new Set(list.map(p=>p.id)).size,list.length);
+    if (r.universityId==='hokkaido') {
+      assert.match(P.warning(C.compare(index,[r],5).columns[0]),/2016 仅收录第二册/);
+      assert.ok(list.every(p=>p.rows.length===15 && p.rows.every(x=>x.session>=2019)));
+    }
+    if (r.universityId==='tohoku') assert.ok(list.every(p=>p.rows.length===12 && p.rows.every(x=>x.session>='2024-08')));
+    if (r.universityId==='uec') assert.ok(list.every(p=>p.rows.some(x=>['circuit','optics','quantum','chem','molbio'].includes(x.key))));
+  }
+});
+test('组合重合、额外考点、难问和个人练习覆盖按选中试题计算', () => {
+  const columns = C.compare(index,sample,5).columns;
+  const lists = columns.map(c=>P.options(c,index,ratings,{}));
+  const rows = P.rank(lists,'overlap');
+  assert.equal(rows.length,600);
+  assert.ok(rows.every(x=>x.overlap<=rows[0].overlap && x.practiced===0));
+  const plan = rows[0];
+  assert.equal(plan.size,new Set(plan.parts.flatMap(p=>[...p.topics])).size);
+  assert.equal(plan.hard,plan.parts.flatMap(p=>p.rows.flatMap(r=>r.scores)).filter(s=>s>=6).length);
+  assert.ok(plan.common.every(t=>plan.parts.every(p=>p.topics.has(t))));
+  assert.ok(plan.extra.every(t=>plan.parts.some(p=>!p.topics.has(t))));
+  const r = lists[0][0].rows[0];
+  lists[0] = P.options(columns[0],index,ratings,{[r.q]:{completed:true}});
+  assert.equal(P.rank(lists,'progress')[0].practiced,new Set(r.k).size);
+  assert.equal(P.rank(lists,'extra')[0].extra.length,Math.min(...rows.map(x=>x.extra.length)));
+  assert.deepEqual(P.options(columns[0],index,{},{}),[]);
+});
