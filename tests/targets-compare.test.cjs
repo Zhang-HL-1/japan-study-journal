@@ -80,11 +80,11 @@ const ratings = {};
 for (const [id,p] of Object.entries(require('../data/difficulty/ratings.json').papers))
   for (const key of p.paperIds || [id]) ratings[key] = p;
 test('选考按真实题位组合并排除异制、不完整和无规则样本', () => {
-  const counts = {utokyo:15,'science-tokyo':2,tohoku:20,kyushu:20,osaka:6,uec:315,hokkaido:100};
+  const counts = {waseda:1,keio:1,sophia:22,tus:1,utokyo:15,'science-tokyo':2,tohoku:20,kyushu:20,osaka:6,uec:315,hokkaido:100};
   for (const r of catalog.filter(r=>C.routes.has(r.id))) {
     const c = C.compare(index,[r]).columns[0];
     const list = P.options(c,index,ratings,{});
-    assert.equal(list.length, r.universityId==='kobe' ? (r.id.includes('physics') ? 1 : 4) : counts[r.universityId] || 0,r.id);
+    assert.equal(list.length, r.id==='tus-creative-electrical' ? 4 : r.universityId==='kobe' ? (r.id.includes('physics') ? 1 : 4) : counts[r.universityId] || 0,r.id);
     assert.equal(new Set(list.map(p=>p.id)).size,list.length);
     if (r.universityId==='hokkaido') {
       assert.match(P.warning(C.compare(index,[r],5).columns[0]),/2016 仅收录第二册/);
@@ -110,4 +110,65 @@ test('组合重合、额外考点、难问和个人练习覆盖按选中试题�
   assert.equal(P.rank(lists,'progress')[0].practiced,new Set(r.k).size);
   assert.equal(P.rank(lists,'extra')[0].extra.length,Math.min(...rows.map(x=>x.extra.length)));
   assert.deepEqual(P.options(columns[0],index,{},{}),[]);
+});
+
+function plansFor(id, filters = {}, span = 0) {
+  const [col] = C.compare(index,[find(id)],span,filters.group === 'early' ? 'electrical' : filters.group,new Set(),
+    (p,key,r) => P.eligible(p,key,r,filters)).columns;
+  return P.options(col,index,ratings,{},filters);
+}
+
+test('早大三种卷型按制度切换后再取最近年份，未注明选答的卷只作参考', () => {
+  const id = 'waseda-electronic-physical';
+  const [recent] = plansFor(id);
+  assert.match(recent.label,/参考/);
+  assert.equal(recent.rows.length,61);
+  const [triple] = plansFor(id,{waseda:'triple'});
+  assert.equal(triple.rows.length,19);
+  const pairs = plansFor(id,{waseda:'pair'},3);
+  assert.equal(pairs.length,3);
+  for (const p of pairs) {
+    assert.deepEqual([...new Set(p.rows.map(r=>r.session))],['2017','2016','2015']);
+    assert.equal(new Set(p.rows.map(r=>r.key)).size,2);
+  }
+});
+
+test('庆应数学卷不混入小论文，旧 I4 只计入两篇的考点及评分', () => {
+  const id = 'keio-st-electrical-august';
+  assert.equal(plansFor(id)[0].rows.length,12);
+  const options = plansFor(id,{keio:'essay'});
+  assert.equal(options.length,3);
+  assert.deepEqual(options.map(p=>p.rows.find(r=>r.q.endsWith('i4')).parts.map(x=>x[0])),
+    [['(1)','(2)'],['(1)','(3)'],['(2)','(3)']]);
+  assert.deepEqual(options[0].rows.find(r=>r.q.endsWith('i4')).k,['circuit.highfreq','math.fourier']);
+  assert.equal(ratings['keio-i-electrical-2021'].questions['keio-i-electrical-2021-i4'].parts.length,3);
+});
+
+test('理科大一般和留学生卷独立，创域一般数学四选三不漏其他三科', () => {
+  for (const foreign of [false,true]) {
+    const [p] = plansFor('tus-eng-electrical'+(foreign?'-foreign':''));
+    assert.ok(p.rows.every(r=>r.p.endsWith(foreign?'-intl':'-general')));
+    assert.equal(p.rows.length,foreign?19:51);
+  }
+  const choices = plansFor('tus-creative-electrical');
+  assert.equal(choices.length,4);
+  for (const p of choices) {
+    assert.equal(p.rows.length,13);
+    assert.equal(p.rows.filter(r=>r.p.endsWith('sugaku')).length,3);
+  }
+  assert.equal(plansFor('tus-creative-electrical-foreign')[0].rows.length,1);
+});
+
+test('上智按月份和出愿科目分卷，跨题群只比共同年度', () => {
+  for (const term of ['september','february']) {
+    const id = 'sophia-st-electrical-'+term+'-general';
+    const choices = plansFor(id);
+    assert.equal(choices.length,22);
+    assert.ok(choices.every(p=>p.rows.every(r=>r.p.includes('2025-'+term))));
+    assert.equal(choices[0].rows.length,6);
+    assert.ok(choices.slice(1).every(p=>p.rows.length===5 && p.rows.every(r=>r.p.endsWith('information'))));
+    assert.equal(plansFor(id,{group:'electrical'})[0].rows.length,12);
+    assert.equal(plansFor(id,{group:'information'}).length,21);
+    if (term === 'september') assert.equal(plansFor(id,{group:'early'})[0].rows.length,21);
+  }
 });

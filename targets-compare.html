@@ -10,17 +10,18 @@
   <link rel="stylesheet" href="editorial.css?v=20261021-desk" />
   <link rel="stylesheet" href="study-room.css?v=20261016-answers" />
   <link rel="stylesheet" href="theme.css?v=20261217-search">
-  <link rel="stylesheet" href="targets-compare.css?v=20261218-choice">
+  <link rel="stylesheet" href="targets-compare.css?v=20261219-ee">
   <script src="targets-core.js?v=20261125-targets" defer></script>
   <script src="question-bank.js?v=20261212-ut" defer></script>
   <script src="topics-core.js?v=20261129-difficulty" defer></script>
   <script src="exam-scope-data.js?v=20261219-isct" defer></script>
   <script src="exam-scope-subjects.js?v=20261216-waseda" defer></script>
   <script src="exam-scope-core.js?v=20261216-waseda" defer></script>
-  <script src="targets-compare-core.js?v=20261219-sessions" defer></script>
+  <script src="targets-compare-core.js?v=20261219-ee" defer></script>
   <script src="question-difficulty.js?v=20261218" defer></script>
-  <script src="choice-plans.js?v=20261218" defer></script>
-  <script src="targets-compare.js?v=20261218-choice" defer></script>
+  <script src="report-keio.js?v=20261217-keio" defer></script>
+  <script src="choice-plans.js?v=20261219-ee" defer></script>
+  <script src="targets-compare.js?v=20261219-ee" defer></script>
   <script src="script.js" defer></script>
   <script src="text-normalize.js?v=20261125-search" defer></script><script src="site-search.js?v=20261218-choice" defer></script>
   <script src="site-nav.js?v=20261125-nav" defer></script>
@@ -80,8 +81,10 @@
     </nav>
     <div id="filters">
       <label>逐题样本 <select id="span"><option value="5">各校最近 5 个收录年</option><option value="3">各校最近 3 个收录年</option><option value="0">全部收录年份（含旧制）</option></select></label>
-      <label hidden id="group-picker">上智题群 <select id="group"><option value="">全部收录题群</option><option value="electrical">电气电子</option><option value="information">信息学</option></select></label>
-      <label id="same-system" hidden><input id="verified" type="checkbox"> 仅看选考组合所用制度</label>
+      <label hidden id="group-picker">上智题群 <select id="group"><option value="">全部收录题群</option><option value="electrical">电气电子</option><option value="information">信息学</option><option value="early" id="sophia-old" hidden>电气电子 · 2016–2018</option></select></label>
+      <label id="waseda-picker" hidden>早大卷型 <select id="waseda"><option value="recent">2021–2026 · 三科参考</option><option value="triple">2018–2019 · 三科全答</option><option value="pair">2014–2017 · 三选二</option></select></label>
+      <label id="keio-picker" hidden>庆应卷型 <select id="keio"><option value="math">2022–2024 · 数学卷</option><option value="essay">2021 · 小论文卷</option></select></label>
+      <label id="same-system" hidden><input id="verified" type="checkbox"> 仅看选考组合对应样本</label>
       <details id="skip-box" hidden><summary>不选答的科目 <span id="skip-count"></span></summary><fieldset id="skip"><legend class="sr-only">不选答的科目</legend></fieldset></details>
     </div>
     <div id="content" aria-live="polite">正在读取逐题索引…</div>

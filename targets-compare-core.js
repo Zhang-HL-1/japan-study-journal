@@ -57,7 +57,7 @@
       return p && p.schoolId === record.universityId && route.pattern.test(r.p) &&
         (!paperGroup || record.universityId !== 'sophia' || r.p.endsWith('-' + paperGroup));
     });
-    if (eligible) rows = rows.filter(r => eligible(index.papers[r.p],r.p));
+    if (eligible) rows = rows.filter(r => eligible(index.papers[r.p],r.p,record));
     if (!rows.length) return null;
     const year = r => index.papers[r.p].year;
     const years = [...new Set(rows.map(year))].sort((a,b) => b-a);
