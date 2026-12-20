@@ -2,7 +2,7 @@
   'use strict';
   const T = window.StudyTargets;
   const $ = id => document.getElementById(id);
-  const schools = ((window.SCHOOL_HUB_DATA && window.SCHOOL_HUB_DATA.schools) || []).map(s => ({ id: s.id, name: s.name }));
+  const schools = window.SCHOOL_HUB_DATA?.schools || [];
   const nameOf = id => (schools.find(s => s.id === id) || {}).name || id;
   let targets = [], topicIndex = null, records = {}, editing = '';
 
@@ -63,12 +63,17 @@
     dates.append(dateChip('出願截止', t.deadline), dateChip('考试', t.exam));
     const links = el('nav', 'target-links');
     links.setAttribute('aria-label', nameOf(t.school) + ' 的资料');
-    const hasQuestions = !topicIndex || T.schoolProgress(topicIndex, t.school, {}).total > 0;
-    if (hasQuestions) links.append(a('topics.html?' + new URLSearchParams({ school: t.school }), '按知识点练 →'));
-    links.append(
-      a('past-papers.html?' + new URLSearchParams({ school: t.school }), '过去问'),
-      a('exam-scope.html?' + new URLSearchParams({ school: t.school }), '考试范围与要项'),
-    );
+    const profileOnly = schools.find(s => s.id === t.school)?.profileOnly;
+    if (profileOnly) {
+      links.append(a('schools.html?' + new URLSearchParams({ school: t.school }), '专业与官方招生入口 →'));
+    } else {
+      const hasQuestions = !topicIndex || T.schoolProgress(topicIndex, t.school, {}).total > 0;
+      if (hasQuestions) links.append(a('topics.html?' + new URLSearchParams({ school: t.school }), '按知识点练 →'));
+      links.append(
+        a('past-papers.html?' + new URLSearchParams({ school: t.school }), '过去问'),
+        a('exam-scope.html?' + new URLSearchParams({ school: t.school }), '考试范围与要项'),
+      );
+    }
     const actions = el('div', 'target-actions');
     const edit = el('button', 'plain-button', '修改'); edit.type = 'button';
     edit.addEventListener('click', () => startEdit(t));
@@ -78,7 +83,9 @@
       persist(`已移除 ${nameOf(t.school)}。`);
     });
     actions.append(edit, drop);
-    article.append(head, dates, progressBlock(t), links, actions);
+    article.append(head, dates);
+    if (!profileOnly) article.append(progressBlock(t));
+    article.append(links, actions);
     return article;
   }
 

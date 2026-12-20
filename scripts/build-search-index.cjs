@@ -36,6 +36,11 @@ function build() {
   for (const [url, title, sub, extra] of pages) entries.push(['page', title, sub, url, extra]);
 
   for (const s of hub.schools) {
+    if (s.profileOnly) {
+      entries.push(['school', s.name, s.location + ' · ' + s.graduates.map(g => g.name).join('、') + ' · 招生入口',
+        'schools.html?' + q({ school: s.id }), [s.id, ...s.aliases, s.search].join(' ')]);
+      continue;
+    }
     entries.push(['school', s.name, `院校资料 · 考试范围 ${s.records} 条 · 过去问 ${s.papers} 份`, 'schools.html?' + q({ school: s.id }), [s.id, ...(s.aliases || [])].join(' ')]);
   }
 
@@ -108,7 +113,7 @@ function buildQuestions() {
     for (const key of paper.paperIds || [id]) ratings[key] = exam;
   }
   const used = new Set(Object.values(topics.papers).map(p => p.schoolId));
-  const full = new Map(hub.schools.map(s => [s.id, [s.name, s.id, ...(s.aliases || [])].map(normalizeSearch).filter(Boolean)]));
+  const full = new Map(hub.schools.filter(s => !s.profileOnly).map(s => [s.id, [s.name, s.id, ...(s.aliases || [])].map(normalizeSearch).filter(Boolean)]));
   // 去掉“大学”“大”的简称（早稲田、東北），但不收会成为别校名字开头的简称（如“東京”）。
   const schools = hub.schools.filter(s => used.has(s.id)).map(s => {
     const own = full.get(s.id);

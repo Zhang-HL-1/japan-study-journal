@@ -4,7 +4,7 @@ const {build,serialize}=require('../scripts/build-school-index.cjs'),core=requir
 test('school summaries are deterministic and up to date with all source catalogs',()=>{
  assert.deepEqual(data,build(exams,papers,map));
  assert.equal(fs.readFileSync(path.join(__dirname,'../school-hub-data.js'),'utf8'),serialize(data));
- assert.equal(data.schools.length,23);assert.ok(Buffer.byteLength(serialize(data))<60000);
+ assert.equal(data.schools.length,32);assert.ok(Buffer.byteLength(serialize(data))<60000);
  assert.equal(data.schools.reduce((n,s)=>n+s.records,0),exams.records.length);
  assert.equal(data.schools.reduce((n,s)=>n+s.papers,0),papers.papers.length);
 });
@@ -27,4 +27,20 @@ test('school summary remains small, loads no full catalogs, and all page assets 
  assert.ok(!/src="(?:exam-scope-data|past-papers-data|campus-map-data)\.js/.test(html));
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
  for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g)){if(/^(#|data:|https?:)/.test(m[1]))continue;assert.ok(fs.existsSync(path.join(root,m[1].split(/[?#]/)[0])),m[1]);}
+});
+test('profile-only schools have verified university destinations and no invented coverage',()=>{
+ const domains={nitech:'nitech',kyutech:'kyutech',hiroshima:'hiroshima-u',kit:'kit',tmu:'tmu',kansai:'kansai-u',kwansei:'kwansei',doshisha:'doshisha',ritsumeikan:'ritsumei'};
+ const profiles=data.schools.filter(s=>s.profileOnly);
+ assert.deepEqual(profiles.map(s=>s.id).sort(),Object.keys(domains).sort());
+ assert.equal(profiles.flatMap(s=>s.graduates).length,13);
+ for(const s of profiles){
+  assert.equal(s.records+s.papers+s.pdfs+s.campuses.length,0);
+  assert.ok(s.graduates.length && s.regions.every(id=>data.regions.some(r=>r.id===id)));
+  for(const g of s.graduates){
+   const url=new URL(g.url);
+   assert.ok(url.protocol==='https:' && url.hostname.endsWith('.'+domains[s.id]+'.ac.jp'));
+   assert.ok(g.programs.length && g.programs.every(p=>s.search.includes(p)));
+  }
+ }
+ assert.throws(()=>build(exams,papers,map,[{id:'utokyo'}]),/Duplicate school/);
 });

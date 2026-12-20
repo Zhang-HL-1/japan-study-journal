@@ -2,18 +2,31 @@
 
 以学校为入口，把已收录的考试范围、历史原卷、校区资料放在同一页。页面沿用暖白色、衬线标题与卡片风格。
 
-- `schools.html`：23 所学校的目录，支持中文别名与日文名称搜索、按已收录校区地区筛选。
+- `schools.html`：32 所学校的目录，支持中文别名与日文名称搜索、按地区筛选。
 - `schools.html?school=waseda`：学校汇总、研究科资料入口、校区清单。链接保留实际研究科名称，不做历史名称推测映射。
 - `q`、`region`：目录筛选写入网址；打开学校与返回目录保留筛选。快速切校支持浏览器返回。
 - 考试范围、过去问、地图提供返回当前院校汇总的入口。
 
 ## 数据口径与维护
 
-`school-hub-data.js` 是从三个现有目录生成的约 24 KB 索引，不包含考试原文或 PDF 内容。院校页不加载三个完整目录。
-更新 `exam-scope-data.js`、`past-papers-data.js` 或 `campus-map-data.js` 后执行：
+### 仅收录院校资料的学校
+
+[九校目录](../schools.html?q=招生入口)按修士或博士前期课程展示部分理工方向和官方招生页。地区按学校所在地筛选，不计入校区、考试范围或真题数量。整理完整考试范围时，从 `data/school-profiles.json` 移出该校，沿用学校 ID 以保留书桌目标。更新两个索引及页面统计。
+
+2026-12-20 核对了各研究科招生入口。专攻与课程名称另参照以下校方资料。
+
+- [名古屋工业大学](https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf)按工学专攻下的系和项目展示。
+- 九州工业大学按[工学府](https://www.kyutech.ac.jp/examination/e-master.html)、[情报工学府](https://www.kyutech.ac.jp/department/joho-kougakuhu.html)与[生命体工学研究科](https://www.lsse.kyutech.ac.jp/departments/features.html)分列，后者采用 [2026 年度改组](https://www.kyutech.ac.jp/department/seimeitai.html)后的专攻名。
+- [广岛大学](https://www.hiroshima-u.ac.jp/adse/admission/m_admission)、[京都工艺纤维大学](https://www.kit.ac.jp/test_index/gs_news/graduate-m/)、[东京都立大学](https://www.sd.tmu.ac.jp/entrance/postgraduate.html)分别按项目、专攻和学域列出。 都立大按[2027 年招生学域表](https://www.sd.tmu.ac.jp/extra/download.html?d=assets/files/download/nyushi/2027gaibueigo.pdf)采用「電気電子工学域」。
+- 关西大学分别查阅[理工](https://www.kansai-u.ac.jp/stem/faculty/gr_sch_index.html)和[综合信息](https://www.kansai-u.ac.jp/Fc_inf/gs/)。关西学院大学见[理工学研究科要项](https://www.kwansei.ac.jp/academics/graduate/admissions/sci-tech/)，同志社大学见[专攻一览](https://www.doshisha.ac.jp/academics/graduate_list/index.html#college09)。
+- 立命馆大学的[理工](https://www.ritsumei.ac.jp/gsse/introduce/course.html/)与[信息理工](https://www.ritsumei.ac.jp/gsise/introduce/course/)共用一般招生要项列表，按研究科分别下载。
+
+`school-hub-data.js` 是从现有目录和基础资料生成的约 34 KB 索引，不包含考试原文或 PDF 内容。院校页不加载三个完整目录。
+更新 `exam-scope-data.js`、`past-papers-data.js`、`campus-map-data.js` 或 `data/school-profiles.json` 后执行：
 
 ```sh
 node scripts/build-school-index.cjs
+node scripts/build-search-index.cjs
 ```
 
 CI 通过 `--check` 检查索引与目录同步。一般入试与留学生相关数量可能重叠；原卷按组计数，PDF 按每校唯一 URL 去重。核对日期表示已收录考试条目的日期范围，不代表所有资料已重新核验。
