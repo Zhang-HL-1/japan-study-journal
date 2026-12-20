@@ -176,6 +176,49 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
       await page.setViewportSize({ width, height: 900 });
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'no horizontal scroll at ' + width);
     }
+    // Four additional schools: each route filters its own paper before ranking.
+    await page.setViewportSize({width:1440,height:1000});
+    const records = 'waseda-electronic-physical,keio-st-electrical-august,tus-creative-electrical,sophia-st-electrical-february-general';
+    await page.goto(origin+'/targets-compare.html?view=plans&records='+records);
+    await page.waitForSelector('.plan-item');
+    assert.match(await page.innerText('#content h2'),/88 种组合/);
+    assert.equal(await page.locator('.fixed-plan').count(),2);
+    await page.selectOption('#waseda','pair');
+    await page.selectOption('#keio','essay');
+    await page.selectOption('#group','electrical');
+    assert.match(await page.innerText('#content h2'),/36 种组合/);
+    await page.reload();
+    await page.waitForSelector('.plan-item');
+    assert.equal(await page.inputValue('#keio'),'essay');
+    assert.equal(await page.inputValue('#waseda'),'pair');
+    assert.equal(await page.inputValue('#group'),'electrical');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.locator('#views').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+    const capture = async name => {
+      await page.evaluate(()=>document.fonts.ready);
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+      if (process.env.STUDY_ROOM_SCREENSHOTS) await page.screenshot({path:path.join(process.env.STUDY_ROOM_SCREENSHOTS,name+'.png')});
+    };
+    await capture('ee-plans-desktop');
+    await page.setViewportSize({width:390,height:844});
+    await page.locator('#content h2').evaluate(el=>el.scrollIntoView({block:'center'}));
+    await capture('ee-plans-mobile');
+    await page.selectOption('#group','information');
+    assert.match(await page.innerText('#content h2'),/756 种组合/);
+    await page.locator('.plan-item > summary').first().click();
+    const keio = page.locator('.plan-item[open] > details').nth(1);
+    await keio.locator(':scope > summary').click();
+    await keio.locator('details > summary').first().click();
+    assert.ok(await page.locator('.plan-item a[href*="keio-i-electrical-2021"]').count()===4);
+    for (const width of [320,390,768,1440]) {
+      await page.setViewportSize({width,height:844});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),String(width));
+    }
+    assert.deepEqual(await page.locator('#sophia-old').evaluate(o => [o.hidden, o.disabled]),[true,true]);
+    await page.goto(origin+'/targets-compare.html?view=plans&group=early&records='+records.replace('february','september'));
+    await page.waitForSelector('.plan-item');
+    assert.match(await page.innerText('.plan-grid section:last-child'),/七题全答/);
+    assert.equal(await page.inputValue('#group'),'early');
     assert.deepEqual(errors, []);
     console.log('Target school checks passed: empty state, add/validate, picker exclusion, countdown states, progress and topic gaps, homepage countdown, edit, remove with cross-tab sync, broken storage and mobile widths.');
   } finally {

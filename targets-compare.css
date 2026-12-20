@@ -107,3 +107,6 @@
   .tc .plan-item > summary small { text-align:left; }
   .tc #views button { font-size:clamp(.74rem,3.5vw,.94rem); }
 }
+.tc .fixed-plan { margin-top:auto; color:var(--clay-ink); font-size:.92rem; line-height:1.6; }
+.tc #filters label { max-width:100%; }
+.tc #filters label[hidden] { display:none; }

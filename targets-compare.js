@@ -53,7 +53,7 @@
     single = '';
     limit = 20;
     if (tab === 'sheet') tab = 'topics';
-    $('group').value = '';
+    for (const id of ['group','waseda','keio']) $(id).selectedIndex = 0;
     render();
   }
   function edit(i, record) {
@@ -124,6 +124,9 @@
     const u = new URLSearchParams({ records:selected.map(r => r.id).join(','), view:tab });
     if ($('span').value !== '5') u.set('span',$('span').value);
     if (!$('group-picker').hidden && $('group').value) u.set('group',$('group').value);
+    for (const id of ['waseda','keio']) {
+      if (selected.some(r => r.universityId === id) && $(id).selectedIndex > 0) u.set(id,$(id).value);
+    }
     if (bucket !== 'all') u.set('show',bucket);
     if ($('verified').checked) u.set('verified','1');
     if (skip.size) u.set('skip',[...skip].join(','));
@@ -333,7 +336,7 @@
           ' · 难问 ' + stats.hard + '/' + stats.total + '（' + percent(stats.hard,stats.total) + '）'));
         for (const r of group) {
           const a = question(r);
-          const hard = planRatings[r.p].questions[r.q].parts.filter(p => p[1] >= 6);
+          const hard = r.parts.filter(p => p[1] >= 6);
           if (hard.length) a.append(el('small','难问 ' + hard.map(([n,s]) => n + ' ' + s + '分').join('、')));
           year.append(a);
         }
@@ -342,13 +345,10 @@
       box.append(school);
     });
   }
+  function planFilters() {
+    return { group:$('group').value, waseda:$('waseda').value, keio:$('keio').value };
+  }
   function plans() {
-    const unsupported = selected.filter(r => !ChoicePlans.rules[r.universityId]);
-    if (unsupported.length) {
-      out.append(el('p',unsupported.map(name).join('、') + '所选项目暂未建立可核实的选答组合。请换选东大、东科大、东北大、北海道大学、九大、阪大、电通大或神户大的逐题项目。'),
-        action('查看三校示例', () => $('example').click()));
-      return;
-    }
     if (!planRatings) {
       out.append(el('p','正在读取小问评分…'));
       if (!loading) {
@@ -357,30 +357,37 @@
       }
       return;
     }
-    const lists = model.columns.map(c => ChoicePlans.options(c,index,planRatings,progress));
+    const lists = model.columns.map(c => ChoicePlans.options(c,index,planRatings,progress,planFilters()));
     if (lists.some(list => !list.length)) {
       out.append(el('p','缺少对应的完整试卷或小问评分，暂不排名。请刷新后重试。'));
       return;
     }
-    out.append(el('p','先按下列制度筛选，再取所选收录年。按原卷题位选答，包含必答题。共同考点页的科目排除不用于组合。'));
+    out.append(el('p','先按卷型取样，再按原卷题位组合。固定科目自动纳入，标为参考的样本仅用于对照。此处不使用共同考点页的排除项。'));
     const grid = el('div',null,'plan-grid');
     const filtered = lists.map((list,i) => {
       const r = selected[i], card = el('section'), select = el('select');
       const sessions = [...new Set(list[0].rows.map(x => x.session))];
       const basis = index.papers[list[0].rows[0].p].yearBasis === 'exam' ? '实施年' : '年度';
-      card.append(link(name(r) + ' · 查要项 ↗',scopeURL(r)),el('small',ChoicePlans.rules[r.universityId][0]),
+      card.append(link(name(r) + ' · 查要项 ↗',scopeURL(r)),el('small',ChoicePlans.description(r,planFilters())),
         el('small',basis + ' ' + sessions.join('、')));
+      if (list.length === 1) {
+        locks.delete(r.id);
+        card.append(el('strong',list[0].label,'fixed-plan'));
+        grid.append(card);
+        return list;
+      }
       select.setAttribute('aria-label',name(r) + '选考方案');
       select.add(new Option('全部 ' + list.length + ' 种方案',''));
       for (const option of list) select.add(new Option(option.label,option.id));
       const locked = list.find(o => o.id === locks.get(r.id));
+      if (!locked) locks.delete(r.id);
       select.value = locked?.id || '';
       select.onchange = () => { locks.set(r.id,select.value); results(); gridFocus(i); };
       card.append(select);
       grid.append(card);
       return locked ? [locked] : list;
     });
-    function gridFocus(i) { out.querySelectorAll('.plan-grid select')[i]?.focus({preventScroll:true}); }
+    function gridFocus(i) { out.querySelectorAll('.plan-grid section')[i]?.querySelector('select')?.focus({preventScroll:true}); }
     out.append(grid);
     const count = filtered.reduce((n,list) => n*list.length,1);
     if (count > 40000) {
@@ -423,7 +430,7 @@
     out.style.setProperty('--n',selected.length);
     for (const id of tabs) $(id).setAttribute('aria-pressed',String(tab === id));
     $('filters').hidden = tab === 'scope';
-    $('same-system').hidden = tab === 'plans' || !selected.every(r => C.routes.has(r.id) && ChoicePlans.rules[r.universityId]);
+    $('same-system').hidden = tab === 'plans' || !selected.every(r => C.routes.has(r.id) && ChoicePlans.profile(r));
     for (const line of document.querySelectorAll('.tc-sample')) line.hidden = tab === 'plans';
     $('skip-box').hidden = tab === 'plans' || !model?.columns.every(Boolean);
     if (tab === 'scope') scope();
@@ -435,11 +442,11 @@
     } else if (tab === 'plans') plans();
     else {
       out.append(el('p',$('verified').checked
-        ? '仅统计选考组合对应的同制卷，先筛制度再取最近收录年。含全部选答题，同年多场计一年。'
+        ? '仅统计选考组合对应的样本，先筛卷型再取最近收录年。含全部选答题，同年多场计一年。'
         : '各校独立取样，年份可能不连续。此处合看所选年份所有卷（含选答），交集不等于共同必考。同年多场计一年。选考组合页单独按同制卷计算。'));
       if (skip.size) out.append(el('small','不计入：' + index.subjects.filter(x => skip.has(x.id)).map(x => x.name).join('、') + '。跨科题按其余标签保留。'));
       for (const col of model.columns) {
-        const note = ChoicePlans.warning(col);
+        const note = $('verified').checked ? ChoicePlans.description(col.record,planFilters()) : ChoicePlans.warning(col);
         if (note) out.append(el('small',name(col.record) + ' · ' + note));
       }
       if (tab === 'sheet') sheet(); else topics();
@@ -473,10 +480,17 @@
   }
   function render() {
     $('group-picker').hidden = !selected.some(r => r.universityId === 'sophia' && C.routes.has(r.id));
-    if (!selected.every(r => C.routes.has(r.id) && ChoicePlans.rules[r.universityId])) $('verified').checked = false;
-    const filterRegime = $('verified').checked || (tab === 'plans' && selected.every(r => ChoicePlans.rules[r.universityId]));
-    if (index) model = C.compare(index,selected,Number($('span').value),$('group').value,skip,
-      filterRegime ? ChoicePlans.eligible : null);
+    if (!selected.every(r => C.routes.has(r.id) && ChoicePlans.profile(r))) $('verified').checked = false;
+    const filterRegime = $('verified').checked || tab === 'plans';
+    for (const id of ['keio','waseda']) {
+      $(id+'-picker').hidden = !filterRegime || !selected.some(r => r.universityId === id && C.routes.has(r.id));
+    }
+    const early = filterRegime && selected.some(r => r.universityId === 'sophia' && r.id.includes('-september-') && C.routes.has(r.id));
+    $('sophia-old').hidden = $('sophia-old').disabled = !early;
+    if (!early && $('group').value === 'early') $('group').value = filterRegime ? '' : 'electrical';
+    const filters = planFilters();
+    if (index) model = C.compare(index,selected,Number($('span').value),filters.group === 'early' ? 'electrical' : filters.group,skip,
+      filterRegime ? (p,id,r) => ChoicePlans.eligible(p,id,r,filters) : null);
     skipPicker();
     cards();
     results();
@@ -493,7 +507,7 @@
   }
   if (initial.length) load(initial,'已按网址恢复对比。'); else desk();
   if (['0','3','5'].includes(params.get('span'))) $('span').value = params.get('span');
-  if (['information','electrical'].includes(params.get('group'))) $('group').value = params.get('group');
+  if (['information','electrical','early'].includes(params.get('group'))) $('group').value = params.get('group');
   $('restore').onclick = () => { desk(); reset(); };
   $('example').onclick = () => { load([],'三校示例。'); reset(); };
   $('add').onclick = () => {
@@ -503,6 +517,10 @@
     $('choices').lastElementChild.querySelector('select').focus();
   };
   for (const id of tabs) $(id).onclick = () => { tab = id; single = ''; render(); };
+  for (const id of ['waseda','keio']) {
+    if ([...$(id).options].some(o => o.value === params.get(id))) $(id).value = params.get(id);
+    $(id).onchange = () => { limit = 20; render(); };
+  }
   $('verified').checked = params.get('verified') === '1';
   $('verified').onchange = $('span').onchange = $('group').onchange = () => { limit = 20; render(); };
   readProgress();
