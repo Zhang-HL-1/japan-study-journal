@@ -1,0 +1,257 @@
+[
+  {
+    "id": "nitech",
+    "name": "名古屋工業大学",
+    "aliases": [
+      "名古屋工业大学",
+      "名工大",
+      "NITech"
+    ],
+    "region": "chubu",
+    "location": "爱知县",
+    "kind": "国立",
+    "graduates": [
+      {
+        "name": "工学研究科",
+        "url": "https://www.nitech.ac.jp/examination/in/request.html",
+        "programs": [
+          "工学専攻｜電気・機械工学系（電気電子、機械工学）",
+          "情報工学系（ネットワーク、知能情報、メディア情報、情報数理）",
+          "物理工学系（材料機能、応用物理）",
+          "社会工学系（経営システム）",
+          "複合系（未来通信）"
+        ],
+        "keywords": "电气电子 机械 计算机 网络 智能信息 媒体信息 信息数理 材料 应用物理 经营系统 通信"
+      }
+    ]
+  },
+  {
+    "id": "kyutech",
+    "name": "九州工業大学",
+    "aliases": [
+      "九州工业大学",
+      "九工大",
+      "Kyutech"
+    ],
+    "region": "kyushu",
+    "location": "福冈县",
+    "kind": "国立",
+    "graduates": [
+      {
+        "name": "工学府",
+        "url": "https://www.kyutech.ac.jp/examination/e-master.html",
+        "programs": [
+          "工学専攻｜知能制御工学、機械工学、宇宙システム工学、電気エネルギー工学、電子システム工学、マテリアル工学"
+        ],
+        "keywords": "智能控制 机械 航空航天 电气能源 电子系统 材料"
+      },
+      {
+        "name": "情報工学府",
+        "url": "https://www.kyutech.ac.jp/examination/csse-master.html",
+        "programs": [
+          "情報創成工学専攻"
+        ],
+        "keywords": "信息创成工学 计算机"
+      },
+      {
+        "name": "生命体工学研究科",
+        "url": "https://www.kyutech.ac.jp/examination/isse-master.html",
+        "programs": [
+          "生命体工学専攻｜脳型知能・ロボットコース、ＡＩライフデザインコース"
+        ],
+        "keywords": "人工智能 AI 机器人"
+      }
+    ]
+  },
+  {
+    "id": "hiroshima",
+    "name": "広島大学",
+    "aliases": [
+      "广岛大学",
+      "广大",
+      "広大",
+      "Hiroshima"
+    ],
+    "region": "chugoku",
+    "location": "广岛县",
+    "kind": "国立",
+    "graduates": [
+      {
+        "name": "先進理工系科学研究科",
+        "url": "https://www.hiroshima-u.ac.jp/adse/admission/m_admission",
+        "programs": [
+          "先進理工系科学専攻｜電気システム制御プログラム、機械工学プログラム",
+          "情報科学プログラム、DX科学プログラム",
+          "スマートイノベーションプログラム（智能材料、测量与控制方向）"
+        ],
+        "keywords": "电气系统控制 机械 信息科学 计算机 数字化 智能材料"
+      }
+    ]
+  },
+  {
+    "id": "kit",
+    "name": "京都工芸繊維大学",
+    "aliases": [
+      "京都工艺纤维大学",
+      "京工纤",
+      "京工繊",
+      "KIT"
+    ],
+    "region": "kansai",
+    "location": "京都府",
+    "kind": "国立",
+    "graduates": [
+      {
+        "name": "工芸科学研究科",
+        "url": "https://www.kit.ac.jp/test_index/gs_news/graduate-m/",
+        "programs": [
+          "電子システム工学専攻、情報工学専攻",
+          "機械物理学専攻、機械設計学専攻"
+        ],
+        "keywords": "电子系统 信息工程 计算机 机械物理 机械设计"
+      }
+    ]
+  },
+  {
+    "id": "tmu",
+    "name": "東京都立大学",
+    "aliases": [
+      "东京都立大学",
+      "都立大",
+      "首都大学東京",
+      "首都大学东京",
+      "TMU"
+    ],
+    "region": "kanto",
+    "location": "东京都",
+    "kind": "公立",
+    "graduates": [
+      {
+        "name": "システムデザイン研究科",
+        "url": "https://www.sd.tmu.ac.jp/entrance/postgraduate.html",
+        "programs": [
+          "情報科学域、電気電子工学域",
+          "機械システム工学域、航空宇宙システム工学域"
+        ],
+        "keywords": "系统设计 信息科学 计算机 电气电子 机械 航空航天"
+      }
+    ]
+  },
+  {
+    "id": "kansai",
+    "name": "関西大学",
+    "aliases": [
+      "关西大学",
+      "关大",
+      "関大",
+      "Kansai",
+      "关关同立",
+      "関関同立"
+    ],
+    "region": "kansai",
+    "location": "大阪府",
+    "kind": "私立",
+    "graduates": [
+      {
+        "name": "理工学研究科",
+        "url": "https://kansaigradsch.kansai-u.ac.jp/admission/graduate/eng.html",
+        "programs": [
+          "システム理工学専攻｜機械工学分野、電気電子情報工学分野"
+        ],
+        "keywords": "系统理工 机械 电气电子信息"
+      },
+      {
+        "name": "総合情報学研究科",
+        "url": "https://kansaigradsch.kansai-u.ac.jp/admission/graduate/inf.html",
+        "programs": [
+          "知識情報学専攻"
+        ],
+        "keywords": "综合信息 知识信息 计算机"
+      }
+    ]
+  },
+  {
+    "id": "kwansei",
+    "name": "関西学院大学",
+    "aliases": [
+      "关西学院大学",
+      "关学",
+      "関学",
+      "Kwansei",
+      "Gakuin",
+      "关关同立",
+      "関関同立"
+    ],
+    "region": "kansai",
+    "location": "兵库县",
+    "kind": "私立",
+    "graduates": [
+      {
+        "name": "理工学研究科",
+        "url": "https://www.kwansei.ac.jp/academics/graduate/admissions/sci-tech/",
+        "programs": [
+          "情報工学専攻、知能・機械工学専攻",
+          "先進エネルギーナノ工学専攻"
+        ],
+        "keywords": "信息工程 计算机 智能机械 能源 纳米工程"
+      }
+    ]
+  },
+  {
+    "id": "doshisha",
+    "name": "同志社大学",
+    "aliases": [
+      "同志社",
+      "同大",
+      "Doshisha",
+      "关关同立",
+      "関関同立"
+    ],
+    "region": "kansai",
+    "location": "京都府",
+    "kind": "私立",
+    "graduates": [
+      {
+        "name": "理工学研究科",
+        "url": "https://www.doshisha.ac.jp/admissions_graduate/examin_guide/admissions_engineering/index.html",
+        "programs": [
+          "情報工学専攻、電気電子工学専攻、機械工学専攻"
+        ],
+        "keywords": "信息工程 计算机 电气电子 机械"
+      }
+    ]
+  },
+  {
+    "id": "ritsumeikan",
+    "name": "立命館大学",
+    "aliases": [
+      "立命馆大学",
+      "立命大",
+      "Ritsumeikan",
+      "关关同立",
+      "関関同立"
+    ],
+    "region": "kansai",
+    "location": "京都府・滋贺县・大阪府",
+    "kind": "私立",
+    "graduates": [
+      {
+        "name": "理工学研究科",
+        "url": "https://www.ritsumei.ac.jp/gr/exam/point.html/",
+        "programs": [
+          "電子システム専攻",
+          "機械システム専攻（機械工学、ロボティクス、マイクロ機械）"
+        ],
+        "keywords": "电子系统 机械系统 机器人 微机械"
+      },
+      {
+        "name": "情報理工学研究科",
+        "url": "https://www.ritsumei.ac.jp/gr/exam/point.html/",
+        "programs": [
+          "計算機科学コース、人間情報科学コース"
+        ],
+        "keywords": "信息理工 计算机科学 人类信息科学 软件 网络"
+      }
+    ]
+  }
+]

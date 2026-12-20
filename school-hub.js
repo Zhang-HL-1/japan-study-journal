@@ -22,9 +22,27 @@
   else box.append(el('span','校区对应待补充','hub-pending'));
   return box;
  }
+ function renderProfile(detail,school){
+  detail.append(el('h2',school.kind+' · '+school.location));
+  detail.append(el('p',school.aliases.join(' · '),'hub-muted'));
+  detail.append(el('p','这里列出部分修士及博士前期课程方向。请在学校官网核对入学年度、选拔方式和招生名额。本站暂未整理考试范围与过去问。','hub-notice'));
+  detail.append(el('h3','研究科与招生入口'));
+  const groups=el('div',undefined,'hub-graduates');
+  for(const g of school.graduates){
+   const card=el('article',undefined,'hub-graduate');
+   card.append(el('h4',g.name));
+   for(const program of g.programs)card.append(el('p',program,'hub-muted'));
+   const links=el('div',undefined,'hub-actions');
+   const source=link('官方招生信息 ↗',g.url);
+   source.setAttribute('aria-label',g.name+' 官方招生信息');
+   links.append(source);card.append(links);groups.append(card);
+  }
+  detail.append(groups);
+ }
  function renderDetail(school){
   const detail=get('hub-detail');detail.replaceChildren();
   const back=link('← 返回院校目录',hub(''));back.className='hub-back';detail.append(back);
+  if(school.profileOnly)return renderProfile(detail,school);
   const heading=el('div',undefined,'hub-school-heading');heading.append(el('h2','资料概览'));
   if(school.aliases?.length)heading.append(el('p',school.aliases.join(' · '),'hub-muted'));
   heading.append(el('p',`${school.records} 条考试范围 · ${school.papers} 组过去问 / ${school.pdfs} 个唯一 PDF · ${school.campuses.length} 处校区／研究基地`));detail.append(heading);
@@ -54,10 +72,10 @@
   if(school){renderDetail(school);get('hub-status').textContent='已打开 '+school.name+' 的资料汇总。';return;}
   get('hub-detail').replaceChildren();
   const terms=normalize(state.q).split(/\s+/).filter(Boolean);
-  const matches=data.schools.filter(s=>(!state.region||s.regions.includes(state.region))&&terms.every(t=>normalize([s.name,...(s.aliases||[])].join(' ')).includes(t)));
+  const matches=data.schools.filter(s=>(!state.region||s.regions.includes(state.region))&&terms.every(t=>normalize([s.name,s.search||'',...(s.aliases||[])].join(' ')).includes(t)));
   get('hub-status').textContent=`找到 ${matches.length} 所大学 / 共 ${data.schools.length} 所。`;
   const list=get('hub-cards');list.replaceChildren();
-  for(const s of matches){const a=link('',hub(s.id));a.className='hub-card';a.append(el('span',s.regions.map(id=>data.regions.find(r=>r.id===id)?.name||id).join(' · '),'hub-muted'),el('h2',s.name),el('p',`${s.records} 条考试范围 · ${s.papers? s.papers+' 组过去问':'过去问待收录'}`),el('span','查看院校资料 →','hub-card-action'));list.append(a);}
+  for(const s of matches){const a=link('',hub(s.id));a.className='hub-card';a.append(el('span',s.regions.map(id=>data.regions.find(r=>r.id===id)?.name||id).join(' · '),'hub-muted'),el('h2',s.name),el('p',s.profileOnly?s.kind+' · '+s.graduates.map(g=>g.name).join('、'):`${s.records} 条考试范围 · ${s.papers? s.papers+' 组过去问':'过去问待收录'}`),el('span',s.profileOnly?'查专业与招生入口 →':'查看院校资料 →','hub-card-action'));list.append(a);}
   get('hub-empty').hidden=matches.length>0;
  }
  function restore(){

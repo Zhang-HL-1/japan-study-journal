@@ -101,3 +101,8 @@ test('东科大简称、中文年数及严格难度边界', () => {
     assert.deepEqual(run('难度'+op+'4').map(r=>r[1]).sort(),questions.questions.filter(r=>r[6]!=null && match(r[6])).map(r=>r[1]).sort());
   }
 });
+test('profile-only schools are discoverable by alias and engineering field',()=>{
+  assert.equal(top('名工大',1)[0],'school:名古屋工業大学');
+  assert.equal(top('九工大 机器人',1)[0],'school:九州工業大学');
+  assert.equal(top('关关同立',10).filter(t=>t.startsWith('school:')).length,4);
+});
