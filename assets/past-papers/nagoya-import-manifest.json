@@ -2,17 +2,17 @@
   "importedAt": "2026-10-18",
   "universityId": "nagoya",
   "sourceFolder": "Google Drive／过去问／名古屋大学",
-  "inventoryPDFs": 182,
-  "sourceFiles": 182,
-  "uniquePDFs": 165,
+  "inventoryPDFs": 197,
+  "sourceFiles": 197,
+  "uniquePDFs": 180,
   "duplicateByteCopies": 17,
-  "groups": 153,
-  "catalogPDFs": 163,
-  "questionPDFs": 158,
+  "groups": 170,
+  "catalogPDFs": 178,
+  "questionPDFs": 173,
   "answerPDFs": 6,
   "otherPDFs": 1,
   "undatedPDFs": 2,
-  "totalPages": 1419,
+  "totalPages": 1633,
   "excluded": [],
   "notEncountered": "纳入包中未见社会人、SGU、博士後期或学部专属卷。留学生入試f的日文封面是博士課程（前期課程），已收录；英文页眉另写Doctoral Programs，不另建博士後期。",
   "yearBasis": "mixed",
@@ -559,10 +559,9 @@
       "kind": "answer",
       "startPage": 1,
       "department": "電気工学専攻",
-      "paperYear": 2025,
+      "paperYear": 2026,
       "examDates": [
-        "2024-08-20",
-        "2024-08-21"
+        "2025-08-20"
       ]
     },
     {
@@ -2880,6 +2879,252 @@
       "department": "土木工学専攻",
       "paperYear": 2026,
       "examDates": null
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/77e57fc578800f68b5b4dd29e0adf8389e35480a786b47ab2f24685ce77709f8.pdf",
+      "originalName": "2018_H30.pdf",
+      "sha256": "77e57fc578800f68b5b4dd29e0adf8389e35480a786b47ab2f24685ce77709f8",
+      "byteSize": 4307646,
+      "pages": 14,
+      "sourcePaths": [
+        "名古屋大学/工学/电气（电子）工学/2018_H30.pdf"
+      ],
+      "kind": "question",
+      "startPage": 2,
+      "department": "電気工学専攻",
+      "paperYear": 2018,
+      "examDates": [
+        "2017-08-22",
+        "2017-08-23"
+      ]
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/62d10e0a88a727f0d25e753f973d0cb23936ed88db1c70b3b4768d9a6c52f3f8.pdf",
+      "originalName": "2017_H29.pdf",
+      "sha256": "62d10e0a88a727f0d25e753f973d0cb23936ed88db1c70b3b4768d9a6c52f3f8",
+      "byteSize": 3606423,
+      "pages": 14,
+      "sourcePaths": [
+        "名古屋大学/工学/电气（电子）工学/2017_H29.pdf"
+      ],
+      "kind": "question",
+      "startPage": 2,
+      "department": "電子情報システム専攻",
+      "paperYear": 2017,
+      "examDates": [
+        "2016-08-23",
+        "2016-08-24"
+      ]
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/5d46fe9d7e8b9f22376d76ef79f3994550644202c0f2b2435b394977b201b437.pdf",
+      "originalName": "2016_H28.pdf",
+      "sha256": "5d46fe9d7e8b9f22376d76ef79f3994550644202c0f2b2435b394977b201b437",
+      "byteSize": 831640,
+      "pages": 14,
+      "sourcePaths": [
+        "名古屋大学/工学/电气（电子）工学/2016_H28.pdf"
+      ],
+      "kind": "question",
+      "startPage": 2,
+      "department": "電子情報システム専攻",
+      "paperYear": 2016,
+      "examDates": [
+        "2015-08-25",
+        "2015-08-26"
+      ]
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/e374487f3ce26b4fa90fa4cf0fc5b85222bad8a0b47b157b09356b6727eacb95.pdf",
+      "originalName": "2015_H27.pdf",
+      "sha256": "e374487f3ce26b4fa90fa4cf0fc5b85222bad8a0b47b157b09356b6727eacb95",
+      "byteSize": 856360,
+      "pages": 14,
+      "sourcePaths": [
+        "名古屋大学/工学/电气（电子）工学/2015_H27.pdf"
+      ],
+      "kind": "question",
+      "startPage": 2,
+      "department": "電子情報システム専攻",
+      "paperYear": 2015,
+      "examDates": [
+        "2014-08-26",
+        "2014-08-27"
+      ]
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/734ae41786e7f997332ecd3ac02b80064ef9cd25c8232df4048273614430116a.pdf",
+      "originalName": "2014_H26.pdf",
+      "sha256": "734ae41786e7f997332ecd3ac02b80064ef9cd25c8232df4048273614430116a",
+      "byteSize": 889700,
+      "pages": 16,
+      "sourcePaths": [
+        "名古屋大学/工学/电气（电子）工学/2014_H26.pdf"
+      ],
+      "kind": "question",
+      "startPage": 2,
+      "department": "電子情報システム専攻",
+      "paperYear": 2014,
+      "examDates": [
+        "2013-08-27",
+        "2013-08-28"
+      ]
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/1085c9c462e6a4e07123bafa75b8e30d6991cc41bced87152361da4621bab5c1.pdf",
+      "originalName": "2013_H25.pdf",
+      "sha256": "1085c9c462e6a4e07123bafa75b8e30d6991cc41bced87152361da4621bab5c1",
+      "byteSize": 808409,
+      "pages": 18,
+      "sourcePaths": [
+        "名古屋大学/工学/电气（电子）工学/2013_H25.pdf"
+      ],
+      "kind": "question",
+      "startPage": 3,
+      "department": "電子情報システム専攻",
+      "paperYear": 2013,
+      "examDates": [
+        "2012-08-21",
+        "2012-08-22"
+      ]
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/ea6672bb3d2803c71b7ee26be6a2dd0c9bf7e8b31651440ce0bdbaa6f0ab62ab.pdf",
+      "originalName": "2012_H24.pdf",
+      "sha256": "ea6672bb3d2803c71b7ee26be6a2dd0c9bf7e8b31651440ce0bdbaa6f0ab62ab",
+      "byteSize": 776818,
+      "pages": 14,
+      "sourcePaths": [
+        "名古屋大学/工学/电气（电子）工学/2012_H24.pdf"
+      ],
+      "kind": "question",
+      "startPage": 2,
+      "department": "電子情報システム専攻",
+      "paperYear": 2012,
+      "examDates": [
+        "2011-08-23",
+        "2011-08-24"
+      ]
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/cd76127cc203f41ba64433cd80a085e7c4e612661034723359bdebaf59ac605e.pdf",
+      "originalName": "2011_H23.pdf",
+      "sha256": "cd76127cc203f41ba64433cd80a085e7c4e612661034723359bdebaf59ac605e",
+      "byteSize": 808098,
+      "pages": 12,
+      "sourcePaths": [
+        "名古屋大学/工学/电气（电子）工学/2011_H23.pdf"
+      ],
+      "kind": "question",
+      "startPage": 1,
+      "department": "電気工学専攻",
+      "paperYear": 2011,
+      "examDates": null
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/50fe0c15392f8c9fcc5c5bd48ce489b7e32e741126ef6132dc55b47276e7592a.pdf",
+      "originalName": "2010_H22.pdf",
+      "sha256": "50fe0c15392f8c9fcc5c5bd48ce489b7e32e741126ef6132dc55b47276e7592a",
+      "byteSize": 1213674,
+      "pages": 13,
+      "sourcePaths": [
+        "名古屋大学/工学/电气（电子）工学/2010_H22.pdf"
+      ],
+      "kind": "question",
+      "startPage": 1,
+      "department": "電気工学専攻",
+      "paperYear": 2010,
+      "examDates": null
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/bd10a67f2c4b50d04a1992e30a6ccbf2b84c6f3781e985b16bb97e6b213793a5.pdf",
+      "originalName": "2009_H21.pdf",
+      "sha256": "bd10a67f2c4b50d04a1992e30a6ccbf2b84c6f3781e985b16bb97e6b213793a5",
+      "byteSize": 915568,
+      "pages": 14,
+      "sourcePaths": [
+        "名古屋大学/工学/电气（电子）工学/2009_H21.pdf"
+      ],
+      "kind": "question",
+      "startPage": 1,
+      "department": "電気工学専攻",
+      "paperYear": 2009,
+      "examDates": null
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/3f5e3afbfb6720fdd50c6140832e67e9be2a42f124be35eed00ec2cb8c192305.pdf",
+      "originalName": "2008_H20.pdf",
+      "sha256": "3f5e3afbfb6720fdd50c6140832e67e9be2a42f124be35eed00ec2cb8c192305",
+      "byteSize": 782478,
+      "pages": 15,
+      "sourcePaths": [
+        "名古屋大学/工学/电气（电子）工学/2008_H20.pdf"
+      ],
+      "kind": "question",
+      "startPage": 1,
+      "department": "電気工学専攻",
+      "paperYear": 2008,
+      "examDates": null
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/be4f404763ccaa5a6fbaafd4479fdcff5c6dae20b2c8afe43d81a5b468cf065c.pdf",
+      "originalName": "2007_H19.pdf",
+      "sha256": "be4f404763ccaa5a6fbaafd4479fdcff5c6dae20b2c8afe43d81a5b468cf065c",
+      "byteSize": 828697,
+      "pages": 14,
+      "sourcePaths": [
+        "名古屋大学/工学/电气（电子）工学/2007_H19.pdf"
+      ],
+      "kind": "question",
+      "startPage": 1,
+      "department": "電気工学専攻",
+      "paperYear": 2007,
+      "examDates": null
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/94aeab90ba9bfc2518168da672b8aa9de25c6ab05a89a4966d5df56ba8fffd85.pdf",
+      "originalName": "2006_H18.pdf",
+      "sha256": "94aeab90ba9bfc2518168da672b8aa9de25c6ab05a89a4966d5df56ba8fffd85",
+      "byteSize": 724189,
+      "pages": 14,
+      "sourcePaths": [
+        "名古屋大学/工学/电气（电子）工学/2006_H18.pdf"
+      ],
+      "kind": "question",
+      "startPage": 1,
+      "department": "電気工学専攻",
+      "paperYear": 2006,
+      "examDates": null
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/0cd3bd64d42fd32dc1777378fc9d42c45094ce0401fc405772f343650eee12a9.pdf",
+      "originalName": "2005_H17.pdf",
+      "sha256": "0cd3bd64d42fd32dc1777378fc9d42c45094ce0401fc405772f343650eee12a9",
+      "byteSize": 790060,
+      "pages": 14,
+      "sourcePaths": [
+        "名古屋大学/工学/电气（电子）工学/2005_H17.pdf"
+      ],
+      "kind": "question",
+      "startPage": 1,
+      "department": "電気工学専攻",
+      "paperYear": 2005,
+      "examDates": null
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/9c80b87ba3790269e44b9c57a38e6913821ee93994c4e1523c1eb0f02ebbbed4.pdf",
+      "originalName": "2004_H16.pdf",
+      "sha256": "9c80b87ba3790269e44b9c57a38e6913821ee93994c4e1523c1eb0f02ebbbed4",
+      "byteSize": 851239,
+      "pages": 14,
+      "sourcePaths": [
+        "名古屋大学/工学/电气（电子）工学/2004_H16.pdf"
+      ],
+      "kind": "question",
+      "startPage": 1,
+      "department": "電気工学専攻",
+      "paperYear": 2004,
+      "examDates": null
     }
   ],
   "backfill": {
@@ -2889,5 +3134,40 @@
     "addedPages": 805,
     "chemistryDedup": "工学/化学系统/08.pdf与08f.pdf的sha256分别等于材料设计06.pdf与06f.pdf。不另存PDF，只为化学システム工学専攻增加一般与外国人入口，并把化学系统路径写入sourcePaths。",
     "note": "补录原先排除的理学/多元数理101份、理学/物理科学19份、工学/土木3份、工学/化学系统2份。云盘182个PDF现已全部纳入。"
+  },
+  "eeArchive": {
+    "at": "2026-12-22",
+    "sourceBatch": "nagoya-ee-archive-20261222",
+    "addedGroups": 17,
+    "addedUniquePDFs": 15,
+    "addedPages": 214,
+    "yearEvidence": "2004–2011年度原件无封面，年度取自文件名，専攻取自资料目录，不写examDates；2012–2018年度取自封面。",
+    "answerCorrection": "正解・解答例（52576ce5…）原附令和7年度，六题逐题核对后改附令和8年度専門。",
+    "notImported": [
+      {
+        "originalName": "2019_H31.pdf",
+        "reason": "超过云盘连接器10MB下载上限，未取得原件。"
+      },
+      {
+        "originalName": "2020_R2.pdf",
+        "reason": "超过云盘连接器10MB下载上限，未取得原件。"
+      },
+      {
+        "originalName": "2022_R4.pdf",
+        "reason": "超过云盘连接器10MB下载上限，未取得原件。"
+      },
+      {
+        "originalName": "2023_R5.pdf",
+        "reason": "超过云盘连接器10MB下载上限，未取得原件。"
+      },
+      {
+        "originalName": "2024.pdf",
+        "reason": "非官方转录，只有基礎第1–3问，不作为原卷。"
+      }
+    ],
+    "notFound": [
+      "2021年度",
+      "2026年度基礎"
+    ]
   }
 }
