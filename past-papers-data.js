@@ -18043,9 +18043,24 @@
             "名古屋大学/工学/电气工学/0_問題冊子-1.pdf"
           ],
           "startPage": 2
+        },
+        {
+          "label": "正解・解答例",
+          "kind": "answer",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/52576ce51a32bf673fa6156e4c174c39131fe1257494debf5a256f9431936fee.pdf",
+          "originalName": "正解・解答例-1 (1).pdf",
+          "sha256": "52576ce51a32bf673fa6156e4c174c39131fe1257494debf5a256f9431936fee",
+          "byteSize": 390272,
+          "pages": 7,
+          "sourcePaths": [
+            "名古屋大学/工学/情报通讯/正解・解答例-1 (1).pdf",
+            "名古屋大学/工学/电子工学/正解・解答例-1.pdf",
+            "名古屋大学/工学/电气工学/正解・解答例-1.pdf"
+          ],
+          "startPage": 1
         }
       ],
-      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。電気工学専攻／電子工学専攻／情報・通信工学専攻共用一册，三専攻各设入口，不拆PDF。paperYear按封面令和年度或西历年度，examDates用封面实施日。本包只有専門：令和8年度，令和7年8月20日9:00–12:00，6问中选3，問題1電気回路・問題3電子回路・問題5論理回路合计不超过2问。基礎册不在本包，不补造。第13页是「令和7年度実施」口頭試問要点，与封面令和8年度筆試标题不同，原页保留，不另建口试卷，也不把该页当成笔试日期。未附解答；同目录的正解・解答例按科目归入令和7年度。设问从第2页打开。"
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。電気工学専攻／電子工学専攻／情報・通信工学専攻共用一册，三専攻各设入口，不拆PDF。paperYear按封面令和年度或西历年度，examDates用封面实施日。本包只有専門：令和8年度，令和7年8月20日9:00–12:00，6问中选3，問題1電気回路・問題3電子回路・問題5論理回路合计不超过2问。基礎册不在本包，不补造。第13页是「令和7年度実施」口頭試問要点，与封面令和8年度筆試标题不同，原页保留，不另建口试卷，也不把该页当成笔试日期。正解・解答例本身未印年度，六题的设问编号、电路和数值逐题与本册専門一致，2026-12-22起由令和7年度改附本册。设问从第2页打开。"
     },
     {
       "id": "nagoya-el-2026",
@@ -18090,9 +18105,24 @@
             "名古屋大学/工学/电气工学/0_問題冊子-1.pdf"
           ],
           "startPage": 2
+        },
+        {
+          "label": "正解・解答例",
+          "kind": "answer",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/52576ce51a32bf673fa6156e4c174c39131fe1257494debf5a256f9431936fee.pdf",
+          "originalName": "正解・解答例-1 (1).pdf",
+          "sha256": "52576ce51a32bf673fa6156e4c174c39131fe1257494debf5a256f9431936fee",
+          "byteSize": 390272,
+          "pages": 7,
+          "sourcePaths": [
+            "名古屋大学/工学/情报通讯/正解・解答例-1 (1).pdf",
+            "名古屋大学/工学/电子工学/正解・解答例-1.pdf",
+            "名古屋大学/工学/电气工学/正解・解答例-1.pdf"
+          ],
+          "startPage": 1
         }
       ],
-      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。電気工学専攻／電子工学専攻／情報・通信工学専攻共用一册，三専攻各设入口，不拆PDF。paperYear按封面令和年度或西历年度，examDates用封面实施日。本包只有専門：令和8年度，令和7年8月20日9:00–12:00，6问中选3，問題1電気回路・問題3電子回路・問題5論理回路合计不超过2问。基礎册不在本包，不补造。第13页是「令和7年度実施」口頭試問要点，与封面令和8年度筆試标题不同，原页保留，不另建口试卷，也不把该页当成笔试日期。未附解答；同目录的正解・解答例按科目归入令和7年度。设问从第2页打开。"
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。電気工学専攻／電子工学専攻／情報・通信工学専攻共用一册，三専攻各设入口，不拆PDF。paperYear按封面令和年度或西历年度，examDates用封面实施日。本包只有専門：令和8年度，令和7年8月20日9:00–12:00，6问中选3，問題1電気回路・問題3電子回路・問題5論理回路合计不超过2问。基礎册不在本包，不补造。第13页是「令和7年度実施」口頭試問要点，与封面令和8年度筆試标题不同，原页保留，不另建口试卷，也不把该页当成笔试日期。正解・解答例本身未印年度，六题的设问编号、电路和数值逐题与本册専門一致，2026-12-22起由令和7年度改附本册。设问从第2页打开。"
     },
     {
       "id": "nagoya-ict-2026",
@@ -18137,9 +18167,24 @@
             "名古屋大学/工学/电气工学/0_問題冊子-1.pdf"
           ],
           "startPage": 2
+        },
+        {
+          "label": "正解・解答例",
+          "kind": "answer",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/52576ce51a32bf673fa6156e4c174c39131fe1257494debf5a256f9431936fee.pdf",
+          "originalName": "正解・解答例-1 (1).pdf",
+          "sha256": "52576ce51a32bf673fa6156e4c174c39131fe1257494debf5a256f9431936fee",
+          "byteSize": 390272,
+          "pages": 7,
+          "sourcePaths": [
+            "名古屋大学/工学/情报通讯/正解・解答例-1 (1).pdf",
+            "名古屋大学/工学/电子工学/正解・解答例-1.pdf",
+            "名古屋大学/工学/电气工学/正解・解答例-1.pdf"
+          ],
+          "startPage": 1
         }
       ],
-      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。電気工学専攻／電子工学専攻／情報・通信工学専攻共用一册，三専攻各设入口，不拆PDF。paperYear按封面令和年度或西历年度，examDates用封面实施日。本包只有専門：令和8年度，令和7年8月20日9:00–12:00，6问中选3，問題1電気回路・問題3電子回路・問題5論理回路合计不超过2问。基礎册不在本包，不补造。第13页是「令和7年度実施」口頭試問要点，与封面令和8年度筆試标题不同，原页保留，不另建口试卷，也不把该页当成笔试日期。未附解答；同目录的正解・解答例按科目归入令和7年度。设问从第2页打开。"
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。電気工学専攻／電子工学専攻／情報・通信工学専攻共用一册，三専攻各设入口，不拆PDF。paperYear按封面令和年度或西历年度，examDates用封面实施日。本包只有専門：令和8年度，令和7年8月20日9:00–12:00，6问中选3，問題1電気回路・問題3電子回路・問題5論理回路合计不超过2问。基礎册不在本包，不补造。第13页是「令和7年度実施」口頭試問要点，与封面令和8年度筆試标题不同，原页保留，不另建口试卷，也不把该页当成笔试日期。正解・解答例本身未印年度，六题的设问编号、电路和数值逐题与本册専門一致，2026-12-22起由令和7年度改附本册。设问从第2页打开。"
     },
     {
       "id": "nagoya-ee-2025",
@@ -18185,24 +18230,9 @@
             "名古屋大学/工学/电气工学/09.pdf"
           ],
           "startPage": 2
-        },
-        {
-          "label": "正解・解答例",
-          "kind": "answer",
-          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/52576ce51a32bf673fa6156e4c174c39131fe1257494debf5a256f9431936fee.pdf",
-          "originalName": "正解・解答例-1 (1).pdf",
-          "sha256": "52576ce51a32bf673fa6156e4c174c39131fe1257494debf5a256f9431936fee",
-          "byteSize": 390272,
-          "pages": 7,
-          "sourcePaths": [
-            "名古屋大学/工学/情报通讯/正解・解答例-1 (1).pdf",
-            "名古屋大学/工学/电子工学/正解・解答例-1.pdf",
-            "名古屋大学/工学/电气工学/正解・解答例-1.pdf"
-          ],
-          "startPage": 1
         }
       ],
-      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。電気工学専攻／電子工学専攻／情報・通信工学専攻共用一册，三専攻各设入口，不拆PDF。paperYear按封面令和年度或西历年度，examDates用封面实施日。合冊第1页是基礎封面，令和6年8月20日13:30–16:30，5问中选3；第12页是専門封面，令和6年8月21日9:00–12:00，6问中选3并有组别上限。册内含出題意図。末页口頭試問要点保留，不另建口试卷。正解・解答例本身未印年度，六科为電気回路・電気エネルギー・電子回路・電子物性・論理回路・情報理論；令和8年度専門第2问是電力系統，本合冊専門第13页起是変圧器定格，与電気エネルギー一致，故只附在令和7年度。设问从第2页打开。"
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。電気工学専攻／電子工学専攻／情報・通信工学専攻共用一册，三専攻各设入口，不拆PDF。paperYear按封面令和年度或西历年度，examDates用封面实施日。合冊第1页是基礎封面，令和6年8月20日13:30–16:30，5问中选3；第12页是専門封面，令和6年8月21日9:00–12:00，6问中选3并有组别上限。册内含出題意図。末页口頭試問要点保留，不另建口试卷。未附解答；同目录的正解・解答例逐题核对后属于令和8年度専門。设问从第2页打开。"
     },
     {
       "id": "nagoya-el-2025",
@@ -18248,24 +18278,9 @@
             "名古屋大学/工学/电气工学/09.pdf"
           ],
           "startPage": 2
-        },
-        {
-          "label": "正解・解答例",
-          "kind": "answer",
-          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/52576ce51a32bf673fa6156e4c174c39131fe1257494debf5a256f9431936fee.pdf",
-          "originalName": "正解・解答例-1 (1).pdf",
-          "sha256": "52576ce51a32bf673fa6156e4c174c39131fe1257494debf5a256f9431936fee",
-          "byteSize": 390272,
-          "pages": 7,
-          "sourcePaths": [
-            "名古屋大学/工学/情报通讯/正解・解答例-1 (1).pdf",
-            "名古屋大学/工学/电子工学/正解・解答例-1.pdf",
-            "名古屋大学/工学/电气工学/正解・解答例-1.pdf"
-          ],
-          "startPage": 1
         }
       ],
-      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。電気工学専攻／電子工学専攻／情報・通信工学専攻共用一册，三専攻各设入口，不拆PDF。paperYear按封面令和年度或西历年度，examDates用封面实施日。合冊第1页是基礎封面，令和6年8月20日13:30–16:30，5问中选3；第12页是専門封面，令和6年8月21日9:00–12:00，6问中选3并有组别上限。册内含出題意図。末页口頭試問要点保留，不另建口试卷。正解・解答例本身未印年度，六科为電気回路・電気エネルギー・電子回路・電子物性・論理回路・情報理論；令和8年度専門第2问是電力系統，本合冊専門第13页起是変圧器定格，与電気エネルギー一致，故只附在令和7年度。设问从第2页打开。"
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。電気工学専攻／電子工学専攻／情報・通信工学専攻共用一册，三専攻各设入口，不拆PDF。paperYear按封面令和年度或西历年度，examDates用封面实施日。合冊第1页是基礎封面，令和6年8月20日13:30–16:30，5问中选3；第12页是専門封面，令和6年8月21日9:00–12:00，6问中选3并有组别上限。册内含出題意図。末页口頭試問要点保留，不另建口试卷。未附解答；同目录的正解・解答例逐题核对后属于令和8年度専門。设问从第2页打开。"
     },
     {
       "id": "nagoya-ict-2025",
@@ -18311,24 +18326,861 @@
             "名古屋大学/工学/电气工学/09.pdf"
           ],
           "startPage": 2
-        },
+        }
+      ],
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。電気工学専攻／電子工学専攻／情報・通信工学専攻共用一册，三専攻各设入口，不拆PDF。paperYear按封面令和年度或西历年度，examDates用封面实施日。合冊第1页是基礎封面，令和6年8月20日13:30–16:30，5问中选3；第12页是専門封面，令和6年8月21日9:00–12:00，6问中选3并有组别上限。册内含出題意図。末页口頭試問要点保留，不另建口试卷。未附解答；同目录的正解・解答例逐题核对后属于令和8年度専門。设问从第2页打开。"
+    },
+    {
+      "id": "nagoya-ee-2018",
+      "universityId": "nagoya",
+      "title": "2018年度 · 電気工学専攻",
+      "graduateSchool": "工学研究科",
+      "department": "電気工学専攻",
+      "selectionName": "博士前期課程入学試験",
+      "paperYear": 2018,
+      "yearBasis": "academic",
+      "yearEvidence": "cover",
+      "originalYear": "平成30年度 · 平成29年8月22日・8月23日",
+      "admissionYears": [
+        2018
+      ],
+      "examYear": 2017,
+      "examDates": [
+        "2017-08-22",
+        "2017-08-23"
+      ],
+      "dateEvidence": "cover",
+      "subjects": [
+        "微分積分",
+        "線形代数",
+        "微分方程式",
+        "電磁気学",
+        "電力工学",
+        "電気回路",
+        "電子回路",
+        "電子物性",
+        "論理回路",
+        "情報理論"
+      ],
+      "files": [
         {
-          "label": "正解・解答例",
-          "kind": "answer",
-          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/52576ce51a32bf673fa6156e4c174c39131fe1257494debf5a256f9431936fee.pdf",
-          "originalName": "正解・解答例-1 (1).pdf",
-          "sha256": "52576ce51a32bf673fa6156e4c174c39131fe1257494debf5a256f9431936fee",
-          "byteSize": 390272,
-          "pages": 7,
+          "label": "基礎・専門",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/77e57fc578800f68b5b4dd29e0adf8389e35480a786b47ab2f24685ce77709f8.pdf",
+          "originalName": "2018_H30.pdf",
+          "sha256": "77e57fc578800f68b5b4dd29e0adf8389e35480a786b47ab2f24685ce77709f8",
+          "byteSize": 4307646,
+          "pages": 14,
           "sourcePaths": [
-            "名古屋大学/工学/情报通讯/正解・解答例-1 (1).pdf",
-            "名古屋大学/工学/电子工学/正解・解答例-1.pdf",
-            "名古屋大学/工学/电气工学/正解・解答例-1.pdf"
+            "名古屋大学/工学/电气（电子）工学/2018_H30.pdf"
+          ],
+          "startPage": 2
+        }
+      ],
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。第1页是基礎封面，5問中3問；第7页是専門封面，6问中选3，其中問題2・3・5最多选两问。電気工学専攻／電子工学専攻／情報・通信工学専攻共用一册，三専攻各设入口，不拆PDF。科目名按题目内容整理，不是卷面原文。未附解答。",
+      "sourceBatch": "nagoya-ee-archive-20261222"
+    },
+    {
+      "id": "nagoya-el-2018",
+      "universityId": "nagoya",
+      "title": "2018年度 · 電子工学専攻",
+      "graduateSchool": "工学研究科",
+      "department": "電子工学専攻",
+      "selectionName": "博士前期課程入学試験",
+      "paperYear": 2018,
+      "yearBasis": "academic",
+      "yearEvidence": "cover",
+      "originalYear": "平成30年度 · 平成29年8月22日・8月23日",
+      "admissionYears": [
+        2018
+      ],
+      "examYear": 2017,
+      "examDates": [
+        "2017-08-22",
+        "2017-08-23"
+      ],
+      "dateEvidence": "cover",
+      "subjects": [
+        "微分積分",
+        "線形代数",
+        "微分方程式",
+        "電磁気学",
+        "電力工学",
+        "電気回路",
+        "電子回路",
+        "電子物性",
+        "論理回路",
+        "情報理論"
+      ],
+      "files": [
+        {
+          "label": "基礎・専門",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/77e57fc578800f68b5b4dd29e0adf8389e35480a786b47ab2f24685ce77709f8.pdf",
+          "originalName": "2018_H30.pdf",
+          "sha256": "77e57fc578800f68b5b4dd29e0adf8389e35480a786b47ab2f24685ce77709f8",
+          "byteSize": 4307646,
+          "pages": 14,
+          "sourcePaths": [
+            "名古屋大学/工学/电气（电子）工学/2018_H30.pdf"
+          ],
+          "startPage": 2
+        }
+      ],
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。第1页是基礎封面，5問中3問；第7页是専門封面，6问中选3，其中問題2・3・5最多选两问。電気工学専攻／電子工学専攻／情報・通信工学専攻共用一册，三専攻各设入口，不拆PDF。科目名按题目内容整理，不是卷面原文。未附解答。",
+      "sourceBatch": "nagoya-ee-archive-20261222"
+    },
+    {
+      "id": "nagoya-ict-2018",
+      "universityId": "nagoya",
+      "title": "2018年度 · 情報・通信工学専攻",
+      "graduateSchool": "工学研究科",
+      "department": "情報・通信工学専攻",
+      "selectionName": "博士前期課程入学試験",
+      "paperYear": 2018,
+      "yearBasis": "academic",
+      "yearEvidence": "cover",
+      "originalYear": "平成30年度 · 平成29年8月22日・8月23日",
+      "admissionYears": [
+        2018
+      ],
+      "examYear": 2017,
+      "examDates": [
+        "2017-08-22",
+        "2017-08-23"
+      ],
+      "dateEvidence": "cover",
+      "subjects": [
+        "微分積分",
+        "線形代数",
+        "微分方程式",
+        "電磁気学",
+        "電力工学",
+        "電気回路",
+        "電子回路",
+        "電子物性",
+        "論理回路",
+        "情報理論"
+      ],
+      "files": [
+        {
+          "label": "基礎・専門",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/77e57fc578800f68b5b4dd29e0adf8389e35480a786b47ab2f24685ce77709f8.pdf",
+          "originalName": "2018_H30.pdf",
+          "sha256": "77e57fc578800f68b5b4dd29e0adf8389e35480a786b47ab2f24685ce77709f8",
+          "byteSize": 4307646,
+          "pages": 14,
+          "sourcePaths": [
+            "名古屋大学/工学/电气（电子）工学/2018_H30.pdf"
+          ],
+          "startPage": 2
+        }
+      ],
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。第1页是基礎封面，5問中3問；第7页是専門封面，6问中选3，其中問題2・3・5最多选两问。電気工学専攻／電子工学専攻／情報・通信工学専攻共用一册，三専攻各设入口，不拆PDF。科目名按题目内容整理，不是卷面原文。未附解答。",
+      "sourceBatch": "nagoya-ee-archive-20261222"
+    },
+    {
+      "id": "nagoya-ee-2017",
+      "universityId": "nagoya",
+      "title": "2017年度 · 電子情報システム専攻",
+      "graduateSchool": "工学研究科",
+      "department": "電子情報システム専攻",
+      "filterDepartments": [
+        "電気工学専攻",
+        "電子工学専攻",
+        "情報・通信工学専攻"
+      ],
+      "selectionName": "博士前期課程入学試験",
+      "paperYear": 2017,
+      "yearBasis": "academic",
+      "yearEvidence": "cover",
+      "originalYear": "平成29年度 · 平成28年8月23日・8月24日",
+      "admissionYears": [
+        2017
+      ],
+      "examYear": 2016,
+      "examDates": [
+        "2016-08-23",
+        "2016-08-24"
+      ],
+      "dateEvidence": "cover",
+      "subjects": [
+        "微分積分",
+        "線形代数",
+        "微分方程式",
+        "電磁気学",
+        "電力工学",
+        "電気回路",
+        "電子回路",
+        "電子物性",
+        "論理回路",
+        "情報理論"
+      ],
+      "files": [
+        {
+          "label": "基礎・専門",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/62d10e0a88a727f0d25e753f973d0cb23936ed88db1c70b3b4768d9a6c52f3f8.pdf",
+          "originalName": "2017_H29.pdf",
+          "sha256": "62d10e0a88a727f0d25e753f973d0cb23936ed88db1c70b3b4768d9a6c52f3f8",
+          "byteSize": 3606423,
+          "pages": 14,
+          "sourcePaths": [
+            "名古屋大学/工学/电气（电子）工学/2017_H29.pdf"
+          ],
+          "startPage": 2
+        }
+      ],
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。第1页是基礎封面，5問中3問；第8页是専門封面，6问中选3，其中問題2・3・5最多选两问。封面専攻名为電子情報システム専攻，2018年度起分为電気工学・電子工学・情報・通信工学三専攻；三専攻筛选只为方便查找，不改卷面専攻名。科目名按题目内容整理，不是卷面原文。未附解答。",
+      "sourceBatch": "nagoya-ee-archive-20261222"
+    },
+    {
+      "id": "nagoya-ee-2016",
+      "universityId": "nagoya",
+      "title": "2016年度 · 電子情報システム専攻",
+      "graduateSchool": "工学研究科",
+      "department": "電子情報システム専攻",
+      "filterDepartments": [
+        "電気工学専攻",
+        "電子工学専攻",
+        "情報・通信工学専攻"
+      ],
+      "selectionName": "博士前期課程入学試験",
+      "paperYear": 2016,
+      "yearBasis": "academic",
+      "yearEvidence": "cover",
+      "originalYear": "平成28年度 · 平成27年8月25日・8月26日",
+      "admissionYears": [
+        2016
+      ],
+      "examYear": 2015,
+      "examDates": [
+        "2015-08-25",
+        "2015-08-26"
+      ],
+      "dateEvidence": "cover",
+      "subjects": [
+        "微分積分",
+        "線形代数",
+        "微分方程式",
+        "電磁気学",
+        "電力工学",
+        "電気回路",
+        "電子回路",
+        "電子物性",
+        "論理回路",
+        "情報理論"
+      ],
+      "files": [
+        {
+          "label": "基礎・専門",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/5d46fe9d7e8b9f22376d76ef79f3994550644202c0f2b2435b394977b201b437.pdf",
+          "originalName": "2016_H28.pdf",
+          "sha256": "5d46fe9d7e8b9f22376d76ef79f3994550644202c0f2b2435b394977b201b437",
+          "byteSize": 831640,
+          "pages": 14,
+          "sourcePaths": [
+            "名古屋大学/工学/电气（电子）工学/2016_H28.pdf"
+          ],
+          "startPage": 2
+        }
+      ],
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。第1页是基礎封面，5問中3問；第7页是専門封面，6问中选3，其中問題2・3・5最多选两问。封面専攻名为電子情報システム専攻，2018年度起分为電気工学・電子工学・情報・通信工学三専攻；三専攻筛选只为方便查找，不改卷面専攻名。科目名按题目内容整理，不是卷面原文。未附解答。",
+      "sourceBatch": "nagoya-ee-archive-20261222"
+    },
+    {
+      "id": "nagoya-ee-2015",
+      "universityId": "nagoya",
+      "title": "2015年度 · 電子情報システム専攻",
+      "graduateSchool": "工学研究科",
+      "department": "電子情報システム専攻",
+      "filterDepartments": [
+        "電気工学専攻",
+        "電子工学専攻",
+        "情報・通信工学専攻"
+      ],
+      "selectionName": "博士前期課程入学試験",
+      "paperYear": 2015,
+      "yearBasis": "academic",
+      "yearEvidence": "cover",
+      "originalYear": "平成27年度 · 平成26年8月26日・8月27日",
+      "admissionYears": [
+        2015
+      ],
+      "examYear": 2014,
+      "examDates": [
+        "2014-08-26",
+        "2014-08-27"
+      ],
+      "dateEvidence": "cover",
+      "subjects": [
+        "微分積分",
+        "線形代数",
+        "微分方程式",
+        "電磁気学",
+        "電力工学",
+        "電気回路",
+        "電子回路",
+        "電子物性",
+        "論理回路",
+        "情報理論"
+      ],
+      "files": [
+        {
+          "label": "基礎・専門",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/e374487f3ce26b4fa90fa4cf0fc5b85222bad8a0b47b157b09356b6727eacb95.pdf",
+          "originalName": "2015_H27.pdf",
+          "sha256": "e374487f3ce26b4fa90fa4cf0fc5b85222bad8a0b47b157b09356b6727eacb95",
+          "byteSize": 856360,
+          "pages": 14,
+          "sourcePaths": [
+            "名古屋大学/工学/电气（电子）工学/2015_H27.pdf"
+          ],
+          "startPage": 2
+        }
+      ],
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。第1页是基礎封面，5問中3問；第7页是専門封面，6问中选3，其中問題2・3・5最多选两问。封面専攻名为電子情報システム専攻，2018年度起分为電気工学・電子工学・情報・通信工学三専攻；三専攻筛选只为方便查找，不改卷面専攻名。科目名按题目内容整理，不是卷面原文。未附解答。",
+      "sourceBatch": "nagoya-ee-archive-20261222"
+    },
+    {
+      "id": "nagoya-ee-2014",
+      "universityId": "nagoya",
+      "title": "2014年度 · 電子情報システム専攻",
+      "graduateSchool": "工学研究科",
+      "department": "電子情報システム専攻",
+      "filterDepartments": [
+        "電気工学専攻",
+        "電子工学専攻",
+        "情報・通信工学専攻"
+      ],
+      "selectionName": "博士前期課程入学試験",
+      "paperYear": 2014,
+      "yearBasis": "academic",
+      "yearEvidence": "cover",
+      "originalYear": "平成26年度 · 平成25年8月27日・8月28日",
+      "admissionYears": [
+        2014
+      ],
+      "examYear": 2013,
+      "examDates": [
+        "2013-08-27",
+        "2013-08-28"
+      ],
+      "dateEvidence": "cover",
+      "subjects": [
+        "微分積分",
+        "線形代数",
+        "微分方程式",
+        "電磁気学",
+        "電力工学",
+        "電気回路",
+        "電子回路",
+        "電子物性",
+        "論理回路",
+        "情報理論"
+      ],
+      "files": [
+        {
+          "label": "基礎・専門",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/734ae41786e7f997332ecd3ac02b80064ef9cd25c8232df4048273614430116a.pdf",
+          "originalName": "2014_H26.pdf",
+          "sha256": "734ae41786e7f997332ecd3ac02b80064ef9cd25c8232df4048273614430116a",
+          "byteSize": 889700,
+          "pages": 16,
+          "sourcePaths": [
+            "名古屋大学/工学/电气（电子）工学/2014_H26.pdf"
+          ],
+          "startPage": 2
+        }
+      ],
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。第1页是基礎封面，5問中3問；第7页是専門封面，6问中选3，其中問題2・3・5最多选两问。封面専攻名为電子情報システム専攻，2018年度起分为電気工学・電子工学・情報・通信工学三専攻；三専攻筛选只为方便查找，不改卷面専攻名。科目名按题目内容整理，不是卷面原文。未附解答。",
+      "sourceBatch": "nagoya-ee-archive-20261222"
+    },
+    {
+      "id": "nagoya-ee-2013",
+      "universityId": "nagoya",
+      "title": "2013年度 · 電子情報システム専攻",
+      "graduateSchool": "工学研究科",
+      "department": "電子情報システム専攻",
+      "filterDepartments": [
+        "電気工学専攻",
+        "電子工学専攻",
+        "情報・通信工学専攻"
+      ],
+      "selectionName": "博士前期課程入学試験",
+      "paperYear": 2013,
+      "yearBasis": "academic",
+      "yearEvidence": "cover",
+      "originalYear": "平成25年度 · 平成24年8月21日・8月22日",
+      "admissionYears": [
+        2013
+      ],
+      "examYear": 2012,
+      "examDates": [
+        "2012-08-21",
+        "2012-08-22"
+      ],
+      "dateEvidence": "cover",
+      "subjects": [
+        "微分積分",
+        "線形代数",
+        "微分方程式",
+        "確率",
+        "電磁気学",
+        "電力工学",
+        "電気回路",
+        "電子回路",
+        "電子物性",
+        "論理回路",
+        "情報理論"
+      ],
+      "files": [
+        {
+          "label": "基礎・専門",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/1085c9c462e6a4e07123bafa75b8e30d6991cc41bced87152361da4621bab5c1.pdf",
+          "originalName": "2013_H25.pdf",
+          "sha256": "1085c9c462e6a4e07123bafa75b8e30d6991cc41bced87152361da4621bab5c1",
+          "byteSize": 808409,
+          "pages": 18,
+          "sourcePaths": [
+            "名古屋大学/工学/电气（电子）工学/2013_H25.pdf"
+          ],
+          "startPage": 3
+        }
+      ],
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。第1页是基礎封面，6問中3問；第9页是専門封面，6问中选3，未设组别限制。封面専攻名为電子情報システム専攻，2018年度起分为電気工学・電子工学・情報・通信工学三専攻；三専攻筛选只为方便查找，不改卷面専攻名。科目名按题目内容整理，不是卷面原文。未附解答。",
+      "sourceBatch": "nagoya-ee-archive-20261222"
+    },
+    {
+      "id": "nagoya-ee-2012",
+      "universityId": "nagoya",
+      "title": "2012年度 · 電子情報システム専攻",
+      "graduateSchool": "工学研究科",
+      "department": "電子情報システム専攻",
+      "filterDepartments": [
+        "電気工学専攻",
+        "電子工学専攻",
+        "情報・通信工学専攻"
+      ],
+      "selectionName": "博士前期課程入学試験",
+      "paperYear": 2012,
+      "yearBasis": "academic",
+      "yearEvidence": "cover",
+      "originalYear": "平成24年度 · 平成23年8月23日・8月24日",
+      "admissionYears": [
+        2012
+      ],
+      "examYear": 2011,
+      "examDates": [
+        "2011-08-23",
+        "2011-08-24"
+      ],
+      "dateEvidence": "cover",
+      "subjects": [
+        "微分積分",
+        "線形代数",
+        "微分方程式",
+        "確率",
+        "電磁気学",
+        "電力工学",
+        "電気回路",
+        "電子回路",
+        "電子物性",
+        "論理回路",
+        "情報理論"
+      ],
+      "files": [
+        {
+          "label": "基礎・専門",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/ea6672bb3d2803c71b7ee26be6a2dd0c9bf7e8b31651440ce0bdbaa6f0ab62ab.pdf",
+          "originalName": "2012_H24.pdf",
+          "sha256": "ea6672bb3d2803c71b7ee26be6a2dd0c9bf7e8b31651440ce0bdbaa6f0ab62ab",
+          "byteSize": 776818,
+          "pages": 14,
+          "sourcePaths": [
+            "名古屋大学/工学/电气（电子）工学/2012_H24.pdf"
+          ],
+          "startPage": 2
+        }
+      ],
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。第1页是基礎封面，6問中3問；第8页是専門封面，6问中选3，未设组别限制。封面専攻名为電子情報システム専攻，2018年度起分为電気工学・電子工学・情報・通信工学三専攻；三専攻筛选只为方便查找，不改卷面専攻名。科目名按题目内容整理，不是卷面原文。未附解答。",
+      "sourceBatch": "nagoya-ee-archive-20261222"
+    },
+    {
+      "id": "nagoya-ee-2011",
+      "universityId": "nagoya",
+      "title": "2011年度 · 電気工学専攻",
+      "graduateSchool": "工学研究科",
+      "department": "電気工学専攻",
+      "selectionName": "博士前期課程入学試験",
+      "paperYear": 2011,
+      "yearBasis": "academic",
+      "yearEvidence": "source-directory",
+      "originalYear": "平成23年度",
+      "admissionYears": [
+        2011
+      ],
+      "subjects": [
+        "微分積分",
+        "線形代数",
+        "微分方程式",
+        "確率",
+        "電磁気学",
+        "電力工学",
+        "電気回路",
+        "電子回路",
+        "電子物性",
+        "論理回路",
+        "情報理論"
+      ],
+      "files": [
+        {
+          "label": "基礎・専門",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/cd76127cc203f41ba64433cd80a085e7c4e612661034723359bdebaf59ac605e.pdf",
+          "originalName": "2011_H23.pdf",
+          "sha256": "cd76127cc203f41ba64433cd80a085e7c4e612661034723359bdebaf59ac605e",
+          "byteSize": 808098,
+          "pages": 12,
+          "sourcePaths": [
+            "名古屋大学/工学/电气（电子）工学/2011_H23.pdf"
           ],
           "startPage": 1
         }
       ],
-      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。電気工学専攻／電子工学専攻／情報・通信工学専攻共用一册，三専攻各设入口，不拆PDF。paperYear按封面令和年度或西历年度，examDates用封面实施日。合冊第1页是基礎封面，令和6年8月20日13:30–16:30，5问中选3；第12页是専門封面，令和6年8月21日9:00–12:00，6问中选3并有组别上限。册内含出題意図。末页口頭試問要点保留，不另建口试卷。正解・解答例本身未印年度，六科为電気回路・電気エネルギー・電子回路・電子物性・論理回路・情報理論；令和8年度専門第2问是電力系統，本合冊専門第13页起是変圧器定格，与電気エネルギー一致，故只附在令和7年度。设问从第2页打开。"
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。原件无封面，题页未印年度、専攻、考试日和选题规则；入学年度取自文件名 2011_H23.pdf，専攻取自资料目录，不写考试日。基礎与専門各自从1重新编号，専門从第7页开始。科目名按题目内容整理，不是卷面原文。未附解答。",
+      "sourceBatch": "nagoya-ee-archive-20261222"
+    },
+    {
+      "id": "nagoya-ee-2010",
+      "universityId": "nagoya",
+      "title": "2010年度 · 電気工学専攻",
+      "graduateSchool": "工学研究科",
+      "department": "電気工学専攻",
+      "selectionName": "博士前期課程入学試験",
+      "paperYear": 2010,
+      "yearBasis": "academic",
+      "yearEvidence": "source-directory",
+      "originalYear": "平成22年度",
+      "admissionYears": [
+        2010
+      ],
+      "subjects": [
+        "微分積分",
+        "線形代数",
+        "微分方程式",
+        "確率",
+        "電磁気学",
+        "電力工学",
+        "電気回路",
+        "電子回路",
+        "電子物性",
+        "論理回路",
+        "情報理論"
+      ],
+      "files": [
+        {
+          "label": "基礎・専門",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/50fe0c15392f8c9fcc5c5bd48ce489b7e32e741126ef6132dc55b47276e7592a.pdf",
+          "originalName": "2010_H22.pdf",
+          "sha256": "50fe0c15392f8c9fcc5c5bd48ce489b7e32e741126ef6132dc55b47276e7592a",
+          "byteSize": 1213674,
+          "pages": 13,
+          "sourcePaths": [
+            "名古屋大学/工学/电气（电子）工学/2010_H22.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。原件无封面，题页未印年度、専攻、考试日和选题规则；入学年度取自文件名 2010_H22.pdf，専攻取自资料目录，不写考试日。基礎与専門各自从1重新编号，専門从第8页开始。科目名按题目内容整理，不是卷面原文。未附解答。",
+      "sourceBatch": "nagoya-ee-archive-20261222"
+    },
+    {
+      "id": "nagoya-ee-2009",
+      "universityId": "nagoya",
+      "title": "2009年度 · 電気工学専攻",
+      "graduateSchool": "工学研究科",
+      "department": "電気工学専攻",
+      "selectionName": "博士前期課程入学試験",
+      "paperYear": 2009,
+      "yearBasis": "academic",
+      "yearEvidence": "source-directory",
+      "originalYear": "平成21年度",
+      "admissionYears": [
+        2009
+      ],
+      "subjects": [
+        "微分積分",
+        "線形代数",
+        "微分方程式",
+        "確率",
+        "電磁気学",
+        "電力工学",
+        "電気回路",
+        "電子回路",
+        "電子物性",
+        "論理回路",
+        "情報理論"
+      ],
+      "files": [
+        {
+          "label": "基礎・専門",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/bd10a67f2c4b50d04a1992e30a6ccbf2b84c6f3781e985b16bb97e6b213793a5.pdf",
+          "originalName": "2009_H21.pdf",
+          "sha256": "bd10a67f2c4b50d04a1992e30a6ccbf2b84c6f3781e985b16bb97e6b213793a5",
+          "byteSize": 915568,
+          "pages": 14,
+          "sourcePaths": [
+            "名古屋大学/工学/电气（电子）工学/2009_H21.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。原件无封面，题页未印年度、専攻、考试日和选题规则；入学年度取自文件名 2009_H21.pdf，専攻取自资料目录，不写考试日。基礎与専門各自从1重新编号，専門从第8页开始。科目名按题目内容整理，不是卷面原文。未附解答。",
+      "sourceBatch": "nagoya-ee-archive-20261222"
+    },
+    {
+      "id": "nagoya-ee-2008",
+      "universityId": "nagoya",
+      "title": "2008年度 · 電気工学専攻",
+      "graduateSchool": "工学研究科",
+      "department": "電気工学専攻",
+      "selectionName": "博士前期課程入学試験",
+      "paperYear": 2008,
+      "yearBasis": "academic",
+      "yearEvidence": "source-directory",
+      "originalYear": "平成20年度",
+      "admissionYears": [
+        2008
+      ],
+      "subjects": [
+        "微分積分",
+        "線形代数",
+        "微分方程式",
+        "電磁気学",
+        "力学",
+        "電力工学",
+        "電気回路",
+        "電子回路",
+        "電子物性",
+        "論理回路",
+        "信号処理",
+        "確率",
+        "情報理論"
+      ],
+      "files": [
+        {
+          "label": "基礎・専門",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/3f5e3afbfb6720fdd50c6140832e67e9be2a42f124be35eed00ec2cb8c192305.pdf",
+          "originalName": "2008_H20.pdf",
+          "sha256": "3f5e3afbfb6720fdd50c6140832e67e9be2a42f124be35eed00ec2cb8c192305",
+          "byteSize": 782478,
+          "pages": 15,
+          "sourcePaths": [
+            "名古屋大学/工学/电气（电子）工学/2008_H20.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。原件无封面，题页未印年度、専攻、考试日和选题规则；入学年度取自文件名 2008_H20.pdf，専攻取自资料目录，不写考试日。基礎与専門各自从1重新编号，専門从第8页开始。科目名按题目内容整理，不是卷面原文。未附解答。",
+      "sourceBatch": "nagoya-ee-archive-20261222"
+    },
+    {
+      "id": "nagoya-ee-2007",
+      "universityId": "nagoya",
+      "title": "2007年度 · 電気工学専攻",
+      "graduateSchool": "工学研究科",
+      "department": "電気工学専攻",
+      "selectionName": "博士前期課程入学試験",
+      "paperYear": 2007,
+      "yearBasis": "academic",
+      "yearEvidence": "source-directory",
+      "originalYear": "平成19年度",
+      "admissionYears": [
+        2007
+      ],
+      "subjects": [
+        "微分積分",
+        "線形代数",
+        "微分方程式",
+        "電磁気学",
+        "力学",
+        "電力工学",
+        "電気回路",
+        "電子回路",
+        "電子物性",
+        "論理回路",
+        "信号処理",
+        "確率",
+        "情報理論"
+      ],
+      "files": [
+        {
+          "label": "基礎・専門",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/be4f404763ccaa5a6fbaafd4479fdcff5c6dae20b2c8afe43d81a5b468cf065c.pdf",
+          "originalName": "2007_H19.pdf",
+          "sha256": "be4f404763ccaa5a6fbaafd4479fdcff5c6dae20b2c8afe43d81a5b468cf065c",
+          "byteSize": 828697,
+          "pages": 14,
+          "sourcePaths": [
+            "名古屋大学/工学/电气（电子）工学/2007_H19.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。原件无封面，题页未印年度、専攻、考试日和选题规则；入学年度取自文件名 2007_H19.pdf，専攻取自资料目录，不写考试日。基礎与専門各自从1重新编号，専門从第7页开始。科目名按题目内容整理，不是卷面原文。未附解答。",
+      "sourceBatch": "nagoya-ee-archive-20261222"
+    },
+    {
+      "id": "nagoya-ee-2006",
+      "universityId": "nagoya",
+      "title": "2006年度 · 電気工学専攻",
+      "graduateSchool": "工学研究科",
+      "department": "電気工学専攻",
+      "selectionName": "博士前期課程入学試験",
+      "paperYear": 2006,
+      "yearBasis": "academic",
+      "yearEvidence": "source-directory",
+      "originalYear": "平成18年度",
+      "admissionYears": [
+        2006
+      ],
+      "subjects": [
+        "微分積分",
+        "線形代数",
+        "微分方程式",
+        "電磁気学",
+        "力学",
+        "電力工学",
+        "電気回路",
+        "電子回路",
+        "電子物性",
+        "論理回路",
+        "信号処理",
+        "確率",
+        "情報理論"
+      ],
+      "files": [
+        {
+          "label": "基礎・専門",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/94aeab90ba9bfc2518168da672b8aa9de25c6ab05a89a4966d5df56ba8fffd85.pdf",
+          "originalName": "2006_H18.pdf",
+          "sha256": "94aeab90ba9bfc2518168da672b8aa9de25c6ab05a89a4966d5df56ba8fffd85",
+          "byteSize": 724189,
+          "pages": 14,
+          "sourcePaths": [
+            "名古屋大学/工学/电气（电子）工学/2006_H18.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。原件无封面，题页未印年度、専攻、考试日和选题规则；入学年度取自文件名 2006_H18.pdf，専攻取自资料目录，不写考试日。基礎与専門各自从1重新编号，専門从第7页开始。科目名按题目内容整理，不是卷面原文。未附解答。",
+      "sourceBatch": "nagoya-ee-archive-20261222"
+    },
+    {
+      "id": "nagoya-ee-2005",
+      "universityId": "nagoya",
+      "title": "2005年度 · 電気工学専攻",
+      "graduateSchool": "工学研究科",
+      "department": "電気工学専攻",
+      "selectionName": "博士前期課程入学試験",
+      "paperYear": 2005,
+      "yearBasis": "academic",
+      "yearEvidence": "source-directory",
+      "originalYear": "平成17年度",
+      "admissionYears": [
+        2005
+      ],
+      "subjects": [
+        "微分積分",
+        "線形代数",
+        "微分方程式",
+        "電磁気学",
+        "力学",
+        "電力工学",
+        "電気回路",
+        "電子回路",
+        "電子物性",
+        "論理回路",
+        "信号処理",
+        "確率",
+        "情報理論"
+      ],
+      "files": [
+        {
+          "label": "基礎・専門",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/0cd3bd64d42fd32dc1777378fc9d42c45094ce0401fc405772f343650eee12a9.pdf",
+          "originalName": "2005_H17.pdf",
+          "sha256": "0cd3bd64d42fd32dc1777378fc9d42c45094ce0401fc405772f343650eee12a9",
+          "byteSize": 790060,
+          "pages": 14,
+          "sourcePaths": [
+            "名古屋大学/工学/电气（电子）工学/2005_H17.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。原件无封面，题页未印年度、専攻、考试日和选题规则；入学年度取自文件名 2005_H17.pdf，専攻取自资料目录，不写考试日。基礎与専門各自从1重新编号，専門从第7页开始。科目名按题目内容整理，不是卷面原文。未附解答。",
+      "sourceBatch": "nagoya-ee-archive-20261222"
+    },
+    {
+      "id": "nagoya-ee-2004",
+      "universityId": "nagoya",
+      "title": "2004年度 · 電気工学専攻",
+      "graduateSchool": "工学研究科",
+      "department": "電気工学専攻",
+      "selectionName": "博士前期課程入学試験",
+      "paperYear": 2004,
+      "yearBasis": "academic",
+      "yearEvidence": "source-directory",
+      "originalYear": "平成16年度",
+      "admissionYears": [
+        2004
+      ],
+      "subjects": [
+        "微分積分",
+        "線形代数",
+        "微分方程式",
+        "電磁気学",
+        "力学",
+        "電力工学",
+        "電気回路",
+        "電子回路",
+        "電子物性",
+        "論理回路",
+        "信号処理",
+        "確率",
+        "情報理論"
+      ],
+      "files": [
+        {
+          "label": "基礎・専門",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/9c80b87ba3790269e44b9c57a38e6913821ee93994c4e1523c1eb0f02ebbbed4.pdf",
+          "originalName": "2004_H16.pdf",
+          "sha256": "9c80b87ba3790269e44b9c57a38e6913821ee93994c4e1523c1eb0f02ebbbed4",
+          "byteSize": 851239,
+          "pages": 14,
+          "sourcePaths": [
+            "名古屋大学/工学/电气（电子）工学/2004_H16.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceNote": "用户Google Drive“过去问／名古屋大学”原件，完整PDF字节保持。原件无封面，题页未印年度、専攻、考试日和选题规则；入学年度取自文件名 2004_H16.pdf，専攻取自资料目录，不写考试日。基礎与専門各自从1重新编号，専門从第7页开始。科目名按题目内容整理，不是卷面原文。未附解答。",
+      "sourceBatch": "nagoya-ee-archive-20261222"
     },
     {
       "id": "nagoya-ee-foreign-2025",
@@ -43460,7 +44312,7 @@
       "text": "本校22组／40个问题PDF，按2019—2025年8月实施日索引，无随卷解答。封面为情報理工学研究科博士前期課程一般入試，只印实施日期，不印入学年度，故不推定次年4月入学。情報学、情報・ネットワーク工学每年必須与選択各一册；機械知能2020—2021年数学与物理同册，2022年起分册，另有選択；基盤理工学2019—2025各一年，只有選択群11科目。2019年基盤専門科目文件名是2020-试卷.pdf，封面实施日为2019年8月16日，共23页，第2页就是科目1，设问从第2页打开。其余PDF第2页为空白或「問題は次のページからです」的插入页，设问从第3页打开。24.8云盘里情报学与情报网络工学文件夹和文件名代号相反，已按封面归类并保留原路径。2024年机械物理学保留問題訂正页。用户上传的2026-试卷.pdf按封面归入2025年8月19日基盤理工学専攻，末页官方勘误随卷保留。不声明其他年度或全校齐全。"
     },
     "nagoya": {
-      "text": "本校153组／163个有年度PDF，另2个未印年份的能源册不编入年度目录。云盘182个PDF已全部纳入，去重后165个唯一PDF、1419页，重复副本17个。2026-10-18补录原先排除的多元数理、物理科学、土木和化学系统，新增101组、123个唯一PDF、805页。化学系统08.pdf、08f.pdf与材料册06.pdf、06f.pdf同字节，只增化学システム工学専攻的一般与外国人入口，不另存PDF。情報学研究科按封面令和年度索引，实施日另列。多元数理按封面西历年度，实施日另列；封面未印二次募集的2月场不按文件名写成二次。物理科学问题册只印实施日，paperYear按实施年；2025解答册另印2026年度，不改成入学年。土木按封面令和年度，未印公历日就不写examDates，文件名R7和末页口頭試問不作为笔试日期。工学机械航空、应用物理／物质科学与能源按封面实施年。电气／电子／情报通信、机械三専攻、材料两専攻与化学システム、能源两専攻、应用物理与物质科学、物理科学旧三専攻、土木与都市環境共用原册，各设入口。社会人、SGU、博士后期专属卷未出现。不声明其他年度或全校齐全。",
+      "text": "本校170组／178个有年度PDF，另2个未印年份的能源册不编入年度目录。已纳入的197个云盘PDF去重后为180个唯一PDF、1633页，重复副本17个。2026-10-18补录原先排除的多元数理、物理科学、土木和化学系统，新增101组、123个唯一PDF、805页。化学系统08.pdf、08f.pdf与材料册06.pdf、06f.pdf同字节，只增化学システム工学専攻的一般与外国人入口，不另存PDF。情報学研究科按封面令和年度索引，实施日另列。多元数理按封面西历年度，实施日另列；封面未印二次募集的2月场不按文件名写成二次。物理科学问题册只印实施日，paperYear按实施年；2025解答册另印2026年度，不改成入学年。土木按封面令和年度，未印公历日就不写examDates，文件名R7和末页口頭試問不作为笔试日期。工学机械航空、应用物理／物质科学与能源按封面实施年。电气／电子／情报通信、机械三専攻、材料两専攻与化学システム、能源两専攻、应用物理与物质科学、物理科学旧三専攻、土木与都市環境共用原册，各设入口。社会人、SGU、博士后期专属卷未出现。2026-12-22补入电气工学2004—2018年度整卷15份、214页，2018年度三専攻共用。2004—2011年度原件无封面，年度取自文件名；2012—2017年度封面専攻名为電子情報システム専攻。2019、2020、2022、2023年度原件尚未导入，2024年度只有非官方转录，2021年度和2026年度基礎未见原件。原附令和7年度的正解・解答例经逐题核对改附令和8年度専門。不声明其他年度或全校齐全。",
       "supplements": [
         {
           "label": "エネルギー基礎（未印年度）",

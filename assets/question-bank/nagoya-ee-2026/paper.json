@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "id": "nagoya-ee-2026",
+  "title": "名古屋大学 · 2026年度 · 专业科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nagoya-ee-2026",
+    "schoolId": "nagoya",
+    "school": "名古屋大学",
+    "graduate": "工学研究科",
+    "major": "電気工学専攻",
+    "year": 2026,
+    "yearBasis": "academic",
+    "yearEvidence": "cover",
+    "examDates": [
+      "2025-08-20"
+    ],
+    "subject": "専門",
+    "originalSubject": "専門",
+    "originalName": "0_問題冊子-1.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/5c381767ef3dc3494cd136358f0e9c29798db55886586e7446700cdfe294d816.pdf",
+    "sha256": "5c381767ef3dc3494cd136358f0e9c29798db55886586e7446700cdfe294d816",
+    "pageCount": 13,
+    "note": "電気工学、電子工学、情報・通信工学三専攻共用本卷，逐题只收录一次。専門6問中3問，且問題1、3、5最多选两题。原件只有専門，基礎未收录。答案未做。"
+  },
+  "commonParts": [],
+  "questions": [
+    {
+      "id": "nagoya-ee-2026-special-1",
+      "number": "専門 1",
+      "title": "RL 直流切换、交流投入与同相条件",
+      "titleKind": "editorial",
+      "topics": [
+        "过渡现象",
+        "交流回路",
+        "拉普拉斯变换",
+        "ベクトル図"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2026/nagoya-ee-2026-special-1-01.png",
+          "page": 2,
+          "box": [
+            7.0,
+            17.0,
+            543.0,
+            735.0
+          ],
+          "width": 1341,
+          "height": 1796,
+          "label": "専門 1（PDF 第2页）",
+          "sha256": "9b876728a497be317880ae7a7a76b13015d53a1dac787e5e1f33af6891bcbe65"
+        },
+        {
+          "src": "assets/question-bank/nagoya-ee-2026/nagoya-ee-2026-special-1-02.png",
+          "page": 3,
+          "box": [
+            53.0,
+            73.0,
+            535.0,
+            513.0
+          ],
+          "width": 1206,
+          "height": 1101,
+          "label": "専門 1（PDF 第3页）",
+          "sha256": "450288d500c8b7c522148e99683a27932b98d741e20b719787d10f9a83bfb8a1"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2026-special-2",
+      "number": "専門 2",
+      "title": "单机无穷大系统断开一回线的暂态",
+      "titleKind": "editorial",
+      "topics": [
+        "电力系统",
+        "送電線",
+        "有功功率",
+        "無効電力",
+        "安定度"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2026/nagoya-ee-2026-special-2-01.png",
+          "page": 4,
+          "box": [
+            2.3,
+            20.5,
+            531.0,
+            751.0
+          ],
+          "width": 1323,
+          "height": 1827,
+          "label": "専門 2（PDF 第4页）",
+          "sha256": "6bd8e9e50de7f862f5106813c590ed69cf2ff130c70acd778c8993f3a9744932"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2026-special-3",
+      "number": "専門 3",
+      "title": "变压器耦合功率放大器的负载线与效率",
+      "titleKind": "editorial",
+      "topics": [
+        "晶体管",
+        "電力増幅",
+        "負荷線",
+        "変圧器",
+        "効率"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2026/nagoya-ee-2026-special-3-01.png",
+          "page": 5,
+          "box": [
+            7.0,
+            21.0,
+            531.0,
+            659.0
+          ],
+          "width": 1311,
+          "height": 1596,
+          "label": "専門 3（PDF 第5页）",
+          "sha256": "d98e80f965c426482247c5e477a85ddde7fa8ef703077c81a315f8b77cb9ed0b"
+        },
+        {
+          "src": "assets/question-bank/nagoya-ee-2026/nagoya-ee-2026-special-3-02.png",
+          "page": 6,
+          "box": [
+            143.0,
+            71.0,
+            441.0,
+            761.0
+          ],
+          "width": 746,
+          "height": 1726,
+          "label": "専門 3（PDF 第6页）",
+          "sha256": "d8bfcef0855712e09f5c107f7d8e19458d245819a20122c577a2b6549f852da7"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2026-special-4",
+      "number": "専門 4",
+      "title": "金刚石结构、倒格子与结构因子",
+      "titleKind": "editorial",
+      "topics": [
+        "固体物理",
+        "結晶構造",
+        "逆格子",
+        "ミラー指数",
+        "X線回折"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2026/nagoya-ee-2026-special-4-01.png",
+          "page": 7,
+          "box": [
+            13.0,
+            21.0,
+            517.0,
+            725.0
+          ],
+          "width": 1261,
+          "height": 1761,
+          "label": "専門 4（PDF 第7页）",
+          "sha256": "ab0c8bb2cf2ad87cdc57fbc68701d2b86d92eeaf54c14ab2c1d99e4adab51f9d"
+        },
+        {
+          "src": "assets/question-bank/nagoya-ee-2026/nagoya-ee-2026-special-4-02.png",
+          "page": 8,
+          "box": [
+            75.0,
+            105.0,
+            517.0,
+            653.0
+          ],
+          "width": 1106,
+          "height": 1371,
+          "label": "専門 4（PDF 第8页）",
+          "sha256": "d9287ee553916b17843e17f0dbc28661feae00028bd4986b8cd6d98c97a92568"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2026-special-5",
+      "number": "専門 5",
+      "title": "状态机、可编程选择逻辑与 D 触发器",
+      "titleKind": "editorial",
+      "topics": [
+        "論理回路",
+        "カルノー図",
+        "順序回路",
+        "マルチプレクサ",
+        "フリップフロップ"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2026/nagoya-ee-2026-special-5-01.png",
+          "page": 9,
+          "box": [
+            13.0,
+            21.0,
+            517.0,
+            715.0
+          ],
+          "width": 1261,
+          "height": 1736,
+          "label": "専門 5（PDF 第9页）",
+          "sha256": "d7ccc61f4ce9e08ae5a0495daff296ceabc94d36f4ac3c023d5802832b0d9c8f"
+        },
+        {
+          "src": "assets/question-bank/nagoya-ee-2026/nagoya-ee-2026-special-5-02.png",
+          "page": 10,
+          "box": [
+            73.0,
+            89.0,
+            519.0,
+            749.0
+          ],
+          "width": 1116,
+          "height": 1651,
+          "label": "専門 5（PDF 第10页）",
+          "sha256": "f0c2a03ea3b70978089a0e5b10e6b24317a2299ca72781ff65410322ad1ebdb9"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2026-special-6",
+      "number": "専門 6",
+      "title": "四状态马尔可夫信源与对称删除信道",
+      "titleKind": "editorial",
+      "topics": [
+        "信息论",
+        "マルコフ情報源",
+        "エントロピー",
+        "相互情報量",
+        "ハミング符号"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2026/nagoya-ee-2026-special-6-01.png",
+          "page": 11,
+          "box": [
+            11.0,
+            21.0,
+            531.0,
+            755.0
+          ],
+          "width": 1301,
+          "height": 1836,
+          "label": "専門 6（PDF 第11页）",
+          "sha256": "494c6cfd13ee223aa8bc37fde8e97c7c8a4894553dbdbfc0e3d0f9f377c84852"
+        },
+        {
+          "src": "assets/question-bank/nagoya-ee-2026/nagoya-ee-2026-special-6-02.png",
+          "page": 12,
+          "box": [
+            59.0,
+            75.0,
+            531.0,
+            687.0
+          ],
+          "width": 1181,
+          "height": 1531,
+          "label": "専門 6（PDF 第12页）",
+          "sha256": "d39f6732a7c71d92c435079f7781f2dc145308ea1f5da188eccfdc523af4ff11"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": false,
+      "excluded": "専門封面：考试日、时间和选题规则，已记入来源说明。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "nagoya-ee-2026-special-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "nagoya-ee-2026-special-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "nagoya-ee-2026-special-2"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "nagoya-ee-2026-special-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "nagoya-ee-2026-special-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "nagoya-ee-2026-special-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "nagoya-ee-2026-special-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "nagoya-ee-2026-special-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "nagoya-ee-2026-special-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "nagoya-ee-2026-special-6"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "nagoya-ee-2026-special-6"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [],
+      "common": false,
+      "excluded": "口述試験说明，非试题。",
+      "reviewed": true
+    }
+  ]
+}

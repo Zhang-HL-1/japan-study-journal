@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "id": "nagoya-ee-foreign-2025",
+  "title": "名古屋大学 · 2025年度外国人留学生入试 · 基础科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nagoya-ee-foreign-2025",
+    "schoolId": "nagoya",
+    "school": "名古屋大学",
+    "graduate": "工学研究科",
+    "major": "電気工学専攻",
+    "year": 2025,
+    "yearBasis": "academic",
+    "yearEvidence": "cover",
+    "examDates": [
+      "2024-11-13"
+    ],
+    "subject": "基礎",
+    "originalSubject": "基礎",
+    "originalName": "09f.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/16818632d5e54aa85c284d8928ed606a0b89c0932b95fa048f4d94cd1bfeb19f.pdf",
+    "sha256": "16818632d5e54aa85c284d8928ed606a0b89c0932b95fa048f4d94cd1bfeb19f",
+    "pageCount": 12,
+    "note": "電気工学、電子工学、情報・通信工学三専攻共用本卷，逐题只收录一次。基礎5問中3問。外国人留学生入试只考基礎，原件附有英文题面。答案未做。"
+  },
+  "commonParts": [],
+  "questions": [
+    {
+      "id": "nagoya-ee-foreign-2025-basic-1",
+      "number": "基礎 1",
+      "title": "隐函数切线、定积分与柱坐标体积",
+      "titleKind": "editorial",
+      "topics": [
+        "微分",
+        "定积分",
+        "重積分",
+        "体積"
+      ],
+      "summary": "中文标题仅用于导航；日文与英文题面、题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-foreign-2025/nagoya-ee-foreign-2025-basic-1-01.png",
+          "page": 2,
+          "box": [
+            53.0,
+            29.0,
+            527.0,
+            745.0
+          ],
+          "width": 1186,
+          "height": 1791,
+          "label": "基礎 1（PDF 第2页）",
+          "sha256": "ebad564848e1d5a3f8b6c6b2296487c374ed4fc63480816dd3c88959991e73a9"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-foreign-2025-basic-2",
+      "number": "基礎 2",
+      "title": "三阶矩阵特征值、秩与特征向量",
+      "titleKind": "editorial",
+      "topics": [
+        "矩阵",
+        "特征值",
+        "階数",
+        "線形写像"
+      ],
+      "summary": "中文标题仅用于导航；日文与英文题面、题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-foreign-2025/nagoya-ee-foreign-2025-basic-2-01.png",
+          "page": 3,
+          "box": [
+            63.0,
+            25.0,
+            477.0,
+            645.0
+          ],
+          "width": 1036,
+          "height": 1551,
+          "label": "基礎 2（PDF 第3页）",
+          "sha256": "57d8d5d7a3d6c9e79c4dade9b763bc2ca804b343d88b58ddf6c8e095ccde4436"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-foreign-2025-basic-3",
+      "number": "基礎 3",
+      "title": "齐次、线性、一阶高次与全微分方程",
+      "titleKind": "editorial",
+      "topics": [
+        "常微分方程",
+        "同次形",
+        "線形微分方程式",
+        "全微分方程"
+      ],
+      "summary": "中文标题仅用于导航；日文与英文题面、题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-foreign-2025/nagoya-ee-foreign-2025-basic-3-01.png",
+          "page": 4,
+          "box": [
+            65.0,
+            27.0,
+            517.6,
+            537.0
+          ],
+          "width": 1132,
+          "height": 1276,
+          "label": "基礎 3（PDF 第4页）",
+          "sha256": "482e9b3e6b8694d7f2ef256e23456cf4c1b3fcad90ac3dca97d0e8f42b6ac097"
+        },
+        {
+          "src": "assets/question-bank/nagoya-ee-foreign-2025/nagoya-ee-foreign-2025-basic-3-02.png",
+          "page": 5,
+          "box": [
+            71.0,
+            73.0,
+            507.0,
+            469.0
+          ],
+          "width": 1091,
+          "height": 991,
+          "label": "基礎 3（PDF 第5页）",
+          "sha256": "0db2c7ae607f8607faba2abbd9961fffebcaeb8558c3389590c1915f5bb77afc"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-foreign-2025-basic-4",
+      "number": "基礎 4",
+      "title": "圆筒电容器插入介质时的电容与力",
+      "titleKind": "editorial",
+      "topics": [
+        "静电场",
+        "高斯定理",
+        "静电电容",
+        "电介质",
+        "静電力"
+      ],
+      "summary": "中文标题仅用于导航；日文与英文题面、题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-foreign-2025/nagoya-ee-foreign-2025-basic-4-01.png",
+          "page": 6,
+          "box": [
+            57.0,
+            21.0,
+            527.0,
+            779.0
+          ],
+          "width": 1176,
+          "height": 1896,
+          "label": "基礎 4（PDF 第6页）",
+          "sha256": "bfd1bb4ea85fcd1dc0a95a568f8850a18c797ec05f6584f8e07f1091024fba4b"
+        },
+        {
+          "src": "assets/question-bank/nagoya-ee-foreign-2025/nagoya-ee-foreign-2025-basic-4-02.png",
+          "page": 7,
+          "box": [
+            59.0,
+            59.0,
+            533.0,
+            773.0
+          ],
+          "width": 1186,
+          "height": 1786,
+          "label": "基礎 4（PDF 第7页）",
+          "sha256": "885aa70096ef99bfa824683078b958103d8e7d430b152ee9e3038349adbb1a91"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-foreign-2025-basic-5",
+      "number": "基礎 5",
+      "title": "长直电流与矩形线圈的力、感应和转矩",
+      "titleKind": "editorial",
+      "topics": [
+        "磁场",
+        "电磁感应",
+        "互感",
+        "安培力",
+        "トルク"
+      ],
+      "summary": "中文标题仅用于导航；日文与英文题面、题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-foreign-2025/nagoya-ee-foreign-2025-basic-5-01.png",
+          "page": 8,
+          "box": [
+            55.0,
+            23.0,
+            515.0,
+            761.0
+          ],
+          "width": 1151,
+          "height": 1846,
+          "label": "基礎 5（PDF 第8页）",
+          "sha256": "706ee3533345c67ccd3e3a971bd70c82b761c7b2fabdb755cbe0bf7a3d657401"
+        },
+        {
+          "src": "assets/question-bank/nagoya-ee-foreign-2025/nagoya-ee-foreign-2025-basic-5-02.png",
+          "page": 9,
+          "box": [
+            65.0,
+            55.0,
+            523.0,
+            747.0
+          ],
+          "width": 1146,
+          "height": 1731,
+          "label": "基礎 5（PDF 第9页）",
+          "sha256": "2a2f6a7bb409ea5e1c112cb0d8d6c8ec51e1345c33dfbcb530581904335e0be1"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": false,
+      "excluded": "基礎封面：考试日、时间和选题规则，已记入来源说明。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "nagoya-ee-foreign-2025-basic-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "nagoya-ee-foreign-2025-basic-2"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "nagoya-ee-foreign-2025-basic-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "nagoya-ee-foreign-2025-basic-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "nagoya-ee-foreign-2025-basic-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "nagoya-ee-foreign-2025-basic-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "nagoya-ee-foreign-2025-basic-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "nagoya-ee-foreign-2025-basic-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [],
+      "common": false,
+      "excluded": "空白页。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [],
+      "common": false,
+      "excluded": "出題意図，非试题。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [],
+      "common": false,
+      "excluded": "口述試験说明，非试题。",
+      "reviewed": true
+    }
+  ]
+}

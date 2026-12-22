@@ -10,6 +10,7 @@
     kyushu: ['数学前两题必答，向量分析与概率统计二选一。专业五选二，选科后全答。', [2024,2025,2026]],
     osaka: ['只计合卷，数学三题必答，电磁与回路共四题选二。', [2026]],
     uec: ['十一选四，至少一门来自群 I。', [2019,2020,2021,2022,2023,2024,2025]],
+    nagoya: ['基础五选三，专业六选三，电气、电子、逻辑回路最多选两题。2026 年度缺基础卷，不计。', [2014,2015,2016,2017,2018,2025]],
     kobe: ['只计回路 A、B 全答的 2026 年卷。数学、回路必答，电子物理三科全答，电子信息四选三。', [2026]]
   };
   // Use admission IDs for programs sharing a university but not a paper.
@@ -74,6 +75,10 @@
       case 'uec': {
         const first = ['circuit','optics','quantum','chem','molbio'];
         return choose([...first,'math','mechanics','em','device','pchem','cell'],4).filter(b => b.some(x => first.includes(x)));
+      }
+      case 'nagoya': {
+        const { combinations } = root.NagoyaReport || require('./report-nagoya');
+        return combinations('基础').flatMap(a => combinations('专业').map(b => a.concat(b)));
       }
       case 'kobe': return record.id === 'kobe-ee-physics-general'
         ? [['math','kairo','denjiki','ryoushi','device']]
@@ -147,6 +152,11 @@
       if (school === 'sophia' && r.p.endsWith('-electrical')) key = 'ee-' + key;
       if (school === 'tus' && key === 'math') key = r.q.split('-').at(-1);
       if (school === 'osaka' || (school === 'kyushu' && key === 'math')) key = r.q.split('-').at(-1);
+      if (school === 'nagoya') {
+        const report = root.NagoyaReport || require('./report-nagoya');
+        key = report.fieldOf(r.q);
+        labels[key] ||= report.fields.find(f => f.key === key).name;
+      }
       labels[key] ||= school === 'osaka' ? r.n : paper.subjects.find(s => s.id === q.subject).label;
       if (!sessions.has(session)) sessions.set(session, []);
       sessions.get(session).push({ ...r, key, session, parts:q.parts, scores:q.parts.map(p => p[1]), done:!!progress[r.q]?.completed });
@@ -196,6 +206,7 @@
         return has(y => y < 2016) ? '含旧制电气电子、电子物理卷。' : has(y => y < 2019) ? '含 2016–2018 年 240 分钟卷。' : '';
       case 'utokyo': return has(y => y < 2021) ? '含六题卷之前的试题，题数及分科不同。' : '六题卷未注明当年选答数量。';
       case 'osaka': return has(y => y < 2026) ? '含 2026 年合卷改革前的共通基础与专业分册。' : '';
+      case 'nagoya': return [has(y => y < 2014) && '含 2013 年度以前的六题基础卷', years.includes(2026) && '2026 年度仅收录专业卷，基础考点覆盖可能偏低'].filter(Boolean).join('。');
       case 'kyushu': return has(y => y < 2024) ? '含 2024 年以前电路科内选答的旧卷。' : '';
       case 'waseda': return has(y => y >= 2021) ? '2021–2026 年所收录卷未注明选科规则。' : '';
       case 'sophia': return '仅收录电气电子及信息学题群。';

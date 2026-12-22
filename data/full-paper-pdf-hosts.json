@@ -64,21 +64,21 @@
     "ee2377adc9e4a2bc5471dae22f7d8588bc7bf372f09e7643848e214d1ec1af05"
   ],
   "counts": {
-    "uniquePdfs": 1474,
-    "papers1": 725,
-    "papers2": 749,
+    "uniquePdfs": 1491,
+    "papers1": 727,
+    "papers2": 764,
     "bySchool": {
       "keio": 46,
       "tus": 219,
       "tohoku": 169,
       "hokkaido": 82,
-      "uec": 38,
+      "uec": 40,
       "science-tokyo": 132,
       "kyushu": 30,
       "sophia": 9,
       "osaka": 332,
       "kobe": 157,
-      "nagoya": 165,
+      "nagoya": 180,
       "utokyo": 47,
       "waseda": 48
     }
@@ -13370,6 +13370,141 @@
       "byteSize": 5531269,
       "referencedBy": [
         "waseda"
+      ]
+    },
+    "77e57fc578800f68b5b4dd29e0adf8389e35480a786b47ab2f24685ce77709f8": {
+      "school": "nagoya",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/77e57fc578800f68b5b4dd29e0adf8389e35480a786b47ab2f24685ce77709f8.pdf",
+      "byteSize": 4307646,
+      "referencedBy": [
+        "nagoya"
+      ]
+    },
+    "62d10e0a88a727f0d25e753f973d0cb23936ed88db1c70b3b4768d9a6c52f3f8": {
+      "school": "nagoya",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/62d10e0a88a727f0d25e753f973d0cb23936ed88db1c70b3b4768d9a6c52f3f8.pdf",
+      "byteSize": 3606423,
+      "referencedBy": [
+        "nagoya"
+      ]
+    },
+    "5d46fe9d7e8b9f22376d76ef79f3994550644202c0f2b2435b394977b201b437": {
+      "school": "nagoya",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/5d46fe9d7e8b9f22376d76ef79f3994550644202c0f2b2435b394977b201b437.pdf",
+      "byteSize": 831640,
+      "referencedBy": [
+        "nagoya"
+      ]
+    },
+    "e374487f3ce26b4fa90fa4cf0fc5b85222bad8a0b47b157b09356b6727eacb95": {
+      "school": "nagoya",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/e374487f3ce26b4fa90fa4cf0fc5b85222bad8a0b47b157b09356b6727eacb95.pdf",
+      "byteSize": 856360,
+      "referencedBy": [
+        "nagoya"
+      ]
+    },
+    "734ae41786e7f997332ecd3ac02b80064ef9cd25c8232df4048273614430116a": {
+      "school": "nagoya",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/734ae41786e7f997332ecd3ac02b80064ef9cd25c8232df4048273614430116a.pdf",
+      "byteSize": 889700,
+      "referencedBy": [
+        "nagoya"
+      ]
+    },
+    "1085c9c462e6a4e07123bafa75b8e30d6991cc41bced87152361da4621bab5c1": {
+      "school": "nagoya",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/1085c9c462e6a4e07123bafa75b8e30d6991cc41bced87152361da4621bab5c1.pdf",
+      "byteSize": 808409,
+      "referencedBy": [
+        "nagoya"
+      ]
+    },
+    "ea6672bb3d2803c71b7ee26be6a2dd0c9bf7e8b31651440ce0bdbaa6f0ab62ab": {
+      "school": "nagoya",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/ea6672bb3d2803c71b7ee26be6a2dd0c9bf7e8b31651440ce0bdbaa6f0ab62ab.pdf",
+      "byteSize": 776818,
+      "referencedBy": [
+        "nagoya"
+      ]
+    },
+    "cd76127cc203f41ba64433cd80a085e7c4e612661034723359bdebaf59ac605e": {
+      "school": "nagoya",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/cd76127cc203f41ba64433cd80a085e7c4e612661034723359bdebaf59ac605e.pdf",
+      "byteSize": 808098,
+      "referencedBy": [
+        "nagoya"
+      ]
+    },
+    "50fe0c15392f8c9fcc5c5bd48ce489b7e32e741126ef6132dc55b47276e7592a": {
+      "school": "nagoya",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/50fe0c15392f8c9fcc5c5bd48ce489b7e32e741126ef6132dc55b47276e7592a.pdf",
+      "byteSize": 1213674,
+      "referencedBy": [
+        "nagoya"
+      ]
+    },
+    "bd10a67f2c4b50d04a1992e30a6ccbf2b84c6f3781e985b16bb97e6b213793a5": {
+      "school": "nagoya",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/bd10a67f2c4b50d04a1992e30a6ccbf2b84c6f3781e985b16bb97e6b213793a5.pdf",
+      "byteSize": 915568,
+      "referencedBy": [
+        "nagoya"
+      ]
+    },
+    "3f5e3afbfb6720fdd50c6140832e67e9be2a42f124be35eed00ec2cb8c192305": {
+      "school": "nagoya",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/3f5e3afbfb6720fdd50c6140832e67e9be2a42f124be35eed00ec2cb8c192305.pdf",
+      "byteSize": 782478,
+      "referencedBy": [
+        "nagoya"
+      ]
+    },
+    "be4f404763ccaa5a6fbaafd4479fdcff5c6dae20b2c8afe43d81a5b468cf065c": {
+      "school": "nagoya",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/be4f404763ccaa5a6fbaafd4479fdcff5c6dae20b2c8afe43d81a5b468cf065c.pdf",
+      "byteSize": 828697,
+      "referencedBy": [
+        "nagoya"
+      ]
+    },
+    "94aeab90ba9bfc2518168da672b8aa9de25c6ab05a89a4966d5df56ba8fffd85": {
+      "school": "nagoya",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/94aeab90ba9bfc2518168da672b8aa9de25c6ab05a89a4966d5df56ba8fffd85.pdf",
+      "byteSize": 724189,
+      "referencedBy": [
+        "nagoya"
+      ]
+    },
+    "0cd3bd64d42fd32dc1777378fc9d42c45094ce0401fc405772f343650eee12a9": {
+      "school": "nagoya",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/0cd3bd64d42fd32dc1777378fc9d42c45094ce0401fc405772f343650eee12a9.pdf",
+      "byteSize": 790060,
+      "referencedBy": [
+        "nagoya"
+      ]
+    },
+    "9c80b87ba3790269e44b9c57a38e6913821ee93994c4e1523c1eb0f02ebbbed4": {
+      "school": "nagoya",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/9c80b87ba3790269e44b9c57a38e6913821ee93994c4e1523c1eb0f02ebbbed4.pdf",
+      "byteSize": 851239,
+      "referencedBy": [
+        "nagoya"
       ]
     }
   }

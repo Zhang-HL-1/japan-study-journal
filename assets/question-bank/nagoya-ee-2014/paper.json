@@ -1,0 +1,584 @@
+{
+  "schemaVersion": 1,
+  "id": "nagoya-ee-2014",
+  "title": "名古屋大学 · 2014年度 · 基础与专业科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nagoya-ee-2014",
+    "schoolId": "nagoya",
+    "school": "名古屋大学",
+    "graduate": "工学研究科",
+    "major": "電子情報システム専攻",
+    "year": 2014,
+    "yearBasis": "academic",
+    "yearEvidence": "cover",
+    "examDates": [
+      "2013-08-27",
+      "2013-08-28"
+    ],
+    "subject": "基礎・専門",
+    "originalSubject": "基礎・専門",
+    "originalName": "2014_H26.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/734ae41786e7f997332ecd3ac02b80064ef9cd25c8232df4048273614430116a.pdf",
+    "sha256": "734ae41786e7f997332ecd3ac02b80064ef9cd25c8232df4048273614430116a",
+    "pageCount": 16,
+    "note": "封面専攻名为電子情報システム専攻，2018 年度起分为電気工学、電子工学、情報・通信工学三个専攻。基礎5問中3問。専門6問中3問，且問題2、3、5最多选两题。答案未做。"
+  },
+  "commonParts": [],
+  "questions": [
+    {
+      "id": "nagoya-ee-2014-basic-1",
+      "number": "基礎 1",
+      "title": "星形线的切线、弧长与面积",
+      "titleKind": "editorial",
+      "topics": [
+        "微分",
+        "定积分",
+        "曲线长度",
+        "極値"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2014/nagoya-ee-2014-basic-1-01.png",
+          "page": 2,
+          "box": [
+            91.0,
+            153.0,
+            515.3,
+            553.0
+          ],
+          "width": 1062,
+          "height": 1001,
+          "label": "基礎 1（PDF 第2页）",
+          "sha256": "7d81648a88932e7db61f6b992d6eb9be2dbe971e4277a6e97aa0f5b3b35ea1ac"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2014-basic-2",
+      "number": "基礎 2",
+      "title": "线性变换的最大范数与正交对角化",
+      "titleKind": "editorial",
+      "topics": [
+        "矩阵",
+        "特征值",
+        "対角化",
+        "二次形式"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2014/nagoya-ee-2014-basic-2-01.png",
+          "page": 3,
+          "box": [
+            69.0,
+            89.0,
+            527.0,
+            685.0
+          ],
+          "width": 1146,
+          "height": 1491,
+          "label": "基礎 2（PDF 第3页）",
+          "sha256": "50a25f220782fd68d2da287632771dd2d9cfa58d2971338ced6166863baa08d9"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2014-basic-3",
+      "number": "基礎 3",
+      "title": "齐次、全微分与二阶线性方程",
+      "titleKind": "editorial",
+      "topics": [
+        "常微分方程",
+        "同次形",
+        "全微分方程",
+        "线性微分方程"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2014/nagoya-ee-2014-basic-3-01.png",
+          "page": 4,
+          "box": [
+            65.0,
+            47.0,
+            541.6,
+            551.0
+          ],
+          "width": 1192,
+          "height": 1261,
+          "label": "基礎 3（PDF 第4页）",
+          "sha256": "b7f1045902fe5466e39d70bbb8e4ce584e4f515e1a34f14c10b281c85ec49f49"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2014-basic-4",
+      "number": "基礎 4",
+      "title": "平行板电容器的介质与导体插入",
+      "titleKind": "editorial",
+      "topics": [
+        "静电场",
+        "静电电容",
+        "电介质",
+        "導体"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2014/nagoya-ee-2014-basic-4-01.png",
+          "page": 5,
+          "box": [
+            55.0,
+            43.0,
+            537.0,
+            775.0
+          ],
+          "width": 1206,
+          "height": 1831,
+          "label": "基礎 4（PDF 第5页）",
+          "sha256": "82e9db9f93344975c9805bbe272b2371b28a7ccbab371eb89e81d5edb72df4c3"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2014-basic-5",
+      "number": "基礎 5",
+      "title": "多边形电流与多层螺线管磁场",
+      "titleKind": "editorial",
+      "topics": [
+        "磁场",
+        "ビオ・サバールの法則",
+        "螺线管"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2014/nagoya-ee-2014-basic-5-01.png",
+          "page": 6,
+          "box": [
+            57.0,
+            39.0,
+            540.5,
+            761.0
+          ],
+          "width": 1210,
+          "height": 1806,
+          "label": "基礎 5（PDF 第6页）",
+          "sha256": "95a7f45fe9bcae75cdb210896479c60fc7c3c42661be5ade134fa435e13c31b7"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2014-special-1",
+      "number": "専門 1",
+      "title": "变压器日损耗与 Y-Δ 三相联结",
+      "titleKind": "editorial",
+      "topics": [
+        "変圧器",
+        "三相交流",
+        "效率",
+        "ベクトル図"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2014/nagoya-ee-2014-special-1-01.png",
+          "page": 8,
+          "box": [
+            37.0,
+            25.0,
+            542.8,
+            763.0
+          ],
+          "width": 1265,
+          "height": 1846,
+          "label": "専門 1（PDF 第8页）",
+          "sha256": "d370853f558735f3e8e449b14b939e2a32cf2674462345eadb1a48e5bc102cfe"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2014-special-2",
+      "number": "専門 2",
+      "title": "RC 切换与传输线多次反射",
+      "titleKind": "editorial",
+      "topics": [
+        "过渡现象",
+        "分布定数回路",
+        "反射係数",
+        "RC回路",
+        "传输线"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2014/nagoya-ee-2014-special-2-01.png",
+          "page": 9,
+          "box": [
+            59.0,
+            39.0,
+            533.0,
+            761.0
+          ],
+          "width": 1186,
+          "height": 1806,
+          "label": "専門 2（PDF 第9页）",
+          "sha256": "3c90117389ebda08219e909b6b84ae8e05b04b9f9b178dd4892cb7576c80071a"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2014-special-3",
+      "number": "専門 3",
+      "title": "共射放大器偏置与低频截止",
+      "titleKind": "editorial",
+      "topics": [
+        "晶体管",
+        "エミッタ接地",
+        "hパラメータ",
+        "周波数特性"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2014/nagoya-ee-2014-special-3-01.png",
+          "page": 10,
+          "box": [
+            49.0,
+            41.0,
+            535.9,
+            755.0
+          ],
+          "width": 1218,
+          "height": 1786,
+          "label": "専門 3（PDF 第10页）",
+          "sha256": "cd2cfe672ca7a04900d582d59233dabffa7452b03c976e6875f19b2032bb1e95"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2014-special-4",
+      "number": "専門 4",
+      "title": "三维自由电子气的费米能与状态密度",
+      "titleKind": "editorial",
+      "topics": [
+        "固体物理",
+        "自由電子",
+        "状態密度",
+        "量子力学"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2014/nagoya-ee-2014-special-4-01.png",
+          "page": 11,
+          "box": [
+            33.0,
+            49.0,
+            553.0,
+            679.0
+          ],
+          "width": 1301,
+          "height": 1576,
+          "label": "専門 4（PDF 第11页）",
+          "sha256": "d3ad768b3e702d6c953402211cbdf917e99f4db0c4c3e724bdfe230f77f5c922"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2014-special-5",
+      "number": "専門 5",
+      "title": "加法器构成的可预置双向计数器",
+      "titleKind": "editorial",
+      "topics": [
+        "論理回路",
+        "加算器",
+        "カルノー図",
+        "フリップフロップ",
+        "カウンタ"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2014/nagoya-ee-2014-special-5-01.png",
+          "page": 12,
+          "box": [
+            47.0,
+            61.0,
+            541.6,
+            777.0
+          ],
+          "width": 1237,
+          "height": 1791,
+          "label": "専門 5（PDF 第12页）",
+          "sha256": "925fb32eeba00bd673565f662bcf0fd1e555ec5fbaebe9e62ca8ed7775a7519b"
+        },
+        {
+          "src": "assets/question-bank/nagoya-ee-2014/nagoya-ee-2014-special-5-02.png",
+          "page": 13,
+          "box": [
+            83.0,
+            83.0,
+            533.0,
+            587.0
+          ],
+          "width": 1126,
+          "height": 1261,
+          "label": "専門 5（PDF 第13页）",
+          "sha256": "82dddff733b29d9357066f294db0b772beb106bc399b45426207fa7e94b01616"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2014-special-6",
+      "number": "専門 6",
+      "title": "马尔可夫信源与伴随信源的哈夫曼编码",
+      "titleKind": "editorial",
+      "topics": [
+        "信息论",
+        "マルコフ情報源",
+        "ハフマン符号",
+        "エントロピー"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2014/nagoya-ee-2014-special-6-01.png",
+          "page": 14,
+          "box": [
+            49.0,
+            61.0,
+            538.2,
+            755.0
+          ],
+          "width": 1224,
+          "height": 1736,
+          "label": "専門 6（PDF 第14页）",
+          "sha256": "68bb746dc7c91c6738bcb5fa8f41180a1b3ba9b1ef4a76f1564e07de0a59c3a7"
+        },
+        {
+          "src": "assets/question-bank/nagoya-ee-2014/nagoya-ee-2014-special-6-02.png",
+          "page": 15,
+          "box": [
+            61.0,
+            87.0,
+            527.0,
+            171.0
+          ],
+          "width": 1166,
+          "height": 211,
+          "label": "専門 6（PDF 第15页）",
+          "sha256": "b3f8c306edabd26d2234389418616f5d4a8e3a50878af04a8e3022cb23456b53"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": false,
+      "excluded": "基礎封面：考试日、时间和选题规则，已记入来源说明。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "nagoya-ee-2014-basic-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "nagoya-ee-2014-basic-2"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "nagoya-ee-2014-basic-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "nagoya-ee-2014-basic-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "nagoya-ee-2014-basic-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [],
+      "common": false,
+      "excluded": "専門封面：考试日、时间和选题规则，已记入来源说明。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "nagoya-ee-2014-special-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "nagoya-ee-2014-special-2"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "nagoya-ee-2014-special-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "nagoya-ee-2014-special-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "nagoya-ee-2014-special-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "nagoya-ee-2014-special-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [
+        "nagoya-ee-2014-special-6"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "questionIds": [
+        "nagoya-ee-2014-special-6"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 16,
+      "questionIds": [],
+      "common": false,
+      "excluded": "空白页。",
+      "reviewed": true
+    }
+  ]
+}

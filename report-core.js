@@ -22,6 +22,8 @@
 
   const combinedOsaka = '阪大电气 · 共通基础与专业合看 · 入学年度';
 
+  const combinedNagoya = '名大电气系 · 三专攻共用卷 · 入学年度';
+
   function program(paper) {
     return [paper.graduate, paper.major, paper.track, { exam: '实施年', academic: '入学年度' }[paper.yearBasis] || '原卷年份']
       .filter(Boolean).join(' · ');
@@ -114,6 +116,9 @@
         if (!q.p.startsWith('kyushu-isee-ee-')) continue;
       } else if (school === 'osaka' && major === combinedOsaka) {
         if (!q.p.startsWith('osaka-ee-')) continue;
+      } else if (school === 'nagoya' && major === combinedNagoya) {
+        // 三专攻共用卷，历年专攻名不同。留学生卷只有基础科目，不并入。
+        if (!/^nagoya-ee-\d{4}$/.test(q.p)) continue;
       } else if (combined ? !q.p.startsWith('science-tokyo-ee-') : program(paper) !== major) continue;
       if (period && ['waseda', 'utokyo', 'osaka', 'kyushu'].includes(school) && (paper.year < period.start || paper.year > period.end)) continue;
       const exam = ratings[q.p];
@@ -181,6 +186,6 @@
       tagged: sample.filter(r => r.k.length).length, years, subjects, topics };
   }
 
-  root.SchoolReport = { program, analyze, stats, combinedEE, combinedOsaka, combinedKyushu };
+  root.SchoolReport = { program, analyze, stats, combinedEE, combinedOsaka, combinedKyushu, combinedNagoya };
   if (typeof module !== 'undefined') module.exports = root.SchoolReport;
 })(globalThis);

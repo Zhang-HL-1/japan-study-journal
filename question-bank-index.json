@@ -401,7 +401,25 @@
     {"id": "hokkaido-joele-2023-1", "title": "北海道大学 · 2023 入学年度 · 情報エレクトロニクスコース（専門科目1）", "catalogId": "hokkaido-joele-2023", "questionCount": 5, "data": "assets/question-bank/hokkaido-joele-2023-1/paper.json"},
     {"id": "hokkaido-joele-2023-2", "title": "北海道大学 · 2023 入学年度 · 情報エレクトロニクスコース（専門科目2）", "catalogId": "hokkaido-joele-2023", "questionCount": 5, "data": "assets/question-bank/hokkaido-joele-2023-2/paper.json"},
     {"id": "hokkaido-joele-2024-1", "title": "北海道大学 · 2024 入学年度 · 情報エレクトロニクスコース（専門科目1）", "catalogId": "hokkaido-joele-2024", "questionCount": 5, "data": "assets/question-bank/hokkaido-joele-2024-1/paper.json"},
-    {"id": "hokkaido-joele-2024-2", "title": "北海道大学 · 2024 入学年度 · 情報エレクトロニクスコース（専門科目2）", "catalogId": "hokkaido-joele-2024", "questionCount": 5, "data": "assets/question-bank/hokkaido-joele-2024-2/paper.json"}
+    {"id": "hokkaido-joele-2024-2", "title": "北海道大学 · 2024 入学年度 · 情報エレクトロニクスコース（専門科目2）", "catalogId": "hokkaido-joele-2024", "questionCount": 5, "data": "assets/question-bank/hokkaido-joele-2024-2/paper.json"},
+    {"id":"nagoya-ee-2004","title":"名古屋大学 · 2004年度 · 基础与专业科目","catalogId":"nagoya-ee-2004","questionCount":14,"data":"assets/question-bank/nagoya-ee-2004/paper.json"},
+    {"id":"nagoya-ee-2005","title":"名古屋大学 · 2005年度 · 基础与专业科目","catalogId":"nagoya-ee-2005","questionCount":14,"data":"assets/question-bank/nagoya-ee-2005/paper.json"},
+    {"id":"nagoya-ee-2006","title":"名古屋大学 · 2006年度 · 基础与专业科目","catalogId":"nagoya-ee-2006","questionCount":14,"data":"assets/question-bank/nagoya-ee-2006/paper.json"},
+    {"id":"nagoya-ee-2007","title":"名古屋大学 · 2007年度 · 基础与专业科目","catalogId":"nagoya-ee-2007","questionCount":14,"data":"assets/question-bank/nagoya-ee-2007/paper.json"},
+    {"id":"nagoya-ee-2008","title":"名古屋大学 · 2008年度 · 基础与专业科目","catalogId":"nagoya-ee-2008","questionCount":14,"data":"assets/question-bank/nagoya-ee-2008/paper.json"},
+    {"id":"nagoya-ee-2009","title":"名古屋大学 · 2009年度 · 基础与专业科目","catalogId":"nagoya-ee-2009","questionCount":12,"data":"assets/question-bank/nagoya-ee-2009/paper.json"},
+    {"id":"nagoya-ee-2010","title":"名古屋大学 · 2010年度 · 基础与专业科目","catalogId":"nagoya-ee-2010","questionCount":12,"data":"assets/question-bank/nagoya-ee-2010/paper.json"},
+    {"id":"nagoya-ee-2011","title":"名古屋大学 · 2011年度 · 基础与专业科目","catalogId":"nagoya-ee-2011","questionCount":12,"data":"assets/question-bank/nagoya-ee-2011/paper.json"},
+    {"id":"nagoya-ee-2012","title":"名古屋大学 · 2012年度 · 基础与专业科目","catalogId":"nagoya-ee-2012","questionCount":12,"data":"assets/question-bank/nagoya-ee-2012/paper.json"},
+    {"id":"nagoya-ee-2013","title":"名古屋大学 · 2013年度 · 基础与专业科目","catalogId":"nagoya-ee-2013","questionCount":12,"data":"assets/question-bank/nagoya-ee-2013/paper.json"},
+    {"id":"nagoya-ee-2014","title":"名古屋大学 · 2014年度 · 基础与专业科目","catalogId":"nagoya-ee-2014","questionCount":11,"data":"assets/question-bank/nagoya-ee-2014/paper.json"},
+    {"id":"nagoya-ee-2015","title":"名古屋大学 · 2015年度 · 基础与专业科目","catalogId":"nagoya-ee-2015","questionCount":11,"data":"assets/question-bank/nagoya-ee-2015/paper.json"},
+    {"id":"nagoya-ee-2016","title":"名古屋大学 · 2016年度 · 基础与专业科目","catalogId":"nagoya-ee-2016","questionCount":11,"data":"assets/question-bank/nagoya-ee-2016/paper.json"},
+    {"id":"nagoya-ee-2017","title":"名古屋大学 · 2017年度 · 基础与专业科目","catalogId":"nagoya-ee-2017","questionCount":11,"data":"assets/question-bank/nagoya-ee-2017/paper.json"},
+    {"id":"nagoya-ee-2018","title":"名古屋大学 · 2018年度 · 基础与专业科目","catalogId":"nagoya-ee-2018","questionCount":11,"data":"assets/question-bank/nagoya-ee-2018/paper.json"},
+    {"id":"nagoya-ee-2025","title":"名古屋大学 · 2025年度 · 基础与专业科目","catalogId":"nagoya-ee-2025","questionCount":11,"data":"assets/question-bank/nagoya-ee-2025/paper.json"},
+    {"id":"nagoya-ee-foreign-2025","title":"名古屋大学 · 2025年度外国人留学生入试 · 基础科目","catalogId":"nagoya-ee-foreign-2025","questionCount":5,"data":"assets/question-bank/nagoya-ee-foreign-2025/paper.json"},
+    {"id":"nagoya-ee-2026","title":"名古屋大学 · 2026年度 · 专业科目","catalogId":"nagoya-ee-2026","questionCount":6,"data":"assets/question-bank/nagoya-ee-2026/paper.json"}
   ],
   "aliases": [
   {
