@@ -1,0 +1,527 @@
+{
+  "schemaVersion": 1,
+  "id": "nagoya-ee-2020",
+  "title": "名古屋大学 · 2020年度 · 基础与专业科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nagoya-ee-2020",
+    "schoolId": "nagoya",
+    "school": "名古屋大学",
+    "graduate": "工学研究科",
+    "major": "電気工学専攻",
+    "year": 2020,
+    "yearBasis": "academic",
+    "yearEvidence": "cover",
+    "examDates": [
+      "2019-08-27",
+      "2019-08-28"
+    ],
+    "subject": "基礎・専門",
+    "originalSubject": "基礎・専門",
+    "originalName": "2020_R2.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/dd4268e81a8f68a55d7547d199f05e99040bc9b0294f03ceed62d5706859e008.pdf",
+    "sha256": "dd4268e81a8f68a55d7547d199f05e99040bc9b0294f03ceed62d5706859e008",
+    "pageCount": 15,
+    "note": "電気工学、電子工学、情報・通信工学三専攻共用本卷，逐题只收录一次。基礎5問中3問。専門6問中3問，且問題2、3、5最多选两题。扫描件页序有误，専門第6问位于専門封面之前。答案未做。"
+  },
+  "renderScale": 2.5,
+  "commonRegions": [],
+  "questions": [
+    {
+      "id": "nagoya-ee-2020-basic-1",
+      "number": "基礎 1",
+      "title": "反正切极值、对数广义积分与二阶偏导",
+      "titleKind": "editorial",
+      "topics": [
+        "微分",
+        "広義積分",
+        "重积分",
+        "偏微分"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 2,
+          "box": [
+            63.0,
+            41.0,
+            521.0,
+            761.0
+          ],
+          "label": "基礎 1（PDF 第2页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2020-basic-2",
+      "number": "基礎 2",
+      "title": "三重特征值矩阵的若尔当形与矩阵指数",
+      "titleKind": "editorial",
+      "topics": [
+        "矩阵",
+        "特征值",
+        "ジョルダン標準形",
+        "矩阵指数"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 3,
+          "box": [
+            73.0,
+            37.0,
+            539.0,
+            649.0
+          ],
+          "label": "基礎 2（PDF 第3页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2020-basic-3",
+      "number": "基礎 3",
+      "title": "变量代换、积分因子与重根非齐次方程",
+      "titleKind": "editorial",
+      "topics": [
+        "常微分方程",
+        "同次形",
+        "全微分方程",
+        "線形微分方程式"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 4,
+          "box": [
+            51.0,
+            49.0,
+            519.0,
+            723.0
+          ],
+          "label": "基礎 3（PDF 第4页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2020-basic-4",
+      "number": "基礎 4",
+      "title": "四探针法与端面附近的镜像电流",
+      "titleKind": "editorial",
+      "topics": [
+        "電流密度",
+        "電位",
+        "抵抗率",
+        "影像法"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 5,
+          "box": [
+            71.0,
+            65.0,
+            525.0,
+            703.0
+          ],
+          "label": "基礎 4（PDF 第5页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2020-basic-5",
+      "number": "基礎 5",
+      "title": "同轴圆线圈的矢势、互感与虚位移力",
+      "titleKind": "editorial",
+      "topics": [
+        "磁场",
+        "磁矢势",
+        "相互インダクタンス",
+        "磁気エネルギー"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 6,
+          "box": [
+            65.0,
+            99.0,
+            521.0,
+            743.0
+          ],
+          "label": "基礎 5（PDF 第6页）"
+        },
+        {
+          "page": 7,
+          "box": [
+            81.0,
+            87.0,
+            529.0,
+            163.0
+          ],
+          "label": "基礎 5（PDF 第7页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2020-special-1",
+      "number": "専門 1",
+      "title": "三角形电源的星形等效与瞬时功率",
+      "titleKind": "editorial",
+      "topics": [
+        "三相交流",
+        "Y-Δ変換",
+        "ベクトル図",
+        "瞬時電力"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 10,
+          "box": [
+            62,
+            67.0,
+            499.0,
+            725.0
+          ],
+          "label": "専門 1（PDF 第10页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2020-special-2",
+      "number": "専門 2",
+      "title": "正余弦激励的 RC 稳态与脉冲激励的 RL 响应",
+      "titleKind": "editorial",
+      "topics": [
+        "正弦波交流",
+        "过渡现象",
+        "ラプラス変換",
+        "時定数"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 11,
+          "box": [
+            79.0,
+            51.0,
+            511.0,
+            671.0
+          ],
+          "label": "専門 2（PDF 第11页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2020-special-3",
+      "number": "専門 3",
+      "title": "运放加法、微分、滞回与有限增益",
+      "titleKind": "editorial",
+      "topics": [
+        "オペアンプ",
+        "加算回路",
+        "微分回路",
+        "ヒステリシス",
+        "周波数特性"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 12,
+          "box": [
+            83.0,
+            53.0,
+            503.0,
+            751.0
+          ],
+          "label": "専門 3（PDF 第12页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2020-special-4",
+      "number": "専門 4",
+      "title": "矩形势垒的隧穿波函数与透射率",
+      "titleKind": "editorial",
+      "topics": [
+        "量子力学",
+        "トンネル効果",
+        "薛定谔方程",
+        "ポテンシャル障壁"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 13,
+          "box": [
+            63.0,
+            51.0,
+            527.0,
+            680
+          ],
+          "label": "専門 4（PDF 第13页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2020-special-5",
+      "number": "専門 5",
+      "title": "由全加器、补码与比较器构成差的绝对值电路",
+      "titleKind": "editorial",
+      "topics": [
+        "論理回路",
+        "加算器",
+        "補数",
+        "比較器",
+        "カルノー図"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 14,
+          "box": [
+            37.0,
+            83.0,
+            521.0,
+            715.0
+          ],
+          "label": "専門 5（PDF 第14页）"
+        },
+        {
+          "page": 15,
+          "box": [
+            77.0,
+            95.0,
+            531.0,
+            583.0
+          ],
+          "label": "専門 5（PDF 第15页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2020-special-6",
+      "number": "専門 6",
+      "title": "两地天气的联合熵与事件细分",
+      "titleKind": "editorial",
+      "topics": [
+        "信息论",
+        "エントロピー",
+        "条件付き確率",
+        "相互情報量"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 8,
+          "box": [
+            45.0,
+            65.0,
+            505.0,
+            497.0
+          ],
+          "label": "専門 6（PDF 第8页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。原件把本页排在専門封面之前，页脚印刷页码为7，按页码和封面题数归入専門。"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": false,
+      "excluded": "基礎封面：考试日、时间和选题规则，已记入来源说明。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "nagoya-ee-2020-basic-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "nagoya-ee-2020-basic-2"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "nagoya-ee-2020-basic-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "nagoya-ee-2020-basic-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "nagoya-ee-2020-basic-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "nagoya-ee-2020-basic-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "nagoya-ee-2020-special-6"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。原件把本页排在専門封面之前，页脚印刷页码为7，按页码和封面题数归入専門。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [],
+      "common": false,
+      "excluded": "専門封面：考试日、时间和选题规则，已记入来源说明。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "nagoya-ee-2020-special-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "nagoya-ee-2020-special-2"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "nagoya-ee-2020-special-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "nagoya-ee-2020-special-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [
+        "nagoya-ee-2020-special-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "questionIds": [
+        "nagoya-ee-2020-special-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    }
+  ]
+}

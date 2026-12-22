@@ -1,0 +1,562 @@
+{
+  "schemaVersion": 1,
+  "id": "nagoya-ee-2019",
+  "title": "名古屋大学 · 2019年度 · 基础与专业科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nagoya-ee-2019",
+    "schoolId": "nagoya",
+    "school": "名古屋大学",
+    "graduate": "工学研究科",
+    "major": "電気工学専攻",
+    "year": 2019,
+    "yearBasis": "academic",
+    "yearEvidence": "cover",
+    "examDates": [
+      "2018-08-21",
+      "2018-08-22"
+    ],
+    "subject": "基礎・専門",
+    "originalSubject": "基礎・専門",
+    "originalName": "2019_H31.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/1b9d0947bcc7d0facee3afcf01bb60230e38105e991bf62f91ee6c6ff437bb32.pdf",
+    "sha256": "1b9d0947bcc7d0facee3afcf01bb60230e38105e991bf62f91ee6c6ff437bb32",
+    "pageCount": 14,
+    "note": "電気工学、電子工学、情報・通信工学三専攻共用本卷，逐题只收录一次。基礎5問中3問。専門6問中3問，且問題2、3、5最多选两题。答案未做。"
+  },
+  "commonParts": [],
+  "questions": [
+    {
+      "id": "nagoya-ee-2019-basic-1",
+      "number": "基礎 1",
+      "title": "有理函数积分、幂指函数求导与积分递推",
+      "titleKind": "editorial",
+      "topics": [
+        "不定积分",
+        "微分",
+        "極限",
+        "定积分"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2019/nagoya-ee-2019-basic-1-01.png",
+          "page": 2,
+          "box": [
+            47.0,
+            41.0,
+            467.0,
+            755.0
+          ],
+          "width": 1051,
+          "height": 1786,
+          "label": "基礎 1（PDF 第2页）",
+          "sha256": "ae78976010f6abfdac2aa027eee2eac5764d8a4300bc8c19693d1f78ec4e1b4f"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2019-basic-2",
+      "number": "基礎 2",
+      "title": "二次型标准形与凯莱-哈密顿求逆",
+      "titleKind": "editorial",
+      "topics": [
+        "二次形式",
+        "特征值",
+        "対角化",
+        "逆矩阵",
+        "行列式"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2019/nagoya-ee-2019-basic-2-01.png",
+          "page": 3,
+          "box": [
+            41.0,
+            41.0,
+            531.0,
+            611.0
+          ],
+          "width": 1226,
+          "height": 1426,
+          "label": "基礎 2（PDF 第3页）",
+          "sha256": "40c1d97ebea22c646745c0c75a0e1f285242cde155510c83a357dcf605b7c9cd"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2019-basic-3",
+      "number": "基礎 3",
+      "title": "齐次、分离变量、共振型与全微分方程",
+      "titleKind": "editorial",
+      "topics": [
+        "常微分方程",
+        "同次形",
+        "変数分離",
+        "線形微分方程式",
+        "全微分方程"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2019/nagoya-ee-2019-basic-3-01.png",
+          "page": 4,
+          "box": [
+            41.0,
+            47.0,
+            515.0,
+            649.0
+          ],
+          "width": 1186,
+          "height": 1506,
+          "label": "基礎 3（PDF 第4页）",
+          "sha256": "156558868b46e62bc6cf224d76a8c16a9f10f34b40425df03a9908de56913c91"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2019-basic-4",
+      "number": "基礎 4",
+      "title": "平行导体板间加入均匀空间电荷",
+      "titleKind": "editorial",
+      "topics": [
+        "静电场",
+        "高斯定理",
+        "電位",
+        "導体",
+        "ポアソン方程式"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2019/nagoya-ee-2019-basic-4-01.png",
+          "page": 5,
+          "box": [
+            55.0,
+            33.0,
+            539.0,
+            715.0
+          ],
+          "width": 1211,
+          "height": 1706,
+          "label": "基礎 4（PDF 第5页）",
+          "sha256": "e2beb2faa21813f99918f010e0d74a72f7872edf8ee219294645993cd9669dec"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2019-basic-5",
+      "number": "基礎 5",
+      "title": "直线电流旁菱形线圈的磁通与动生电动势",
+      "titleKind": "editorial",
+      "topics": [
+        "磁场",
+        "磁束",
+        "電磁誘導",
+        "アンペールの法則"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2019/nagoya-ee-2019-basic-5-01.png",
+          "page": 6,
+          "box": [
+            35.0,
+            55.0,
+            547.0,
+            715.0
+          ],
+          "width": 1281,
+          "height": 1651,
+          "label": "基礎 5（PDF 第6页）",
+          "sha256": "1e83d3befc9023c72dbfff543c5801762af7ed35cb8365c018932f928c3d6efa"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2019-special-1",
+      "number": "専門 1",
+      "title": "等幅两端电压的三相输电与功率圆",
+      "titleKind": "editorial",
+      "topics": [
+        "三相交流",
+        "ベクトル図",
+        "力率",
+        "有功功率",
+        "無効電力",
+        "電力円線図"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2019/nagoya-ee-2019-special-1-01.png",
+          "page": 8,
+          "box": [
+            27.0,
+            5.0,
+            513.0,
+            745.0
+          ],
+          "width": 1216,
+          "height": 1851,
+          "label": "専門 1（PDF 第8页）",
+          "sha256": "0e45823605ec3057eee2235893693a30d0c1da0f643b5cb254907e4a82dc878f"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2019-special-2",
+      "number": "専門 2",
+      "title": "三网孔电路的电容暂态与相位条件",
+      "titleKind": "editorial",
+      "topics": [
+        "过渡现象",
+        "正弦波交流",
+        "インピーダンス",
+        "時定数"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2019/nagoya-ee-2019-special-2-01.png",
+          "page": 9,
+          "box": [
+            25.0,
+            0,
+            525.0,
+            739.0
+          ],
+          "width": 1251,
+          "height": 1848,
+          "label": "専門 2（PDF 第9页）",
+          "sha256": "2db176603497a1f05442b42f769bb7d7eece66a70507ef45be8f162af6b05cd0"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2019-special-3",
+      "number": "専門 3",
+      "title": "电压反馈偏置的共射放大电路",
+      "titleKind": "editorial",
+      "topics": [
+        "トランジスタ",
+        "増幅回路",
+        "バイアス",
+        "hパラメータ",
+        "周波数特性"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2019/nagoya-ee-2019-special-3-01.png",
+          "page": 10,
+          "box": [
+            43.0,
+            17.0,
+            525.0,
+            767.0
+          ],
+          "width": 1206,
+          "height": 1876,
+          "label": "専門 3（PDF 第10页）",
+          "sha256": "aec4cbec3554ac4d847e5c0c27a95d266780dd3dad01db3378486aa088cf1c6e"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2019-special-4",
+      "number": "専門 4",
+      "title": "波包的相速度、群速度与物质波",
+      "titleKind": "editorial",
+      "topics": [
+        "量子力学",
+        "波動",
+        "群速度",
+        "ド・ブロイ波"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2019/nagoya-ee-2019-special-4-01.png",
+          "page": 11,
+          "box": [
+            27.0,
+            17.0,
+            519.0,
+            731.0
+          ],
+          "width": 1231,
+          "height": 1786,
+          "label": "専門 4（PDF 第11页）",
+          "sha256": "52d51e3a27d8da4077dba5dd6e66019848cba77436cc0557d2e192f95bb41442"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2019-special-5",
+      "number": "専門 5",
+      "title": "补码电路的进位延迟与双触发器时序电路",
+      "titleKind": "editorial",
+      "topics": [
+        "論理回路",
+        "加算器",
+        "補数",
+        "順序回路",
+        "カルノー図",
+        "フリップフロップ"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2019/nagoya-ee-2019-special-5-01.png",
+          "page": 12,
+          "box": [
+            53.0,
+            7.0,
+            535.0,
+            729.0
+          ],
+          "width": 1206,
+          "height": 1806,
+          "label": "専門 5（PDF 第12页）",
+          "sha256": "86aa74b94bac9a4c9c3987eb66b80ee74bc87bd2a4980c818cfa994d355558e0"
+        },
+        {
+          "src": "assets/question-bank/nagoya-ee-2019/nagoya-ee-2019-special-5-02.png",
+          "page": 13,
+          "box": [
+            41.0,
+            71.0,
+            523.0,
+            621.0
+          ],
+          "width": 1206,
+          "height": 1376,
+          "label": "専門 5（PDF 第13页）",
+          "sha256": "67dfa5e4b54d49876aff960d8d76ae741aaeb47ae9e799b04a096974ae38e4b9"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2019-special-6",
+      "number": "専門 6",
+      "title": "马尔可夫误差源、信道容量与汉明码",
+      "titleKind": "editorial",
+      "topics": [
+        "信息论",
+        "マルコフ情報源",
+        "通信路容量",
+        "ハミング符号",
+        "エントロピー"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2019/nagoya-ee-2019-special-6-01.png",
+          "page": 14,
+          "box": [
+            55.0,
+            31.0,
+            543.0,
+            749.0
+          ],
+          "width": 1221,
+          "height": 1796,
+          "label": "専門 6（PDF 第14页）",
+          "sha256": "60ed2d04d775cda1c774e2fb48845717df736f140aefca38bee1c9822fa3402b"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": false,
+      "excluded": "基礎封面：考试日、时间和选题规则，已记入来源说明。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "nagoya-ee-2019-basic-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "nagoya-ee-2019-basic-2"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "nagoya-ee-2019-basic-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "nagoya-ee-2019-basic-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "nagoya-ee-2019-basic-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [],
+      "common": false,
+      "excluded": "専門封面：考试日、时间和选题规则，已记入来源说明。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "nagoya-ee-2019-special-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "nagoya-ee-2019-special-2"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "nagoya-ee-2019-special-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "nagoya-ee-2019-special-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "nagoya-ee-2019-special-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "nagoya-ee-2019-special-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [
+        "nagoya-ee-2019-special-6"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    }
+  ]
+}

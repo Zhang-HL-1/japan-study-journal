@@ -874,7 +874,7 @@
       };
       controls.append(button);
     }
-    $('status').textContent = '工学研究科 · 电气工学、电子工学、信息与通信工学三专攻共用卷。按入学年度统计，2012–2017 年度封面专攻名为电子信息系统专攻。未逐题收录 2019–2024 年度与 2026 年度基础卷，缺失年份不计入频率分母。';
+    $('status').textContent = '工学研究科 · 电气工学、电子工学、信息与通信工学三专攻共用卷。按入学年度统计，2012–2017 年度封面专攻名为电子信息系统专攻。未逐题收录 2021、2024 年度与 2026 年度基础卷，缺失年份不计入频率分母。';
     const summary = $('summary');
     const nav = el('div', undefined, 'related');
     nav.append(link('2027 年度专攻案内 · 选题规则 ↗', 'https://www.nuee.nagoya-u.ac.jp/g_admission/files/2027admission.pdf#page=3'),
@@ -2025,7 +2025,7 @@
 
   async function start() {
     const [index, ratings] = await Promise.all([
-      fetch(TopicIndex.INDEX_PATH + '?v=20261222-nagoya').then(r => {
+      fetch(TopicIndex.INDEX_PATH + '?v=20261222-nagoya2').then(r => {
         if (!r.ok) throw new Error('index');
         return r.json();
       }), QuestionDifficulty.load()

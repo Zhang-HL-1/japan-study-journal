@@ -31,10 +31,11 @@ test('同一份 PDF 登记为多个年份时，逐题卷按自身年份计入', 
   }
   // 名大 2025 年度的一般入试卷与留学生卷、2012–2017 年度的旧专攻名都归入名大。
   const nagoya = data.schools.find(s => s.id === 'nagoya');
-  assert.equal(nagoya.split, 18);
-  assert.equal(nagoya.questions, 207);
+  assert.equal(nagoya.split, 22);
+  assert.equal(nagoya.questions, 251);
   assert.equal(nagoya.years.find(y => y.year === 2025).split, 2);
-  assert.equal(nagoya.years.find(y => y.year === 2019).split, 0);
+  assert.equal(nagoya.years.find(y => y.year === 2019).split, 1);
+  assert.equal(nagoya.years.find(y => y.year === 2021).split, 0);
 });
 
 test('逐题卷按出处学校计入，两校共用同一份 PDF 时不串校', () => {

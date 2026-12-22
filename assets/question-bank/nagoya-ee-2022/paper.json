@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 1,
+  "id": "nagoya-ee-2022",
+  "title": "名古屋大学 · 2022年度 · 基础与专业科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nagoya-ee-2022",
+    "schoolId": "nagoya",
+    "school": "名古屋大学",
+    "graduate": "工学研究科",
+    "major": "電気工学専攻",
+    "year": 2022,
+    "yearBasis": "academic",
+    "yearEvidence": "cover",
+    "examDates": [
+      "2021-08-24",
+      "2021-08-25"
+    ],
+    "subject": "基礎・専門",
+    "originalSubject": "基礎・専門",
+    "originalName": "2022_R4.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/a1f0c92cd5e6949fa5138f8cbae0055c0c0a0dfcfe561cc6962667e5a8d61380.pdf",
+    "sha256": "a1f0c92cd5e6949fa5138f8cbae0055c0c0a0dfcfe561cc6962667e5a8d61380",
+    "pageCount": 14,
+    "note": "電気工学、電子工学、情報・通信工学三専攻共用本卷，逐题只收录一次。基礎5問中3問。専門6問中3問，且問題2、3、5最多选两题。答案未做。"
+  },
+  "commonParts": [],
+  "questions": [
+    {
+      "id": "nagoya-ee-2022-basic-1",
+      "number": "基礎 1",
+      "title": "有理函数积分递推与三角形区域重积分",
+      "titleKind": "editorial",
+      "topics": [
+        "不定积分",
+        "漸化式",
+        "重积分"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2022/nagoya-ee-2022-basic-1-01.png",
+          "page": 2,
+          "box": [
+            39.0,
+            59.0,
+            527.0,
+            597.0
+          ],
+          "width": 1221,
+          "height": 1346,
+          "label": "基礎 1（PDF 第2页）",
+          "sha256": "d0d7e0b1a635e56bc21b0473c393676e0f065666d810e56dd1463b0ecdf41235"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2022-basic-2",
+      "number": "基礎 2",
+      "title": "对角元递增的全一型矩阵与正交性证明",
+      "titleKind": "editorial",
+      "topics": [
+        "矩阵",
+        "特征值",
+        "対角化",
+        "行列式",
+        "線形独立"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2022/nagoya-ee-2022-basic-2-01.png",
+          "page": 3,
+          "box": [
+            41.0,
+            49.0,
+            523.0,
+            505.0
+          ],
+          "width": 1206,
+          "height": 1141,
+          "label": "基礎 2（PDF 第3页）",
+          "sha256": "4fa38c7a1dfd09b6e2c456f3fa4efa1beb4994a20b852e71f42d0cbcc2aae641"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2022-basic-3",
+      "number": "基礎 3",
+      "title": "分离、齐次、常系数方程与幂级数解",
+      "titleKind": "editorial",
+      "topics": [
+        "常微分方程",
+        "変数分離",
+        "同次形",
+        "線形微分方程式",
+        "級数解"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2022/nagoya-ee-2022-basic-3-01.png",
+          "page": 4,
+          "box": [
+            25.0,
+            51.0,
+            503.0,
+            529.0
+          ],
+          "width": 1196,
+          "height": 1196,
+          "label": "基礎 3（PDF 第4页）",
+          "sha256": "e179f62addc96930887f007aa75fc4fabc5ba2ae4c798a03fca61897d07f13c7"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2022-basic-4",
+      "number": "基礎 4",
+      "title": "部分插入介质板的电容器与受力",
+      "titleKind": "editorial",
+      "topics": [
+        "静电电容",
+        "电介质",
+        "静電エネルギー",
+        "静電力",
+        "電位"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。原扫描件中两图的极板填色未印出，只见坐标轴、尺寸和介质板，未修图。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2022/nagoya-ee-2022-basic-4-01.png",
+          "page": 5,
+          "box": [
+            57.0,
+            47.0,
+            523.0,
+            751.0
+          ],
+          "width": 1166,
+          "height": 1761,
+          "label": "基礎 4（PDF 第5页）",
+          "sha256": "71fc091e99596de12ee980b2df6af5525ae2528d0807c92740e45b229a7d393f"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2022-basic-5",
+      "number": "基礎 5",
+      "title": "正多边形电流的磁场与旋转矩形线圈",
+      "titleKind": "editorial",
+      "topics": [
+        "磁场",
+        "ビオ・サバールの法則",
+        "電磁誘導",
+        "ローレンツ力"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2022/nagoya-ee-2022-basic-5-01.png",
+          "page": 6,
+          "box": [
+            47.0,
+            53.0,
+            529.0,
+            757.0
+          ],
+          "width": 1206,
+          "height": 1761,
+          "label": "基礎 5（PDF 第6页）",
+          "sha256": "93dbffe948ace4d8c7371b369701f4b0904bd164b65eb1fe89a00604026554b9"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2022-special-1",
+      "number": "専門 1",
+      "title": "单机输电线的功率圆与单位法无功损耗",
+      "titleKind": "editorial",
+      "topics": [
+        "送電線",
+        "有功功率",
+        "無効電力",
+        "電力円線図",
+        "単位法"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。原件印刷偏淡，未修图。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2022/nagoya-ee-2022-special-1-01.png",
+          "page": 8,
+          "box": [
+            65.0,
+            55.0,
+            521.0,
+            662
+          ],
+          "width": 1141,
+          "height": 1518,
+          "label": "専門 1（PDF 第8页）",
+          "sha256": "f64d77e0276505a04a2a404fc2f8795ef6b77a42550078fe8cae53b6aa1270f7"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2022-special-2",
+      "number": "専門 2",
+      "title": "并联 RL 支路开关闭合与断开的过渡过程",
+      "titleKind": "editorial",
+      "topics": [
+        "过渡现象",
+        "RL回路",
+        "鎖交磁束",
+        "時定数"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2022/nagoya-ee-2022-special-2-01.png",
+          "page": 9,
+          "box": [
+            101.0,
+            47.0,
+            527.0,
+            747.0
+          ],
+          "width": 1066,
+          "height": 1751,
+          "label": "専門 2（PDF 第9页）",
+          "sha256": "8236fe8596c9005c899e3c450cfa1470c4e858bf29cd01a076c785c61187d87b"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2022-special-3",
+      "number": "専門 3",
+      "title": "变压器耦合共射放大器的 h 参数与匹配",
+      "titleKind": "editorial",
+      "topics": [
+        "トランジスタ",
+        "増幅回路",
+        "hパラメータ",
+        "トランス",
+        "整合"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2022/nagoya-ee-2022-special-3-01.png",
+          "page": 10,
+          "box": [
+            61.0,
+            39.0,
+            523.0,
+            752
+          ],
+          "width": 1156,
+          "height": 1783,
+          "label": "専門 3（PDF 第10页）",
+          "sha256": "7c339a9032a846c21886df9eca524baad2e771c8ff43540396fa02c1b061f34c"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2022-special-4",
+      "number": "専門 4",
+      "title": "德尔塔势垒的连接条件与散射",
+      "titleKind": "editorial",
+      "topics": [
+        "量子力学",
+        "デルタ関数",
+        "薛定谔方程",
+        "反射率",
+        "透過率"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2022/nagoya-ee-2022-special-4-01.png",
+          "page": 11,
+          "box": [
+            77.0,
+            27.0,
+            541.0,
+            727.0
+          ],
+          "width": 1161,
+          "height": 1751,
+          "label": "専門 4（PDF 第11页）",
+          "sha256": "4a4aab2088e02ae387f0d6164500db38a24105e2d797d33b1b854c51f6f45b75"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2022-special-5",
+      "number": "専門 5",
+      "title": "标准形化简、连续输入计数与加减法电路",
+      "titleKind": "editorial",
+      "topics": [
+        "論理回路",
+        "カルノー図",
+        "順序回路",
+        "加算器",
+        "補数"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。原件印刷偏淡，未修图。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2022/nagoya-ee-2022-special-5-01.png",
+          "page": 12,
+          "box": [
+            61.0,
+            55.0,
+            517.0,
+            740
+          ],
+          "width": 1141,
+          "height": 1713,
+          "label": "専門 5（PDF 第12页）",
+          "sha256": "22ff75f92a7254a79faee89daa0e1e82ad9ceda8677e4b195e029e4adc9a2be4"
+        },
+        {
+          "src": "assets/question-bank/nagoya-ee-2022/nagoya-ee-2022-special-5-02.png",
+          "page": 13,
+          "box": [
+            81.0,
+            81.0,
+            539.0,
+            620
+          ],
+          "width": 1146,
+          "height": 1348,
+          "label": "専門 5（PDF 第13页）",
+          "sha256": "fc523029540b04ba07767521be7c699382457617fc690b3c513463573da8534c"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2022-special-6",
+      "number": "専門 6",
+      "title": "二元对称信道及其级联容量",
+      "titleKind": "editorial",
+      "topics": [
+        "信息论",
+        "通信路容量",
+        "相互情報量",
+        "2元対称通信路"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。原件印刷偏淡，未修图。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2022/nagoya-ee-2022-special-6-01.png",
+          "page": 14,
+          "box": [
+            77.0,
+            73.0,
+            503.0,
+            750
+          ],
+          "width": 1066,
+          "height": 1693,
+          "label": "専門 6（PDF 第14页）",
+          "sha256": "e2406fb700168be914d1d454ed1d08f7b40151e6034b7e0151bbcd7d8f963d83"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": false,
+      "excluded": "基礎封面：考试日、时间和选题规则，已记入来源说明。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "nagoya-ee-2022-basic-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "nagoya-ee-2022-basic-2"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "nagoya-ee-2022-basic-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "nagoya-ee-2022-basic-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。原扫描件中两图的极板填色未印出，只见坐标轴、尺寸和介质板，未修图。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "nagoya-ee-2022-basic-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [],
+      "common": false,
+      "excluded": "専門封面：考试日、时间和选题规则，已记入来源说明。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "nagoya-ee-2022-special-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。原件印刷偏淡，未修图。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "nagoya-ee-2022-special-2"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "nagoya-ee-2022-special-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "nagoya-ee-2022-special-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "nagoya-ee-2022-special-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。原件印刷偏淡，未修图。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "nagoya-ee-2022-special-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [
+        "nagoya-ee-2022-special-6"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。原件印刷偏淡，未修图。",
+      "reviewed": true
+    }
+  ]
+}

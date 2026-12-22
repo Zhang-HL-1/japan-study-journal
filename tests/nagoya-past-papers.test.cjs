@@ -4,14 +4,14 @@ const papers=data.papers.filter(p=>p.universityId==='nagoya'),root=path.join(__d
 const find=id=>papers.find(p=>p.id===id);
 const sameFiles=(ids)=>{const groups=ids.map(find);const urls=groups.map(p=>p.files.map(f=>f.url).join('|'));assert.equal(new Set(urls).size,1);return groups[0];};
 test('Nagoya keeps original PDFs and backfilled groups',()=>{
- assert.equal(papers.length,170);assert.equal(manifest.files.length,180);assert.equal(manifest.inventoryPDFs,197);assert.equal(manifest.sourceFiles,197);assert.equal(manifest.uniquePDFs,180);assert.equal(manifest.duplicateByteCopies,17);assert.equal(manifest.groups,170);assert.equal(manifest.catalogPDFs,178);assert.equal(manifest.questionPDFs,173);assert.equal(manifest.answerPDFs,6);assert.equal(manifest.otherPDFs,1);assert.equal(manifest.undatedPDFs,2);assert.equal(manifest.totalPages,1633);assert.equal(manifest.yearBasis,'mixed');
- assert.equal(manifest.files.reduce((n,f)=>n+f.pages,0),1633);assert.equal(new Set(papers.flatMap(p=>p.files.map(f=>f.url))).size,178);assert.equal(new Set(papers.map(p=>p.department)).size,25);
+ assert.equal(papers.length,182);assert.equal(manifest.files.length,184);assert.equal(manifest.inventoryPDFs,201);assert.equal(manifest.sourceFiles,201);assert.equal(manifest.uniquePDFs,184);assert.equal(manifest.duplicateByteCopies,17);assert.equal(manifest.groups,182);assert.equal(manifest.catalogPDFs,190);assert.equal(manifest.questionPDFs,177);assert.equal(manifest.answerPDFs,6);assert.equal(manifest.otherPDFs,1);assert.equal(manifest.undatedPDFs,2);assert.equal(manifest.totalPages,1692);assert.equal(manifest.yearBasis,'mixed');
+ assert.equal(manifest.files.reduce((n,f)=>n+f.pages,0),1692);assert.equal(new Set(papers.flatMap(p=>p.files.map(f=>f.url))).size,182);assert.equal(new Set(papers.map(p=>p.department)).size,25);
  assert.deepEqual(manifest.excluded,[]);assert.equal(manifest.backfill.addedGroups,101);assert.equal(manifest.backfill.addedUniquePDFs,123);assert.equal(manifest.backfill.addedPages,805);
  for(const f of manifest.files){require('./hosted-pdf.cjs').assertRecord(assert,f);assert.ok(f.startPage<=f.pages);assert.ok(f.sourcePaths.every(p=>p.startsWith('名古屋大学/')));}
  for(const p of papers){assert.ok(core.validPaper(p,catalog.universities));assert.equal(p.yearEvidence,/^nagoya-ee-20(0[4-9]|1[01])$/.test(p.id)?'source-directory':'cover');assert.ok(!p.files.some(f=>f.answerProvenance));for(const f of p.files){assert.ok(f.startPage<=f.pages);assert.match(core.fileURL(f),new RegExp('#page='+f.startPage+'$'));}if(p.examDates)assert.equal(p.dateEvidence,'cover');}
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(data.papers.filter(p=>p.sourceBatch!=='hokkaido-joele-archive-20261114'&&p.sourceBatch!=='waseda-eps-archive-20261204'&&p.sourceBatch!=='kobe-ee-backfill-20261101'&&p.sourceBatch!=='sophia-ee-archive-20261101'&&p.sourceBatch!=='science-tokyo-drive-20261018'&&p.universityId!=='osaka'&&p.universityId!=='uec'&&p.universityId!=='nagoya'&&p.universityId!=='kyushu'&&p.universityId!=='tohoku'&&p.universityId!=='keio'&&!p.id.startsWith('tus-bf-')&&p.universityId!=='utokyo'))).digest('hex'),'7a1b567dbfe3e08e466cf5930fbec36aa223d6d8ab5a3a59ad93131dcf341c88');
  const notes={...data.schoolNotes};delete notes.utokyo;delete notes.osaka;delete notes.uec;delete notes.nagoya;delete notes.kyushu;delete notes.tohoku;delete notes.keio;delete notes.kobe;delete notes.sophia;delete notes.waseda;assert.equal(crypto.createHash('sha256').update(JSON.stringify(notes)).digest('hex'),'ec0fc42a1d8070b7bc6edbcef05b82b6f45fdc555dba1f49cdfb38df5097c924');
- assert.match(data.schoolNotes.nagoya.text,/170组／178个有年度PDF/);
+ assert.match(data.schoolNotes.nagoya.text,/182组／190个有年度PDF/);
  const supplements=data.schoolNotes.nagoya.supplements;assert.deepEqual(supplements.map(s=>s.originalName),['energy-kiso.pdf','energy-senmon.pdf']);
  for(const s of supplements){assert.equal(s.kind,'question');assert.ok(core.fileURL(s));assert.ok(!papers.some(p=>p.files.some(f=>f.url===s.url)));assert.ok(s.sourcePaths[0].includes('エネルギー理工学専攻・総合エネルギー工学専攻/'));}
 });
@@ -60,11 +60,20 @@ test('Nagoya backfill adds the previously excluded majors without a second chemi
 test('Nagoya electrical archive adds 2004–2018 without inventing cover facts',()=>{
  const added=papers.filter(p=>p.sourceBatch==='nagoya-ee-archive-20261222');assert.equal(added.length,17);
  assert.equal(manifest.eeArchive.addedGroups,17);assert.equal(manifest.eeArchive.addedUniquePDFs,15);assert.equal(manifest.eeArchive.addedPages,214);
- assert.deepEqual(manifest.eeArchive.notImported.map(f=>f.originalName),['2019_H31.pdf','2020_R2.pdf','2022_R4.pdf','2023_R5.pdf','2024.pdf']);
+ assert.deepEqual(manifest.eeArchive.notImported.map(f=>f.originalName),['2024.pdf']);
  assert.equal(new Set(added.map(p=>p.files[0].url)).size,15);assert.ok(added.every(p=>p.files.length===1&&p.files[0].kind==='question'&&p.yearBasis==='academic'));
  for(let y=2004;y<=2011;y++){const p=find('nagoya-ee-'+y);assert.equal(p.department,'電気工学専攻');for(const k of ['examDates','examYear','dateEvidence'])assert.equal(p[k],undefined);assert.match(p.sourceNote,/原件无封面/);}
  for(let y=2012;y<=2017;y++){const p=find('nagoya-ee-'+y);assert.equal(p.department,'電子情報システム専攻');assert.equal(p.examDates.length,2);assert.equal(p.examYear,y-1);for(const d of ['電気工学専攻','電子工学専攻','情報・通信工学専攻'])assert.ok(core.matchesDepartment(p,d));}
  const last=sameFiles(['nagoya-ee-2018','nagoya-el-2018','nagoya-ict-2018']);assert.deepEqual(last.examDates,['2017-08-22','2017-08-23']);
  const years=core.filter(papers,catalog.universities,{school:'nagoya',graduate:'all',department:'電気工学専攻',year:'all',query:''}).map(p=>p.id).sort();
- assert.deepEqual(years,[...Array.from({length:15},(_,i)=>'nagoya-ee-'+(2004+i)),'nagoya-ee-2025','nagoya-ee-2026','nagoya-ee-foreign-2025'].sort());
+ assert.deepEqual(years,[...Array.from({length:15},(_,i)=>'nagoya-ee-'+(2004+i)),...[2019,2020,2022,2023,2025].map(y=>'nagoya-ee-'+y),'nagoya-ee-2026','nagoya-ee-foreign-2025'].sort());
+});
+test('Nagoya 2019, 2020, 2022 and 2023 booklets are shared by three majors with cover dates',()=>{
+ const added=papers.filter(p=>p.sourceBatch==='nagoya-ee-archive-20261222b'),info=manifest.eeArchiveSupplement;
+ assert.equal(added.length,12);assert.equal(info.addedGroups,12);assert.equal(info.addedUniquePDFs,4);assert.equal(info.addedPages,59);
+ for(const [y,pages,...dates] of [[2019,14,'2018-08-21','2018-08-22'],[2020,15,'2019-08-27','2019-08-28'],[2022,14,'2021-08-24','2021-08-25'],[2023,16,'2022-08-23','2022-08-24']]){
+  const p=sameFiles(['ee','el','ict'].map(k=>`nagoya-${k}-${y}`));
+  assert.deepEqual(p.examDates,dates);assert.equal(p.examYear,y-1);assert.deepEqual(p.admissionYears,[y]);assert.equal(p.files.length,1);assert.equal(p.files[0].pages,pages);assert.match(p.sourceNote,/問題2・3・5最多选两问/);
+ }
+ assert.match(find('nagoya-ee-2020').sourceNote,/専門第6题（印刷页码7）放在専門封面之前/);assert.equal(find('nagoya-ee-2021'),undefined);
 });

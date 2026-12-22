@@ -64,9 +64,9 @@
     "ee2377adc9e4a2bc5471dae22f7d8588bc7bf372f09e7643848e214d1ec1af05"
   ],
   "counts": {
-    "uniquePdfs": 1491,
+    "uniquePdfs": 1495,
     "papers1": 727,
-    "papers2": 764,
+    "papers2": 768,
     "bySchool": {
       "keio": 46,
       "tus": 219,
@@ -78,7 +78,7 @@
       "sophia": 9,
       "osaka": 332,
       "kobe": 157,
-      "nagoya": 180,
+      "nagoya": 184,
       "utokyo": 47,
       "waseda": 48
     }
@@ -13503,6 +13503,42 @@
       "host": "papers-2",
       "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/9c80b87ba3790269e44b9c57a38e6913821ee93994c4e1523c1eb0f02ebbbed4.pdf",
       "byteSize": 851239,
+      "referencedBy": [
+        "nagoya"
+      ]
+    },
+    "9f6cf6b001dcd75689499afb7d1ccec5f24767c199706d65dea12aabdabbf7d9": {
+      "school": "nagoya",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/9f6cf6b001dcd75689499afb7d1ccec5f24767c199706d65dea12aabdabbf7d9.pdf",
+      "byteSize": 16166254,
+      "referencedBy": [
+        "nagoya"
+      ]
+    },
+    "a1f0c92cd5e6949fa5138f8cbae0055c0c0a0dfcfe561cc6962667e5a8d61380": {
+      "school": "nagoya",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/a1f0c92cd5e6949fa5138f8cbae0055c0c0a0dfcfe561cc6962667e5a8d61380.pdf",
+      "byteSize": 13407026,
+      "referencedBy": [
+        "nagoya"
+      ]
+    },
+    "dd4268e81a8f68a55d7547d199f05e99040bc9b0294f03ceed62d5706859e008": {
+      "school": "nagoya",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/dd4268e81a8f68a55d7547d199f05e99040bc9b0294f03ceed62d5706859e008.pdf",
+      "byteSize": 14691718,
+      "referencedBy": [
+        "nagoya"
+      ]
+    },
+    "1b9d0947bcc7d0facee3afcf01bb60230e38105e991bf62f91ee6c6ff437bb32": {
+      "school": "nagoya",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/1b9d0947bcc7d0facee3afcf01bb60230e38105e991bf62f91ee6c6ff437bb32.pdf",
+      "byteSize": 11008382,
       "referencedBy": [
         "nagoya"
       ]

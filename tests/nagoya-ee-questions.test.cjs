@@ -12,13 +12,14 @@ const root = path.join(__dirname, '..');
 const load = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
 
 const archive = Array.from({ length: 15 }, (_, i) => 2004 + i);
+const supplement = [2019, 2020, 2022, 2023];
 const sizes = year => year <= 2008 ? [6, 8] : year <= 2013 ? [6, 6] : [5, 6];
-const expected = new Map([...archive, 2025].map(y => ['nagoya-ee-' + y, sizes(y)]));
+const expected = new Map([...archive, ...supplement, 2025].map(y => ['nagoya-ee-' + y, sizes(y)]));
 expected.set('nagoya-ee-2026', [0, 6]).set('nagoya-ee-foreign-2025', [5, 0]);
 
-test('名大电气系 18 套卷按大题拆分，页码、原卷与题图哈希对应', () => {
+test('名大电气系 22 套卷按大题拆分，页码、原卷与题图哈希对应', () => {
   assert.deepEqual(new Set(bank.map(p => p.id)), new Set(expected.keys()));
-  assert.equal(bank.reduce((n, p) => n + p.questionCount, 0), 207);
+  assert.equal(bank.reduce((n, p) => n + p.questionCount, 0), 251);
   let images = 0;
   for (const entry of bank) {
     const paper = load(entry.data), manifest = load(`data/question-manifests/${entry.id}.json`);
@@ -46,7 +47,7 @@ test('名大电气系 18 套卷按大题拆分，页码、原卷与题图哈希�
       }
     }
   }
-  assert.equal(images, 228);
+  assert.equal(images, 279);
 });
 
 test('评分覆盖每一问，封面写明规则的年份才有整卷分', () => {
@@ -77,7 +78,7 @@ test('评分覆盖每一问，封面写明规则的年份才有整卷分', () =>
     }
     assert.ok(basic || special);
   }
-  assert.equal(count, 1156);
+  assert.equal(count, 1433);
 });
 
 test('2018 年度专业卷科目分等于 19 种合法组合的平均值', () => {
@@ -94,7 +95,14 @@ test('2018 年度专业卷科目分等于 19 种合法组合的平均值', () =>
 
 test('每题都有考点，三专攻入口不重复计题', () => {
   const rows = topicIndex.questions.filter(q => q.p.startsWith('nagoya-'));
-  assert.equal(rows.length, 207);
+  assert.equal(rows.length, 251);
   assert.ok(rows.every(q => q.k.length));
   assert.ok(!Object.keys(topicIndex.papers).some(id => /^nagoya-(el|ict)-/.test(id)));
+});
+
+test('2020 年度専門第 6 题取自専門封面之前的一页', () => {
+  const paper = load('assets/question-bank/nagoya-ee-2020/paper.json');
+  const page = n => paper.coverage.find(p => p.page === n);
+  assert.deepEqual(page(8).questionIds, ['nagoya-ee-2020-special-6']);
+  assert.ok(page(9).excluded);
 });

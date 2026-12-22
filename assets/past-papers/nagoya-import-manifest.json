@@ -2,17 +2,17 @@
   "importedAt": "2026-10-18",
   "universityId": "nagoya",
   "sourceFolder": "Google Drive／过去问／名古屋大学",
-  "inventoryPDFs": 197,
-  "sourceFiles": 197,
-  "uniquePDFs": 180,
+  "inventoryPDFs": 201,
+  "sourceFiles": 201,
+  "uniquePDFs": 184,
   "duplicateByteCopies": 17,
-  "groups": 170,
-  "catalogPDFs": 178,
-  "questionPDFs": 173,
+  "groups": 182,
+  "catalogPDFs": 190,
+  "questionPDFs": 177,
   "answerPDFs": 6,
   "otherPDFs": 1,
   "undatedPDFs": 2,
-  "totalPages": 1633,
+  "totalPages": 1692,
   "excluded": [],
   "notEncountered": "纳入包中未见社会人、SGU、博士後期或学部专属卷。留学生入試f的日文封面是博士課程（前期課程），已收录；英文页眉另写Doctoral Programs，不另建博士後期。",
   "yearBasis": "mixed",
@@ -3125,6 +3125,78 @@
       "department": "電気工学専攻",
       "paperYear": 2004,
       "examDates": null
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/9f6cf6b001dcd75689499afb7d1ccec5f24767c199706d65dea12aabdabbf7d9.pdf",
+      "originalName": "2023_R5.pdf",
+      "sha256": "9f6cf6b001dcd75689499afb7d1ccec5f24767c199706d65dea12aabdabbf7d9",
+      "byteSize": 16166254,
+      "pages": 16,
+      "sourcePaths": [
+        "名古屋大学/工学/电气（电子）工学/2023_R5.pdf"
+      ],
+      "kind": "question",
+      "startPage": 2,
+      "department": "電気工学専攻",
+      "paperYear": 2023,
+      "examDates": [
+        "2022-08-23",
+        "2022-08-24"
+      ]
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/a1f0c92cd5e6949fa5138f8cbae0055c0c0a0dfcfe561cc6962667e5a8d61380.pdf",
+      "originalName": "2022_R4.pdf",
+      "sha256": "a1f0c92cd5e6949fa5138f8cbae0055c0c0a0dfcfe561cc6962667e5a8d61380",
+      "byteSize": 13407026,
+      "pages": 14,
+      "sourcePaths": [
+        "名古屋大学/工学/电气（电子）工学/2022_R4.pdf"
+      ],
+      "kind": "question",
+      "startPage": 2,
+      "department": "電気工学専攻",
+      "paperYear": 2022,
+      "examDates": [
+        "2021-08-24",
+        "2021-08-25"
+      ]
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/dd4268e81a8f68a55d7547d199f05e99040bc9b0294f03ceed62d5706859e008.pdf",
+      "originalName": "2020_R2.pdf",
+      "sha256": "dd4268e81a8f68a55d7547d199f05e99040bc9b0294f03ceed62d5706859e008",
+      "byteSize": 14691718,
+      "pages": 15,
+      "sourcePaths": [
+        "名古屋大学/工学/电气（电子）工学/2020_R2.pdf"
+      ],
+      "kind": "question",
+      "startPage": 2,
+      "department": "電気工学専攻",
+      "paperYear": 2020,
+      "examDates": [
+        "2019-08-27",
+        "2019-08-28"
+      ]
+    },
+    {
+      "path": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/1b9d0947bcc7d0facee3afcf01bb60230e38105e991bf62f91ee6c6ff437bb32.pdf",
+      "originalName": "2019_H31.pdf",
+      "sha256": "1b9d0947bcc7d0facee3afcf01bb60230e38105e991bf62f91ee6c6ff437bb32",
+      "byteSize": 11008382,
+      "pages": 14,
+      "sourcePaths": [
+        "名古屋大学/工学/电气（电子）工学/2019_H31.pdf"
+      ],
+      "kind": "question",
+      "startPage": 2,
+      "department": "電気工学専攻",
+      "paperYear": 2019,
+      "examDates": [
+        "2018-08-21",
+        "2018-08-22"
+      ]
     }
   ],
   "backfill": {
@@ -3145,22 +3217,6 @@
     "answerCorrection": "正解・解答例（52576ce5…）原附令和7年度，六题逐题核对后改附令和8年度専門。",
     "notImported": [
       {
-        "originalName": "2019_H31.pdf",
-        "reason": "超过云盘连接器10MB下载上限，未取得原件。"
-      },
-      {
-        "originalName": "2020_R2.pdf",
-        "reason": "超过云盘连接器10MB下载上限，未取得原件。"
-      },
-      {
-        "originalName": "2022_R4.pdf",
-        "reason": "超过云盘连接器10MB下载上限，未取得原件。"
-      },
-      {
-        "originalName": "2023_R5.pdf",
-        "reason": "超过云盘连接器10MB下载上限，未取得原件。"
-      },
-      {
         "originalName": "2024.pdf",
         "reason": "非官方转录，只有基礎第1–3问，不作为原卷。"
       }
@@ -3168,6 +3224,25 @@
     "notFound": [
       "2021年度",
       "2026年度基礎"
+    ]
+  },
+  "eeArchiveSupplement": {
+    "at": "2026-12-22",
+    "sourceBatch": "nagoya-ee-archive-20261222b",
+    "addedGroups": 12,
+    "addedUniquePDFs": 4,
+    "addedPages": 59,
+    "source": "第一批因超过云盘连接器10MB下载上限未取得的四份，由用户直接上传。",
+    "yearEvidence": "年度、専攻、考试日和选题规则均取自封面。",
+    "scanNotes": [
+      {
+        "originalName": "2020_R2.pdf",
+        "note": "専門第6题（印刷页码7）扫描在PDF第8页，早于第9页的専門封面。"
+      },
+      {
+        "originalName": "2022_R4.pdf",
+        "note": "多页偏淡，基礎第4题图1、图2极板填色未印出，奇数页中部有扫描横线。"
+      }
     ]
   }
 }
