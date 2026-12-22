@@ -31,3 +31,20 @@ test('同一份 PDF 登记为多个年份时，逐题卷按自身年份计入', 
   }
   assert.equal(data.schools.find(s => s.id === 'nagoya').split, 0);
 });
+
+test('逐题卷按出处学校计入，两校共用同一份 PDF 时不串校', () => {
+  const expected = new Map();
+  for (const entry of bank.papers) {
+    const { schoolId, year } = require('../' + entry.data).source;
+    const key = schoolId + ' ' + year;
+    const hit = expected.get(key) || { split: 0, questions: 0 };
+    hit.split++;
+    hit.questions += entry.questionCount;
+    expected.set(key, hit);
+  }
+  const actual = new Map(data.schools.flatMap(s => s.years.filter(y => y.split)
+    .map(y => [s.id + ' ' + y.year, { split: y.split, questions: y.questions }])));
+  assert.deepEqual([...actual].sort(), [...expected].sort());
+  // 九州大学 2025 年度目录收录了与上智大学同字节的问题册。
+  assert.deepEqual(actual.get('sophia 2025'), { split: 4, questions: 26 });
+});
