@@ -42,7 +42,7 @@
   }
 
   // ---------- 组合搜索：学校、年份、近 N 年、科目或知识点、难度 ----------
-  const QUESTIONS_PATH = 'data/search-questions.json?v=20261218';
+  const QUESTIONS_PATH = 'data/search-questions.json?v=20261223';
   const NUMERALS = { 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
   // 题目之外的常见附加词，出现时不影响筛选。
   const FILLERS = ['真题', '过去问', '过去题', '题目', '大学院', '的', '题', '年'].map(normalize).sort((a, b) => b.length - a.length);

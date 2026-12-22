@@ -40,11 +40,16 @@ test('分科说明里的 6 分以上年份与评分一致', () => {
   for (const p of periods) for (const f of fields) {
     if (/没有小问达到 6 分/.test(f.notes[p.id])) assert.equal(hard(f.key, p).length, 0, f.key);
   }
-  assert.equal(hard('calc', periods[0]).length, 2);
-  assert.equal(hard('ode', periods[0]).length, 1);
+  assert.equal(hard('calc', periods[0]).length, 1);
+  assert.equal(hard('ode', periods[0]).length, 0);
   assert.equal(hard('power', periods[0]).length, 1);
-  for (const [id, label] of [['2004-special-3', '5)'], ['2004-special-6', '(5)'], ['2005-special-2', '(1)(b)'], ['2008-special-5', '(3)']]) {
-    assert.equal(papers['nagoya-ee-' + id.slice(0, 4)].questions['nagoya-ee-' + id].parts.find(x => x[0] === label)[1], 7);
+  assert.deepEqual(periods.map(p => fields.map(f => hard(f.key, p).length)), [
+    [1, 1, 0, 3, 3, 0, 0, 1, 1, 3, 1, 2, 4, 0, 0],
+    [1, 1, 0, 4, 4, 1, 3, 0, 6, 4, 4, 3, 3, 2, 0]
+  ]);
+  for (const [id, label, score = 7] of [['2004-special-3', '5)'], ['2004-special-6', '(5)', 6.5], ['2007-special-2', '(6)'],
+    ['2008-basic-6', '3)'], ['2019-special-6', '(5)'], ['2020-special-4', '(5)'], ['2005-special-2', '(1)(b)'], ['2008-special-5', '(3)']]) {
+    assert.equal(papers['nagoya-ee-' + id.slice(0, 4)].questions['nagoya-ee-' + id].parts.find(x => x[0] === label)[1], score);
   }
   assert.equal(Math.max(...rows.flatMap(r => papers[r.p].questions[r.q].parts.map(x => x[1]))), 7);
 });
@@ -59,5 +64,5 @@ test('专业组合排除三题同组，缺基础卷的 2026 年不进入基础�
   assert.ok(compare(recent, '基础').every(c => c.years === 10));
   const list = compare(recent, '专业');
   assert.ok(list.every((c, i) => c.years === 11 && (!i || list[i - 1].mean <= c.mean)));
-  assert.ok(list.at(-1).mean - list[0].mean < 0.3);
+  assert.ok(list.at(-1).mean - list[0].mean < 0.2);
 });
