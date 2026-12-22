@@ -27,6 +27,9 @@
     /^kyushu-isee-ee-/, '数学有必选与选答，专业五选二', [], ['circuits','electromagnetism','control','solid-state'], '两课程共用电气电子卷');
   register(['osaka-eng-electrical-general','osaka-eng-electrical-foreign-summer'], /^osaka-ee-/,
     '数学 3 题，电磁及电气电子回路中选 2 题', ['math'], ['electromagnetism','circuits'], '电气方向及共通基础卷，含旧制');
+  register([1,2,3].map(n => 'nagoya-electrical-' + n + '-general'), /^nagoya-ee-\d{4}$/,
+    '基础 5 题选 3，专业 6 题选 3，电气、电子、逻辑回路最多选 2 题', [],
+    ['math','electromagnetism','circuits','information','power','solid-state'], '三专攻共用卷，含旧制');
   register(['hokkaido-ist-electronics-general'], /^hokkaido-joele-/, '专业一五选三，专业二五选二', [],
     ['math','electromagnetism','circuits','quantum','solid-state','communications'], '含不完整分册');
   for (const term of ['april','october']) {

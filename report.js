@@ -49,7 +49,7 @@
   }
 
   function difficultyRow(name, group, index, ratings) {
-    const useParts = ['keio', 'sophia', 'hokkaido', 'uec', 'kobe', 'tohoku', 'science-tokyo', 'waseda', 'utokyo', 'osaka', 'kyushu'].includes(school.value) ||
+    const useParts = ['keio', 'sophia', 'hokkaido', 'uec', 'kobe', 'tohoku', 'science-tokyo', 'waseda', 'utokyo', 'osaka', 'kyushu', 'nagoya'].includes(school.value) ||
       group.rows.every(row => row.p.startsWith('tus-electrical-'));
     const stats = useParts && EEReport.distribution(group.rows, ratings);
     if (!stats?.total) return groupRow(name, score(group), group.mean / 10, group, index);
@@ -80,7 +80,7 @@
     const body = el('div', undefined, 'row-body');
     head.append(el('strong', label), el('b', value), stats ? partBar(stats) : bar(fraction));
     if (stats) head.append(el('span', '≥6 分 ' + stats.hard.length + '/' + stats.total +
-      (['keio', 'sophia', 'hokkaido', 'uec', 'kobe', 'tohoku'].includes(school.value) ? ' 问（' + Math.round(100 * stats.hard.length / stats.total) + '%）' : ' 问') + ' · 大题均分 ' + group.mean.toFixed(1), 'part-summary'));
+      (['keio', 'sophia', 'hokkaido', 'uec', 'kobe', 'tohoku', 'nagoya'].includes(school.value) ? ' 问（' + Math.round(100 * stats.hard.length / stats.total) + '%）' : ' 问') + ' · 大题均分 ' + group.mean.toFixed(1), 'part-summary'));
     head.append(
       el('small', group.rows.length + ' 题 · 已练 ' + group.done + ' · 已评分 ' + group.rated));
     details.append(head, body);
@@ -590,7 +590,7 @@
     controls.replaceChildren();
     controls.setAttribute('aria-label', '考试制度');
     controls.hidden = school.value !== 'science-tokyo';
-    const hideProgram = !controls.hidden || ['kyushu', 'tohoku', 'kobe', 'uec', 'hokkaido', 'sophia', 'keio'].includes(school.value);
+    const hideProgram = !controls.hidden || ['kyushu', 'tohoku', 'kobe', 'uec', 'hokkaido', 'sophia', 'keio', 'nagoya'].includes(school.value);
     major.closest('label').hidden = hideProgram;
     document.querySelector('.filters').classList.toggle('ee-filters', hideProgram);
     span.disabled = false;
@@ -849,6 +849,157 @@
       }), '考点');
       annual.append(el('h2', '历年题目难度'), el('p', '同年合计，展开定位高分小问。缺卷首的场次不估算整卷分。'));
       appendFoldableRows(annual, years.map(y => difficultyRow(y.year, { ...y, rules: [] }, index, ratings)), '年份');
+      columns.append(topics, annual);
+      section.append(subjects, columns);
+      summary.append(section);
+    }
+    history.replaceState(null, '', '?' + url);
+  }
+
+  function nagoya(index, ratings, records, requested) {
+    const { fields, periods, fieldOf, combinations, compare } = NagoyaReport;
+    const mode = ['new', 'old'].includes(requested) ? requested : 'all';
+    const query = new URLSearchParams(location.search);
+    const url = new URLSearchParams({ school: 'nagoya', period: mode });
+    const nameOf = key => fields.find(f => f.key === key).name;
+    const controls = $('eras');
+    controls.hidden = false;
+    for (const [id, label] of [['new', '只看新制'], ['old', '只看旧制'], ['all', '新旧合看']]) {
+      const button = el('button', label);
+      button.id = 'nagoya-' + id;
+      button.setAttribute('aria-pressed', mode === id);
+      button.onclick = () => {
+        render(index, ratings, null, id);
+        $(button.id).focus({ preventScroll: true });
+      };
+      controls.append(button);
+    }
+    $('status').textContent = '工学研究科 · 电气工学、电子工学、信息与通信工学三专攻共用卷。按入学年度统计，2012–2017 年度封面专攻名为电子信息系统专攻。未逐题收录 2019–2024 年度与 2026 年度基础卷，缺失年份不计入频率分母。';
+    const summary = $('summary');
+    const nav = el('div', undefined, 'related');
+    nav.append(link('2027 年度专攻案内 · 选题规则 ↗', 'https://www.nuee.nagoya-u.ac.jp/g_admission/files/2027admission.pdf#page=3'),
+      link('历年原卷 ↗', 'past-papers.html?school=nagoya&department=' + encodeURIComponent('電気工学専攻')),
+      link('知识点热力图 ↗', 'topics.html?school=nagoya'),
+      link('2025 年度外国人留学生卷 ↗', 'question-practice.html?paper=nagoya-ee-foreign-2025'));
+    summary.append(nav, el('p', '难度为站内十分制，按大题等权估算。原卷未注明配分，相差 0.2 分以内视为接近。外国人留学生卷只有基础科目，不并入下方统计。'));
+    for (const period of periods) {
+      const { id, title, rule } = period;
+      if (mode !== 'all' && mode !== id) continue;
+      const recent = id === 'new';
+      const bank = index.questions.filter(r => fieldOf(r.q) &&
+        index.papers[r.p].year >= period.start && index.papers[r.p].year <= period.end);
+      const present = new Set(bank.map(r => fieldOf(r.q)));
+      const section = el('section', undefined, 'tohoku-era');
+      section.id = 'nagoya-' + id + '-report';
+      const filter = el('div', undefined, 'tohoku-filter');
+      const picks = {};
+      for (const [book, key] of [['基础', 'basic'], ['专业', 'special']]) {
+        const select = el('select');
+        select.id = id + '-' + key;
+        select.add(new Option('全部' + book + '题', ''));
+        select.add(new Option('不看' + book + '科目', 'none'));
+        for (const f of fields) if (f.book === book && present.has(f.key)) select.add(new Option(f.name, f.key));
+        if (recent) for (const keys of combinations(book)) select.add(new Option(keys.map(nameOf).join(' + '), keys.join(',')));
+        if ([...select.options].some(o => o.value === query.get(select.id))) select.value = query.get(select.id);
+        picks[key] = select.value;
+        select.onchange = () => {
+          const next = new URLSearchParams(location.search);
+          next.set(select.id, select.value);
+          history.replaceState(null, '', '?' + next);
+          render(index, ratings, null, mode);
+          $(select.id).focus({ preventScroll: true });
+        };
+        const wrap = el('label', book + (recent ? ' · 单科或三题组合' : ' · 单科'));
+        wrap.append(select);
+        filter.append(wrap);
+      }
+      // 两科都隐藏时没有内容可看，恢复为全部。
+      if (picks.basic === 'none' && picks.special === 'none') {
+        picks.basic = picks.special = '';
+        for (const select of filter.querySelectorAll('select')) select.value = '';
+      }
+      for (const key of ['basic', 'special']) if (picks[key]) url.set(id + '-' + key, picks[key]);
+      const chosen = f => {
+        const value = picks[f.book === '基础' ? 'basic' : 'special'];
+        return !value || value.split(',').includes(f.key);
+      };
+      const shown = fields.filter(f => present.has(f.key) && chosen(f));
+      const keys = new Set(shown.map(f => f.key));
+      const data = analyze({ ...index, questions: bank.filter(r => keys.has(fieldOf(r.q))) }, ratings, records, 'nagoya', major.value, 0);
+      const { total, years } = data;
+      for (const r of total.rows) r.reference = (r.examSubject === 'basic' ? '基础 ' : '专业 ') + r.n.replace(/\D/g, '') + ' · ' + nameOf(fieldOf(r.q));
+      const dist = EEReport.distribution(total.rows, ratings);
+      section.append(el('h2', title), el('p', rule), filter,
+        el('p', years.length + ' 年 · ' + total.rows.length + ' 题 · 已练 ' + total.done + ' 题 · ' + dist.total + ' 小问，≥6 分 ' +
+          dist.hard.length + ' 问 · 最高 ' + dist.peak + '/10', 'tohoku-count'));
+      if (recent) {
+        const box = el('details', undefined, 'more ee-comparison');
+        box.id = 'nagoya-combinations';
+        box.append(el('summary', '选题组合难度对比 · 基础 10 种，专业 19 种'),
+          el('p', '先算每年三题均分，再按年份等权平均，从低到高排列。同一组合逐年主题会变，分差小于 0.2 时优先选自己准备充分的科目。'));
+        const all = analyze({ ...index, questions: bank }, ratings, records, 'nagoya', major.value, 0).total.rows;
+        for (const book of ['基础', '专业']) {
+          const table = el('table');
+          table.setAttribute('aria-label', book + '三题组合平均难度');
+          table.createTHead().insertRow().append(el('th', book + '三题组合'), el('th', '覆盖年数'), el('th', '平均难度'));
+          const body = table.createTBody();
+          for (const c of compare(all, book)) {
+            body.insertRow().append(el('th', c.keys.map(nameOf).join(' + ')), el('td', c.years), el('td', c.mean.toFixed(2)));
+          }
+          box.append(table);
+        }
+        section.append(box);
+      }
+      const comparison = el('details', undefined, 'more ee-comparison');
+      comparison.append(el('summary', '逐年比较各题难度 · 点击分数看原题'), el('p', '— 表示当年没有这类题或未收录。'));
+      for (let i = 0; i < years.length; i += 4) {
+        const block = years.slice(i, i + 4);
+        const table = el('table');
+        table.createTHead().insertRow().append(el('th', '科目'), ...block.map(y => el('th', y.year)));
+        const body = table.createTBody();
+        for (const f of shown) {
+          const rows = block.map(y => y.rows.find(r => fieldOf(r.q) === f.key));
+          if (!rows.some(Boolean)) continue;
+          const tr = body.insertRow();
+          tr.append(el('th', f.name));
+          for (const r of rows) {
+            const cell = tr.insertCell();
+            if (r) cell.append(link(r.score.toFixed(2), TopicIndex.practiceURL(r, {})));
+            else cell.textContent = '—';
+          }
+        }
+        comparison.append(table);
+      }
+      section.append(comparison, el('h3', '分科命题与难点'),
+        el('p', '小问占比由浅至深依次为低于 4 分、4 至不足 6 分、6 分及以上。展开查看题型变化、难问和原题。'));
+      const subjects = el('div');
+      subjects.id = 'nagoya-' + id + '-fields';
+      appendFoldableRows(subjects, shown.map(f => {
+        const rows = total.rows.filter(r => fieldOf(r.q) === f.key);
+        const item = difficultyRow(f.book + ' · ' + f.name, SchoolReport.stats(rows), index, ratings);
+        const hits = data.topics.map(t => [t.name, t.rows.filter(r => rows.includes(r)).length])
+          .filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
+        const intro = el('div', undefined, 'tohoku-method');
+        intro.append(el('p', hits.slice(0, 3).map(([name, n]) => name + ' ' + n + '/' + rows.length + ' 题').join(' · ')), el('p', f.notes[id]));
+        const pair = [rows[0], rows.at(-1)];
+        intro.append(link('对比 ' + pair.map(r => r.year).join(' 与 ') + ' 年度 ↗',
+          'compare.html?' + new URLSearchParams({ school: 'nagoya', q: pair.map(r => r.q).join(',') })));
+        item.querySelector('summary').after(intro);
+        return item;
+      }), '科目');
+      const columns = el('div', undefined, 'columns');
+      const topics = el('section'), annual = el('section');
+      topics.id = 'nagoya-' + id + '-topics';
+      annual.id = 'nagoya-' + id + '-years';
+      topics.append(el('h2', '高频考点'), el('p', '按出现年数排序，展开可选题练习。'));
+      appendFoldableRows(topics, data.topics.map(t => {
+        const item = groupRow(t.name, t.years + ' / ' + years.length + ' 年', t.years / years.length, t, index);
+        const names = [...new Set(t.rows.map(r => nameOf(fieldOf(r.q))))];
+        item.querySelector('strong').append(el('span', names.slice(0, 2).join(' / ') + (names.length > 2 ? ' 等' : ''), 'ee-badge'));
+        return item;
+      }), '考点');
+      annual.append(el('h2', '历年题目难度'), el('p', '展开定位高分小问，并查看当年选题规则。'));
+      appendFoldableRows(annual, years.map(y => difficultyRow(y.year, y, index, ratings)), '年份');
       columns.append(topics, annual);
       section.append(subjects, columns);
       summary.append(section);
@@ -1720,7 +1871,7 @@
     eraControls(index, ratings);
     const id = school.value;
     const uec = id === 'uec';
-    span.closest('label').hidden = uec || id === 'keio' || id === 'sophia' || id === 'hokkaido' || id === 'tohoku' || id === 'kobe';
+    span.closest('label').hidden = uec || id === 'keio' || id === 'sophia' || id === 'hokkaido' || id === 'tohoku' || id === 'kobe' || id === 'nagoya';
     $('back').href = 'schools.html?school=' + encodeURIComponent(id);
     let records = {};
     try { records = QuestionBank.loadQuestionRecords(localStorage).records; } catch { /* Storage disabled */ }
@@ -1733,6 +1884,7 @@
     if (id === 'hokkaido') return hokkaido(index, ratings, records, periodId);
     if (id === 'kobe') return kobe(index, ratings, records, periodId);
     if (id === 'tohoku') return tohoku(index, ratings, records, periodId);
+    if (id === 'nagoya') return nagoya(index, ratings, records, periodId);
     const combined = major.value === combinedEE;
     const report = id === 'utokyo' ? UTokyoReport : id === 'osaka' ? OsakaReport : id === 'kyushu' ? KyushuReport : null;
     let periods = id === 'waseda' ? EPSReport.periods : report?.periods || [];
@@ -1873,7 +2025,7 @@
 
   async function start() {
     const [index, ratings] = await Promise.all([
-      fetch(TopicIndex.INDEX_PATH + '?v=20261217-keio').then(r => {
+      fetch(TopicIndex.INDEX_PATH + '?v=20261222-nagoya').then(r => {
         if (!r.ok) throw new Error('index');
         return r.json();
       }), QuestionDifficulty.load()
@@ -1893,6 +2045,7 @@
         if (preferred && preferred.includes('電子デバイス工学専攻') && !period) period = 'legacy';
         names.splice(0, names.length, SchoolReport.combinedKyushu);
       }
+      if (school.value === 'nagoya') names.splice(0, names.length, SchoolReport.combinedNagoya);
       if (school.value === 'osaka') names.unshift(SchoolReport.combinedOsaka);
       major.replaceChildren(...names.map(n => {
         if (school.value === 'osaka' && n !== SchoolReport.combinedOsaka) {

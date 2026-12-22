@@ -10,6 +10,7 @@ test('Pages staging keeps local assets and rewrites shared and collected parts a
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pages-stage-test-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const image = 'assets/question-bank/osaka-example/q1-01.png';
+  const nagoyaImage = 'assets/question-bank/nagoya-example/q1-01.png';
   const localImage = 'assets/question-bank/tohoku-example/q1-01.png';
   const bytes = Buffer.from('PNG fixture');
   const hash = createHash('sha256').update(bytes).digest('hex');
@@ -20,10 +21,14 @@ test('Pages staging keeps local assets and rewrites shared and collected parts a
   }
 
   write(image, bytes);
+  write(nagoyaImage, bytes);
   write(localImage, bytes);
   write('assets/question-bank/osaka-example/paper.json', JSON.stringify({
     commonParts: [{ src: image, sha256: hash }],
     questions: [{ id: 'original-q1', parts: [{ src: image, sha256: hash }] }],
+  }));
+  write('assets/question-bank/nagoya-example/paper.json', JSON.stringify({
+    questions: [{ id: 'nagoya-q1', parts: [{ src: nagoyaImage, sha256: hash }] }],
   }));
   write('assets/question-bank/tohoku-example/paper.json', JSON.stringify({
     questions: [{ id: 'local-q1', parts: [{ src: localImage, sha256: hash }] }],
@@ -33,15 +38,17 @@ test('Pages staging keeps local assets and rewrites shared and collected parts a
   write('inventory.json', JSON.stringify({ schemaVersion: 1, images: {} }));
   assert.throws(() => stagePages(root, inventory), /missing or outdated/);
   assert.deepEqual(fs.readFileSync(path.join(root, image)), bytes);
-  write('inventory.json', JSON.stringify({ schemaVersion: 1, images: { [image]: hash } }));
+  write('inventory.json', JSON.stringify({ schemaVersion: 1, images: { [image]: hash, [nagoyaImage]: hash } }));
 
-  assert.equal(stagePages(root, inventory).hostedImages, 1);
-  assert.equal(fs.existsSync(path.join(root, image)), false);
+  assert.equal(stagePages(root, inventory).hostedImages, 2);
+  for (const file of [image, nagoyaImage]) assert.equal(fs.existsSync(path.join(root, file)), false);
   assert.deepEqual(fs.readFileSync(path.join(root, localImage)), bytes);
   const paper = JSON.parse(fs.readFileSync(path.join(root, 'assets/question-bank/osaka-example/paper.json')));
   const expected = 'https://zhang-hl-1.github.io/japan-study-journal-question-images/' + image;
   assert.equal(paper.commonParts[0].src, expected);
   assert.deepEqual(paper.questions[0], { id: 'original-q1', parts: [{ src: expected, sha256: hash }] });
+  const nagoya = JSON.parse(fs.readFileSync(path.join(root, 'assets/question-bank/nagoya-example/paper.json')));
+  assert.equal(nagoya.questions[0].parts[0].src, 'https://zhang-hl-1.github.io/japan-study-journal-question-images/' + nagoyaImage);
   const localPaper = JSON.parse(fs.readFileSync(path.join(root, 'assets/question-bank/tohoku-example/paper.json')));
   assert.deepEqual(localPaper.questions[0].parts, [{ src: localImage, sha256: hash }]);
 });

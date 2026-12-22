@@ -21,7 +21,7 @@
 | [旧刷题入口](../question-hub.html) | 仅重定向到 drill.html，保留已有书签，实际逻辑在 [practice.js](../practice.js)。 | question-demo |
 | [逐题练习](../question-practice.html) | [逐题格式](question-bank.md)、[题图外部发布](question-images-deployment.md)、[评分准则](difficulty-rubric.md) | question-demo、question-year-nav、reader |
 | [按知识点练](../topics.html)与[同类真题对比](../compare.html) | [标签、队列与多题并排](question-workflow.md)、[分类核对表](topic-review.md) | topics、topics-core |
-| [修考报告](../report.html) | [公共统计与十二校实现](question-workflow.md)、[分校依据](school-hub.md) | report、report-*、topics |
+| [修考报告](../report.html) | [公共统计与十三校实现](question-workflow.md)、[分校依据](school-hub.md) | report、report-*、topics |
 | [答案书架](../answers.html) | [书目、题号与 PDF 页码](study-room.md#练习册答案)、[查找逻辑](../answers-core.js) | answers、study-room |
 | [我的书桌](../desk.html)、目标校与倒计时 | [收藏与目标校](personal-study-desk.md)、[同步协议](cross-device-sync.md) | study-desk、targets、github-sync |
 

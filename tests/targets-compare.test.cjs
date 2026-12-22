@@ -80,7 +80,7 @@ const ratings = {};
 for (const [id,p] of Object.entries(require('../data/difficulty/ratings.json').papers))
   for (const key of p.paperIds || [id]) ratings[key] = p;
 test('选考按真实题位组合并排除异制、不完整和无规则样本', () => {
-  const counts = {waseda:1,keio:1,sophia:22,tus:1,utokyo:15,'science-tokyo':2,tohoku:20,kyushu:20,osaka:6,uec:315,hokkaido:100};
+  const counts = {waseda:1,keio:1,sophia:22,tus:1,utokyo:15,'science-tokyo':2,tohoku:20,kyushu:20,osaka:6,uec:315,hokkaido:100,nagoya:190};
   for (const r of catalog.filter(r=>C.routes.has(r.id))) {
     const c = C.compare(index,[r]).columns[0];
     const list = P.options(c,index,ratings,{});
@@ -91,6 +91,11 @@ test('选考按真实题位组合并排除异制、不完整和无规则样本',
       assert.ok(list.every(p=>p.rows.length===15 && p.rows.every(x=>x.session>=2019)));
     }
     if (r.universityId==='tohoku') assert.ok(list.every(p=>p.rows.length===12 && p.rows.every(x=>x.session>='2024-08')));
+    if (r.universityId==='nagoya') {
+      assert.equal(new Set(list[0].rows.map(x=>x.session)).size,6);
+      assert.ok(list.every(p=>p.rows.length===36 && ['circuit','electronic','logic'].some(k=>!p.rows.some(x=>x.key===k))));
+      assert.match(P.warning(c),/2026 年度仅收录专业卷/);
+    }
     if (r.universityId==='uec') assert.ok(list.every(p=>p.rows.some(x=>['circuit','optics','quantum','chem','molbio'].includes(x.key))));
   }
 });
