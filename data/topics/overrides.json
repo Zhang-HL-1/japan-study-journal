@@ -3077,6 +3077,21 @@
     "nagoya-ee-2025-basic-5": {"remove":["circuit.coupled"],"note":"长直导线磁场穿过圆线圈的磁通、互感与受力。"},
     "nagoya-ee-2025-special-1": {"add":["power.machines"],"note":"由开路、短路试验求变压器参数、电压变动率与效率，属于电气机器。"},
     "nagoya-ee-2026-special-2": {"remove":["circuit.transient"],"note":"单机无穷大系统断开一回线后的功率与相角变化。"},
-    "nagoya-ee-foreign-2025-basic-5": {"remove":["circuit.coupled","physics.mechanics"],"note":"长直电流与矩形线圈的磁通、感应、受力和转矩。"}
+    "nagoya-ee-foreign-2025-basic-5": {"remove":["circuit.coupled","physics.mechanics"],"note":"长直电流与矩形线圈的磁通、感应、受力和转矩。"},
+    "nagoya-ee-2019-basic-1": {"remove":["computer.discrete"],"note":"有理函数积分、幂指函数求导与三角积分递推，不考离散数学。"},
+    "nagoya-ee-2019-basic-3": {"remove":["circuit.ac"],"note":"一阶、二阶常微分方程与全微分形式，「同次形」不是电路术语。"},
+    "nagoya-ee-2020-basic-1": {"remove":["math.complex"],"note":"反正切极值、对数广义积分、极坐标重积分与混合偏导，全部是实函数。"},
+    "nagoya-ee-2020-basic-3": {"remove":["math.calculus"],"note":"变量代换、积分因子与二阶非齐次方程的求解。"},
+    "nagoya-ee-2020-basic-5": {"remove":["circuit.coupled"],"note":"由磁矢势和磁场求两同轴圆线圈的互感与受力，不是变压器电路。"},
+    "nagoya-ee-2020-special-1": {"remove":["circuit.dc"],"note":"三相电源的 Δ-Y 等效与瞬时功率，不考直流电路。"},
+    "nagoya-ee-2020-special-3": {"remove":["circuit.transient","device.materials"],"note":"运放的加法、微分、滞回与有限增益，滞回指电压传输特性，不是磁性材料。"},
+    "nagoya-ee-2022-basic-1": {"remove":["computer.discrete"],"note":"有理函数积分递推与三角形区域的重积分。"},
+    "nagoya-ee-2022-special-4": {"remove":["signal.systems"],"note":"德尔塔势垒的波函数连接与散射，不是冲激响应。"},
+    "nagoya-ee-2023-basic-1": {"remove":["math.laplace"],"note":"部分分式积分、高阶导数与平面区域积分，不用拉普拉斯变换。"},
+    "nagoya-ee-2023-basic-3": {"remove":["math.calculus"],"note":"四道一阶、二阶常微分方程。"},
+    "nagoya-ee-2023-basic-5": {"add":["em.induction"],"remove":["circuit.coupled"],"note":"由磁矢势线积分求两正方形线圈的磁通与互感，不是变压器电路。"},
+    "nagoya-ee-2023-special-2": {"remove":["circuit.ac"],"note":"直流电源切换后的 RC 充电与 RLC 临界阻尼。"},
+    "nagoya-ee-2023-special-3": {"remove":["signal.systems"],"note":"反相放大、低通滤波与电容电荷转移，不考系统响应理论。"},
+    "nagoya-ee-2023-special-4": {"remove":["physics.thermo"],"note":"半导体的能带、载流子密度与肖特基结，费米分布只用来求占据概率。"}
   }
 }

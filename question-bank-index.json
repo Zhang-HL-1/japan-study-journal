@@ -417,6 +417,10 @@
     {"id":"nagoya-ee-2016","title":"名古屋大学 · 2016年度 · 基础与专业科目","catalogId":"nagoya-ee-2016","questionCount":11,"data":"assets/question-bank/nagoya-ee-2016/paper.json"},
     {"id":"nagoya-ee-2017","title":"名古屋大学 · 2017年度 · 基础与专业科目","catalogId":"nagoya-ee-2017","questionCount":11,"data":"assets/question-bank/nagoya-ee-2017/paper.json"},
     {"id":"nagoya-ee-2018","title":"名古屋大学 · 2018年度 · 基础与专业科目","catalogId":"nagoya-ee-2018","questionCount":11,"data":"assets/question-bank/nagoya-ee-2018/paper.json"},
+    {"id":"nagoya-ee-2019","title":"名古屋大学 · 2019年度 · 基础与专业科目","catalogId":"nagoya-ee-2019","questionCount":11,"data":"assets/question-bank/nagoya-ee-2019/paper.json"},
+    {"id":"nagoya-ee-2020","title":"名古屋大学 · 2020年度 · 基础与专业科目","catalogId":"nagoya-ee-2020","questionCount":11,"data":"assets/question-bank/nagoya-ee-2020/paper.json"},
+    {"id":"nagoya-ee-2022","title":"名古屋大学 · 2022年度 · 基础与专业科目","catalogId":"nagoya-ee-2022","questionCount":11,"data":"assets/question-bank/nagoya-ee-2022/paper.json"},
+    {"id":"nagoya-ee-2023","title":"名古屋大学 · 2023年度 · 基础与专业科目","catalogId":"nagoya-ee-2023","questionCount":11,"data":"assets/question-bank/nagoya-ee-2023/paper.json"},
     {"id":"nagoya-ee-2025","title":"名古屋大学 · 2025年度 · 基础与专业科目","catalogId":"nagoya-ee-2025","questionCount":11,"data":"assets/question-bank/nagoya-ee-2025/paper.json"},
     {"id":"nagoya-ee-foreign-2025","title":"名古屋大学 · 2025年度外国人留学生入试 · 基础科目","catalogId":"nagoya-ee-foreign-2025","questionCount":5,"data":"assets/question-bank/nagoya-ee-foreign-2025/paper.json"},
     {"id":"nagoya-ee-2026","title":"名古屋大学 · 2026年度 · 专业科目","catalogId":"nagoya-ee-2026","questionCount":6,"data":"assets/question-bank/nagoya-ee-2026/paper.json"}
