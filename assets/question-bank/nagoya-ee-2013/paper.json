@@ -1,0 +1,618 @@
+{
+  "schemaVersion": 1,
+  "id": "nagoya-ee-2013",
+  "title": "名古屋大学 · 2013年度 · 基础与专业科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nagoya-ee-2013",
+    "schoolId": "nagoya",
+    "school": "名古屋大学",
+    "graduate": "工学研究科",
+    "major": "電子情報システム専攻",
+    "year": 2013,
+    "yearBasis": "academic",
+    "yearEvidence": "cover",
+    "examDates": [
+      "2012-08-21",
+      "2012-08-22"
+    ],
+    "subject": "基礎・専門",
+    "originalSubject": "基礎・専門",
+    "originalName": "2013_H25.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/1085c9c462e6a4e07123bafa75b8e30d6991cc41bced87152361da4621bab5c1.pdf",
+    "sha256": "1085c9c462e6a4e07123bafa75b8e30d6991cc41bced87152361da4621bab5c1",
+    "pageCount": 18,
+    "note": "封面専攻名为電子情報システム専攻，2018 年度起分为電気工学、電子工学、情報・通信工学三个専攻。基礎6問中3問。専門6問中3問，无选题限制。答案未做。"
+  },
+  "commonParts": [],
+  "questions": [
+    {
+      "id": "nagoya-ee-2013-basic-1",
+      "number": "基礎 1",
+      "title": "有理函数积分与狄利克雷核型积分",
+      "titleKind": "editorial",
+      "topics": [
+        "不定积分",
+        "定积分",
+        "漸化式"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2013/nagoya-ee-2013-basic-1-01.png",
+          "page": 3,
+          "box": [
+            59.0,
+            61.0,
+            531.0,
+            355.0
+          ],
+          "width": 1181,
+          "height": 736,
+          "label": "基礎 1（PDF 第3页）",
+          "sha256": "8393b00efdef791d1ed6d34904981caf52d188df23c3cd2ba6e094a245b988db"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2013-basic-2",
+      "number": "基礎 2",
+      "title": "范德蒙矩阵、凯莱-哈密顿定理与核空间",
+      "titleKind": "editorial",
+      "topics": [
+        "矩阵",
+        "行列式",
+        "特征值",
+        "線形独立"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。部分题号旁有红笔三角和斜线，仍可辨认，未修图。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2013/nagoya-ee-2013-basic-2-01.png",
+          "page": 4,
+          "box": [
+            57.0,
+            69.0,
+            548.5,
+            555.0
+          ],
+          "width": 1230,
+          "height": 1216,
+          "label": "基礎 2（PDF 第4页）",
+          "sha256": "882528f980ccf1a9fd57d25e6c699928b1084a011c7f3a24667aaff587e394a8"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2013-basic-3",
+      "number": "基礎 3",
+      "title": "一阶、二阶与欧拉型微分方程",
+      "titleKind": "editorial",
+      "topics": [
+        "常微分方程",
+        "线性微分方程",
+        "変数分離",
+        "オイラー型"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。右侧手写解答在裁图外；(1)(4) 题号上有红笔叉号，未修图。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2013/nagoya-ee-2013-basic-3-01.png",
+          "page": 5,
+          "box": [
+            55.0,
+            53.0,
+            392.8,
+            437.0
+          ],
+          "width": 845,
+          "height": 961,
+          "label": "基礎 3（PDF 第5页）",
+          "sha256": "fc2bc844703467adb9381ec22b20143086f2b5ce04ef11eb3fbdda0c4461cc2c"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2013-basic-4",
+      "number": "基礎 4",
+      "title": "均匀分布和的特征函数与中心极限",
+      "titleKind": "editorial",
+      "topics": [
+        "概率论",
+        "概率密度",
+        "特性関数",
+        "中心極限定理"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2013/nagoya-ee-2013-basic-4-01.png",
+          "page": 6,
+          "box": [
+            67.0,
+            73.0,
+            541.6,
+            561.0
+          ],
+          "width": 1187,
+          "height": 1221,
+          "label": "基礎 4（PDF 第6页）",
+          "sha256": "0ed64a82889913f19f14601300707b854b3682e4b5240e898e803243e06ff593"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2013-basic-5",
+      "number": "基礎 5",
+      "title": "导体球、带电球与球形电容器",
+      "titleKind": "editorial",
+      "topics": [
+        "静电场",
+        "高斯定理",
+        "電位",
+        "静电电容"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2013/nagoya-ee-2013-basic-5-01.png",
+          "page": 7,
+          "box": [
+            53.0,
+            25.0,
+            559.0,
+            723.0
+          ],
+          "width": 1266,
+          "height": 1746,
+          "label": "基礎 5（PDF 第7页）",
+          "sha256": "e052a52c018d12ef86503dd64dd329db3643fd9aaa2260eebe564256b2a40812"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2013-basic-6",
+      "number": "基礎 6",
+      "title": "电子感应加速器与圆线圈互感",
+      "titleKind": "editorial",
+      "topics": [
+        "电磁感应",
+        "ローレンツ力",
+        "ビオ・サバールの法則",
+        "互感"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2013/nagoya-ee-2013-basic-6-01.png",
+          "page": 8,
+          "box": [
+            59.0,
+            23.0,
+            550.8,
+            775.0
+          ],
+          "width": 1230,
+          "height": 1881,
+          "label": "基礎 6（PDF 第8页）",
+          "sha256": "f422e9a0e4a91b0e343fd2c31f0c3b956fe7867ae35a3c9dd5ae3dd4cd1b788f"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2013-special-1",
+      "number": "専門 1",
+      "title": "有阻抗输电线的送电圆与受电圆",
+      "titleKind": "editorial",
+      "topics": [
+        "送電線",
+        "有功功率",
+        "无功功率",
+        "电力系统",
+        "ベクトル軌跡"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2013/nagoya-ee-2013-special-1-01.png",
+          "page": 11,
+          "box": [
+            39.0,
+            61.0,
+            545.0,
+            587.0
+          ],
+          "width": 1266,
+          "height": 1316,
+          "label": "専門 1（PDF 第11页）",
+          "sha256": "73978690dca653c70061cf217108ac2c4f6559be762d0e5d748d703124995224"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2013-special-2",
+      "number": "専門 2",
+      "title": "由相量条件反求 RL 参数与并联电容",
+      "titleKind": "editorial",
+      "topics": [
+        "交流回路",
+        "ベクトル図",
+        "無効電力",
+        "力率"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2013/nagoya-ee-2013-special-2-01.png",
+          "page": 12,
+          "box": [
+            35.0,
+            47.0,
+            538.2,
+            705.0
+          ],
+          "width": 1259,
+          "height": 1646,
+          "label": "専門 2（PDF 第12页）",
+          "sha256": "194ab0f0ef8f667ef894a3055518fc115fcac49d094e03eae9411146780d0324"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2013-special-3",
+      "number": "専門 3",
+      "title": "运算放大器低通与差动放大",
+      "titleKind": "editorial",
+      "topics": [
+        "オペアンプ",
+        "周波数特性",
+        "差动放大器",
+        "低通滤波器"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。図3 有淡铅笔标记，未修图。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2013/nagoya-ee-2013-special-3-01.png",
+          "page": 13,
+          "box": [
+            47.0,
+            57.0,
+            549.0,
+            805.0
+          ],
+          "width": 1256,
+          "height": 1871,
+          "label": "専門 3（PDF 第13页）",
+          "sha256": "33f2aff3ab58ee20c64f4875a429c9d34f4bc2998ab63c08891ee952aab85b92"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2013-special-4",
+      "number": "専門 4",
+      "title": "半无限深势阱的束缚能级",
+      "titleKind": "editorial",
+      "topics": [
+        "量子力学",
+        "井戸型ポテンシャル",
+        "薛定谔方程"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2013/nagoya-ee-2013-special-4-01.png",
+          "page": 14,
+          "box": [
+            49.0,
+            51.0,
+            532.5,
+            721.0
+          ],
+          "width": 1210,
+          "height": 1676,
+          "label": "専門 4（PDF 第14页）",
+          "sha256": "a92bcceb4d379fe39b38d1766459ff8fbe4f8edf54fe0800f3c4ef90831d643b"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2013-special-5",
+      "number": "専門 5",
+      "title": "门控锁存器、边沿触发器与三次计数",
+      "titleKind": "editorial",
+      "topics": [
+        "論理回路",
+        "順序回路",
+        "フリップフロップ",
+        "カルノー図",
+        "状态机"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2013/nagoya-ee-2013-special-5-01.png",
+          "page": 15,
+          "box": [
+            53.0,
+            59.0,
+            555.0,
+            471.0
+          ],
+          "width": 1256,
+          "height": 1031,
+          "label": "専門 5（PDF 第15页）",
+          "sha256": "be5ac0b243ae19da4d3a0030395239b7d45657901ab7ad5366d0379ad35516ae"
+        },
+        {
+          "src": "assets/question-bank/nagoya-ee-2013/nagoya-ee-2013-special-5-02.png",
+          "page": 16,
+          "box": [
+            49.0,
+            83.0,
+            549.6,
+            587.0
+          ],
+          "width": 1252,
+          "height": 1261,
+          "label": "専門 5（PDF 第16页）",
+          "sha256": "55ded6e3c08de4e029835dbb588f6fbffa25ce789792165c3952eb63da867b5c"
+        }
+      ]
+    },
+    {
+      "id": "nagoya-ee-2013-special-6",
+      "number": "専門 6",
+      "title": "单一与二维奇偶校验码",
+      "titleKind": "editorial",
+      "topics": [
+        "誤り訂正符号",
+        "パリティ",
+        "ハミング距離",
+        "符号理论"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nagoya-ee-2013/nagoya-ee-2013-special-6-01.png",
+          "page": 17,
+          "box": [
+            45.0,
+            43.0,
+            517.0,
+            661.0
+          ],
+          "width": 1181,
+          "height": 1546,
+          "label": "専門 6（PDF 第17页）",
+          "sha256": "cac83604b7763f13224c146d30a00c63175509c829aeabdb304dfb243bb5c902"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": false,
+      "excluded": "基礎封面：考试日、时间和选题规则，已记入来源说明。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [],
+      "common": false,
+      "excluded": "空白页。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "nagoya-ee-2013-basic-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "nagoya-ee-2013-basic-2"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。部分题号旁有红笔三角和斜线，仍可辨认，未修图。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "nagoya-ee-2013-basic-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。右侧手写解答在裁图外；(1)(4) 题号上有红笔叉号，未修图。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "nagoya-ee-2013-basic-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "nagoya-ee-2013-basic-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "nagoya-ee-2013-basic-6"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [],
+      "common": false,
+      "excluded": "専門封面：考试日、时间和选题规则，已记入来源说明。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [],
+      "common": false,
+      "excluded": "空白页。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "nagoya-ee-2013-special-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "nagoya-ee-2013-special-2"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "nagoya-ee-2013-special-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。図3 有淡铅笔标记，未修图。",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [
+        "nagoya-ee-2013-special-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "questionIds": [
+        "nagoya-ee-2013-special-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 16,
+      "questionIds": [
+        "nagoya-ee-2013-special-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 17,
+      "questionIds": [
+        "nagoya-ee-2013-special-6"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 18,
+      "questionIds": [],
+      "common": false,
+      "excluded": "空白页。",
+      "reviewed": true
+    }
+  ]
+}

@@ -1,0 +1,581 @@
+{
+  "schemaVersion": 1,
+  "id": "nagoya-ee-2004",
+  "title": "名古屋大学 · 2004年度 · 基础与专业科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nagoya-ee-2004",
+    "schoolId": "nagoya",
+    "school": "名古屋大学",
+    "graduate": "工学研究科",
+    "major": "電気工学専攻",
+    "year": 2004,
+    "yearBasis": "academic",
+    "yearEvidence": "source-directory",
+    "subject": "基礎・専門",
+    "originalSubject": "基礎・専門",
+    "originalName": "2004_H16.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/9c80b87ba3790269e44b9c57a38e6913821ee93994c4e1523c1eb0f02ebbbed4.pdf",
+    "sha256": "9c80b87ba3790269e44b9c57a38e6913821ee93994c4e1523c1eb0f02ebbbed4",
+    "pageCount": 14,
+    "note": "原件无封面，题页未印年度、専攻、考试日和选题规则。入学年度取自来源文件名 2004_H16.pdf，専攻取自资料目录，不能视为卷面原文。基礎与専門各自从 1 重新编号，按题号重置处分册。答案未做。"
+  },
+  "renderScale": 2.5,
+  "commonRegions": [],
+  "questions": [
+    {
+      "id": "nagoya-ee-2004-basic-1",
+      "number": "基礎 1",
+      "title": "极坐标曲线的长度与面积",
+      "titleKind": "editorial",
+      "topics": [
+        "极坐标",
+        "曲线长度",
+        "定积分"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 1,
+          "box": [
+            65.0,
+            95.0,
+            539.0,
+            783.0
+          ],
+          "label": "基礎 1（PDF 第1页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2004-basic-2",
+      "number": "基礎 2",
+      "title": "可交换对称矩阵与共同特征向量",
+      "titleKind": "editorial",
+      "topics": [
+        "矩阵",
+        "特征值",
+        "特征向量"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 2,
+          "box": [
+            71.0,
+            89.0,
+            547.0,
+            461.0
+          ],
+          "label": "基礎 2（PDF 第2页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2004-basic-3",
+      "number": "基礎 3",
+      "title": "食盐浓度扩散方程",
+      "titleKind": "editorial",
+      "topics": [
+        "偏微分方程",
+        "扩散方程",
+        "变量分离"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 3,
+          "box": [
+            59.0,
+            77.0,
+            537.0,
+            531.0
+          ],
+          "label": "基礎 3（PDF 第3页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2004-basic-4",
+      "number": "基礎 4",
+      "title": "同轴圆筒导体与部分介质填充",
+      "titleKind": "editorial",
+      "topics": [
+        "静电场",
+        "高斯定理",
+        "电介质",
+        "静电电容"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 4,
+          "box": [
+            71.0,
+            51.0,
+            533.0,
+            719.0
+          ],
+          "label": "基礎 4（PDF 第4页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2004-basic-5",
+      "number": "基礎 5",
+      "title": "螺线管的磁场、感应电动势与受力",
+      "titleKind": "editorial",
+      "topics": [
+        "螺线管",
+        "磁场",
+        "电磁感应",
+        "自感",
+        "电磁力"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 5,
+          "box": [
+            75.0,
+            61.8,
+            545.0,
+            785.0
+          ],
+          "label": "基礎 5（PDF 第5页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2004-basic-6",
+      "number": "基礎 6",
+      "title": "双台车弹簧系统与电路类比",
+      "titleKind": "editorial",
+      "topics": [
+        "力学",
+        "运动方程",
+        "振动",
+        "机电类比"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 6,
+          "box": [
+            77.0,
+            51.0,
+            557.0,
+            779.0
+          ],
+          "label": "基礎 6（PDF 第6页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2004-special-1",
+      "number": "専門 1",
+      "title": "短距离输电线与受电圆",
+      "titleKind": "editorial",
+      "topics": [
+        "送電線",
+        "有功功率",
+        "无功功率",
+        "电力系统"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 7,
+          "box": [
+            65.0,
+            53.0,
+            517.0,
+            773.0
+          ],
+          "label": "専門 1（PDF 第7页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2004-special-2",
+      "number": "専門 2",
+      "title": "电流源驱动变压器的矢量轨迹",
+      "titleKind": "editorial",
+      "topics": [
+        "互感",
+        "变压器",
+        "矢量轨迹",
+        "最大功率"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 8,
+          "box": [
+            55.0,
+            33.0,
+            527.0,
+            559.0
+          ],
+          "label": "専門 2（PDF 第8页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2004-special-3",
+      "number": "専門 3",
+      "title": "差动放大器小信号特性",
+      "titleKind": "editorial",
+      "topics": [
+        "差动放大器",
+        "hパラメータ",
+        "小信号等效电路"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 9,
+          "box": [
+            61.0,
+            27.0,
+            529.0,
+            751.0
+          ],
+          "label": "専門 3（PDF 第9页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2004-special-4",
+      "number": "専門 4",
+      "title": "一维有限深势阱的束缚态",
+      "titleKind": "editorial",
+      "topics": [
+        "量子力学",
+        "井戸型ポテンシャル",
+        "薛定谔方程"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 10,
+          "box": [
+            59.0,
+            29.0,
+            537.0,
+            649.0
+          ],
+          "label": "専門 4（PDF 第10页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2004-special-5",
+      "number": "専門 5",
+      "title": "组合逻辑电路与竞争冒险",
+      "titleKind": "editorial",
+      "topics": [
+        "論理回路",
+        "组合逻辑",
+        "ハザード"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 11,
+          "box": [
+            51.0,
+            25.0,
+            525.0,
+            469.0
+          ],
+          "label": "専門 5（PDF 第11页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2004-special-6",
+      "number": "専門 6",
+      "title": "移动平均滤波器的频率特性",
+      "titleKind": "editorial",
+      "topics": [
+        "数字信号处理",
+        "デジタルフィルタ",
+        "周波数特性"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 12,
+          "box": [
+            85.0,
+            53.0,
+            495.0,
+            429.0
+          ],
+          "label": "専門 6（PDF 第12页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2004-special-7",
+      "number": "専門 7",
+      "title": "邮件到达间隔与泊松过程",
+      "titleKind": "editorial",
+      "topics": [
+        "概率论",
+        "指数分布",
+        "ポアソン過程"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 13,
+          "box": [
+            63.0,
+            35.0,
+            533.0,
+            385.0
+          ],
+          "label": "専門 7（PDF 第13页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2004-special-8",
+      "number": "専門 8",
+      "title": "天气预报的熵与互信息",
+      "titleKind": "editorial",
+      "topics": [
+        "信息论",
+        "エントロピー",
+        "相互情報量"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 14,
+          "box": [
+            69.0,
+            29.0,
+            541.0,
+            553.0
+          ],
+          "label": "専門 8（PDF 第14页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [
+        "nagoya-ee-2004-basic-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "nagoya-ee-2004-basic-2"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "nagoya-ee-2004-basic-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "nagoya-ee-2004-basic-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "nagoya-ee-2004-basic-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "nagoya-ee-2004-basic-6"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "nagoya-ee-2004-special-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "nagoya-ee-2004-special-2"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "nagoya-ee-2004-special-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "nagoya-ee-2004-special-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "nagoya-ee-2004-special-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "nagoya-ee-2004-special-6"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "nagoya-ee-2004-special-7"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [
+        "nagoya-ee-2004-special-8"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    }
+  ]
+}

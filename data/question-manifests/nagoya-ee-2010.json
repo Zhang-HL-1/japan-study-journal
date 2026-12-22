@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "id": "nagoya-ee-2010",
+  "title": "名古屋大学 · 2010年度 · 基础与专业科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nagoya-ee-2010",
+    "schoolId": "nagoya",
+    "school": "名古屋大学",
+    "graduate": "工学研究科",
+    "major": "電気工学専攻",
+    "year": 2010,
+    "yearBasis": "academic",
+    "yearEvidence": "source-directory",
+    "subject": "基礎・専門",
+    "originalSubject": "基礎・専門",
+    "originalName": "2010_H22.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/50fe0c15392f8c9fcc5c5bd48ce489b7e32e741126ef6132dc55b47276e7592a.pdf",
+    "sha256": "50fe0c15392f8c9fcc5c5bd48ce489b7e32e741126ef6132dc55b47276e7592a",
+    "pageCount": 13,
+    "note": "原件无封面，题页未印年度、専攻、考试日和选题规则。入学年度取自来源文件名 2010_H22.pdf，専攻取自资料目录，不能视为卷面原文。基礎与専門各自从 1 重新编号，按题号重置处分册。答案未做。"
+  },
+  "renderScale": 2.5,
+  "commonRegions": [],
+  "questions": [
+    {
+      "id": "nagoya-ee-2010-basic-1",
+      "number": "基礎 1",
+      "title": "高斯积分、椭圆切线与柱体极值",
+      "titleKind": "editorial",
+      "topics": [
+        "二重积分",
+        "定积分",
+        "偏微分",
+        "極値"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 1,
+          "box": [
+            51.0,
+            67.0,
+            553.0,
+            647.0
+          ],
+          "label": "基礎 1（PDF 第1页）"
+        },
+        {
+          "page": 2,
+          "box": [
+            53.0,
+            123.0,
+            551.0,
+            529.0
+          ],
+          "label": "基礎 1（PDF 第2页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2010-basic-2",
+      "number": "基礎 2",
+      "title": "凯莱-哈密顿定理与线性方程组",
+      "titleKind": "editorial",
+      "topics": [
+        "矩阵",
+        "特征多项式",
+        "階数",
+        "連立一次方程式"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 3,
+          "box": [
+            39.0,
+            63.0,
+            549.0,
+            775.0
+          ],
+          "label": "基礎 2（PDF 第3页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。(3) 旁有红笔箭头，与题号重叠，未修图。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2010-basic-3",
+      "number": "基礎 3",
+      "title": "三阶线性方程、齐次化与全微分方程",
+      "titleKind": "editorial",
+      "topics": [
+        "常微分方程",
+        "线性微分方程",
+        "全微分方程"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 4,
+          "box": [
+            51.0,
+            65.0,
+            551.0,
+            487.0
+          ],
+          "label": "基礎 3（PDF 第4页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。2 的 (1)(2) 题号上有红笔叉号，仍可辨认，未修图。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2010-basic-4",
+      "number": "基礎 4",
+      "title": "均匀随机变量和差与相关正态变量",
+      "titleKind": "editorial",
+      "topics": [
+        "概率论",
+        "概率密度",
+        "相関",
+        "正規分布"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 5,
+          "box": [
+            55.0,
+            65.0,
+            529.0,
+            343.0
+          ],
+          "label": "基礎 4（PDF 第5页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2010-basic-5",
+      "number": "基礎 5",
+      "title": "三块导体板的电荷、能量与受力",
+      "titleKind": "editorial",
+      "topics": [
+        "静电场",
+        "静电电容",
+        "导体",
+        "電磁力"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 6,
+          "box": [
+            57.0,
+            55.0,
+            545.0,
+            795.0
+          ],
+          "label": "基礎 5（PDF 第6页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2010-basic-6",
+      "number": "基礎 6",
+      "title": "电流环磁场与旋转带电粒子的平均受力",
+      "titleKind": "editorial",
+      "topics": [
+        "磁场",
+        "ビオ・サバールの法則",
+        "磁気双極子",
+        "ローレンツ力"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 7,
+          "box": [
+            53.0,
+            61.0,
+            559.0,
+            773.0
+          ],
+          "label": "基礎 6（PDF 第7页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2010-special-1",
+      "number": "専門 1",
+      "title": "三相输电与感性负载相量图",
+      "titleKind": "editorial",
+      "topics": [
+        "三相交流",
+        "送電線",
+        "力率",
+        "ベクトル図"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 8,
+          "box": [
+            49.0,
+            27.0,
+            551.0,
+            735.0
+          ],
+          "label": "専門 1（PDF 第8页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2010-special-2",
+      "number": "専門 2",
+      "title": "串并联 RC 电路的频率轨迹与阶跃响应",
+      "titleKind": "editorial",
+      "topics": [
+        "交流回路",
+        "过渡现象",
+        "RC回路",
+        "ベクトル軌跡"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 9,
+          "box": [
+            49.0,
+            59.0,
+            513.0,
+            539.0
+          ],
+          "label": "専門 2（PDF 第9页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2010-special-3",
+      "number": "専門 3",
+      "title": "差动放大器的共模与差模增益",
+      "titleKind": "editorial",
+      "topics": [
+        "差动放大器",
+        "hパラメータ",
+        "小信号等效电路"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 10,
+          "box": [
+            47.0,
+            55.0,
+            525.0,
+            715.0
+          ],
+          "label": "専門 3（PDF 第10页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2010-special-4",
+      "number": "専門 4",
+      "title": "光衍射与光子的不确定关系",
+      "titleKind": "editorial",
+      "topics": [
+        "光学",
+        "回折",
+        "量子力学",
+        "不確定性原理"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 11,
+          "box": [
+            49.0,
+            53.0,
+            537.0,
+            751.0
+          ],
+          "label": "専門 4（PDF 第11页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2010-special-5",
+      "number": "専門 5",
+      "title": "SC 触发器组成的计数电路",
+      "titleKind": "editorial",
+      "topics": [
+        "順序回路",
+        "フリップフロップ",
+        "カルノー図",
+        "状态机"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 12,
+          "box": [
+            45.0,
+            57.0,
+            547.0,
+            703.0
+          ],
+          "label": "専門 5（PDF 第12页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2010-special-6",
+      "number": "専門 6",
+      "title": "一阶马尔可夫信源的熵",
+      "titleKind": "editorial",
+      "topics": [
+        "信息论",
+        "マルコフ情報源",
+        "エントロピー"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 13,
+          "box": [
+            45.0,
+            35.0,
+            539.0,
+            527.0
+          ],
+          "label": "専門 6（PDF 第13页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [
+        "nagoya-ee-2010-basic-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "nagoya-ee-2010-basic-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "nagoya-ee-2010-basic-2"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。(3) 旁有红笔箭头，与题号重叠，未修图。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "nagoya-ee-2010-basic-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。2 的 (1)(2) 题号上有红笔叉号，仍可辨认，未修图。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "nagoya-ee-2010-basic-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "nagoya-ee-2010-basic-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "nagoya-ee-2010-basic-6"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "nagoya-ee-2010-special-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "nagoya-ee-2010-special-2"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "nagoya-ee-2010-special-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "nagoya-ee-2010-special-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "nagoya-ee-2010-special-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "nagoya-ee-2010-special-6"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    }
+  ]
+}

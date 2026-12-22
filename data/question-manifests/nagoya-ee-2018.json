@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "id": "nagoya-ee-2018",
+  "title": "名古屋大学 · 2018年度 · 基础与专业科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nagoya-ee-2018",
+    "schoolId": "nagoya",
+    "school": "名古屋大学",
+    "graduate": "工学研究科",
+    "major": "電気工学専攻",
+    "year": 2018,
+    "yearBasis": "academic",
+    "yearEvidence": "cover",
+    "examDates": [
+      "2017-08-22",
+      "2017-08-23"
+    ],
+    "subject": "基礎・専門",
+    "originalSubject": "基礎・専門",
+    "originalName": "2018_H30.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nagoya/77e57fc578800f68b5b4dd29e0adf8389e35480a786b47ab2f24685ce77709f8.pdf",
+    "sha256": "77e57fc578800f68b5b4dd29e0adf8389e35480a786b47ab2f24685ce77709f8",
+    "pageCount": 14,
+    "note": "電気工学、電子工学、情報・通信工学三専攻共用本卷，逐题只收录一次。基礎5問中3問。専門6問中3問，且問題2、3、5最多选两题。答案未做。"
+  },
+  "renderScale": 2.5,
+  "commonRegions": [],
+  "questions": [
+    {
+      "id": "nagoya-ee-2018-basic-1",
+      "number": "基礎 1",
+      "title": "衰减正弦的绝对值积分与螺线弧长",
+      "titleKind": "editorial",
+      "topics": [
+        "不定积分",
+        "定积分",
+        "広義積分",
+        "曲线长度"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 2,
+          "box": [
+            49.0,
+            43.0,
+            535.0,
+            687.0
+          ],
+          "label": "基礎 1（PDF 第2页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2018-basic-2",
+      "number": "基礎 2",
+      "title": "一般范德蒙行列式与超平面公共点",
+      "titleKind": "editorial",
+      "topics": [
+        "行列式",
+        "多項式",
+        "線形独立",
+        "線形方程式"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 3,
+          "box": [
+            53.0,
+            41.0,
+            559.0,
+            739.0
+          ],
+          "label": "基礎 2（PDF 第3页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2018-basic-3",
+      "number": "基礎 3",
+      "title": "积分因子、共振解与弗罗贝尼乌斯级数",
+      "titleKind": "editorial",
+      "topics": [
+        "常微分方程",
+        "全微分方程",
+        "線形微分方程式",
+        "級数解"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 4,
+          "box": [
+            51.0,
+            43.0,
+            519.0,
+            729.0
+          ],
+          "label": "基礎 3（PDF 第4页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2018-basic-4",
+      "number": "基礎 4",
+      "title": "两带电棒的相互能与外电场翻转",
+      "titleKind": "editorial",
+      "topics": [
+        "静电场",
+        "電位",
+        "電気双極子",
+        "静電エネルギー"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 5,
+          "box": [
+            47.0,
+            63.0,
+            535.0,
+            801.0
+          ],
+          "label": "基礎 4（PDF 第5页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2018-basic-5",
+      "number": "基礎 5",
+      "title": "均匀磁场中圆电流的转矩",
+      "titleKind": "editorial",
+      "topics": [
+        "磁场",
+        "安培力",
+        "トルク",
+        "磁気双極子"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 6,
+          "box": [
+            45.0,
+            73.0,
+            531.0,
+            565.0
+          ],
+          "label": "基礎 5（PDF 第6页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2018-special-1",
+      "number": "専門 1",
+      "title": "三角形负载的两瓦计法与无功补偿",
+      "titleKind": "editorial",
+      "topics": [
+        "三相交流",
+        "有功功率",
+        "無効電力",
+        "力率",
+        "ベクトル図"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 8,
+          "box": [
+            53.0,
+            31.0,
+            533.0,
+            759.0
+          ],
+          "label": "専門 1（PDF 第8页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2018-special-2",
+      "number": "専門 2",
+      "title": "RL、RC 切换与 RLC 自由振荡",
+      "titleKind": "editorial",
+      "topics": [
+        "过渡现象",
+        "RLC回路",
+        "時定数",
+        "微分方程式"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 9,
+          "box": [
+            79.0,
+            49.0,
+            525.0,
+            765.0
+          ],
+          "label": "専門 2（PDF 第9页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2018-special-3",
+      "number": "専門 3",
+      "title": "差动放大与三运放仪表放大器",
+      "titleKind": "editorial",
+      "topics": [
+        "オペアンプ",
+        "差动放大器",
+        "計装アンプ",
+        "入力インピーダンス"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 10,
+          "box": [
+            37.0,
+            29.0,
+            535.0,
+            761.0
+          ],
+          "label": "専門 3（PDF 第10页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2018-special-4",
+      "number": "専門 4",
+      "title": "异质结的内建电位与电场分布",
+      "titleKind": "editorial",
+      "topics": [
+        "半导体",
+        "異種接合",
+        "バンド図",
+        "ポアソン方程式",
+        "高斯定理"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 11,
+          "box": [
+            45.0,
+            29.0,
+            537.0,
+            761.0
+          ],
+          "label": "専門 4（PDF 第11页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2018-special-5",
+      "number": "専門 5",
+      "title": "多输出化简、递推比较器与素数序列检测",
+      "titleKind": "editorial",
+      "topics": [
+        "論理回路",
+        "カルノー図",
+        "比較器",
+        "順序回路",
+        "状态机"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 12,
+          "box": [
+            37.0,
+            39.0,
+            529.0,
+            749.0
+          ],
+          "label": "専門 5（PDF 第12页）"
+        },
+        {
+          "page": 13,
+          "box": [
+            81.0,
+            91.0,
+            525.0,
+            697.0
+          ],
+          "label": "専門 5（PDF 第13页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    },
+    {
+      "id": "nagoya-ee-2018-special-6",
+      "number": "専門 6",
+      "title": "线性分组码与扩展汉明码",
+      "titleKind": "editorial",
+      "topics": [
+        "誤り訂正符号",
+        "ハミング符号",
+        "線形符号",
+        "符号理论"
+      ],
+      "summary": "中文标题仅用于导航；日文题干、全部小问、公式和图表均保留。",
+      "regions": [
+        {
+          "page": 14,
+          "box": [
+            19.0,
+            53.0,
+            523.0,
+            667.0
+          ],
+          "label": "専門 6（PDF 第14页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-22",
+        "notes": "对照原 PDF 整页核对题号、首末行、续页、小问、公式和图表。"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": false,
+      "excluded": "基礎封面：考试日、时间和选题规则，已记入来源说明。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "nagoya-ee-2018-basic-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "nagoya-ee-2018-basic-2"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "nagoya-ee-2018-basic-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "nagoya-ee-2018-basic-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "nagoya-ee-2018-basic-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [],
+      "common": false,
+      "excluded": "専門封面：考试日、时间和选题规则，已记入来源说明。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "nagoya-ee-2018-special-1"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "nagoya-ee-2018-special-2"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "nagoya-ee-2018-special-3"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "nagoya-ee-2018-special-4"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "nagoya-ee-2018-special-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "nagoya-ee-2018-special-5"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [
+        "nagoya-ee-2018-special-6"
+      ],
+      "common": false,
+      "excluded": "页码、空白和页边扫描痕迹。",
+      "reviewed": true
+    }
+  ]
+}
