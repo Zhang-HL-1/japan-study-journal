@@ -92,7 +92,7 @@
     button.focus({ preventScroll: true });
   });
 
-  fetch('data/coverage.json?v=20261222-nagoya').then(r => {
+  fetch('data/coverage.json?v=20261222-nagoya2').then(r => {
     if (!r.ok) throw new Error('coverage');
     return r.json();
   }).then(json => {

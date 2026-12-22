@@ -92,8 +92,8 @@ test('选考按真实题位组合并排除异制、不完整和无规则样本',
     }
     if (r.universityId==='tohoku') assert.ok(list.every(p=>p.rows.length===12 && p.rows.every(x=>x.session>='2024-08')));
     if (r.universityId==='nagoya') {
-      assert.equal(new Set(list[0].rows.map(x=>x.session)).size,6);
-      assert.ok(list.every(p=>p.rows.length===36 && ['circuit','electronic','logic'].some(k=>!p.rows.some(x=>x.key===k))));
+      assert.equal(new Set(list[0].rows.map(x=>x.session)).size,10);
+      assert.ok(list.every(p=>p.rows.length===60 && ['circuit','electronic','logic'].some(k=>!p.rows.some(x=>x.key===k))));
       assert.match(P.warning(c),/2026 年度仅收录专业卷/);
     }
     if (r.universityId==='uec') assert.ok(list.every(p=>p.rows.some(x=>['circuit','optics','quantum','chem','molbio'].includes(x.key))));

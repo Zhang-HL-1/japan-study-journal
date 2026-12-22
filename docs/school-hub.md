@@ -100,19 +100,19 @@ report-kobe.js 的组合按评分数据中的科目 ID 判定，不能按知识�
 
 ### 名古屋大学 · 電気工学・電子工学・情報・通信工学専攻
 
-`report.html?school=nagoya` 按入学年度统计三专攻共用卷，共 17 年、202 道大题。`report-core.js` 以 `combinedNagoya` 合并 `nagoya-ee-YYYY`，2012–2017 年度的电子信息系统专攻也归在一起。外国人留学生卷 `nagoya-ee-foreign-2025` 只有基础科目，不并入，报告内单独给出链接。
+`report.html?school=nagoya` 按入学年度统计三专攻共用卷，共 21 年、246 道大题。`report-core.js` 以 `combinedNagoya` 合并 `nagoya-ee-YYYY`，2012–2017 年度的电子信息系统专攻也归在一起。外国人留学生卷 `nagoya-ee-foreign-2025` 只有基础科目，不并入，报告内单独给出链接。
 
 | 入学年度 | 基础 | 专业 | 选题规则 | 整卷分 |
 | --- | ---: | ---: | --- | --- |
 | 2026 | 未收录 | 6 | 专业六选三，問題1・3・5最多两题 | 不给 |
-| 2014–2018、2025 | 5 | 6 | 基础五选三，专业六选三，問題2・3・5最多两题 | 有 |
+| 2014–2020、2022、2023、2025 | 5 | 6 | 基础五选三，专业六选三，問題2・3・5最多两题 | 有 |
 | 2012、2013 | 6 | 6 | 两科各六选三，不限组合 | 有 |
 | 2009–2011 | 6 | 6 | 原件无封面，未核实 | 不给 |
 | 2004–2008 | 6 | 8 | 原件无封面，未核实 | 不给 |
 
 受限的三题在各年都是电气回路、电子回路、逻辑回路，2026 年度只是题号调换。`report-nagoya.js` 的 `order` 逐年登记题位，2006、2012 年度的基础卷和 2026 年度的专业卷与相邻年份不同，不能按固定题号推断科目。`combinations` 给出基础 10 种、专业 19 种合法组合，`compare` 先算每年三题均分，再按年份等权平均，缺题的年份不计。
 
-网址参数 `period` 取 `new`（2014 年度起）、`old`（2013 年度及以前）或 `all`。`new-basic`、`new-special`、`old-basic`、`old-special` 记录单科或逗号分隔的三题组合，`none` 表示隐藏该科目。现行规则见[专攻案内第 3 页](https://www.nuee.nagoya-u.ac.jp/g_admission/files/2027admission.pdf#page=3)。补入 2019–2024 年度时，先核对封面规则和每题科目，再更新 `periods`、`order`、分科说明、`choice-plans.js` 的年份白名单和 `tests/report-nagoya.test.cjs`。
+网址参数 `period` 取 `new`（2014 年度起）、`old`（2013 年度及以前）或 `all`。`new-basic`、`new-special`、`old-basic`、`old-special` 记录单科或逗号分隔的三题组合，`none` 表示隐藏该科目。现行规则见[专攻案内第 3 页](https://www.nuee.nagoya-u.ac.jp/g_admission/files/2027admission.pdf#page=3)。补入 2021、2024 年度时，先核对封面规则和每题科目，再更新 `periods`、`order`、分科说明、`choice-plans.js` 的年份白名单和 `tests/report-nagoya.test.cjs`。
 
 ### 多校横向对比
 

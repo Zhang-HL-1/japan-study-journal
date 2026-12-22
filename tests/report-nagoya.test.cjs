@@ -13,8 +13,8 @@ const topic = { calc: /math\.calculus/, linalg: /math\.linalg/, ode: /math\.ode/
   logic: /computer\./, info: /signal\.info/, signal: /signal\./, rand: /math\.prob/ };
 
 test('名大报告合并三种专攻名，留学生卷不混入', () => {
-  assert.equal(rows.length, 202);
-  assert.deepEqual(data.years.map(y => y.year), [2026, 2025, ...Array.from({ length: 15 }, (_, i) => 2018 - i)]);
+  assert.equal(rows.length, 246);
+  assert.deepEqual(data.years.map(y => y.year), [2026, 2025, 2023, 2022, 2020, ...Array.from({ length: 16 }, (_, i) => 2019 - i)]);
   assert.equal(fieldOf('nagoya-ee-foreign-2025-basic-1'), undefined);
   assert.equal(periods.reduce((n, p) => n + rows.filter(r => r.year >= p.start && r.year <= p.end).length, 0), rows.length);
 });
@@ -42,6 +42,7 @@ test('分科说明里的 6 分以上年份与评分一致', () => {
   }
   assert.equal(hard('calc', periods[0]).length, 2);
   assert.equal(hard('ode', periods[0]).length, 1);
+  assert.equal(hard('power', periods[0]).length, 1);
   for (const [id, label] of [['2004-special-3', '5)'], ['2004-special-6', '(5)'], ['2005-special-2', '(1)(b)'], ['2008-special-5', '(3)']]) {
     assert.equal(papers['nagoya-ee-' + id.slice(0, 4)].questions['nagoya-ee-' + id].parts.find(x => x[0] === label)[1], 7);
   }
@@ -55,8 +56,8 @@ test('专业组合排除三题同组，缺基础卷的 2026 年不进入基础�
   assert.ok(!special.includes('circuit+electronic+logic'));
   assert.ok(special.includes('power+circuit+electronic'));
   const recent = rows.filter(r => r.year >= 2014);
-  assert.ok(compare(recent, '基础').every(c => c.years === 6));
+  assert.ok(compare(recent, '基础').every(c => c.years === 10));
   const list = compare(recent, '专业');
-  assert.ok(list.every((c, i) => c.years === 7 && (!i || list[i - 1].mean <= c.mean)));
-  assert.ok(list.at(-1).mean - list[0].mean < 0.2);
+  assert.ok(list.every((c, i) => c.years === 11 && (!i || list[i - 1].mean <= c.mean)));
+  assert.ok(list.at(-1).mean - list[0].mean < 0.3);
 });
