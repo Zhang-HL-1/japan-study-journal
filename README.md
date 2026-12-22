@@ -46,6 +46,8 @@
 
 ## 本地运行与维护
 
+**[功能与维护索引](docs/feature-index.md)** 按页面查实现、源数据、生成命令和测试。常用专题包括[院校基础资料](docs/school-profiles.md)、[修考时间线](docs/timeline.md)、[横向对比与选考组合](docs/targets-compare.md)、[搜索与导航](docs/search-navigation.md)和[题库与报告](docs/question-workflow.md)。
+
 网站使用原生 HTML、CSS 和 JavaScript。在仓库根目录启动静态服务器即可预览，无需构建。
 
 ```sh

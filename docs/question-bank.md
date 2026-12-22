@@ -1,6 +1,8 @@
 # 逐题题库录入规范
 
-`questions.js` 的 `QUESTION_BANK` 只合并原卷练习和以后手工录入的选择题、数值题、解答题。已将过去问中所有含试题的目录组接入原卷练习：828 套、12 所学校、1,118 份不重复试题 PDF。831 个目录组中另外 3 组只有出题范围／出题意图／解答例，继续保留在过去问目录，不作为练习。学校、研究科／专攻和科目选项从练习数据自动生成。
+新接手请先看[题库数据流与报告](question-workflow.md)，核对原卷、分册、题目和考点各自的 ID。
+
+`questions.js` 的 `QUESTION_BANK` 只合并原卷练习和以后手工录入的选择题、数值题、解答题。[原卷生成器](../scripts/build-paper-practice.cjs)只纳入至少含一个 `kind=question` 文件的目录组。以 PR #198 合并时的目录为例，932 组中有 929 组可练习，涉及 13 所学校。另外 3 组只有出题范围、出题意图或解答例，仍保留在过去问目录。学校、研究科／专攻和科目选项从练习数据自动生成。
 
 已经拆好的逐题卷不写进 `questions.js`，也不写进 `paper-practice-data.js`。刷题页读取 `question-bank-index.json`，再按需读取各卷 `paper.json` 的出处和题号，用来筛选和跳转。题图仍只在 `question-practice.html?paper=<id>` 打开时加载。
 

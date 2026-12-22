@@ -1,5 +1,7 @@
 # 资料导航改版与回滚
 
+这里保留历次改版时的导航和回滚信息。当前实现见[搜索与导航](search-navigation.md)和[全站功能索引](feature-index.md)。
+
 ## 改版前备份
 
 - 备份分支：`backup/pre-navigation-redesign-20261021`
