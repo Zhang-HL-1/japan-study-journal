@@ -2,7 +2,7 @@
 'use strict';
 // 生成「题库收录进度」：每校每年收录的原卷数，以及已拆成逐题的分册数和题数。
 //   data/coverage.json  前端读取
-// 已拆题按 PDF 的 sha256 与过去问目录对应，不按学校名或年份猜测。
+// 已拆题按出处里的 schoolId 归校，并用 PDF 的 sha256 核对该校目录确实收录了这份原卷。
 // 用法：node scripts/build-coverage.cjs [--check]
 const fs = require('node:fs');
 const path = require('node:path');
@@ -17,8 +17,10 @@ function build() {
   const bank = read('question-bank-index.json');
   const names = new Map(campus.universities.map(u => [u.id, u.name]));
 
-  const bySha = new Map();
-  for (const paper of past.papers) for (const file of paper.files) bySha.set(file.sha256, paper);
+  // 不同学校可能登记字节相同的 PDF（如九州大学与上智大学 2025 年度），所以按「学校 + sha256」对应。
+  const catalogKey = (school, sha) => school + ':' + sha;
+  const catalog = new Map();
+  for (const paper of past.papers) for (const file of paper.files) catalog.set(catalogKey(paper.universityId, file.sha256), paper);
 
   const schools = new Map();
   const cell = (school, year, basis) => {
@@ -36,9 +38,9 @@ function build() {
   // 逐题卷按自身标注的年份计入。东科 1990–1998 共用同一份 PDF，按 sha256 反查只能得到其中一年。
   for (const entry of bank.papers) {
     const source = read(entry.data).source || {};
-    const linked = [source.sha256, ...(source.files || []).map(f => f.sha256)].filter(Boolean).map(sha => bySha.get(sha));
-    if (!linked.length || !linked.every(Boolean)) throw new Error(entry.id + ' 的 PDF 不在过去问目录中');
-    const school = linked[0].universityId;
+    const school = source.schoolId;
+    const linked = [source.sha256, ...(source.files || []).map(f => f.sha256)].filter(Boolean).map(sha => catalog.get(catalogKey(school, sha)));
+    if (!linked.length || !linked.every(Boolean)) throw new Error(entry.id + ' 的 PDF 不在该校的过去问目录中');
     if (!names.has(school) || !Number.isInteger(source.year)) throw new Error(entry.id + ' 缺少学校或年份');
     const hit = cell(school, source.year, source.yearBasis || linked[0].yearBasis);
     hit.split++;

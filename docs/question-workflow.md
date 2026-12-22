@@ -13,9 +13,9 @@
 
 ## 收录进度与原卷完成状态
 
-[收录进度生成器](../scripts/build-coverage.cjs) 从地图大学表取校名，原卷按 `paperYear` 计组。逐题按清单读取每份 `paper.json`，以来源哈希查原卷归属，再按 `source.year` 计分册，累加清单的 `questionCount`。实施年和入学年度混用时页面显示混合口径。
+[收录进度生成器](../scripts/build-coverage.cjs) 从地图大学表取校名，原卷按 `paperYear` 计组。逐题按清单读取每份 `paper.json`，按 `source.schoolId` 归校，用「学校 + 来源哈希」核对该校目录已收录原卷，再按 `source.year` 计分册，累加清单的 `questionCount`。实施年和入学年度混用时页面显示混合口径。
 
-东科大 1990–1998 年共用同一 PDF，不能从哈希反推单一年份。遇到数量不符，先查同一哈希是否在多条记录中出现。当前反查表同一哈希只留下最后一条，逐题学校取首个关联文件的学校。核对所有来源后再判断差异。不能手改 [coverage.json](../data/coverage.json) 或为修复统计改动原始文件哈希。
+东科大 1990–1998 年共用同一 PDF，不能从哈希反推单一年份。遇到数量不符，先查同一哈希是否在多条记录中出现。九州大学与上智大学 2025 年度目录也登记了同字节的 PDF，因此不能只凭哈希判断学校。来源文件不在 `schoolId` 对应学校的目录时，生成器会报错。不能手改 [coverage.json](../data/coverage.json) 或为修复统计改动原始文件哈希。
 
 [过去问页面](../past-papers.js)通过 [paper-set-completion.js](../paper-set-completion.js) 与刷题页共享整卷 `completed` 状态。该状态写入 `japan-study-journal:practice:v1`。逐题完成由 [question-bank.js](../question-bank.js) 读取新旧逐题存储。整卷做完不自动勾选所有小题。题库收录进度是静态资料统计，个人打卡不改变收录进度。
 
