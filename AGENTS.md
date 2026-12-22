@@ -1,5 +1,7 @@
 # 协作规则（给所有在本仓库工作的 AI）
 
+接手前按 [功能与维护索引](docs/feature-index.md) 查对应页面、源数据、生成步骤和测试。新增板块或修改功能时，同一 PR 新增或更新对应专题说明，并在索引登记入口。写清实现方式、数据依据、影响范围与验证方法，方便下一位维护者复现。
+
 这个仓库由多个 AI 共同维护（ChatGPT、grokbot、DeepSeek、Cursor、Claude 等），主人是 **Zhang-HL-1**。动手前先读完本文件。规则与主人在对话里的明确指示冲突时，以主人的指示为准。
 
 网站是「留日手记」：日本大学院修考备考站。纯静态 GitHub Pages，没有构建步骤，HTML/CSS/JS 直接上线。
@@ -34,6 +36,7 @@ node scripts/build-school-index.cjs --check
 node scripts/build-paper-practice.cjs --check
 node scripts/build-question-collections.cjs --check
 node scripts/build-topic-index.cjs --check
+node scripts/build-search-index.cjs --check
 node scripts/build-coverage.cjs --check
 node --test tests/*.test.cjs
 ```
@@ -47,12 +50,13 @@ node --test tests/*.test.cjs
 | 文件 | 生成方式 |
 |---|---|
 | `data/topics/topic-index.json`、`docs/topic-review.md` | `node scripts/build-topic-index.cjs` |
+| `data/search-index.json`、`data/search-questions.json` | `node scripts/build-search-index.cjs`，在学校和考点索引更新后生成 |
 | 学校索引、整卷练习数据、题目合集 | 对应的 `scripts/build-*.cjs` |
 | `data/coverage.json`（题库收录进度） | `node scripts/build-coverage.cjs`，新增原卷或拆题后重新生成 |
 
 ## 知识点分类
 
-- 知识点表：`data/topics/taxonomy.json`（10 个科目、50 个知识点）。新增或改名知识点要在 PR 里单独说明理由。
+- 知识点表：`data/topics/taxonomy.json`（科目与知识点数量以该文件为准）。新增或改名知识点要在 PR 里单独说明理由。
 - 自动归类规则在 `scripts/topic-classify.cjs`；逐题人工修正写在 `data/topics/overrides.json`，每条必须有 `note` 说明题目考什么。看图判断，不凭大题名推测。
 - 改完运行 `node scripts/build-topic-index.cjs`，一起提交生成的索引和核对表。
 

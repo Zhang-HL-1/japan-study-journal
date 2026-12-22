@@ -1,4 +1,4 @@
-# 院校资料汇总：第二阶段
+# 院校资料汇总与分校报告
 
 以学校为入口，把已收录的考试范围、历史原卷、校区资料放在同一页。页面沿用暖白色、衬线标题与卡片风格。
 
@@ -11,13 +11,15 @@
 
 ### 仅收录院校资料的学校
 
+字段、检索、书桌接入和升级到考试范围的步骤见[院校基础资料维护](school-profiles.md)。
+
 [九校目录](../schools.html?q=招生入口)按修士或博士前期课程展示部分理工方向和官方招生页。地区按学校所在地筛选，不计入校区、考试范围或真题数量。整理完整考试范围时，从 `data/school-profiles.json` 移出该校，沿用学校 ID 以保留书桌目标。更新两个索引及页面统计。
 
 2026-12-20 核对了各研究科招生入口。专攻与课程名称另参照以下校方资料。
 
 - [名古屋工业大学](https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf)按工学专攻下的系和项目展示。
 - 九州工业大学按[工学府](https://www.kyutech.ac.jp/examination/e-master.html)、[情报工学府](https://www.kyutech.ac.jp/department/joho-kougakuhu.html)与[生命体工学研究科](https://www.lsse.kyutech.ac.jp/departments/features.html)分列，后者采用 [2026 年度改组](https://www.kyutech.ac.jp/department/seimeitai.html)后的专攻名。
-- [广岛大学](https://www.hiroshima-u.ac.jp/adse/admission/m_admission)、[京都工艺纤维大学](https://www.kit.ac.jp/test_index/gs_news/graduate-m/)、[东京都立大学](https://www.sd.tmu.ac.jp/entrance/postgraduate.html)分别按项目、专攻和学域列出。 都立大按[2027 年招生学域表](https://www.sd.tmu.ac.jp/extra/download.html?d=assets/files/download/nyushi/2027gaibueigo.pdf)采用「電気電子工学域」。
+- [广岛大学](https://www.hiroshima-u.ac.jp/adse/admission/m_admission)、[京都工艺纤维大学](https://www.kit.ac.jp/test_index/gs_news/graduate-m/)、[东京都立大学](https://www.sd.tmu.ac.jp/entrance/postgraduate.html)分别按项目、专攻和学域列出。都立大按[2027 年招生学域表](https://www.sd.tmu.ac.jp/extra/download.html?d=assets/files/download/nyushi/2027gaibueigo.pdf)采用「電気電子工学域」。
 - 关西大学分别查阅[理工](https://www.kansai-u.ac.jp/stem/faculty/gr_sch_index.html)和[综合信息](https://www.kansai-u.ac.jp/Fc_inf/gs/)。关西学院大学见[理工学研究科要项](https://www.kwansei.ac.jp/academics/graduate/admissions/sci-tech/)，同志社大学见[专攻一览](https://www.doshisha.ac.jp/academics/graduate_list/index.html#college09)。
 - 立命馆大学的[理工](https://www.ritsumei.ac.jp/gsse/introduce/course.html/)与[信息理工](https://www.ritsumei.ac.jp/gsise/introduce/course/)共用一般招生要项列表，按研究科分别下载。
 
@@ -41,11 +43,13 @@ CI 通过 `--check` 检查索引与目录同步。一般入试与留学生相关
 不满意时，优先 Revert 第二阶段的合并提交，保留后续独立添加的资料；不要强制重置 main。
 第一阶段之前的备份 `backup/pre-navigation-redesign-20261021` 仍保留。
 
-## 后续范围
+## 关联功能
 
-最近阅读、收藏及个人备考清单留待下一阶段。本阶段只增加资料组织入口，不更改原始考试资料、PDF 或练习记录。
+收藏、目标校与倒计时见[我的书桌](personal-study-desk.md)。逐题访问位置见[继续上次](search-navigation.md#继续上次)。跨校比较见[选考组合](targets-compare.md)。
 
 ## 院校修考分析报告
+
+各校入口、样本统计和测试见[从原卷到报告](question-workflow.md)。
 
 从院校详情或按知识点练入口打开 `report.html?school=utokyo`。报告从逐题索引读取学校、研究科、专攻和年份口径。卷号明确标记 general 或 intl 时分组选拔类型，同一组同年各场合计。新增试卷后运行 `node scripts/build-topic-index.cjs` 更新数据。
 
@@ -100,5 +104,5 @@ report-kobe.js 的组合按评分数据中的科目 ID 判定，不能按知识�
 
 - 招生表沿用考试范围分类；“列出”只表示原文命中。必答和选答标记按具体记录核对，不能从标签推断。往年科目单独标注。维护招生年度时同时复核 `targets-compare-core.js` 的规则与关联试卷。
 - 仅明确关联的招生记录可进入真题交集。按题库 ID 区分理科大两研究科与入试类型、神户分流后的共同卷和分野卷。上智按出愿题群筛选，领域不绑定同名题群。资料未匹配、样本缺失时不缩小交集的学校数。
-- 计算按知识点 ID 去重，覆盖率分母为本校样本中有题的不同年份。共同考点按各校最低覆盖率降序，再按各校等权平均覆盖率降序。包括选答题及旧制题，未按实际作答组合过滤。出现记录不保证今后命题。
+- 计算按知识点 ID 去重，覆盖率分母为本校样本中有题的不同年份。共同考点按各校最低覆盖率降序，再按各校等权平均覆盖率降序。默认样本可能包括选答题及旧制题。限定制度或计算实际组合时见[多校对比和选考实现](targets-compare.md)。出现记录不保证今后命题。
 - 题单按考点、校际轮换，同一题按题目 ID 去重，完成状态只读原记录。未建新的存储键。
