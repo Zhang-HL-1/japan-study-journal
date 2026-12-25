@@ -11,7 +11,7 @@
 | [首页](../index.html)、公共导航和搜索 | [搜索与导航](search-navigation.md)、[样式与交互](visual-redesign.md)、[网址参数与回滚历史](navigation-and-rollback.md) | navigation、site-nav、search、resume |
 | [院校资料](../schools.html) | [基础资料与招生入口](school-profiles.md)、[汇总索引与分校记录](school-hub.md) | school-hub |
 | [大学院地图](../campus-map.html) | [校区数据与坐标依据](campus-map-data.md)、[地图计算](../campus-map-core.js) | campus-map |
-| [考试科目与范围](../exam-scope.html) | [记录维护](exam-scope-data.md)、[科目分类](../exam-scope-subjects.js)、[官方来源与筛选](../exam-scope-core.js) | exam-scope、exam-scope-ui、exam-scope-subjects |
+| [考试科目与范围](../exam-scope.html) | [记录维护](exam-scope-data.md)、[名工大选拔与试卷分组](exam-scope-data.md#名古屋工业大学nitech)、[科目分类](../exam-scope-subjects.js)、[官方来源与筛选](../exam-scope-core.js) | exam-scope、exam-scope-ui、exam-scope-subjects |
 | [修考时间线](../timeline.html) | [日程、来源页与高亮](timeline.md) | timeline |
 | [多校横向对比](../targets-compare.html)和[智能选考组合](../targets-compare.html?view=plans) | [招生记录映射、共同考点和组合排序](targets-compare.md) | targets-compare、targets |
 | [题库收录进度](../coverage.html) | [统计与年份](question-workflow.md)、[数据审计](bank-audit.md) | coverage |

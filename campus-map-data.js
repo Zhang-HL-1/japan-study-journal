@@ -236,6 +236,16 @@ const data = {
         "Chiba",
         "Chiba University"
       ]
+    },
+    {
+      "id": "nitech",
+      "search": "爱知县 国立 工学研究科 工学専攻 電気・機械工学系 電気電子 機械工学 情報工学系 ネットワーク 知能情報 メディア情報 情報数理 物理工学系 材料機能 応用物理 社会工学系 経営システム 複合系 未来通信 电气电子 机械 计算机 网络 智能信息 媒体信息 信息数理 材料 应用物理 经营系统 通信",
+      "name": "名古屋工業大学",
+      "aliases": [
+        "名古屋工业大学",
+        "名工大",
+        "NITech"
+      ]
     }
   ],
   "regions": [
@@ -2404,6 +2414,45 @@ const data = {
       ],
       "verifiedAt": "2026-10-11",
       "positionAccuracy": "校区／研究基地代表点，约略位置"
+    },
+    {
+      "id": "nitech-gokiso",
+      "universityId": "nitech",
+      "name": "御器所キャンパス",
+      "region": "chubu",
+      "prefecture": "愛知県",
+      "city": "名古屋市",
+      "lat": 35.1561,
+      "lng": 136.9241,
+      "address": "愛知県名古屋市昭和区御器所町",
+      "kind": "campus",
+      "units": [
+        {
+          "graduateSchool": "工学研究科",
+          "detail": "工学専攻"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.nitech.ac.jp/access/index.html",
+          "label": "名古屋工業大学 交通アクセス"
+        },
+        {
+          "url": "https://www.nitech.ac.jp/access/campusmap.html",
+          "label": "キャンパスマップ"
+        },
+        {
+          "url": "https://www.nitech.ac.jp/examination/in/request.html",
+          "label": "大学院工学研究科 募集要項・担当教員一覧"
+        }
+      ],
+      "note": "研究室与考试教室请按导师及入试通知确认。",
+      "aliases": [
+        "御器所",
+        "Gokiso"
+      ],
+      "verifiedAt": "2026-12-25",
+      "positionAccuracy": "校区代表点，约略位置"
     }
   ]
 };

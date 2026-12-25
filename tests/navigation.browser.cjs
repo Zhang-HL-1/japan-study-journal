@@ -51,7 +51,7 @@ const root=path.join(__dirname,'..');
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    if(width===390||width===1440)await shot('papers-filters-'+width,false);
    await page.locator('#paper-school-shortcuts summary').click();
-   assert.equal(await page.locator('.paper-school').count(),24);assert.equal(await page.locator('[data-school="waseda"]').isVisible(),true);
+   assert.equal(await page.locator('.paper-school').count(),25);assert.equal(await page.locator('[data-school="waseda"]').isVisible(),true);
    assert.equal(await page.locator('#paper-schools').evaluate(e=>e.scrollHeight<=e.clientHeight+1),true);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    await page.locator('[data-school="waseda"]').click();assert.equal(await page.locator('#paper-school-select').inputValue(),'waseda');

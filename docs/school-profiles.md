@@ -1,6 +1,6 @@
 # 院校基础资料与官方招生入口
 
-[功能索引](feature-index.md) · [院校汇总与九校官方依据](school-hub.md#仅收录院校资料的学校) · [首次实现 PR #198](https://github.com/Zhang-HL-1/japan-study-journal/pull/198)
+[功能索引](feature-index.md) · [院校汇总与基础校官方依据](school-hub.md#仅收录院校资料的学校) · [首次实现 PR #198](https://github.com/Zhang-HL-1/japan-study-journal/pull/198)
 
 ## 先判断要改哪份数据
 

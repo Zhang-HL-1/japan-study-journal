@@ -2,7 +2,7 @@
 
 只收录学校、专业和官方链接时见[院校基础资料](school-profiles.md)。更换要项时同步复核[时间线节点](timeline.md)与[横向对比映射](targets-compare.md)。
 
-当前已发布東京大学、京都大学、東京科学大学、早稲田大学、東京理科大学、大阪大学、東北大学、九州大学、北海道大学、慶應義塾大学、上智大学、神戸大学、名古屋大学、電気通信大学、筑波大学、一橋大学、横浜国立大学、明治大学、青山学院大学、立教大学、中央大学、法政大学与千葉大学首批资料。`exam-scope-data.js` 的 `records` 仅录入经官方资料核验的入口；修士与从修士阶段入学的修士／博士一贯制项目必须明确区分。新增学校时同时更新 `catalog` 的学校说明，页面会随学校筛选切换覆盖范围与待处理说明。
+当前已发布東京大学、京都大学、東京科学大学、早稲田大学、東京理科大学、大阪大学、東北大学、九州大学、北海道大学、慶應義塾大学、上智大学、神戸大学、名古屋大学、電気通信大学、筑波大学、一橋大学、横浜国立大学、明治大学、青山学院大学、立教大学、中央大学、法政大学、千葉大学与名古屋工業大学首批资料。`exam-scope-data.js` 的 `records` 仅录入经官方资料核验的入口；修士与从修士阶段入学的修士／博士一贯制项目必须明确区分。新增学校时同时更新 `catalog` 的学校说明，页面会随学校筛选切换覆盖范围与待处理说明。
 
 每条记录对应一个「学校 + 研究科/学院 + 专攻/系/课程 + 官方选拔方式 + 入学年度」。一般入试与留学生选拔使用不同记录。英语项目保留真实官方名称，不能自动标成外国人专门入试；外国籍考生通过一般入试申请时，也不能把它改称独立留学生选拔。
 
@@ -940,3 +940,22 @@ PDF均核对签名、实际页数和引用页界。一般实际页＝印刷页�
 | [toefl-notice](https://www.tus.ac.jp/today/archive/2026/TOEFLiBT_GraduateAdmission_20260803.pdf) | 1 | 205819 | `824349a274652a910a8655c365a5e5fe1c5c370394bbcbf55b415d7e9a58ce30` |
 | [foreign-score-notice](https://www.tus.ac.jp/admissions/file/2026/20260403_0103.pdf) | 1 | 162391 | `90a768f14b2aaf22f750690c9cbcef442093a0e70af66f1da70be481c248ccad` |
 | [special](https://www.tus.ac.jp/today/archive/2026/00_2027_shushi_special_20260803.pdf) | 34 | 1803743 | `2aa9d54dddfd894c68a84c6f7c48ef1cd65e5fa1a1cb6d3e34942b07dd34b171` |
+
+## 名古屋工业大学（nitech）
+
+2026-12-25 按[校方招生页](https://www.nitech.ac.jp/examination/in/request.html)核验 2027 年 4 月入学的工学研究科／工学専攻。沿用原书桌学校 ID，从基础目录迁出。24 条记录分别对应 12 个考试入口的两种选拔。一般选拔允许符合要项资格的外国学历者报考，保留 general 并加 internationalGeneral。留学生筛选会显示 24 条，其中私费外国人专用 12 条。日本永住者和日本大学毕业、预毕业者不属于该私费选拔。
+
+| 项目 | [一般选拔](https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf) | [私费留学生](https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf) |
+|---|---|---|
+| 材料機能、応用物理 | PDF 16 页，各必答 3、4 题 | PDF 15、16 页，各必答 2 题 |
+| 電気電子、機械工学 | PDF 16 页，各必答 4、3 题 | PDF 16 页，各必答 2 题 |
+| ネットワーク、知能情報、メディア情報 | PDF 17 页，24–26 全答 | PDF 17 页，1 和 13–17 共六选二 |
+| 情報数理 | PDF 17 页，24–29 六选三 | 同上 |
+| 経営システム | PDF 17 页，36–38 全答 | PDF 18 页，1、20、21 三选二 |
+| 未来通信 | 按导师指定的电气电子、网络或智能信息试卷 | 同样按导师指定，使用私费版试卷 |
+
+[导师表第 18 页](https://www.nitech.ac.jp/examination/mt_files/2027_Master_tantoukyouin_0401.pdf#page=18)右栏的合并单元格决定未来通信的三组入口，不能按研究主题猜科目。核验时两份日文要项分别为 26、24 页，导师表为 21 页，SHA-256 前 14 位依次为 `eae3878de2b135`、`00d4baf1399f30`、`ab89aabae2cddf`。
+
+两份要项实际 PDF 第 4–5 页为资格、申请时间及第一志愿导师事前咨询，第 9–10 页有中国学历证明和外语送分，第 11–12 页为笔试、英语换算、面试及判定。注意一般卷 180 分钟，私费卷 120 分钟。英文翻译不另作英语项目。推荐、社会人、博士后期和其他方向未收录。
+
+更新时核对教师分组与科目编号，保持两套题号独立。运行学校、搜索索引生成器并更新缓存。用 tests/exam-scope.test.cjs 和 tests/school-hub.browser.cjs 检查分组选答与原文页码。可直接打开[一般电气电子](../exam-scope.html?record=nitech-ee-general)和[私费电气电子](../exam-scope.html?record=nitech-ee-international)对照。

@@ -9,15 +9,16 @@
 
 ## 数据口径与维护
 
+名古屋工业大学已从基础目录迁入[正式考试范围](exam-scope-data.md#名古屋工业大学nitech)，保留学校 ID 和院校搜索关键词。
+
 ### 仅收录院校资料的学校
 
 字段、检索、书桌接入和升级到考试范围的步骤见[院校基础资料维护](school-profiles.md)。
 
-[九校目录](../schools.html?q=招生入口)按修士或博士前期课程展示部分理工方向和官方招生页。地区按学校所在地筛选，不计入校区、考试范围或真题数量。整理完整考试范围时，从 `data/school-profiles.json` 移出该校，沿用学校 ID 以保留书桌目标。更新两个索引及页面统计。
+[八校目录](../schools.html?q=招生入口)按修士或博士前期课程展示部分理工方向和官方招生页。地区按学校所在地筛选，不计入校区、考试范围或真题数量。整理完整考试范围时，从 `data/school-profiles.json` 移出该校，沿用学校 ID 以保留书桌目标。更新两个索引及页面统计。
 
 2026-12-20 核对了各研究科招生入口。专攻与课程名称另参照以下校方资料。
 
-- [名古屋工业大学](https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf)按工学专攻下的系和项目展示。
 - 九州工业大学按[工学府](https://www.kyutech.ac.jp/examination/e-master.html)、[情报工学府](https://www.kyutech.ac.jp/department/joho-kougakuhu.html)与[生命体工学研究科](https://www.lsse.kyutech.ac.jp/departments/features.html)分列，后者采用 [2026 年度改组](https://www.kyutech.ac.jp/department/seimeitai.html)后的专攻名。
 - [广岛大学](https://www.hiroshima-u.ac.jp/adse/admission/m_admission)、[京都工艺纤维大学](https://www.kit.ac.jp/test_index/gs_news/graduate-m/)、[东京都立大学](https://www.sd.tmu.ac.jp/entrance/postgraduate.html)分别按项目、专攻和学域列出。都立大按[2027 年招生学域表](https://www.sd.tmu.ac.jp/extra/download.html?d=assets/files/download/nyushi/2027gaibueigo.pdf)采用「電気電子工学域」。
 - 关西大学分别查阅[理工](https://www.kansai-u.ac.jp/stem/faculty/gr_sch_index.html)和[综合信息](https://www.kansai-u.ac.jp/Fc_inf/gs/)。关西学院大学见[理工学研究科要项](https://www.kwansei.ac.jp/academics/graduate/admissions/sci-tech/)，同志社大学见[专攻一览](https://www.doshisha.ac.jp/academics/graduate_list/index.html#college09)。

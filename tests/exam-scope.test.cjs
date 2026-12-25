@@ -89,8 +89,8 @@ test('Sophia foreign-educated general routes preserve residence restrictions, al
  }
  assert.equal(core.sourceURL({url:'https://adm.sophia.ac.jp/guide.pdf',kind:'pdf',pdfPage:6}),'https://adm.sophia.ac.jp/guide.pdf#page=6');
  for(const url of ['http://adm.sophia.ac.jp/a','https://sophia.ac.jp.evil.test/a','https://evil-sophia.ac.jp/a'])assert.equal(core.sourceURL({url,kind:'page'}),null);
- assert.equal(data.records.length,1058);assert.equal(data.records.filter(r=>!r.publicationStatus).length,1012);
- const html=fs.readFileSync(path.join(__dirname,'../exam-scope.html'),'utf8');assert.match(html,/<strong>1058<\/strong>/);assert.match(html,/exam-scope\.css\?v=20261217-compact/);assert.match(html,/上智大学、神戸大学、名古屋大学、電気通信大学、筑波大学、一橋大学、横浜国立大学、明治大学、青山学院大学、立教大学、中央大学、法政大学与千葉大学/);
+ assert.equal(data.records.length,1082);assert.equal(data.records.filter(r=>!r.publicationStatus).length,1036);
+ const html=fs.readFileSync(path.join(__dirname,'../exam-scope.html'),'utf8');assert.match(html,/<strong>1082<\/strong>/);assert.match(html,/exam-scope\.css\?v=20261217-compact/);assert.match(html,/上智大学、神戸大学、名古屋大学、電気通信大学、筑波大学、一橋大学、横浜国立大学、明治大学、青山学院大学、立教大学、中央大学、法政大学、千葉大学与名古屋工業大学/);
 });
 test('Kyushu keeps seven official faculties and 20 departments with year-specific sources and safe aliases',()=>{
  const records=data.records.filter(r=>r.universityId==='kyushu');
@@ -437,9 +437,9 @@ test('Meiji keeps actual masters subjects, selection rules and separate English 
  assert.equal(core.sourceURL({url:'https://www.meiji.ac.jp/guide.pdf',kind:'pdf',pdfPage:14}),'https://www.meiji.ac.jp/guide.pdf#page=14');
  for(const url of ['https://meiji.ac.jp.evil.test/x','https://evil-meiji.ac.jp/x','http://www.meiji.ac.jp/x'])assert.equal(core.sourceURL({url,kind:'page'}),null);
 });
-test('all eighteen university catalogs have unique validated records and clear pending entry rules', () => {
-  assert.equal(data.universities.length, 23);
-  assert.equal(new Set(data.universities.map(u => u.id)).size, 23);
+test('all 24 university catalogs have unique validated records and clear pending entry rules', () => {
+  assert.equal(data.universities.length, 24);
+  assert.equal(new Set(data.universities.map(u => u.id)).size, 24);
   assert.ok(data.records.length > 0);
   assert.equal(new Set(data.records.map(record => record.id)).size, data.records.length);
   assert.ok(data.records.every(record => core.validRecord(record, data.universities)));
@@ -881,3 +881,33 @@ test('all exam page assets and navigation targets exist with unique HTML ids', (
 
 
 
+
+test('名工大按导师指定试卷和选拔分列，保留留学生资格限制', () => {
+  const rows = data.records.filter(r => r.universityId === 'nitech');
+  const find = id => rows.find(r => r.id === 'nitech-' + id);
+  assert.equal(rows.length, 24);
+  assert.equal(new Set(rows.map(r => r.course)).size, 12);
+  for (const row of rows) {
+    const general = row.admissionType === 'general';
+    assert.equal(row.entryYear, '2027年4月');
+    assert.equal(Boolean(row.internationalGeneral), general);
+    assert.equal(core.matchesAdmission(row, 'international'), true);
+    assert.ok(row.sources.some(s => s.pdfPage === 11 && s.url.endsWith(general ? 'master_ippan.pdf' : 'master_shihi.pdf')));
+    assert.match(row.editorialNote, /6月12日.*8549/);
+    if (!general) assert.match(row.editorialNote, /永住者.*预毕业者/);
+  }
+  const ee = find('ee-general'), foreign = find('ee-international');
+  assert.match(ee.subjectsOriginal, /全４題.*制御工学Ａ.*電子回路/s);
+  assert.match(ee.conditionsOriginal, /9：00～12：00/);
+  assert.match(foreign.conditionsOriginal, /10：00～12：00.*日本語又は英語/);
+  assert.match(foreign.scopeOriginal, /三相交流は含まない.*電磁波は含まない/s);
+  assert.doesNotMatch(foreign.scopeOriginal, /制御工学|電子回路/);
+  assert.match(find('math-general').subjectsOriginal, /24から29.*３題を選択/);
+  assert.match(find('ai-general').subjectsOriginal, /24から26.*必須/);
+  assert.match(find('ai-international').subjectsOriginal, /１及び13から17.*２題を選択/);
+  for (const row of rows.filter(r => r.id.startsWith('nitech-future-'))) {
+    assert.equal(row.scopeOriginal, find(row.id.slice('nitech-future-'.length)).scopeOriginal);
+    assert.ok(row.sources.some(s => s.pdfPage === 18 && /tantoukyouin/.test(s.url)));
+  }
+  assert.equal(core.sourceURL({url:'https://nitech.ac.jp.example.org/guide',kind:'page'}), null);
+});

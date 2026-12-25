@@ -29,10 +29,10 @@ test('school summary remains small, loads no full catalogs, and all page assets 
  for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g)){if(/^(#|data:|https?:)/.test(m[1]))continue;assert.ok(fs.existsSync(path.join(root,m[1].split(/[?#]/)[0])),m[1]);}
 });
 test('profile-only schools have verified university destinations and no invented coverage',()=>{
- const domains={nitech:'nitech',kyutech:'kyutech',hiroshima:'hiroshima-u',kit:'kit',tmu:'tmu',kansai:'kansai-u',kwansei:'kwansei',doshisha:'doshisha',ritsumeikan:'ritsumei'};
+ const domains={kyutech:'kyutech',hiroshima:'hiroshima-u',kit:'kit',tmu:'tmu',kansai:'kansai-u',kwansei:'kwansei',doshisha:'doshisha',ritsumeikan:'ritsumei'};
  const profiles=data.schools.filter(s=>s.profileOnly);
  assert.deepEqual(profiles.map(s=>s.id).sort(),Object.keys(domains).sort());
- assert.equal(profiles.flatMap(s=>s.graduates).length,13);
+ assert.equal(profiles.flatMap(s=>s.graduates).length,12);
  for(const s of profiles){
   assert.equal(s.records+s.papers+s.pdfs+s.campuses.length,0);
   assert.ok(s.graduates.length && s.regions.every(id=>data.regions.some(r=>r.id===id)));
@@ -43,4 +43,11 @@ test('profile-only schools have verified university destinations and no invented
   }
  }
  assert.throws(()=>build(exams,papers,map,[{id:'utokyo'}]),/Duplicate school/);
+});
+
+test('名工大保留中部地区和书桌 ID，考试资料独立于校区和真题',()=>{
+ const school=data.schools.find(s=>s.id==='nitech');
+ assert.deepEqual(school.regions,['chubu']);
+ assert.ok(school.aliases.includes('名工大')&&!school.profileOnly);
+ assert.deepEqual([school.records,school.general,school.international,school.papers,school.campuses.length],[24,12,24,0,1]);
 });

@@ -237,6 +237,16 @@
         "Chiba",
         "Chiba University"
       ]
+    },
+    {
+      "id": "nitech",
+      "search": "爱知县 国立 工学研究科 工学専攻 電気・機械工学系 電気電子 機械工学 情報工学系 ネットワーク 知能情報 メディア情報 情報数理 物理工学系 材料機能 応用物理 社会工学系 経営システム 複合系 未来通信 电气电子 机械 计算机 网络 智能信息 媒体信息 信息数理 材料 应用物理 经营系统 通信",
+      "name": "名古屋工業大学",
+      "aliases": [
+        "名古屋工业大学",
+        "名工大",
+        "NITech"
+      ]
     }
   ],
   "catalog": {
@@ -263,7 +273,7 @@
       ],
       "note": "京都大学：已添加工学研究科、理学研究科、情報学研究科、エネルギー科学研究科的2027年度修士资料，覆盖21个专攻及信息学七个课程，含国際霊長類学・野生動物コース。冬季外国人留学生入试目前只录入化学理工学／原子核工学已公布的变更预告，完整要项待公布；其他冬季特别选拔尚未收录。2028年度变更不混入2027年度范围。"
     },
-    "note": "已添加東京大学、京都大学、東京科学大学、早稲田大学、東京理科大学、大阪大学、東北大学、九州大学、北海道大学、慶應義塾大学、上智大学、神戸大学、名古屋大学、電気通信大学、筑波大学、一橋大学、横浜国立大学、明治大学、青山学院大学、立教大学、中央大学、法政大学与千葉大学的修士及修士相关选拔资料。使用学校、研究科／学院／学府、专攻／系的官方全称，按选拔名称与适用年度查阅；一般选拔、留学生相关项目、一贯制、变更预告、待公布案内与募集停止分别标注。",
+    "note": "已添加東京大学、京都大学、東京科学大学、早稲田大学、東京理科大学、大阪大学、東北大学、九州大学、北海道大学、慶應義塾大学、上智大学、神戸大学、名古屋大学、電気通信大学、筑波大学、一橋大学、横浜国立大学、明治大学、青山学院大学、立教大学、中央大学、法政大学、千葉大学与名古屋工業大学的修士及修士相关选拔资料。使用学校、研究科／学院／学府、专攻／系的官方全称，按选拔名称与适用年度查阅；一般选拔、留学生相关项目、一贯制、变更预告、待公布案内与募集停止分别标注。",
     "waseda": {
       "verifiedAt": "2026-12-16",
       "degree": "修士課程",
@@ -538,6 +548,14 @@
         "融合理工学府"
       ],
       "note": "千葉大学：融合理工学府の情報科学、物質科学、イメージング科学、デザイン、機械工学、電気電子工学の6正式コース。一般は2026年10月・2027年4月入学12条：情報／物質／デザイン全員口試、機械／電気は免除希望者のみ、イメージングは専門口試のみ。国費特別24条は国費研究留学生等に限定し、基礎学力・研究計画口試を別記。一般は外国学歴者も対象、私費特別は理学5コースのみで今回の6方向は対象外。英語の種類・期限とイメージング例外、物質／機械の異なる電卓規則、物質10分中5分説明・デザイン約9分中3分説明を保存。2028年度変更予告を現行に混ぜない。情報・データサイエンス学府は博士後期のみの案内のため修士入口を捏造せず、既定除外専攻・社会人・推薦・英語学位・博士後期は未収録。"
+    },
+    "nitech": {
+      "verifiedAt": "2026-12-25",
+      "degree": "博士前期課程（修士）",
+      "graduateSchools": [
+        "工学研究科"
+      ],
+      "note": "名古屋工業大学工学研究科工学専攻，2027年4月入学。一般選抜与私費外国人留学生選抜分列。未来通信按导师指定的三种受験科目分列。一般选拔接受符合资格的外国学历申请者，故也显示在留学生筛选中。未收录推荐、社会人、博士后期及其他方向。"
     }
   },
   "records": [
@@ -53714,6 +53732,1766 @@
           "label": "国費外国人留学生修士の当年度要項",
           "url": "https://www.se.chiba-u.jp/admission/first/mext.html",
           "kind": "page"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ee-general",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "電気・機械工学系／電気電子プログラム",
+      "searchAliases": [
+        "电气电子",
+        "电路",
+        "电磁学",
+        "EE"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "general",
+      "entryYear": "2027年4月",
+      "selectionName": "一般選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n全４題を必須とする。\n制御工学Ａ、電気回路、電磁気学、電子回路",
+      "scopeOriginal": "17 制御工学Ａ｜ラプラス変換，伝達関数，ブロック線図，システムの応答，周波数応答，システムの安定性\n18 電気回路｜直流回路，交流回路（三相交流は含まない），過渡現象\n19 電磁気学｜静電界，定常電流，静磁界，電磁誘導（電磁波は含まない）\n20 電子回路｜トランジスタ・オペアンプを含む回路",
+      "conditionsOriginal": "専門試験：2026年8月20日 9：00～12：00。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "电气回路不含三相交流，电磁气学不含电磁波。另考控制和电子回路。外国学历符合要项第4–5页资格者可报一般选拔。此条为普通笔试，社会人口述另见一般要项第19页。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 16
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "面接・合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ],
+      "internationalGeneral": true
+    },
+    {
+      "id": "nitech-ee-international",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "電気・機械工学系／電気電子プログラム",
+      "searchAliases": [
+        "电气电子",
+        "电路",
+        "电磁学",
+        "EE"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "international",
+      "entryYear": "2027年4月",
+      "selectionName": "私費外国人留学生選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n全２題を必須とする。\n電気回路、電磁気学",
+      "scopeOriginal": "9 電気回路｜直流回路，交流回路（三相交流は含まない），過渡現象\n10 電磁気学｜静電界，定常電流，静磁界，電磁誘導（電磁波は含まない）",
+      "conditionsOriginal": "専門試験：2026年8月20日 10：00～12：00。問題は日本語及び英語で出題してあります。なお，解答は日本語又は英語どちらでも可能です。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "电气回路不含三相交流，电磁气学不含电磁波。只考电气回路与电磁气学。限无日本国籍且持有或能取得留学在留资格并符合学历条件者，排除日本永住者、日本大学毕业及预毕业者。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 16
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ]
+    },
+    {
+      "id": "nitech-mech-general",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "電気・機械工学系／機械工学プログラム",
+      "searchAliases": [
+        "机械工程",
+        "机械工学"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "general",
+      "entryYear": "2027年4月",
+      "selectionName": "一般選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n全３題を必須とする。\n熱力学・流体力学、力学・材料力学、制御工学Ｂ",
+      "scopeOriginal": "21 熱力学・流体力学｜熱力学（第１法則，第２法則，理想気体，一般関係式，ガスサイクル，蒸気サイクル，熱の有効利用）・流体力学（静水力学，１次元流れ（含ベルヌーイ定理），運動量理論，次元解析，管路の流れ，流体力学基礎式）\n22 力学・材料力学｜質点と剛体の力学（力学，機械力学，工業力学）・材料変形の力学（材料力学，材料加工の力学）・機械材料の基礎（材料科学）\n23 制御工学Ｂ｜ラプラス変換，伝達関数，ブロック線図，システムの応答，周波数応答，システムの安定性",
+      "conditionsOriginal": "専門試験：2026年8月20日 9：00～12：00。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "外国学历符合要项第4–5页资格者可报一般选拔。此条为普通笔试，社会人口述另见一般要项第19页。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 16
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "面接・合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ],
+      "internationalGeneral": true
+    },
+    {
+      "id": "nitech-mech-international",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "電気・機械工学系／機械工学プログラム",
+      "searchAliases": [
+        "机械工程",
+        "机械工学"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "international",
+      "entryYear": "2027年4月",
+      "selectionName": "私費外国人留学生選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n全２題を必須とする。\n力学・材料力学、熱力学・流体力学",
+      "scopeOriginal": "11 力学・材料力学｜質点と剛体の力学（力学，機械力学，工業力学）・材料変形の力学（材料力学，材料加工の力学）・機械材料の基礎（材料科学）\n12 熱力学・流体力学｜熱力学（第１法則，第２法則，理想気体，一般関係式，ガスサイクル，蒸気サイクル，熱の有効利用）・流体力学（静水力学，１次元流れ（含ベルヌーイ定理），運動量理論，次元解析，管路の流れ，流体力学基礎式）",
+      "conditionsOriginal": "専門試験：2026年8月20日 10：00～12：00。問題は日本語及び英語で出題してあります。なお，解答は日本語又は英語どちらでも可能です。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "限无日本国籍且持有或能取得留学在留资格并符合学历条件者，排除日本永住者、日本大学毕业及预毕业者。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 16
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ]
+    },
+    {
+      "id": "nitech-materials-general",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "物理工学系／材料機能プログラム",
+      "searchAliases": [
+        "材料功能",
+        "材料工程"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "general",
+      "entryYear": "2027年4月",
+      "selectionName": "一般選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n全３題を必須とする。\n量子物性、材料物理化学、金属材料学",
+      "scopeOriginal": "10 量子物性｜量子力学・固体物理・磁性材料・電子材料の量子論など，材料物性の発現とその原理\n11 材料物理化学｜熱力学・材料平衡論・移動速度論・反応速度論など，材料合成と表面処理などのプロセス\n12 金属材料学｜材料物理学・材料組織学・回折結晶学・力学物性論・材料強度学など，金属材料の機能とその原理",
+      "conditionsOriginal": "専門試験：2026年8月20日 9：00～12：00。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "外国学历符合要项第4–5页资格者可报一般选拔。此条为普通笔试，社会人口述另见一般要项第19页。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 16
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "面接・合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ],
+      "internationalGeneral": true
+    },
+    {
+      "id": "nitech-materials-international",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "物理工学系／材料機能プログラム",
+      "searchAliases": [
+        "材料功能",
+        "材料工程"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "international",
+      "entryYear": "2027年4月",
+      "selectionName": "私費外国人留学生選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n全２題を必須とする。\n金属材料学、量子物性・材料化学",
+      "scopeOriginal": "5 金属材料学｜材料物理学，材料組織学，回折結晶学，力学物性論，材料強度学など\n6 量子物性・材料化学｜固体物理，量子力学，磁性材料，熱力学，反応速度論など",
+      "conditionsOriginal": "専門試験：2026年8月20日 10：00～12：00。問題は日本語及び英語で出題してあります。なお，解答は日本語又は英語どちらでも可能です。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "限无日本国籍且持有或能取得留学在留资格并符合学历条件者，排除日本永住者、日本大学毕业及预毕业者。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 15
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ]
+    },
+    {
+      "id": "nitech-applied-general",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "物理工学系／応用物理プログラム",
+      "searchAliases": [
+        "应用物理"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "general",
+      "entryYear": "2027年4月",
+      "selectionName": "一般選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n全４題を必須とする。\n基礎物理数学、電磁気学、統計物理学、量子物理学",
+      "scopeOriginal": "13 基礎物理数学｜行列と行列式，フーリエ解析，微分方程式，ベクトル解析\n14 電磁気学｜電場，磁場，電気回路，電磁波\n15 統計物理学｜カノニカルアンサブル，自由エネルギー，フェルミ／ボーズ統計\n16 量子物理学｜量子力学の基礎，1次元ポテンシャル中の波動関数と固有値問題，調和振動子，中心力と角運動量，摂動論",
+      "conditionsOriginal": "専門試験：2026年8月20日 9：00～12：00。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "外国学历符合要项第4–5页资格者可报一般选拔。此条为普通笔试，社会人口述另见一般要项第19页。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 16
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "面接・合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ],
+      "internationalGeneral": true
+    },
+    {
+      "id": "nitech-applied-international",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "物理工学系／応用物理プログラム",
+      "searchAliases": [
+        "应用物理"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "international",
+      "entryYear": "2027年4月",
+      "selectionName": "私費外国人留学生選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n全２題を必須とする。\n基礎物理数学、電磁気学",
+      "scopeOriginal": "7 基礎物理数学｜行列と行列式，フーリエ解析，微分方程式，ベクトル解析\n8 電磁気学｜電場，磁場，電気回路，電磁波",
+      "conditionsOriginal": "専門試験：2026年8月20日 10：00～12：00。問題は日本語及び英語で出題してあります。なお，解答は日本語又は英語どちらでも可能です。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "限无日本国籍且持有或能取得留学在留资格并符合学历条件者，排除日本永住者、日本大学毕业及预毕业者。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 16
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ]
+    },
+    {
+      "id": "nitech-management-general",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "社会工学系／経営システムプログラム",
+      "searchAliases": [
+        "经营系统",
+        "管理工程"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "general",
+      "entryYear": "2027年4月",
+      "selectionName": "一般選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n全３題を必須とする。\nシステム数理、システム経営、システム管理",
+      "scopeOriginal": "36 システム数理｜オペレーションズ・リサーチ，品質マネジメント，生産マネジメント\n37 システム経営｜システムズアプローチ，経営管理，組織行動，マーケティング\n38 システム管理｜リスクマネジメント，ヒューマンファクター，プロジェクトマネジメント，経済性工学",
+      "conditionsOriginal": "専門試験：2026年8月20日 9：00～12：00。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "外国学历符合要项第4–5页资格者可报一般选拔。此条为普通笔试，社会人口述另见一般要项第19页。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 17
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "面接・合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ],
+      "internationalGeneral": true
+    },
+    {
+      "id": "nitech-management-international",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "社会工学系／経営システムプログラム",
+      "searchAliases": [
+        "经营系统",
+        "管理工程"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "international",
+      "entryYear": "2027年4月",
+      "selectionName": "私費外国人留学生選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n問題番号１，20，21の中から２題を選択する。\n微分積分・線形代数、マネジメント１、マネジメント２",
+      "scopeOriginal": "1 微分積分・線形代数｜微分積分・線形代数（計算問題を中心とする），ただし微分方程式を除く\n20 マネジメント１｜オペレーションズ・リサーチ，品質マネジメント，生産マネジメント\n21 マネジメント２｜リスクマネジメント，システムズアプローチ，経営管理，組織行動",
+      "conditionsOriginal": "専門試験：2026年8月20日 10：00～12：00。問題は日本語及び英語で出題してあります。なお，解答は日本語又は英語どちらでも可能です。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "三选二。限无日本国籍且持有或能取得留学在留资格并符合学历条件者，排除日本永住者、日本大学毕业及预毕业者。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 18
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ]
+    },
+    {
+      "id": "nitech-network-general",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "情報工学系／ネットワークプログラム",
+      "searchAliases": [
+        "计算机",
+        "信息工学",
+        "网络"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "general",
+      "entryYear": "2027年4月",
+      "selectionName": "一般選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n問題番号24から26の３題を必須とする。\n計算機ソフトウェア、計算機ハードウェア、情報数学",
+      "scopeOriginal": "24 計算機ソフトウェア｜データ構造とアルゴリズム，形式言語とオートマトン\n25 計算機ハードウェア｜コンピュータ基礎，ディジタル回路，コンピュータ・アーキテクチャ\n26 情報数学｜情報理論，離散数学",
+      "conditionsOriginal": "専門試験：2026年8月20日 9：00～12：00。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "三题全部必答。外国学历符合要项第4–5页资格者可报一般选拔。此条为普通笔试，社会人口述另见一般要项第19页。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 17
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "面接・合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ],
+      "internationalGeneral": true
+    },
+    {
+      "id": "nitech-network-international",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "情報工学系／ネットワークプログラム",
+      "searchAliases": [
+        "计算机",
+        "信息工学",
+        "网络"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "international",
+      "entryYear": "2027年4月",
+      "selectionName": "私費外国人留学生選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n問題番号１及び13から17の中から２題を選択する。\n微分積分・線形代数、計算機ソフトウェア、計算機ハードウェア、情報数学、数理科学１、数理科学２",
+      "scopeOriginal": "1 微分積分・線形代数｜微分積分・線形代数（計算問題を中心とする），ただし微分方程式を除く\n13 計算機ソフトウェア｜データ構造とアルゴリズム，形式言語とオートマトン\n14 計算機ハードウェア｜コンピュータ基礎，ディジタル回路，コンピュータ・アーキテクチャ\n15 情報数学｜情報理論，離散数学\n16 数理科学１｜複素解析，ベクトル解析，微分方程式（フーリエ解析を含む）\n17 数理科学２｜微分積分・線形代数の理論的側面を含む数学の範囲で数学的な思考力を問う問題",
+      "conditionsOriginal": "専門試験：2026年8月20日 10：00～12：00。問題は日本語及び英語で出題してあります。なお，解答は日本語又は英語どちらでも可能です。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "六选二，第1题也属于选考。限无日本国籍且持有或能取得留学在留资格并符合学历条件者，排除日本永住者、日本大学毕业及预毕业者。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 17
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ai-general",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "情報工学系／知能情報プログラム",
+      "searchAliases": [
+        "计算机",
+        "信息工学",
+        "智能信息",
+        "人工智能",
+        "AI"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "general",
+      "entryYear": "2027年4月",
+      "selectionName": "一般選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n問題番号24から26の３題を必須とする。\n計算機ソフトウェア、計算機ハードウェア、情報数学",
+      "scopeOriginal": "24 計算機ソフトウェア｜データ構造とアルゴリズム，形式言語とオートマトン\n25 計算機ハードウェア｜コンピュータ基礎，ディジタル回路，コンピュータ・アーキテクチャ\n26 情報数学｜情報理論，離散数学",
+      "conditionsOriginal": "専門試験：2026年8月20日 9：00～12：00。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "三题全部必答。外国学历符合要项第4–5页资格者可报一般选拔。此条为普通笔试，社会人口述另见一般要项第19页。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 17
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "面接・合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ],
+      "internationalGeneral": true
+    },
+    {
+      "id": "nitech-ai-international",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "情報工学系／知能情報プログラム",
+      "searchAliases": [
+        "计算机",
+        "信息工学",
+        "智能信息",
+        "人工智能",
+        "AI"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "international",
+      "entryYear": "2027年4月",
+      "selectionName": "私費外国人留学生選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n問題番号１及び13から17の中から２題を選択する。\n微分積分・線形代数、計算機ソフトウェア、計算機ハードウェア、情報数学、数理科学１、数理科学２",
+      "scopeOriginal": "1 微分積分・線形代数｜微分積分・線形代数（計算問題を中心とする），ただし微分方程式を除く\n13 計算機ソフトウェア｜データ構造とアルゴリズム，形式言語とオートマトン\n14 計算機ハードウェア｜コンピュータ基礎，ディジタル回路，コンピュータ・アーキテクチャ\n15 情報数学｜情報理論，離散数学\n16 数理科学１｜複素解析，ベクトル解析，微分方程式（フーリエ解析を含む）\n17 数理科学２｜微分積分・線形代数の理論的側面を含む数学の範囲で数学的な思考力を問う問題",
+      "conditionsOriginal": "専門試験：2026年8月20日 10：00～12：00。問題は日本語及び英語で出題してあります。なお，解答は日本語又は英語どちらでも可能です。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "六选二，第1题也属于选考。限无日本国籍且持有或能取得留学在留资格并符合学历条件者，排除日本永住者、日本大学毕业及预毕业者。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 17
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ]
+    },
+    {
+      "id": "nitech-media-general",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "情報工学系／メディア情報プログラム",
+      "searchAliases": [
+        "计算机",
+        "信息工学",
+        "媒体信息"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "general",
+      "entryYear": "2027年4月",
+      "selectionName": "一般選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n問題番号24から26の３題を必須とする。\n計算機ソフトウェア、計算機ハードウェア、情報数学",
+      "scopeOriginal": "24 計算機ソフトウェア｜データ構造とアルゴリズム，形式言語とオートマトン\n25 計算機ハードウェア｜コンピュータ基礎，ディジタル回路，コンピュータ・アーキテクチャ\n26 情報数学｜情報理論，離散数学",
+      "conditionsOriginal": "専門試験：2026年8月20日 9：00～12：00。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "三题全部必答。外国学历符合要项第4–5页资格者可报一般选拔。此条为普通笔试，社会人口述另见一般要项第19页。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 17
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "面接・合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ],
+      "internationalGeneral": true
+    },
+    {
+      "id": "nitech-media-international",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "情報工学系／メディア情報プログラム",
+      "searchAliases": [
+        "计算机",
+        "信息工学",
+        "媒体信息"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "international",
+      "entryYear": "2027年4月",
+      "selectionName": "私費外国人留学生選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n問題番号１及び13から17の中から２題を選択する。\n微分積分・線形代数、計算機ソフトウェア、計算機ハードウェア、情報数学、数理科学１、数理科学２",
+      "scopeOriginal": "1 微分積分・線形代数｜微分積分・線形代数（計算問題を中心とする），ただし微分方程式を除く\n13 計算機ソフトウェア｜データ構造とアルゴリズム，形式言語とオートマトン\n14 計算機ハードウェア｜コンピュータ基礎，ディジタル回路，コンピュータ・アーキテクチャ\n15 情報数学｜情報理論，離散数学\n16 数理科学１｜複素解析，ベクトル解析，微分方程式（フーリエ解析を含む）\n17 数理科学２｜微分積分・線形代数の理論的側面を含む数学の範囲で数学的な思考力を問う問題",
+      "conditionsOriginal": "専門試験：2026年8月20日 10：00～12：00。問題は日本語及び英語で出題してあります。なお，解答は日本語又は英語どちらでも可能です。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "六选二，第1题也属于选考。限无日本国籍且持有或能取得留学在留资格并符合学历条件者，排除日本永住者、日本大学毕业及预毕业者。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 17
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ]
+    },
+    {
+      "id": "nitech-math-general",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "情報工学系／情報数理プログラム",
+      "searchAliases": [
+        "计算机",
+        "信息工学",
+        "信息数理"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "general",
+      "entryYear": "2027年4月",
+      "selectionName": "一般選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n問題番号24から29の中から３題を選択とする。\n計算機ソフトウェア、計算機ハードウェア、情報数学、微分積分・線形代数、数理科学１、数理科学２",
+      "scopeOriginal": "24 計算機ソフトウェア｜データ構造とアルゴリズム，形式言語とオートマトン\n25 計算機ハードウェア｜コンピュータ基礎，ディジタル回路，コンピュータ・アーキテクチャ\n26 情報数学｜情報理論，離散数学\n27 微分積分・線形代数｜微分積分・線形代数（計算問題を中心とする），ただし微分方程式を除く\n28 数理科学１｜複素解析，ベクトル解析，微分方程式（フーリエ解析を含む）\n29 数理科学２｜微分積分・線形代数の理論的側面を含む数学の範囲で数学的な思考力を問う問題",
+      "conditionsOriginal": "専門試験：2026年8月20日 9：00～12：00。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "六选三。外国学历符合要项第4–5页资格者可报一般选拔。此条为普通笔试，社会人口述另见一般要项第19页。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 17
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "面接・合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ],
+      "internationalGeneral": true
+    },
+    {
+      "id": "nitech-math-international",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "情報工学系／情報数理プログラム",
+      "searchAliases": [
+        "计算机",
+        "信息工学",
+        "信息数理"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "international",
+      "entryYear": "2027年4月",
+      "selectionName": "私費外国人留学生選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n問題番号１及び13から17の中から２題を選択する。\n微分積分・線形代数、計算機ソフトウェア、計算機ハードウェア、情報数学、数理科学１、数理科学２",
+      "scopeOriginal": "1 微分積分・線形代数｜微分積分・線形代数（計算問題を中心とする），ただし微分方程式を除く\n13 計算機ソフトウェア｜データ構造とアルゴリズム，形式言語とオートマトン\n14 計算機ハードウェア｜コンピュータ基礎，ディジタル回路，コンピュータ・アーキテクチャ\n15 情報数学｜情報理論，離散数学\n16 数理科学１｜複素解析，ベクトル解析，微分方程式（フーリエ解析を含む）\n17 数理科学２｜微分積分・線形代数の理論的側面を含む数学の範囲で数学的な思考力を問う問題",
+      "conditionsOriginal": "専門試験：2026年8月20日 10：00～12：00。問題は日本語及び英語で出題してあります。なお，解答は日本語又は英語どちらでも可能です。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "六选二，第1题也属于选考。限无日本国籍且持有或能取得留学在留资格并符合学历条件者，排除日本永住者、日本大学毕业及预毕业者。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 17
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ]
+    },
+    {
+      "id": "nitech-future-ee-general",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "複合系／未来通信プログラム（受験科目：電気電子プログラム）",
+      "searchAliases": [
+        "未来通信",
+        "电气电子",
+        "电路",
+        "电磁学",
+        "EE"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "general",
+      "entryYear": "2027年4月",
+      "selectionName": "一般選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n全４題を必須とする。\n制御工学Ａ、電気回路、電磁気学、電子回路",
+      "scopeOriginal": "17 制御工学Ａ｜ラプラス変換，伝達関数，ブロック線図，システムの応答，周波数応答，システムの安定性\n18 電気回路｜直流回路，交流回路（三相交流は含まない），過渡現象\n19 電磁気学｜静電界，定常電流，静磁界，電磁誘導（電磁波は含まない）\n20 電子回路｜トランジスタ・オペアンプを含む回路",
+      "conditionsOriginal": "専門試験：2026年8月20日 9：00～12：00。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "按导师表第18页的受験科目报考，三个入口不能自由互换。电气回路不含三相交流，电磁气学不含电磁波。另考控制和电子回路。外国学历符合要项第4–5页资格者可报一般选拔。此条为普通笔试，社会人口述另见一般要项第19页。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "未来通信・担当教員別の受験科目",
+          "kind": "pdf",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/2027_Master_tantoukyouin_0401.pdf",
+          "pdfPage": 18
+        },
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 16
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "面接・合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ],
+      "internationalGeneral": true
+    },
+    {
+      "id": "nitech-future-ee-international",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "複合系／未来通信プログラム（受験科目：電気電子プログラム）",
+      "searchAliases": [
+        "未来通信",
+        "电气电子",
+        "电路",
+        "电磁学",
+        "EE"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "international",
+      "entryYear": "2027年4月",
+      "selectionName": "私費外国人留学生選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n全２題を必須とする。\n電気回路、電磁気学",
+      "scopeOriginal": "9 電気回路｜直流回路，交流回路（三相交流は含まない），過渡現象\n10 電磁気学｜静電界，定常電流，静磁界，電磁誘導（電磁波は含まない）",
+      "conditionsOriginal": "専門試験：2026年8月20日 10：00～12：00。問題は日本語及び英語で出題してあります。なお，解答は日本語又は英語どちらでも可能です。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "按导师表第18页的受験科目报考，三个入口不能自由互换。电气回路不含三相交流，电磁气学不含电磁波。只考电气回路与电磁气学。限无日本国籍且持有或能取得留学在留资格并符合学历条件者，排除日本永住者、日本大学毕业及预毕业者。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "未来通信・担当教員別の受験科目",
+          "kind": "pdf",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/2027_Master_tantoukyouin_0401.pdf",
+          "pdfPage": 18
+        },
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 16
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ]
+    },
+    {
+      "id": "nitech-future-network-general",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "複合系／未来通信プログラム（受験科目：ネットワークプログラム）",
+      "searchAliases": [
+        "未来通信",
+        "计算机",
+        "信息工学",
+        "网络"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "general",
+      "entryYear": "2027年4月",
+      "selectionName": "一般選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n問題番号24から26の３題を必須とする。\n計算機ソフトウェア、計算機ハードウェア、情報数学",
+      "scopeOriginal": "24 計算機ソフトウェア｜データ構造とアルゴリズム，形式言語とオートマトン\n25 計算機ハードウェア｜コンピュータ基礎，ディジタル回路，コンピュータ・アーキテクチャ\n26 情報数学｜情報理論，離散数学",
+      "conditionsOriginal": "専門試験：2026年8月20日 9：00～12：00。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "按导师表第18页的受験科目报考，三个入口不能自由互换。三题全部必答。外国学历符合要项第4–5页资格者可报一般选拔。此条为普通笔试，社会人口述另见一般要项第19页。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "未来通信・担当教員別の受験科目",
+          "kind": "pdf",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/2027_Master_tantoukyouin_0401.pdf",
+          "pdfPage": 18
+        },
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 17
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "面接・合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ],
+      "internationalGeneral": true
+    },
+    {
+      "id": "nitech-future-network-international",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "複合系／未来通信プログラム（受験科目：ネットワークプログラム）",
+      "searchAliases": [
+        "未来通信",
+        "计算机",
+        "信息工学",
+        "网络"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "international",
+      "entryYear": "2027年4月",
+      "selectionName": "私費外国人留学生選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n問題番号１及び13から17の中から２題を選択する。\n微分積分・線形代数、計算機ソフトウェア、計算機ハードウェア、情報数学、数理科学１、数理科学２",
+      "scopeOriginal": "1 微分積分・線形代数｜微分積分・線形代数（計算問題を中心とする），ただし微分方程式を除く\n13 計算機ソフトウェア｜データ構造とアルゴリズム，形式言語とオートマトン\n14 計算機ハードウェア｜コンピュータ基礎，ディジタル回路，コンピュータ・アーキテクチャ\n15 情報数学｜情報理論，離散数学\n16 数理科学１｜複素解析，ベクトル解析，微分方程式（フーリエ解析を含む）\n17 数理科学２｜微分積分・線形代数の理論的側面を含む数学の範囲で数学的な思考力を問う問題",
+      "conditionsOriginal": "専門試験：2026年8月20日 10：00～12：00。問題は日本語及び英語で出題してあります。なお，解答は日本語又は英語どちらでも可能です。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "按导师表第18页的受験科目报考，三个入口不能自由互换。六选二，第1题也属于选考。限无日本国籍且持有或能取得留学在留资格并符合学历条件者，排除日本永住者、日本大学毕业及预毕业者。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "未来通信・担当教員別の受験科目",
+          "kind": "pdf",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/2027_Master_tantoukyouin_0401.pdf",
+          "pdfPage": 18
+        },
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 17
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ]
+    },
+    {
+      "id": "nitech-future-ai-general",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "複合系／未来通信プログラム（受験科目：知能情報プログラム）",
+      "searchAliases": [
+        "未来通信",
+        "计算机",
+        "信息工学",
+        "智能信息",
+        "人工智能",
+        "AI"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "general",
+      "entryYear": "2027年4月",
+      "selectionName": "一般選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n問題番号24から26の３題を必須とする。\n計算機ソフトウェア、計算機ハードウェア、情報数学",
+      "scopeOriginal": "24 計算機ソフトウェア｜データ構造とアルゴリズム，形式言語とオートマトン\n25 計算機ハードウェア｜コンピュータ基礎，ディジタル回路，コンピュータ・アーキテクチャ\n26 情報数学｜情報理論，離散数学",
+      "conditionsOriginal": "専門試験：2026年8月20日 9：00～12：00。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "按导师表第18页的受験科目报考，三个入口不能自由互换。三题全部必答。外国学历符合要项第4–5页资格者可报一般选拔。此条为普通笔试，社会人口述另见一般要项第19页。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "未来通信・担当教員別の受験科目",
+          "kind": "pdf",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/2027_Master_tantoukyouin_0401.pdf",
+          "pdfPage": 18
+        },
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 17
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "面接・合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/02-1_2027_bosyuuyoukou_in_master_ippan.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
+        }
+      ],
+      "internationalGeneral": true
+    },
+    {
+      "id": "nitech-future-ai-international",
+      "universityId": "nitech",
+      "graduateSchool": "工学研究科",
+      "department": "工学専攻",
+      "course": "複合系／未来通信プログラム（受験科目：知能情報プログラム）",
+      "searchAliases": [
+        "未来通信",
+        "计算机",
+        "信息工学",
+        "智能信息",
+        "人工智能",
+        "AI"
+      ],
+      "degreeProgram": "master",
+      "verifiedAt": "2026-12-25",
+      "originalLanguage": "ja",
+      "admissionType": "international",
+      "entryYear": "2027年4月",
+      "selectionName": "私費外国人留学生選抜",
+      "subjectsOriginal": "専門試験（300点）・外国語試験（英語100点）・面接\n問題番号１及び13から17の中から２題を選択する。\n微分積分・線形代数、計算機ソフトウェア、計算機ハードウェア、情報数学、数理科学１、数理科学２",
+      "scopeOriginal": "1 微分積分・線形代数｜微分積分・線形代数（計算問題を中心とする），ただし微分方程式を除く\n13 計算機ソフトウェア｜データ構造とアルゴリズム，形式言語とオートマトン\n14 計算機ハードウェア｜コンピュータ基礎，ディジタル回路，コンピュータ・アーキテクチャ\n15 情報数学｜情報理論，離散数学\n16 数理科学１｜複素解析，ベクトル解析，微分方程式（フーリエ解析を含む）\n17 数理科学２｜微分積分・線形代数の理論的側面を含む数学の範囲で数学的な思考力を問う問題",
+      "conditionsOriginal": "専門試験：2026年8月20日 10：00～12：00。問題は日本語及び英語で出題してあります。なお，解答は日本語又は英語どちらでも可能です。\n面接：2026年8月21日 12：45～。研究意欲，適性，人物等について，個人面接を行います。面接は，５段階で評価します。\nTOEFL-iBT 又は TOEIC L&R。スコアの有効期限は，当該試験出願期間前2年以内とします。双方のスコアを提出した場合は，換算後の得点で高得点のスコアを採用します。\nインターネット出願登録期間：2026年7月6日 9:00～7月17日 12:00。出願書類受理期間：2026年7月14日～7月17日 16時必着。",
+      "editorialNote": "按导师表第18页的受験科目报考，三个入口不能自由互换。六选二，第1题也属于选考。限无日本国籍且持有或能取得留学在留资格并符合学历条件者，排除日本永住者、日本大学毕业及预毕业者。须事前咨询第一志愿导师，外国申请者须在2026年6月12日前向导师提交履历书。中国学历证明见第9页。TOEFL 由 ETS 送分至 8549，出愿期内须到达，不用 MyBest，按旧制120分换算。TOEIC 可交纸质官方证书原件或打印电子官方证书。不接受 TOEFL ITP、TOEIC IP。",
+      "sources": [
+        {
+          "label": "未来通信・担当教員別の受験科目",
+          "kind": "pdf",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/2027_Master_tantoukyouin_0401.pdf",
+          "pdfPage": 18
+        },
+        {
+          "label": "専門試験の出題科目及び出題範囲",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 17
+        },
+        {
+          "label": "選抜方法・配点・英語換算",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 11
+        },
+        {
+          "label": "合否判定・合格発表",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 12
+        },
+        {
+          "label": "募集プログラム・出願資格",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 4
+        },
+        {
+          "label": "出願期間・事前相談・履歴書",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 5
+        },
+        {
+          "label": "中国の教育機関の証明書・TOEFL",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 9
+        },
+        {
+          "label": "TOEIC・スコアの有効期限",
+          "url": "https://www.nitech.ac.jp/examination/mt_files/04-1_2027_bosyuuyoukou_master_shihi.pdf",
+          "kind": "pdf",
+          "pdfPage": 10
+        },
+        {
+          "label": "募集要項・履歴書・担当教員一覧",
+          "kind": "page",
+          "url": "https://www.nitech.ac.jp/examination/in/request.html"
         }
       ]
     }
