@@ -4,7 +4,7 @@ const all={school:'all',graduate:'all',region:'all',query:''};
 test('campus catalog covers existing universities without introducing new graduate-school gaps',()=>{
  // Existing catalog gaps: retain an explicit baseline until official campus locations are verified.
  const knownGaps={nagoya:['多元数理科学研究科','理学研究科','環境学研究科']};
- assert.deepEqual(data.universities,exams.universities);assert.equal(data.universities.length,23);assert.equal(data.campuses.length,55);
+ assert.deepEqual(data.universities,exams.universities);assert.equal(data.universities.length,24);assert.equal(data.campuses.length,56);
  assert.equal(new Set(data.campuses.map(c=>c.id)).size,data.campuses.length);
  for(const u of exams.universities){
   const expected=[...new Set(exams.records.filter(r=>r.universityId===u.id).map(r=>r.graduateSchool))].sort();

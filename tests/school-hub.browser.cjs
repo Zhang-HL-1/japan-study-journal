@@ -52,7 +52,7 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   for(const width of [390,1440]){
    await page.setViewportSize({width,height:920});
    await page.goto(origin+'/schools.html?q=招生入口');
-   assert.equal(await page.locator('.hub-card').count(),9);
+   assert.equal(await page.locator('.hub-card').count(),8);
    if(width===1440)await shot('new-schools');
    await page.fill('#hub-query','关关同立');
    assert.equal(await page.locator('.hub-card').count(),4);
@@ -76,6 +76,26 @@ const {chromium}=require('playwright');const root=path.join(__dirname,'..');
   await profile.getByText('专业与官方招生入口 →').click();
   await page.waitForSelector('#hub-detail .hub-graduate');
   assert.match(await page.locator('#hub-detail').innerText(),/機械設計学専攻/);
+  for(const width of [390,1360]){
+   await page.setViewportSize({width,height:960});
+   await page.goto(origin+'/schools.html?school=nitech');
+   await page.locator('.hub-graduate a[href^="exam-scope.html"]').first().click();
+   await page.waitForSelector('#scope-results>button');
+   assert.equal(await page.locator('#scope-school').inputValue(),'nitech');
+   for(const type of ['general','international']){
+    await page.goto(origin+'/exam-scope.html?record=nitech-ee-'+type);
+    const detail=page.locator('#scope-detail');
+    await detail.waitFor();
+    assert.equal(await page.locator('#scope-results>button').count(),type==='general'?12:24);
+    assert.match(await detail.innerText(),type==='general'?/全４題を必須/:/全２題を必須/);
+    assert.equal(await detail.locator('a[href*="nitech.ac.jp/"][href$="#page=16"]').count(),1);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    if(process.env.STUDY_ROOM_SCREENSHOTS){
+     await detail.evaluate(e=>e.scrollIntoView({block:'start',behavior:'instant'}));
+     await page.screenshot({path:path.join(process.env.STUDY_ROOM_SCREENSHOTS,'nitech-'+type+'-'+width+'.png'),animations:'disabled'});
+    }
+   }
+  }
   await page.route('**/school-hub-data.js*',r=>r.fulfill({contentType:'text/javascript',body:'/* unavailable data fixture */'}));
   await page.goto(origin+'/schools.html');assert.match(await page.locator('#hub-status').textContent(),/暂时无法加载/);
   assert.deepEqual(errors,[]);console.log('School hub checks passed: aliases, regions, empty and error states, URL restoration, exact graduate links, back links, and four viewport widths.');

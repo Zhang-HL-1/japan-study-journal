@@ -1,31 +1,5 @@
 [
   {
-    "id": "nitech",
-    "name": "名古屋工業大学",
-    "aliases": [
-      "名古屋工业大学",
-      "名工大",
-      "NITech"
-    ],
-    "region": "chubu",
-    "location": "爱知县",
-    "kind": "国立",
-    "graduates": [
-      {
-        "name": "工学研究科",
-        "url": "https://www.nitech.ac.jp/examination/in/request.html",
-        "programs": [
-          "工学専攻｜電気・機械工学系（電気電子、機械工学）",
-          "情報工学系（ネットワーク、知能情報、メディア情報、情報数理）",
-          "物理工学系（材料機能、応用物理）",
-          "社会工学系（経営システム）",
-          "複合系（未来通信）"
-        ],
-        "keywords": "电气电子 机械 计算机 网络 智能信息 媒体信息 信息数理 材料 应用物理 经营系统 通信"
-      }
-    ]
-  },
-  {
     "id": "kyutech",
     "name": "九州工業大学",
     "aliases": [
