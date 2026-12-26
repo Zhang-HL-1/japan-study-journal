@@ -59,3 +59,23 @@ test('Pages staging keeps local assets and rewrites shared and collected parts a
   const localPaper = JSON.parse(fs.readFileSync(path.join(root, 'assets/question-bank/tohoku-example/paper.json')));
   assert.deepEqual(localPaper.questions[0].parts, [{ src: localImage, sha256: hash }]);
 });
+
+test('东北大仅补录的两册外托，跨月按目录编号，2023 年 8 月仍用主站', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'tohoku-pages-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const inventory = { schemaVersion: 1, images: {} };
+  const files = ['2017-03-kiso', '2022-02-senmon', '2023-02-kiso', '2023-08-kiso', '2016-08-senmon']
+    .map(session => 'assets/question-bank/tohoku-ee-' + session + '/q1.png');
+  for (const src of files) {
+    const folder = path.join(root, path.dirname(src));
+    fs.mkdirSync(folder, { recursive: true });
+    fs.writeFileSync(path.join(root, src), src);
+    const sha256 = createHash('sha256').update(src).digest('hex');
+    inventory.images[src] = sha256;
+    fs.writeFileSync(path.join(folder, 'paper.json'), JSON.stringify({ questions: [{ parts: [{ src, sha256 }] }] }));
+  }
+  const manifest = path.join(root, 'inventory.json');
+  fs.writeFileSync(manifest, JSON.stringify(inventory));
+  assert.equal(stagePages(root, manifest).hostedImages, 3);
+  assert.deepEqual(files.map(src => fs.existsSync(path.join(root, src))), [false, false, false, true, true]);
+});

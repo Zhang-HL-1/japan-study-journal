@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "id": "tohoku-ee-2021-08-kiso",
+  "title": "东北大学 · 2021年8月实施 · 基础科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "tohoku-ee-2021-08",
+    "schoolId": "tohoku",
+    "school": "東北大学",
+    "graduate": "工学研究科",
+    "major": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+    "year": 2021,
+    "yearBasis": "exam",
+    "subject": "基礎科目",
+    "originalSubject": "基礎科目",
+    "originalName": "202108kiso.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/206b47942396b06684fda6b30e9d3e8b7b509205a66e10ed1083de944fe1dcca.pdf",
+    "sha256": "206b47942396b06684fda6b30e9d3e8b7b509205a66e10ed1083de944fe1dcca",
+    "pageCount": 13,
+    "note": "封面列工学研究科三专攻，其他研究科共用同卷。两册各60分钟、各六选二。实施年月按同场首日或题页记录，跨月场次沿用目录月份。保留原文件名，日英同题合并。"
+  },
+  "commonParts": [
+    {
+      "src": "assets/question-bank/tohoku-ee-2021-08-kiso/common-01.png",
+      "page": 1,
+      "box": [
+        2,
+        19,
+        592,
+        688
+      ],
+      "width": 1180,
+      "height": 1338,
+      "label": "封面 · 基礎科目 · 六选二（PDF 第1页）",
+      "sha256": "563ad758dc5dd3a3027bd2a19ee3c98308ec773499091cd81feb84a2b2d420d0"
+    }
+  ],
+  "questions": [
+    {
+      "id": "tohoku-ee-2021-08-kiso-q1",
+      "number": "問題1",
+      "title": "平行双线的电容与电感",
+      "titleKind": "editorial",
+      "topics": [
+        "電磁気学",
+        "平行双线的电容与电感"
+      ],
+      "summary": "問題1 電磁気学 · PDF 第2至3页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-08-kiso/tohoku-ee-2021-08-kiso-q1-01.png",
+          "page": 2,
+          "box": [
+            66,
+            78,
+            513,
+            664
+          ],
+          "width": 894,
+          "height": 1172,
+          "label": "問題1 電磁気学（PDF 第2页）",
+          "sha256": "a7a9acfb03d36b3f55ce54d6d4a5135190715c4cf82e30e294ffc60d2d0a0344"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-08-kiso/tohoku-ee-2021-08-kiso-q1-02.png",
+          "page": 3,
+          "box": [
+            67,
+            79,
+            514,
+            738
+          ],
+          "width": 894,
+          "height": 1318,
+          "label": "問題1 電磁気学（PDF 第3页）",
+          "sha256": "17369b641ccae785cadd2ded5854e4734ce17a8242a7e18f96fb4be9d382fc35"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2021-08-kiso-q2",
+      "number": "問題2",
+      "title": "功率因数补偿与互感电桥",
+      "titleKind": "editorial",
+      "topics": [
+        "電気回路",
+        "功率因数补偿与互感电桥"
+      ],
+      "summary": "問題2 電気回路 · PDF 第4至5页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-08-kiso/tohoku-ee-2021-08-kiso-q2-01.png",
+          "page": 4,
+          "box": [
+            69,
+            38,
+            528,
+            708
+          ],
+          "width": 918,
+          "height": 1340,
+          "label": "問題2 電気回路（PDF 第4页）",
+          "sha256": "e9eb3e4f30acfcc57cac71deda63851b85129e935d5b94c42919012cc79688be"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-08-kiso/tohoku-ee-2021-08-kiso-q2-02.png",
+          "page": 5,
+          "box": [
+            68,
+            38,
+            529,
+            760
+          ],
+          "width": 922,
+          "height": 1444,
+          "label": "問題2 電気回路（PDF 第5页）",
+          "sha256": "96cafaa2ad6a389227c7dbd1411edfbfb5ab8e721b32fecac67fd6f46f09df3a"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2021-08-kiso-q3",
+      "number": "問題3",
+      "title": "布尔代数中的极大滤子",
+      "titleKind": "editorial",
+      "topics": [
+        "情報基礎1",
+        "布尔代数中的极大滤子"
+      ],
+      "summary": "問題3 情報基礎1 · PDF 第6至7页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-08-kiso/tohoku-ee-2021-08-kiso-q3-01.png",
+          "page": 6,
+          "box": [
+            69,
+            46,
+            528,
+            463
+          ],
+          "width": 918,
+          "height": 834,
+          "label": "問題3 情報基礎1（PDF 第6页）",
+          "sha256": "239c746091e2ba16029f6b79605d4c588f3e6a778e242351d2456e9a771713d0"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-08-kiso/tohoku-ee-2021-08-kiso-q3-02.png",
+          "page": 7,
+          "box": [
+            68,
+            45,
+            527,
+            497
+          ],
+          "width": 918,
+          "height": 904,
+          "label": "問題3 情報基礎1（PDF 第7页）",
+          "sha256": "de908d04d970a7b713aa10914513999681c04a5f48b1a3504bbd0bd992c60742"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2021-08-kiso-q4",
+      "number": "問題4",
+      "title": "完全二叉树与堆排序",
+      "titleKind": "editorial",
+      "topics": [
+        "情報基礎2",
+        "完全二叉树与堆排序"
+      ],
+      "summary": "問題4 情報基礎2 · PDF 第8至9页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-08-kiso/tohoku-ee-2021-08-kiso-q4-01.png",
+          "page": 8,
+          "box": [
+            67,
+            78,
+            514,
+            736
+          ],
+          "width": 894,
+          "height": 1316,
+          "label": "問題4 情報基礎2（PDF 第8页）",
+          "sha256": "4930e4c13ac8b580829fba05443552d07ddd4ad474aa2a9068df890481e3a16c"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-08-kiso/tohoku-ee-2021-08-kiso-q4-02.png",
+          "page": 9,
+          "box": [
+            61,
+            74,
+            508,
+            753
+          ],
+          "width": 894,
+          "height": 1358,
+          "label": "問題4 情報基礎2（PDF 第9页）",
+          "sha256": "bde7ae6b215ae84baca792d9f805af04a398c561a86460d58f6be2cbb1f3875b"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2021-08-kiso-q5",
+      "number": "問題5",
+      "title": "弹簧耦合振动与受迫响应",
+      "titleKind": "editorial",
+      "topics": [
+        "物理基礎",
+        "弹簧耦合振动与受迫响应"
+      ],
+      "summary": "問題5 物理基礎 · PDF 第10至11页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-08-kiso/tohoku-ee-2021-08-kiso-q5-01.png",
+          "page": 10,
+          "box": [
+            68,
+            38,
+            527,
+            735
+          ],
+          "width": 918,
+          "height": 1394,
+          "label": "問題5 物理基礎（PDF 第10页）",
+          "sha256": "a34e50a831075086cdb1844badcdc2b928ff64484d677d68c8caba238cd40d47"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-08-kiso/tohoku-ee-2021-08-kiso-q5-02.png",
+          "page": 11,
+          "box": [
+            0,
+            36,
+            529,
+            751
+          ],
+          "width": 1058,
+          "height": 1430,
+          "label": "問題5 物理基礎（PDF 第11页）",
+          "sha256": "182d9c5b8d6dd5e0adb5e42446cb933fec2fe4cecbc949829f3f0d60f218112e"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2021-08-kiso-q6",
+      "number": "問題6",
+      "title": "对称矩阵幂与傅里叶级数",
+      "titleKind": "editorial",
+      "topics": [
+        "数学基礎",
+        "对称矩阵幂与傅里叶级数"
+      ],
+      "summary": "問題6 数学基礎 · PDF 第12至13页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-08-kiso/tohoku-ee-2021-08-kiso-q6-01.png",
+          "page": 12,
+          "box": [
+            68,
+            39,
+            521,
+            665
+          ],
+          "width": 906,
+          "height": 1252,
+          "label": "問題6 数学基礎（PDF 第12页）",
+          "sha256": "392b71cb7e82e0dc36a9ceb6f7fc9cc20c92898ce73699a2c4be931f7dee59f3"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-08-kiso/tohoku-ee-2021-08-kiso-q6-02.png",
+          "page": 13,
+          "box": [
+            69,
+            39,
+            528,
+            631
+          ],
+          "width": 918,
+          "height": 1184,
+          "label": "問題6 数学基礎（PDF 第13页）",
+          "sha256": "18ba2bce404cdfb9d77ff27fbe331c28e0f951a68ba652d826c10e697a459029"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": true,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "tohoku-ee-2021-08-kiso-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "tohoku-ee-2021-08-kiso-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "tohoku-ee-2021-08-kiso-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "tohoku-ee-2021-08-kiso-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "tohoku-ee-2021-08-kiso-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "tohoku-ee-2021-08-kiso-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "tohoku-ee-2021-08-kiso-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "tohoku-ee-2021-08-kiso-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "tohoku-ee-2021-08-kiso-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "tohoku-ee-2021-08-kiso-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "tohoku-ee-2021-08-kiso-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "tohoku-ee-2021-08-kiso-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    }
+  ]
+}

@@ -707,7 +707,7 @@
       controls.append(button);
     }
     const summary = $('summary');
-    $('status').textContent = major.value + '。2024 年 2 月仍分两册，8 月改为合卷。2017–2022 年无逐题卷。各阶段独立统计，未核实官方配分，不折算整卷分。';
+    $('status').textContent = major.value + '。2024 年 2 月仍分两册，8 月改为合卷。2017–2020 年的两册均缺卷首，仅比较已收录题目。各阶段独立统计，未核实官方配分，不折算整卷分。';
     const nav = el('div', undefined, 'related');
     nav.append(link('2027 年 4 月一般选拔 · 六选三，150 分钟 ↗',
       'https://www.eng.tohoku.ac.jp/media/files/pdf/admission/grad/1_m1_r0904.pdf#page=15'),
@@ -715,7 +715,7 @@
     summary.append(nav);
     const bank = index.questions.filter(r => r.p.startsWith('tohoku-ee-'));
     if (mode !== 'new') {
-      summary.append(el('p', '旧卷按现有题库归档。2005.02 卷首写「電気系・物理情報系群」，2008.08 为「電気・通信工学専攻」「電子工学専攻」，2023.08 已列现三专攻。仅据卷首不能确定更名时间。'));
+      summary.append(el('p', '旧卷按现有题库归档。2005.02 卷首写「電気系・物理情報系群」，2008.08 为「電気・通信工学専攻」「電子工学専攻」，2021.03 已列现三专攻。仅据卷首不能确定更名时间。'));
     }
     for (const period of periods) {
       const { id, title, rule, size, choose, note } = period;
@@ -2118,7 +2118,7 @@
 
   async function start() {
     const [index, ratings] = await Promise.all([
-      fetch(TopicIndex.INDEX_PATH + '?v=20261226-nitech').then(r => {
+      fetch(TopicIndex.INDEX_PATH + '?v=20261226-th').then(r => {
         if (!r.ok) throw new Error('index');
         return r.json();
       }), QuestionDifficulty.load()

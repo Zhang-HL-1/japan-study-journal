@@ -1,0 +1,485 @@
+{
+  "schemaVersion": 1,
+  "id": "tohoku-ee-2022-02-senmon",
+  "title": "东北大学 · 2022年2月实施 · 专门科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "tohoku-ee-2022-02",
+    "schoolId": "tohoku",
+    "school": "東北大学",
+    "graduate": "工学研究科",
+    "major": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+    "year": 2022,
+    "yearBasis": "exam",
+    "subject": "専門科目",
+    "originalSubject": "専門科目",
+    "originalName": "202203senmon.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/919fd450fb62b3a2b40ff66d217133a4aba6658fde494b33f30f73038103471d.pdf",
+    "sha256": "919fd450fb62b3a2b40ff66d217133a4aba6658fde494b33f30f73038103471d",
+    "pageCount": 15,
+    "note": "封面列工学研究科三专攻，其他研究科共用同卷。两册各60分钟、各六选二。实施年月按同场首日或题页记录，跨月场次沿用目录月份。保留原文件名，日英同题合并。"
+  },
+  "commonParts": [
+    {
+      "src": "assets/question-bank/tohoku-ee-2022-02-senmon/common-01.png",
+      "page": 1,
+      "box": [
+        67,
+        60,
+        540,
+        687
+      ],
+      "width": 946,
+      "height": 1254,
+      "label": "封面 · 専門科目 · 六选二（PDF 第1页）",
+      "sha256": "fc26932577752e0c56a0eb2e27b1332bf1000f3b571348b8c231f2aa9ca5c055"
+    }
+  ],
+  "questions": [
+    {
+      "id": "tohoku-ee-2022-02-senmon-q1",
+      "number": "問題1",
+      "title": "RC阶跃响应与饱和磁路",
+      "titleKind": "editorial",
+      "topics": [
+        "電気工学",
+        "RC阶跃响应与饱和磁路"
+      ],
+      "summary": "問題1 電気工学 · PDF 第2至3页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-02-senmon/tohoku-ee-2022-02-senmon-q1-01.png",
+          "page": 2,
+          "box": [
+            66,
+            51,
+            526,
+            778
+          ],
+          "width": 920,
+          "height": 1454,
+          "label": "問題1 電気工学（PDF 第2页）",
+          "sha256": "6e9daf0d10d5850a53fcee58c680d985b9225ce8dbbd399d46a7c0e5e917ec5f"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-02-senmon/tohoku-ee-2022-02-senmon-q1-02.png",
+          "page": 3,
+          "box": [
+            67,
+            44,
+            526,
+            783
+          ],
+          "width": 918,
+          "height": 1478,
+          "label": "問題1 電気工学（PDF 第3页）",
+          "sha256": "7f21126763a725b57042b03417fce0fe4781b3e31af1f3845088bafdba63ec50"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2022-02-senmon-q2",
+      "number": "問題2",
+      "title": "采样保持与频谱恢复",
+      "titleKind": "editorial",
+      "topics": [
+        "通信工学",
+        "采样保持与频谱恢复"
+      ],
+      "summary": "問題2 通信工学 · PDF 第4至5页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-02-senmon/tohoku-ee-2022-02-senmon-q2-01.png",
+          "page": 4,
+          "box": [
+            69,
+            36,
+            527,
+            630
+          ],
+          "width": 916,
+          "height": 1188,
+          "label": "問題2 通信工学（PDF 第4页）",
+          "sha256": "42e85b898056d569bf531eb53dc05cff3edb0ff07a56cdb3373b44d512b9e8bf"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-02-senmon/tohoku-ee-2022-02-senmon-q2-02.png",
+          "page": 5,
+          "box": [
+            68,
+            36,
+            529,
+            666
+          ],
+          "width": 922,
+          "height": 1260,
+          "label": "問題2 通信工学（PDF 第5页）",
+          "sha256": "37f3a7156bc317d2273c9c3f52410bc3f5590215ac88f181dd4f04f1f9fedfe2"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2022-02-senmon-q3",
+      "number": "問題3",
+      "title": "共源放大与CMOS反相器",
+      "titleKind": "editorial",
+      "topics": [
+        "電子工学",
+        "共源放大与CMOS反相器"
+      ],
+      "summary": "問題3 電子工学 · PDF 第6至7页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-02-senmon/tohoku-ee-2022-02-senmon-q3-01.png",
+          "page": 6,
+          "box": [
+            68,
+            37,
+            527,
+            766
+          ],
+          "width": 918,
+          "height": 1458,
+          "label": "問題3 電子工学（PDF 第6页）",
+          "sha256": "f57977087c8b3226dd9ae19de76f165b1c6947c2a365e214a423dedb2213e7a5"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-02-senmon/tohoku-ee-2022-02-senmon-q3-02.png",
+          "page": 7,
+          "box": [
+            68,
+            37,
+            527,
+            764
+          ],
+          "width": 918,
+          "height": 1454,
+          "label": "問題3 電子工学（PDF 第7页）",
+          "sha256": "d30e9c2680c0b6daa3d0e52c04a5f67bc3a45a102429e5c5221721fd372672d1"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2022-02-senmon-q4",
+      "number": "問題4",
+      "title": "Mealy状态机与NAND实现",
+      "titleKind": "editorial",
+      "topics": [
+        "計算機1",
+        "Mealy状态机与NAND实现"
+      ],
+      "summary": "問題4 計算機1 · PDF 第8至11页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-02-senmon/tohoku-ee-2022-02-senmon-q4-01.png",
+          "page": 8,
+          "box": [
+            68,
+            38,
+            526,
+            605
+          ],
+          "width": 916,
+          "height": 1134,
+          "label": "問題4 計算機1（PDF 第8页）",
+          "sha256": "e8bae7343635cd85f89f01d1b115391da0b70fb9c8b14e00819806f5f7ab15f5"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-02-senmon/tohoku-ee-2022-02-senmon-q4-02.png",
+          "page": 9,
+          "box": [
+            69,
+            37,
+            426,
+            545
+          ],
+          "width": 714,
+          "height": 1016,
+          "label": "問題4 計算機1（PDF 第9页）",
+          "sha256": "b14f8f32d513b13862a4297506918a8de3df833d34c2d2e9ef8be3eef03426bb"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-02-senmon/tohoku-ee-2022-02-senmon-q4-03.png",
+          "page": 10,
+          "box": [
+            67,
+            37,
+            526,
+            647
+          ],
+          "width": 918,
+          "height": 1220,
+          "label": "問題4 計算機1（PDF 第10页）",
+          "sha256": "91041ffc9f7fd1b0c863c8318bd31bdacef20f3f8e8dd49f01135be07d8aac1e"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-02-senmon/tohoku-ee-2022-02-senmon-q4-04.png",
+          "page": 11,
+          "box": [
+            69,
+            35,
+            426,
+            527
+          ],
+          "width": 714,
+          "height": 984,
+          "label": "問題4 計算機1（PDF 第11页）",
+          "sha256": "140fa8c34c7f3e104e0941d23ffbcfca592194cbaa95f6c4ffa2e9a81d801bda"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2022-02-senmon-q5",
+      "number": "問題5",
+      "title": "形式语言与逆波兰式",
+      "titleKind": "editorial",
+      "topics": [
+        "計算機2",
+        "形式语言与逆波兰式"
+      ],
+      "summary": "問題5 計算機2 · PDF 第12至13页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-02-senmon/tohoku-ee-2022-02-senmon-q5-01.png",
+          "page": 12,
+          "box": [
+            69,
+            43,
+            528,
+            525
+          ],
+          "width": 918,
+          "height": 964,
+          "label": "問題5 計算機2（PDF 第12页）",
+          "sha256": "4f95027e8e2836a6efff6a2cbd6e9bf30ce8993745bb891284fe3c3121fc67f4"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-02-senmon/tohoku-ee-2022-02-senmon-q5-02.png",
+          "page": 13,
+          "box": [
+            68,
+            43,
+            528,
+            588
+          ],
+          "width": 920,
+          "height": 1090,
+          "label": "問題5 計算機2（PDF 第13页）",
+          "sha256": "aae98bf2daa0c9b1d495c67a05e50912f7b52c0fe9dde3ea0ed39d1a3b376873"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2022-02-senmon-q6",
+      "number": "問題6",
+      "title": "有限深方势阱束缚态",
+      "titleKind": "editorial",
+      "topics": [
+        "物理専門",
+        "有限深方势阱束缚态"
+      ],
+      "summary": "問題6 物理専門 · PDF 第14至15页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-02-senmon/tohoku-ee-2022-02-senmon-q6-01.png",
+          "page": 14,
+          "box": [
+            68,
+            37,
+            530,
+            614
+          ],
+          "width": 924,
+          "height": 1154,
+          "label": "問題6 物理専門（PDF 第14页）",
+          "sha256": "5eee8becaba5246b092444228b38e3834dbc840ec167fcebd34c664a8bb7439d"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-02-senmon/tohoku-ee-2022-02-senmon-q6-02.png",
+          "page": 15,
+          "box": [
+            69,
+            37,
+            527,
+            643
+          ],
+          "width": 916,
+          "height": 1212,
+          "label": "問題6 物理専門（PDF 第15页）",
+          "sha256": "c93e814b6c85ae6cf2d7d7ca97d9d104a98ba639759b8f59c3b16cee78b22322"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": true,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "tohoku-ee-2022-02-senmon-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "tohoku-ee-2022-02-senmon-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "tohoku-ee-2022-02-senmon-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "tohoku-ee-2022-02-senmon-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "tohoku-ee-2022-02-senmon-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "tohoku-ee-2022-02-senmon-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "tohoku-ee-2022-02-senmon-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "tohoku-ee-2022-02-senmon-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "tohoku-ee-2022-02-senmon-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "tohoku-ee-2022-02-senmon-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "tohoku-ee-2022-02-senmon-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "tohoku-ee-2022-02-senmon-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [
+        "tohoku-ee-2022-02-senmon-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "questionIds": [
+        "tohoku-ee-2022-02-senmon-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    }
+  ]
+}

@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 1,
+  "id": "tohoku-ee-2017-08-kiso",
+  "title": "东北大学 · 2017年8月实施 · 基础科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "tohoku-ee-2017-08",
+    "schoolId": "tohoku",
+    "school": "東北大学",
+    "graduate": "工学研究科",
+    "major": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+    "year": 2017,
+    "yearBasis": "exam",
+    "subject": "基礎科目",
+    "originalSubject": "基礎科目",
+    "originalName": "201708kiso.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/792691d4ff11ba6f0aaeabdc3d7971b6ffd9c167b6eaab635436e3ceeaaf978b.pdf",
+    "sha256": "792691d4ff11ba6f0aaeabdc3d7971b6ffd9c167b6eaab635436e3ceeaaf978b",
+    "pageCount": 14,
+    "note": "未附封面，专攻据目录，未推定选答与配分。实施年月按同场首日或题页记录，跨月场次沿用目录月份。保留原文件名，日英同题合并。"
+  },
+  "commonParts": [],
+  "questions": [
+    {
+      "id": "tohoku-ee-2017-08-kiso-q1",
+      "number": "問題1",
+      "title": "直导线与运动方环",
+      "titleKind": "editorial",
+      "topics": [
+        "電磁気学",
+        "直导线与运动方环"
+      ],
+      "summary": "問題1 電磁気学 · PDF 第1至2页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-kiso/tohoku-ee-2017-08-kiso-q1-01.png",
+          "page": 1,
+          "box": [
+            3,
+            3,
+            541,
+            765
+          ],
+          "width": 1076,
+          "height": 1524,
+          "label": "問題1 電磁気学（PDF 第1页）",
+          "sha256": "10241d0fedc845b69def2f196afcfc9c42f1d6961be52450dae8f743cfcab9b6"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-kiso/tohoku-ee-2017-08-kiso-q1-02.png",
+          "page": 2,
+          "box": [
+            4,
+            3,
+            541,
+            747
+          ],
+          "width": 1074,
+          "height": 1488,
+          "label": "問題1 電磁気学（PDF 第2页）",
+          "sha256": "5b3902dc57f437d38e2135def4bfce5ead5b947d39b90003debf9afb3b4bfe97"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2017-08-kiso-q2",
+      "number": "問題2",
+      "title": "等效阻抗与传输线反射",
+      "titleKind": "editorial",
+      "topics": [
+        "電気回路",
+        "等效阻抗与传输线反射"
+      ],
+      "summary": "問題2 電気回路 · PDF 第3至5页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-kiso/tohoku-ee-2017-08-kiso-q2-01.png",
+          "page": 3,
+          "box": [
+            4,
+            3,
+            540,
+            524
+          ],
+          "width": 1072,
+          "height": 1042,
+          "label": "問題2 電気回路（PDF 第3页）",
+          "sha256": "560f49ee359f0cc90ce596ac29c7fd13a771f28c7c624511856f58d0b9711dd2"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-kiso/tohoku-ee-2017-08-kiso-q2-02.png",
+          "page": 4,
+          "box": [
+            3,
+            3,
+            543,
+            584
+          ],
+          "width": 1080,
+          "height": 1162,
+          "label": "問題2 電気回路（PDF 第4页）",
+          "sha256": "fb0d58cd8d3260387eb840583c81f626b822d9ade0e57c6f7374d1f9dafdc249"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-kiso/tohoku-ee-2017-08-kiso-q2-03.png",
+          "page": 5,
+          "box": [
+            3,
+            3,
+            502,
+            766
+          ],
+          "width": 998,
+          "height": 1526,
+          "label": "問題2 電気回路（PDF 第5页）",
+          "sha256": "e84cce882554030f8c51657ac5cb6f3c2a4b74201284b521f3bcf66561337c91"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2017-08-kiso-q3",
+      "number": "問題3",
+      "title": "有限自动机与最少状态",
+      "titleKind": "editorial",
+      "topics": [
+        "情報基礎1",
+        "有限自动机与最少状态"
+      ],
+      "summary": "問題3 情報基礎1 · PDF 第6至7页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-kiso/tohoku-ee-2017-08-kiso-q3-01.png",
+          "page": 6,
+          "box": [
+            26,
+            4,
+            541,
+            756
+          ],
+          "width": 1030,
+          "height": 1504,
+          "label": "問題3 情報基礎1（PDF 第6页）",
+          "sha256": "8dc55e0ad50385a1a0c119c165c2e3440f568aba9fe3c41b46ed5ce06d32eaa3"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-kiso/tohoku-ee-2017-08-kiso-q3-02.png",
+          "page": 7,
+          "box": [
+            3,
+            4,
+            539,
+            364
+          ],
+          "width": 1072,
+          "height": 720,
+          "label": "問題3 情報基礎1（PDF 第7页）",
+          "sha256": "ed82f55b221cb2d303f0c7e8dc9dc87012ecc497cbe520b46f6addfb669efbfc"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2017-08-kiso-q4",
+      "number": "問題4",
+      "title": "整数矩阵生成与递归判定",
+      "titleKind": "editorial",
+      "topics": [
+        "情報基礎2",
+        "整数矩阵生成与递归判定"
+      ],
+      "summary": "問題4 情報基礎2 · PDF 第8至9页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-kiso/tohoku-ee-2017-08-kiso-q4-01.png",
+          "page": 8,
+          "box": [
+            3,
+            5,
+            540,
+            669
+          ],
+          "width": 1074,
+          "height": 1328,
+          "label": "問題4 情報基礎2（PDF 第8页）",
+          "sha256": "8ce28d83dabc0029d9cee7f016dbcb4fde6098cfe787d6288b1586798e605013"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-kiso/tohoku-ee-2017-08-kiso-q4-02.png",
+          "page": 9,
+          "box": [
+            2,
+            5,
+            541,
+            705
+          ],
+          "width": 1078,
+          "height": 1400,
+          "label": "問題4 情報基礎2（PDF 第9页）",
+          "sha256": "5a3ecf5f0803427296ea7df55e235cfc76e48d0d759e01337b1131808ca7ef12"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2017-08-kiso-q5",
+      "number": "問題5",
+      "title": "地球自转与落体偏移",
+      "titleKind": "editorial",
+      "topics": [
+        "物理基礎",
+        "地球自转与落体偏移"
+      ],
+      "summary": "問題5 物理基礎 · PDF 第10至12页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-kiso/tohoku-ee-2017-08-kiso-q5-01.png",
+          "page": 10,
+          "box": [
+            3,
+            27,
+            541,
+            694
+          ],
+          "width": 1076,
+          "height": 1334,
+          "label": "問題5 物理基礎（PDF 第10页）",
+          "sha256": "860e183364c0ec9e102fdad3df0087ceb1be8d2d87882511129a79611cb6d7b6"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-kiso/tohoku-ee-2017-08-kiso-q5-02.png",
+          "page": 11,
+          "box": [
+            3,
+            5,
+            541,
+            764
+          ],
+          "width": 1076,
+          "height": 1518,
+          "label": "問題5 物理基礎（PDF 第11页）",
+          "sha256": "fe836082a065e62c6bef7d44b79a02529d0661b4b6f7326e813173d4b505c49e"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-kiso/tohoku-ee-2017-08-kiso-q5-03.png",
+          "page": 12,
+          "box": [
+            3,
+            4,
+            495,
+            486
+          ],
+          "width": 984,
+          "height": 964,
+          "label": "問題5 物理基礎（PDF 第12页）",
+          "sha256": "e44a3c8ffe38904693ae6b8f3fe1a1ddb7270f7dd4822caf73de7ca44ea31c8c"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2017-08-kiso-q6",
+      "number": "問題6",
+      "title": "同时对角化与拉普拉斯反演",
+      "titleKind": "editorial",
+      "topics": [
+        "数学基礎",
+        "同时对角化与拉普拉斯反演"
+      ],
+      "summary": "問題6 数学基礎 · PDF 第13至14页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-kiso/tohoku-ee-2017-08-kiso-q6-01.png",
+          "page": 13,
+          "box": [
+            3,
+            4,
+            540,
+            720
+          ],
+          "width": 1074,
+          "height": 1432,
+          "label": "問題6 数学基礎（PDF 第13页）",
+          "sha256": "e52b213c5dad99c30e24755dc958e7b4a24b16d27b62a8086ed39e2d0f06e232"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-kiso/tohoku-ee-2017-08-kiso-q6-02.png",
+          "page": 14,
+          "box": [
+            3,
+            4,
+            541,
+            602
+          ],
+          "width": 1076,
+          "height": 1196,
+          "label": "問題6 数学基礎（PDF 第14页）",
+          "sha256": "5a02f281932cc2d5b6fee4b656b03dda2ed1288ebf0f5483cc071d195ea840ba"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [
+        "tohoku-ee-2017-08-kiso-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "tohoku-ee-2017-08-kiso-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "tohoku-ee-2017-08-kiso-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "tohoku-ee-2017-08-kiso-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "tohoku-ee-2017-08-kiso-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "tohoku-ee-2017-08-kiso-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "tohoku-ee-2017-08-kiso-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "tohoku-ee-2017-08-kiso-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "tohoku-ee-2017-08-kiso-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "tohoku-ee-2017-08-kiso-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "tohoku-ee-2017-08-kiso-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "tohoku-ee-2017-08-kiso-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "tohoku-ee-2017-08-kiso-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [
+        "tohoku-ee-2017-08-kiso-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    }
+  ]
+}

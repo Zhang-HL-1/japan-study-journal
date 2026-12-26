@@ -191,7 +191,12 @@ def build(root, manifest, check=False, preview_dir=None):
             rect = fitz.Rect(box)
             if rect.is_empty or not page.rect.contains(rect):
                 raise ValueError('Crop is outside source page')
-            pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=rect, alpha=False)
+            # A scan can be sideways even when the PDF page has no /Rotate.
+            # Keep the crop in the original coordinate system for reproducible review.
+            angle = region.get('scanRotation', 0)
+            if angle not in (0, 90, 180, 270):
+                raise ValueError('Invalid scan rotation')
+            pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale).prerotate(angle), clip=rect, alpha=False)
             png = pix.tobytes('png')
             relative = f'{target}/{prefix}-{n:02}.png'
             assets.append((inside(output_root, relative), png))

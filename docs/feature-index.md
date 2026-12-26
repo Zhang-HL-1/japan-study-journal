@@ -19,7 +19,7 @@
 | [过去问题库](../past-papers.html) | [导入与原卷来源](past-paper-imports.md)、[CSEE 五校补录](past-paper-imports.md#csee-五校电气系补录)、[筛选布局](past-paper-filter-layout.md)、[原卷完成](question-workflow.md) | csee-past-papers、nitech-past-papers、study-room、navigation、paper-practice |
 | [刷题练习](../drill.html) | [练习题录入与判题](practice-authoring.md)、[整卷与逐题区分](question-bank.md) | practice、practice-ui、question-bank-drill、paper-practice |
 | [旧刷题入口](../question-hub.html) | 仅重定向到 drill.html，保留已有书签，实际逻辑在 [practice.js](../practice.js)。 | question-demo |
-| [逐题练习](../question-practice.html) | [逐题格式](question-bank.md)、[题图外部发布](question-images-deployment.md)、[评分准则](difficulty-rubric.md)、[名大电气系全量复评](question-bank-batch-nagoya-ee-2004-2026.md#全量复评) | question-demo、question-year-nav、reader |
+| [逐题练习](../question-practice.html) | [逐题格式](question-bank.md)、[东北大双册补录](tohoku-csee.md)、[题图外部发布](question-images-deployment.md)、[评分准则](difficulty-rubric.md)、[名大电气系全量复评](question-bank-batch-nagoya-ee-2004-2026.md#全量复评) | question-demo、question-year-nav、reader |
 | [按知识点练](../topics.html)与[同类真题对比](../compare.html) | [标签、队列与多题并排](question-workflow.md)、[分类核对表](topic-review.md) | topics、topics-core |
 | [修考报告](../report.html) | [公共统计与十四校实现](question-workflow.md)、[名工大逐题与报告](question-bank-batch-nitech-ee.md)、[分校依据](school-hub.md) | report、report-*、topics |
 | [答案书架](../answers.html) | [书目、题号与 PDF 页码](study-room.md#练习册答案)、[查找逻辑](../answers-core.js) | answers、study-room |

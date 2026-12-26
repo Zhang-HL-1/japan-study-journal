@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "id": "tohoku-ee-2023-02-kiso",
+  "title": "东北大学 · 2023年2月实施 · 基础科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "tohoku-ee-2023-02",
+    "schoolId": "tohoku",
+    "school": "東北大学",
+    "graduate": "工学研究科",
+    "major": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+    "year": 2023,
+    "yearBasis": "exam",
+    "subject": "基礎科目",
+    "originalSubject": "基礎科目",
+    "originalName": "202303kiso.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/52142bd1e45b202eaddfb69403e85d268b08c5ea7d7edd6e3e665c476d37d0f9.pdf",
+    "sha256": "52142bd1e45b202eaddfb69403e85d268b08c5ea7d7edd6e3e665c476d37d0f9",
+    "pageCount": 12,
+    "note": "封面列工学研究科三专攻，其他研究科共用同卷。两册各60分钟、各六选二。实施年月按同场首日或题页记录，跨月场次沿用目录月份。保留原文件名，日英同题合并。"
+  },
+  "renderScale": 2,
+  "commonRegions": [
+    {
+      "page": 1,
+      "box": [
+        1,
+        13,
+        592,
+        686
+      ],
+      "label": "封面 · 基礎科目 · 六选二（PDF 第1页）"
+    }
+  ],
+  "questions": [
+    {
+      "id": "tohoku-ee-2023-02-kiso-q1",
+      "number": "問題1",
+      "title": "真空波动方程与平面波",
+      "titleKind": "editorial",
+      "topics": [
+        "電磁気学",
+        "真空波动方程与平面波"
+      ],
+      "summary": "問題1 電磁気学 · PDF 第2至3页。中文题名用于导航，以原题为准。",
+      "regions": [
+        {
+          "page": 2,
+          "box": [
+            3,
+            9,
+            525,
+            558
+          ],
+          "label": "問題1 電磁気学（PDF 第2页）"
+        },
+        {
+          "page": 3,
+          "box": [
+            2,
+            8,
+            526,
+            610
+          ],
+          "label": "問題1 電磁気学（PDF 第3页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      }
+    },
+    {
+      "id": "tohoku-ee-2023-02-kiso-q2",
+      "number": "問題2",
+      "title": "谐振条件与交流支路设计",
+      "titleKind": "editorial",
+      "topics": [
+        "電気回路",
+        "谐振条件与交流支路设计"
+      ],
+      "summary": "問題2 電気回路 · PDF 第4至5页。中文题名用于导航，以原题为准。",
+      "regions": [
+        {
+          "page": 4,
+          "box": [
+            2,
+            32,
+            526,
+            506
+          ],
+          "label": "問題2 電気回路（PDF 第4页）"
+        },
+        {
+          "page": 5,
+          "box": [
+            1,
+            32,
+            527,
+            595
+          ],
+          "label": "問題2 電気回路（PDF 第5页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      }
+    },
+    {
+      "id": "tohoku-ee-2023-02-kiso-q3",
+      "number": "問題3",
+      "title": "布尔函数最小化与奇偶校验",
+      "titleKind": "editorial",
+      "topics": [
+        "情報基礎1",
+        "布尔函数最小化与奇偶校验"
+      ],
+      "summary": "問題3 情報基礎1 · PDF 第6页。中文题名用于导航，以原题为准。",
+      "regions": [
+        {
+          "page": 6,
+          "box": [
+            2,
+            9,
+            526,
+            724
+          ],
+          "label": "問題3 情報基礎1（PDF 第6页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      }
+    },
+    {
+      "id": "tohoku-ee-2023-02-kiso-q4",
+      "number": "問題4",
+      "title": "图的存储与有序矩阵搜索",
+      "titleKind": "editorial",
+      "topics": [
+        "情報基礎2",
+        "图的存储与有序矩阵搜索"
+      ],
+      "summary": "問題4 情報基礎2 · PDF 第7至8页。中文题名用于导航，以原题为准。",
+      "regions": [
+        {
+          "page": 7,
+          "box": [
+            2,
+            9,
+            511,
+            727
+          ],
+          "label": "問題4 情報基礎2（PDF 第7页）"
+        },
+        {
+          "page": 8,
+          "box": [
+            1,
+            9,
+            513,
+            736
+          ],
+          "label": "問題4 情報基礎2（PDF 第8页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      }
+    },
+    {
+      "id": "tohoku-ee-2023-02-kiso-q5",
+      "number": "問題5",
+      "title": "线轴滚动与悬挂质点",
+      "titleKind": "editorial",
+      "topics": [
+        "物理基礎",
+        "线轴滚动与悬挂质点"
+      ],
+      "summary": "問題5 物理基礎 · PDF 第9至11页。中文题名用于导航，以原题为准。",
+      "regions": [
+        {
+          "page": 9,
+          "box": [
+            2,
+            9,
+            526,
+            749
+          ],
+          "label": "問題5 物理基礎（PDF 第9页）"
+        },
+        {
+          "page": 10,
+          "box": [
+            2,
+            9,
+            528,
+            638
+          ],
+          "label": "問題5 物理基礎（PDF 第10页）"
+        },
+        {
+          "page": 11,
+          "box": [
+            1,
+            9,
+            527,
+            351
+          ],
+          "label": "問題5 物理基礎（PDF 第11页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      }
+    },
+    {
+      "id": "tohoku-ee-2023-02-kiso-q6",
+      "number": "問題6",
+      "title": "若尔当标准形与矩阵幂",
+      "titleKind": "editorial",
+      "topics": [
+        "数学基礎",
+        "若尔当标准形与矩阵幂"
+      ],
+      "summary": "問題6 数学基礎 · PDF 第12页。中文题名用于导航，以原题为准。",
+      "regions": [
+        {
+          "page": 12,
+          "box": [
+            2,
+            9,
+            526,
+            664
+          ],
+          "label": "問題6 数学基礎（PDF 第12页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": true,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "tohoku-ee-2023-02-kiso-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "tohoku-ee-2023-02-kiso-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "tohoku-ee-2023-02-kiso-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "tohoku-ee-2023-02-kiso-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "tohoku-ee-2023-02-kiso-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "tohoku-ee-2023-02-kiso-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "tohoku-ee-2023-02-kiso-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "tohoku-ee-2023-02-kiso-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "tohoku-ee-2023-02-kiso-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "tohoku-ee-2023-02-kiso-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "tohoku-ee-2023-02-kiso-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    }
+  ]
+}

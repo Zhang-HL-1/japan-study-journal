@@ -1,0 +1,485 @@
+{
+  "schemaVersion": 1,
+  "id": "tohoku-ee-2022-08-senmon",
+  "title": "东北大学 · 2022年8月实施 · 专门科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "tohoku-ee-2022-08",
+    "schoolId": "tohoku",
+    "school": "東北大学",
+    "graduate": "工学研究科",
+    "major": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+    "year": 2022,
+    "yearBasis": "exam",
+    "subject": "専門科目",
+    "originalSubject": "専門科目",
+    "originalName": "202208senmon-2.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/720c1fc0af18c97ea0c6d79b14565027232385fb720ca9b64f9f6c21ab317516.pdf",
+    "sha256": "720c1fc0af18c97ea0c6d79b14565027232385fb720ca9b64f9f6c21ab317516",
+    "pageCount": 15,
+    "note": "封面列工学研究科三专攻，其他研究科共用同卷。两册各60分钟、各六选二。实施年月按同场首日或题页记录，跨月场次沿用目录月份。保留原文件名，日英同题合并。"
+  },
+  "commonParts": [
+    {
+      "src": "assets/question-bank/tohoku-ee-2022-08-senmon/common-01.png",
+      "page": 1,
+      "box": [
+        1,
+        17,
+        594,
+        689
+      ],
+      "width": 1186,
+      "height": 1344,
+      "label": "封面 · 専門科目 · 六选二（PDF 第1页）",
+      "sha256": "07a8a7a899b0354b519c0e5ffafea5060e908853891191e7f9385b47ade0d256"
+    }
+  ],
+  "questions": [
+    {
+      "id": "tohoku-ee-2022-08-senmon-q1",
+      "number": "問題1",
+      "title": "波特图与带气隙磁路",
+      "titleKind": "editorial",
+      "topics": [
+        "電気工学",
+        "波特图与带气隙磁路"
+      ],
+      "summary": "問題1 電気工学 · PDF 第2至5页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-08-senmon/tohoku-ee-2022-08-senmon-q1-01.png",
+          "page": 2,
+          "box": [
+            69,
+            41,
+            530,
+            610
+          ],
+          "width": 922,
+          "height": 1138,
+          "label": "問題1 電気工学（PDF 第2页）",
+          "sha256": "f91923c94b05ee20a84d1c289c28d2d262eb692fab42446a77b36801e59a7c6a"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-08-senmon/tohoku-ee-2022-08-senmon-q1-02.png",
+          "page": 3,
+          "box": [
+            69,
+            41,
+            475,
+            757
+          ],
+          "width": 812,
+          "height": 1432,
+          "label": "問題1 電気工学（PDF 第3页）",
+          "sha256": "16fd21190fdf7609d8fbf95249eddcdae1c6eaf8e58adec3729a2046076c6b34"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-08-senmon/tohoku-ee-2022-08-senmon-q1-03.png",
+          "page": 4,
+          "box": [
+            69,
+            42,
+            531,
+            671
+          ],
+          "width": 924,
+          "height": 1258,
+          "label": "問題1 電気工学（PDF 第4页）",
+          "sha256": "c1af5cca31940ef63e8877c17e7c2e89ec15107fb41111fbda5151b4c6f3a4e9"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-08-senmon/tohoku-ee-2022-08-senmon-q1-04.png",
+          "page": 5,
+          "box": [
+            70,
+            42,
+            476,
+            757
+          ],
+          "width": 812,
+          "height": 1430,
+          "label": "問題1 電気工学（PDF 第5页）",
+          "sha256": "40cf8af668698f911a7bff55fd0684467850e3c0bd8edbe879ea64ea9bd0ebd2"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2022-08-senmon-q2",
+      "number": "問題2",
+      "title": "二进制调制与加窗频谱",
+      "titleKind": "editorial",
+      "topics": [
+        "通信工学",
+        "二进制调制与加窗频谱"
+      ],
+      "summary": "問題2 通信工学 · PDF 第6至7页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-08-senmon/tohoku-ee-2022-08-senmon-q2-01.png",
+          "page": 6,
+          "box": [
+            70,
+            41,
+            530,
+            599
+          ],
+          "width": 920,
+          "height": 1116,
+          "label": "問題2 通信工学（PDF 第6页）",
+          "sha256": "29b7d99530b91edb11fb604724ac55fd8d4c694bb569add9812ce4ebd40a15fe"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-08-senmon/tohoku-ee-2022-08-senmon-q2-02.png",
+          "page": 7,
+          "box": [
+            68,
+            41,
+            530,
+            599
+          ],
+          "width": 924,
+          "height": 1116,
+          "label": "問題2 通信工学（PDF 第7页）",
+          "sha256": "a297bb8c9d6a3d5e2fa5ce6cf10c127d2527849e81f1ada3b8a7d4b74f56d13e"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2022-08-senmon-q3",
+      "number": "問題3",
+      "title": "MOS差分放大与共模增益",
+      "titleKind": "editorial",
+      "topics": [
+        "電子工学",
+        "MOS差分放大与共模增益"
+      ],
+      "summary": "問題3 電子工学 · PDF 第8至9页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-08-senmon/tohoku-ee-2022-08-senmon-q3-01.png",
+          "page": 8,
+          "box": [
+            69,
+            41,
+            529,
+            725
+          ],
+          "width": 920,
+          "height": 1368,
+          "label": "問題3 電子工学（PDF 第8页）",
+          "sha256": "3fb9470269ffc5f7e35a7ce8d50b79dbbbc7af37c3ed322f1605d64c0ed942f0"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-08-senmon/tohoku-ee-2022-08-senmon-q3-02.png",
+          "page": 9,
+          "box": [
+            69,
+            42,
+            531,
+            733
+          ],
+          "width": 924,
+          "height": 1382,
+          "label": "問題3 電子工学（PDF 第9页）",
+          "sha256": "7a5c3afc0232a2500122488e0b8cf07b10cf50e674d1803c32e62e09788220c2"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2022-08-senmon-q4",
+      "number": "問題4",
+      "title": "卡诺图与连续码检测",
+      "titleKind": "editorial",
+      "topics": [
+        "計算機1",
+        "卡诺图与连续码检测"
+      ],
+      "summary": "問題4 計算機1 · PDF 第10至11页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-08-senmon/tohoku-ee-2022-08-senmon-q4-01.png",
+          "page": 10,
+          "box": [
+            69,
+            39,
+            528,
+            596
+          ],
+          "width": 918,
+          "height": 1114,
+          "label": "問題4 計算機1（PDF 第10页）",
+          "sha256": "2ea7d44fc747822fe650b23461216cd89d2aa5216cbea2a440206964e3cb84e8"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-08-senmon/tohoku-ee-2022-08-senmon-q4-02.png",
+          "page": 11,
+          "box": [
+            68,
+            39,
+            529,
+            632
+          ],
+          "width": 922,
+          "height": 1186,
+          "label": "問題4 計算機1（PDF 第11页）",
+          "sha256": "43f6b0ff68916d72ce18e1627d8a96eedfd921b77f0feed83be8aa29b144e71c"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2022-08-senmon-q5",
+      "number": "問題5",
+      "title": "文法等价与波兰式",
+      "titleKind": "editorial",
+      "topics": [
+        "計算機2",
+        "文法等价与波兰式"
+      ],
+      "summary": "問題5 計算機2 · PDF 第12至13页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-08-senmon/tohoku-ee-2022-08-senmon-q5-01.png",
+          "page": 12,
+          "box": [
+            69,
+            46,
+            528,
+            559
+          ],
+          "width": 918,
+          "height": 1026,
+          "label": "問題5 計算機2（PDF 第12页）",
+          "sha256": "2c92cb55066d43880ad9300b0eed757d12779e20b476466732e5b44a525e7d1a"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-08-senmon/tohoku-ee-2022-08-senmon-q5-02.png",
+          "page": 13,
+          "box": [
+            68,
+            46,
+            528,
+            610
+          ],
+          "width": 920,
+          "height": 1128,
+          "label": "問題5 計算機2（PDF 第13页）",
+          "sha256": "ea6a55879ee90935a5eb527b0910fee4e7a29a8805032b2264cc1532e853e420"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2022-08-senmon-q6",
+      "number": "問題6",
+      "title": "势阶散射与概率流",
+      "titleKind": "editorial",
+      "topics": [
+        "物理専門",
+        "势阶散射与概率流"
+      ],
+      "summary": "問題6 物理専門 · PDF 第14至15页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-08-senmon/tohoku-ee-2022-08-senmon-q6-01.png",
+          "page": 14,
+          "box": [
+            69,
+            40,
+            531,
+            605
+          ],
+          "width": 924,
+          "height": 1130,
+          "label": "問題6 物理専門（PDF 第14页）",
+          "sha256": "2b51dcd86427aee9c4bcca52b9c131131883785e03d43ebaad10ba899ed900a8"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2022-08-senmon/tohoku-ee-2022-08-senmon-q6-02.png",
+          "page": 15,
+          "box": [
+            68,
+            40,
+            528,
+            594
+          ],
+          "width": 920,
+          "height": 1108,
+          "label": "問題6 物理専門（PDF 第15页）",
+          "sha256": "723f8793ffe5d2ea363a8dc8ea67085479d0a96bea060d19b23cd3207231a4d8"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": true,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "tohoku-ee-2022-08-senmon-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "tohoku-ee-2022-08-senmon-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "tohoku-ee-2022-08-senmon-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "tohoku-ee-2022-08-senmon-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "tohoku-ee-2022-08-senmon-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "tohoku-ee-2022-08-senmon-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "tohoku-ee-2022-08-senmon-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "tohoku-ee-2022-08-senmon-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "tohoku-ee-2022-08-senmon-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "tohoku-ee-2022-08-senmon-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "tohoku-ee-2022-08-senmon-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "tohoku-ee-2022-08-senmon-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [
+        "tohoku-ee-2022-08-senmon-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "questionIds": [
+        "tohoku-ee-2022-08-senmon-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    }
+  ]
+}

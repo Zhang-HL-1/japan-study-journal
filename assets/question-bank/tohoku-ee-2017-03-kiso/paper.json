@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 1,
+  "id": "tohoku-ee-2017-03-kiso",
+  "title": "东北大学 · 2017年3月实施 · 基础科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "tohoku-ee-2017-03",
+    "schoolId": "tohoku",
+    "school": "東北大学",
+    "graduate": "工学研究科",
+    "major": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+    "year": 2017,
+    "yearBasis": "exam",
+    "subject": "基礎科目",
+    "originalSubject": "基礎科目",
+    "originalName": "201703kiso.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/af40e48f6faa1c31022bd24ee296e5a3cdd1d6585dd2e11e1d882b8e68132d62.pdf",
+    "sha256": "af40e48f6faa1c31022bd24ee296e5a3cdd1d6585dd2e11e1d882b8e68132d62",
+    "pageCount": 13,
+    "note": "未附封面，专攻据目录，未推定选答与配分。实施年月按同场首日或题页记录，跨月场次沿用目录月份。保留原文件名，日英同题合并。"
+  },
+  "commonParts": [],
+  "questions": [
+    {
+      "id": "tohoku-ee-2017-03-kiso-q1",
+      "number": "問題1",
+      "title": "双圆柱导体的场与能量",
+      "titleKind": "editorial",
+      "topics": [
+        "電磁気学",
+        "双圆柱导体的场与能量"
+      ],
+      "summary": "問題1 電磁気学 · PDF 第1至2页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-03-kiso/tohoku-ee-2017-03-kiso-q1-01.png",
+          "page": 1,
+          "box": [
+            4,
+            3,
+            530,
+            734
+          ],
+          "width": 1052,
+          "height": 1462,
+          "label": "問題1 電磁気学（PDF 第1页）",
+          "sha256": "e3a8f509429ca7e2dbdebf549f487897513d3f43fb82d2c876ffaac8871d6b91"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-03-kiso/tohoku-ee-2017-03-kiso-q1-02.png",
+          "page": 2,
+          "box": [
+            4,
+            3,
+            528,
+            751
+          ],
+          "width": 1048,
+          "height": 1496,
+          "label": "問題1 電磁気学（PDF 第2页）",
+          "sha256": "538d51dfca403ba311feda01e0517ed042a8357588ed74169c590c0ebd362f18"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2017-03-kiso-q2",
+      "number": "問題2",
+      "title": "电桥阻抗与短路线匹配",
+      "titleKind": "editorial",
+      "topics": [
+        "電気回路",
+        "电桥阻抗与短路线匹配"
+      ],
+      "summary": "問題2 電気回路 · PDF 第3至4页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-03-kiso/tohoku-ee-2017-03-kiso-q2-01.png",
+          "page": 3,
+          "box": [
+            4,
+            3,
+            531,
+            752
+          ],
+          "width": 1054,
+          "height": 1498,
+          "label": "問題2 電気回路（PDF 第3页）",
+          "sha256": "8d5c8fb6bf70712aec57bc805299b1051d0dddc77acef78ab84d099d4575530b"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-03-kiso/tohoku-ee-2017-03-kiso-q2-02.png",
+          "page": 4,
+          "box": [
+            4,
+            3,
+            529,
+            753
+          ],
+          "width": 1050,
+          "height": 1500,
+          "label": "問題2 電気回路（PDF 第4页）",
+          "sha256": "90a815e39a2556840f9383ec331556188f90546c11b9518455f033b387ff1f31"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2017-03-kiso-q3",
+      "number": "問題3",
+      "title": "布尔差分与异或展开",
+      "titleKind": "editorial",
+      "topics": [
+        "情報基礎1",
+        "布尔差分与异或展开"
+      ],
+      "summary": "問題3 情報基礎1 · PDF 第5页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-03-kiso/tohoku-ee-2017-03-kiso-q3-01.png",
+          "page": 5,
+          "box": [
+            4,
+            3,
+            529,
+            663
+          ],
+          "width": 1050,
+          "height": 1320,
+          "label": "問題3 情報基礎1（PDF 第5页）",
+          "sha256": "571b58e0d168669dfa3b60c959abaaccb2d7f49a0e0b59596924a3080179155b"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2017-03-kiso-q4",
+      "number": "問題4",
+      "title": "格点路径与动态规划",
+      "titleKind": "editorial",
+      "topics": [
+        "情報基礎2",
+        "格点路径与动态规划"
+      ],
+      "summary": "問題4 情報基礎2 · PDF 第6至8页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-03-kiso/tohoku-ee-2017-03-kiso-q4-01.png",
+          "page": 6,
+          "box": [
+            4,
+            3,
+            516,
+            665
+          ],
+          "width": 1024,
+          "height": 1324,
+          "label": "問題4 情報基礎2（PDF 第6页）",
+          "sha256": "f68360e28798b3486c0eda38cb17d45c25b8cb2ddf60060a78de0c519acbbed2"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-03-kiso/tohoku-ee-2017-03-kiso-q4-02.png",
+          "page": 7,
+          "box": [
+            4,
+            3,
+            516,
+            673
+          ],
+          "width": 1024,
+          "height": 1340,
+          "label": "問題4 情報基礎2（PDF 第7页）",
+          "sha256": "83d6925dc6e912785a11f284fd41881f20a176db83021242998756def7122fe2"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-03-kiso/tohoku-ee-2017-03-kiso-q4-03.png",
+          "page": 8,
+          "box": [
+            3,
+            3,
+            505,
+            711
+          ],
+          "width": 1004,
+          "height": 1416,
+          "label": "問題4 情報基礎2（PDF 第8页）",
+          "sha256": "dc3dcbb7b4192f4b97673f5b8a5ecf9dbe969cf0f6b225f28da88894eac54218"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2017-03-kiso-q5",
+      "number": "問題5",
+      "title": "旋转系中脱离轮缘的质点",
+      "titleKind": "editorial",
+      "topics": [
+        "物理基礎",
+        "旋转系中脱离轮缘的质点"
+      ],
+      "summary": "問題5 物理基礎 · PDF 第9至11页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-03-kiso/tohoku-ee-2017-03-kiso-q5-01.png",
+          "page": 9,
+          "box": [
+            4,
+            2,
+            528,
+            641
+          ],
+          "width": 1048,
+          "height": 1278,
+          "label": "問題5 物理基礎（PDF 第9页）",
+          "sha256": "dd15832d3c606395c26b2609a58a6f4e5c366a48eb1526699589bae4b1b2d9ac"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-03-kiso/tohoku-ee-2017-03-kiso-q5-02.png",
+          "page": 10,
+          "box": [
+            3,
+            2,
+            530,
+            747
+          ],
+          "width": 1054,
+          "height": 1490,
+          "label": "問題5 物理基礎（PDF 第10页）",
+          "sha256": "0af2ef5052510f9caa94e17563720deb16da20ce2fcd45be374f2aa8a68d125d"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-03-kiso/tohoku-ee-2017-03-kiso-q5-03.png",
+          "page": 11,
+          "box": [
+            4,
+            2,
+            529,
+            523
+          ],
+          "width": 1050,
+          "height": 1042,
+          "label": "問題5 物理基礎（PDF 第11页）",
+          "sha256": "56c24118181c158a31be36b7b73442f257fb6f301aa5ab51fb89f40842f7383d"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2017-03-kiso-q6",
+      "number": "問題6",
+      "title": "正定二次型与留数积分",
+      "titleKind": "editorial",
+      "topics": [
+        "数学基礎",
+        "正定二次型与留数积分"
+      ],
+      "summary": "問題6 数学基礎 · PDF 第12至13页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-03-kiso/tohoku-ee-2017-03-kiso-q6-01.png",
+          "page": 12,
+          "box": [
+            3,
+            1,
+            530,
+            674
+          ],
+          "width": 1054,
+          "height": 1346,
+          "label": "問題6 数学基礎（PDF 第12页）",
+          "sha256": "0556b2218d886a129321eb899805853557d90449a0dab7bda4402ba9b940150c"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-03-kiso/tohoku-ee-2017-03-kiso-q6-02.png",
+          "page": 13,
+          "box": [
+            3,
+            0,
+            530,
+            742
+          ],
+          "width": 1054,
+          "height": 1484,
+          "label": "問題6 数学基礎（PDF 第13页）",
+          "sha256": "d86a0e7bea93d9ff27be8c01d41715c1647eb1007fda4609b2c75252004344c9"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [
+        "tohoku-ee-2017-03-kiso-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "tohoku-ee-2017-03-kiso-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "tohoku-ee-2017-03-kiso-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "tohoku-ee-2017-03-kiso-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "tohoku-ee-2017-03-kiso-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "tohoku-ee-2017-03-kiso-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "tohoku-ee-2017-03-kiso-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "tohoku-ee-2017-03-kiso-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "tohoku-ee-2017-03-kiso-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "tohoku-ee-2017-03-kiso-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "tohoku-ee-2017-03-kiso-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "tohoku-ee-2017-03-kiso-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "tohoku-ee-2017-03-kiso-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    }
+  ]
+}
