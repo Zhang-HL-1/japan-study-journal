@@ -44878,6 +44878,1545 @@
       ],
       "sourceBatch": "utokyo-ee-archive-20261107",
       "sourceNote": "用户提供的东京大学电气系过去问扫描卷，PDF字节原样保存。用户确认是2025年。抽查页面未见实施日、未见年度、未见大学名或専攻名，不猜测实施日，不编 examDates。paperYear 与 examYear 用用户确认的 2025，yearBasis 为 exam，yearEvidence 为 user-confirmed。不写 admissionYears。页上有 Sample 水印，不把水印当成考试年度。同一 PDF：日文問題1至問題6在第1–12页，英文 Problem 1至 Problem 6在第13–20页和第22–25页；第21页只有 Sample 水印、没有试题。两个入口共用原件，不拆文件。科目不能收成单独的数学或物理：日文页眉是問題1–6，英文页眉是 Problem 1–6，可见内容包括导体板电磁、电路与MOS、信息与信号、逻辑电路与程序、量子与MOS、控制与直流电机。目录 department 按用户指定为「電気系工学専攻」。未做逐题拆分。无解答。"
+    },
+    {
+      "id": "nitech-ee-2027",
+      "universityId": "nitech",
+      "title": "2027年度 · 電気電子 · 一般専門試験",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "博士前期課程・一般",
+      "paperYear": 2027,
+      "yearBasis": "academic",
+      "originalYear": "2027年度",
+      "yearEvidence": "cover",
+      "admissionYears": [
+        2027
+      ],
+      "subjects": [
+        "制御工学A",
+        "電気回路",
+        "電磁気学",
+        "電子回路"
+      ],
+      "files": [
+        {
+          "label": "一般 · PDF 1–16 页",
+          "kind": "question",
+          "originalName": "NITech-EE-2027.pdf",
+          "sha256": "175ed4130aa10a31419909101e32e2c1e70188159c112d74ae0e1a118f883d6a",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/175ed4130aa10a31419909101e32e2c1e70188159c112d74ae0e1a118f883d6a.pdf",
+          "byteSize": 1971681,
+          "pages": 26,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2027.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 16
+        }
+      ],
+      "sourceNote": "年度按卷面。本入口为一般卷，见 PDF 第 1–16 页。下载为两种选拔的原合册。"
+    },
+    {
+      "id": "nitech-ee-2027-international",
+      "universityId": "nitech",
+      "title": "2027年度 · 電気電子 · 私費外国人留学生専門試験",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "博士前期課程・私費外国人留学生",
+      "paperYear": 2027,
+      "yearBasis": "academic",
+      "originalYear": "2027年度",
+      "yearEvidence": "cover",
+      "admissionYears": [
+        2027
+      ],
+      "subjects": [
+        "電気回路",
+        "電磁気学"
+      ],
+      "files": [
+        {
+          "label": "私費外国人留学生 · PDF 17–26 页",
+          "kind": "question",
+          "originalName": "NITech-EE-2027.pdf",
+          "sha256": "175ed4130aa10a31419909101e32e2c1e70188159c112d74ae0e1a118f883d6a",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/175ed4130aa10a31419909101e32e2c1e70188159c112d74ae0e1a118f883d6a.pdf",
+          "byteSize": 1971681,
+          "pages": 26,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2027.pdf"
+          ],
+          "startPage": 17,
+          "endPage": 26
+        }
+      ],
+      "sourceNote": "年度按卷面。本入口为私费外国人留学生卷，见 PDF 第 17–26 页。下载为两种选拔的原合册。"
+    },
+    {
+      "id": "nitech-ee-2026",
+      "universityId": "nitech",
+      "title": "2026年度 · 電気電子 · 一般専門試験",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "博士前期課程・一般",
+      "paperYear": 2026,
+      "yearBasis": "academic",
+      "originalYear": "2026年度",
+      "yearEvidence": "cover",
+      "admissionYears": [
+        2026
+      ],
+      "subjects": [
+        "制御工学A",
+        "電気回路",
+        "電磁気学",
+        "電子回路"
+      ],
+      "files": [
+        {
+          "label": "一般 · PDF 1–17 页",
+          "kind": "question",
+          "originalName": "NITech-EE-2026.pdf",
+          "sha256": "f48da304ff8b7135a49696bc966f15549d6af2dc8e13630061cff3af40b1fc10",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/f48da304ff8b7135a49696bc966f15549d6af2dc8e13630061cff3af40b1fc10.pdf",
+          "byteSize": 1003485,
+          "pages": 28,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2026.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 17
+        }
+      ],
+      "sourceNote": "年度按卷面。本入口为一般卷，见 PDF 第 1–17 页。下载为两种选拔的原合册。"
+    },
+    {
+      "id": "nitech-ee-2026-international",
+      "universityId": "nitech",
+      "title": "2026年度 · 電気電子 · 私費外国人留学生専門試験",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "博士前期課程・私費外国人留学生",
+      "paperYear": 2026,
+      "yearBasis": "academic",
+      "originalYear": "2026年度",
+      "yearEvidence": "cover",
+      "admissionYears": [
+        2026
+      ],
+      "subjects": [
+        "電気回路",
+        "電磁気学"
+      ],
+      "files": [
+        {
+          "label": "私費外国人留学生 · PDF 18–28 页",
+          "kind": "question",
+          "originalName": "NITech-EE-2026.pdf",
+          "sha256": "f48da304ff8b7135a49696bc966f15549d6af2dc8e13630061cff3af40b1fc10",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/f48da304ff8b7135a49696bc966f15549d6af2dc8e13630061cff3af40b1fc10.pdf",
+          "byteSize": 1003485,
+          "pages": 28,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2026.pdf"
+          ],
+          "startPage": 18,
+          "endPage": 28
+        }
+      ],
+      "sourceNote": "年度按卷面。本入口为私费外国人留学生卷，见 PDF 第 18–28 页。下载为两种选拔的原合册。"
+    },
+    {
+      "id": "nitech-ee-2025",
+      "universityId": "nitech",
+      "title": "2025年度 · 電気電子 · 一般専門試験",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "博士前期課程・一般",
+      "paperYear": 2025,
+      "yearBasis": "academic",
+      "originalYear": "2025年度",
+      "yearEvidence": "cover",
+      "admissionYears": [
+        2025
+      ],
+      "subjects": [
+        "制御工学",
+        "電気回路",
+        "電磁気学",
+        "電子回路"
+      ],
+      "files": [
+        {
+          "label": "一般 · PDF 1–9 页",
+          "kind": "question",
+          "originalName": "NITech-EE-2025.pdf",
+          "sha256": "d85b55cb0b10da40a8a96e87256889f6e244e26851e2539b3929b0adbb6dce65",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/d85b55cb0b10da40a8a96e87256889f6e244e26851e2539b3929b0adbb6dce65.pdf",
+          "byteSize": 657109,
+          "pages": 15,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2025.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 9
+        }
+      ],
+      "sourceNote": "年度按卷面。本入口为一般卷，见 PDF 第 1–9 页。下载为两种选拔的原合册。"
+    },
+    {
+      "id": "nitech-ee-2025-international",
+      "universityId": "nitech",
+      "title": "2025年度 · 電気電子 · 私費外国人留学生専門試験",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "博士前期課程・私費外国人留学生",
+      "paperYear": 2025,
+      "yearBasis": "academic",
+      "originalYear": "2025年度",
+      "yearEvidence": "cover",
+      "admissionYears": [
+        2025
+      ],
+      "subjects": [
+        "電気回路",
+        "電磁気学"
+      ],
+      "files": [
+        {
+          "label": "私費外国人留学生 · PDF 10–15 页",
+          "kind": "question",
+          "originalName": "NITech-EE-2025.pdf",
+          "sha256": "d85b55cb0b10da40a8a96e87256889f6e244e26851e2539b3929b0adbb6dce65",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/d85b55cb0b10da40a8a96e87256889f6e244e26851e2539b3929b0adbb6dce65.pdf",
+          "byteSize": 657109,
+          "pages": 15,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2025.pdf"
+          ],
+          "startPage": 10,
+          "endPage": 15
+        }
+      ],
+      "sourceNote": "年度按卷面。本入口为私费外国人留学生卷，见 PDF 第 10–15 页。下载为两种选拔的原合册。"
+    },
+    {
+      "id": "nitech-ee-2024",
+      "universityId": "nitech",
+      "title": "2024年度 · 電気電子 · 一般専門試験",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "博士前期課程・一般",
+      "paperYear": 2024,
+      "yearBasis": "academic",
+      "originalYear": "2024年度",
+      "yearEvidence": "cover",
+      "admissionYears": [
+        2024
+      ],
+      "subjects": [
+        "制御工学",
+        "電気回路",
+        "電磁気学",
+        "電子回路"
+      ],
+      "files": [
+        {
+          "label": "一般 · PDF 1–8 页",
+          "kind": "question",
+          "originalName": "NITech-EE-2024.pdf",
+          "sha256": "c884650cfbf30a44d40b32d3398b8b19b9f0b1d620899517c56d174d424e00c5",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/c884650cfbf30a44d40b32d3398b8b19b9f0b1d620899517c56d174d424e00c5.pdf",
+          "byteSize": 635823,
+          "pages": 13,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2024.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 8
+        }
+      ],
+      "sourceNote": "年度按卷面。本入口为一般卷，见 PDF 第 1–8 页。下载为两种选拔的原合册。"
+    },
+    {
+      "id": "nitech-ee-2024-international",
+      "universityId": "nitech",
+      "title": "2024年度 · 電気電子 · 私費外国人留学生専門試験",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "博士前期課程・私費外国人留学生",
+      "paperYear": 2024,
+      "yearBasis": "academic",
+      "originalYear": "2024年度",
+      "yearEvidence": "cover",
+      "admissionYears": [
+        2024
+      ],
+      "subjects": [
+        "電気回路",
+        "電磁気学"
+      ],
+      "files": [
+        {
+          "label": "私費外国人留学生 · PDF 9–13 页",
+          "kind": "question",
+          "originalName": "NITech-EE-2024.pdf",
+          "sha256": "c884650cfbf30a44d40b32d3398b8b19b9f0b1d620899517c56d174d424e00c5",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/c884650cfbf30a44d40b32d3398b8b19b9f0b1d620899517c56d174d424e00c5.pdf",
+          "byteSize": 635823,
+          "pages": 13,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2024.pdf"
+          ],
+          "startPage": 9,
+          "endPage": 13
+        }
+      ],
+      "sourceNote": "年度按卷面。本入口为私费外国人留学生卷，见 PDF 第 9–13 页。下载为两种选拔的原合册。"
+    },
+    {
+      "id": "nitech-ee-2023",
+      "universityId": "nitech",
+      "title": "2023年度 · 電気電子 · 一般専門試験",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "博士前期課程・一般",
+      "paperYear": 2023,
+      "yearBasis": "academic",
+      "originalYear": "2023年度",
+      "yearEvidence": "cover",
+      "admissionYears": [
+        2023
+      ],
+      "subjects": [
+        "制御工学",
+        "電気回路",
+        "電磁気学",
+        "電子回路"
+      ],
+      "files": [
+        {
+          "label": "一般 · PDF 1–8 页",
+          "kind": "question",
+          "originalName": "NITech-EE-2023.pdf",
+          "sha256": "7a1e3888eaf80442c3c4bb4634b412530f601599a4e8bf8e234ace2457dcdece",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/7a1e3888eaf80442c3c4bb4634b412530f601599a4e8bf8e234ace2457dcdece.pdf",
+          "byteSize": 613660,
+          "pages": 13,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2023.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 8
+        }
+      ],
+      "sourceNote": "年度按卷面。本入口为一般卷，见 PDF 第 1–8 页。下载为两种选拔的原合册。"
+    },
+    {
+      "id": "nitech-ee-2023-international",
+      "universityId": "nitech",
+      "title": "2023年度 · 電気電子 · 私費外国人留学生専門試験",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "博士前期課程・私費外国人留学生",
+      "paperYear": 2023,
+      "yearBasis": "academic",
+      "originalYear": "2023年度",
+      "yearEvidence": "cover",
+      "admissionYears": [
+        2023
+      ],
+      "subjects": [
+        "電気回路",
+        "電磁気学"
+      ],
+      "files": [
+        {
+          "label": "私費外国人留学生 · PDF 9–13 页",
+          "kind": "question",
+          "originalName": "NITech-EE-2023.pdf",
+          "sha256": "7a1e3888eaf80442c3c4bb4634b412530f601599a4e8bf8e234ace2457dcdece",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/7a1e3888eaf80442c3c4bb4634b412530f601599a4e8bf8e234ace2457dcdece.pdf",
+          "byteSize": 613660,
+          "pages": 13,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2023.pdf"
+          ],
+          "startPage": 9,
+          "endPage": 13
+        }
+      ],
+      "sourceNote": "年度按卷面。本入口为私费外国人留学生卷，见 PDF 第 9–13 页。下载为两种选拔的原合册。"
+    },
+    {
+      "id": "nitech-ee-2022",
+      "universityId": "nitech",
+      "title": "2022年度 · 電気電子 · 一般専門試験",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "博士前期課程・一般",
+      "paperYear": 2022,
+      "yearBasis": "academic",
+      "originalYear": "2022年度",
+      "yearEvidence": "cover",
+      "admissionYears": [
+        2022
+      ],
+      "subjects": [
+        "制御工学",
+        "電気回路",
+        "電磁気学",
+        "電子回路"
+      ],
+      "files": [
+        {
+          "label": "一般 · PDF 1–8 页",
+          "kind": "question",
+          "originalName": "NITech-EE-2022.pdf",
+          "sha256": "1144338a6f23eafdf93443f2ff1f11f9d88e411a7d9effb5b7830cb862e438e3",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/1144338a6f23eafdf93443f2ff1f11f9d88e411a7d9effb5b7830cb862e438e3.pdf",
+          "byteSize": 4575073,
+          "pages": 13,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2022.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 8
+        }
+      ],
+      "sourceNote": "年度按卷面。本入口为一般卷，见 PDF 第 1–8 页。下载为两种选拔的原合册。"
+    },
+    {
+      "id": "nitech-ee-2022-international",
+      "universityId": "nitech",
+      "title": "2022年度 · 電気電子 · 私費外国人留学生専門試験",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "博士前期課程・私費外国人留学生",
+      "paperYear": 2022,
+      "yearBasis": "academic",
+      "originalYear": "2022年度",
+      "yearEvidence": "cover",
+      "admissionYears": [
+        2022
+      ],
+      "subjects": [
+        "電気回路",
+        "電磁気学"
+      ],
+      "files": [
+        {
+          "label": "私費外国人留学生 · PDF 9–13 页",
+          "kind": "question",
+          "originalName": "NITech-EE-2022.pdf",
+          "sha256": "1144338a6f23eafdf93443f2ff1f11f9d88e411a7d9effb5b7830cb862e438e3",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/1144338a6f23eafdf93443f2ff1f11f9d88e411a7d9effb5b7830cb862e438e3.pdf",
+          "byteSize": 4575073,
+          "pages": 13,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2022.pdf"
+          ],
+          "startPage": 9,
+          "endPage": 13
+        }
+      ],
+      "sourceNote": "年度按卷面。本入口为私费外国人留学生卷，见 PDF 第 9–13 页。下载为两种选拔的原合册。"
+    },
+    {
+      "id": "nitech-ee-2021",
+      "universityId": "nitech",
+      "title": "2021年度 · 電気電子 · 一般専門試験",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "博士前期課程・一般",
+      "paperYear": 2021,
+      "yearBasis": "academic",
+      "originalYear": "2021年度",
+      "yearEvidence": "cover",
+      "admissionYears": [
+        2021
+      ],
+      "subjects": [
+        "制御工学",
+        "電気回路",
+        "電磁気学",
+        "電子回路"
+      ],
+      "files": [
+        {
+          "label": "一般 · PDF 1–8 页",
+          "kind": "question",
+          "originalName": "NITech-EE-2021.pdf",
+          "sha256": "f3ed220e5f9c893103de471456ea2e5a037ac05d0c7ee55010b75a4f2353da2d",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/f3ed220e5f9c893103de471456ea2e5a037ac05d0c7ee55010b75a4f2353da2d.pdf",
+          "byteSize": 598095,
+          "pages": 13,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2021.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 8
+        }
+      ],
+      "sourceNote": "年度按卷面。本入口为一般卷，见 PDF 第 1–8 页。下载为两种选拔的原合册。"
+    },
+    {
+      "id": "nitech-ee-2021-international",
+      "universityId": "nitech",
+      "title": "2021年度 · 電気電子 · 私費外国人留学生専門試験",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "博士前期課程・私費外国人留学生",
+      "paperYear": 2021,
+      "yearBasis": "academic",
+      "originalYear": "2021年度",
+      "yearEvidence": "cover",
+      "admissionYears": [
+        2021
+      ],
+      "subjects": [
+        "電気回路",
+        "電磁気学"
+      ],
+      "files": [
+        {
+          "label": "私費外国人留学生 · PDF 9–13 页",
+          "kind": "question",
+          "originalName": "NITech-EE-2021.pdf",
+          "sha256": "f3ed220e5f9c893103de471456ea2e5a037ac05d0c7ee55010b75a4f2353da2d",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/f3ed220e5f9c893103de471456ea2e5a037ac05d0c7ee55010b75a4f2353da2d.pdf",
+          "byteSize": 598095,
+          "pages": 13,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2021.pdf"
+          ],
+          "startPage": 9,
+          "endPage": 13
+        }
+      ],
+      "sourceNote": "年度按卷面。本入口为私费外国人留学生卷，见 PDF 第 9–13 页。下载为两种选拔的原合册。"
+    },
+    {
+      "id": "nitech-ee-2020",
+      "universityId": "nitech",
+      "title": "2020年度 · 電気電子 · 一般専門試験",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "博士前期課程・一般",
+      "paperYear": 2020,
+      "yearBasis": "academic",
+      "originalYear": "2020年度",
+      "yearEvidence": "cover",
+      "admissionYears": [
+        2020
+      ],
+      "subjects": [
+        "制御工学",
+        "電気回路",
+        "電磁気学",
+        "電子回路"
+      ],
+      "files": [
+        {
+          "label": "一般 · PDF 1–8 页",
+          "kind": "question",
+          "originalName": "NITech-EE-2020.pdf",
+          "sha256": "bd864937b1b283d83d76f10beb6a01e1af99cd5b25c4ae5f884895663d14ea05",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/bd864937b1b283d83d76f10beb6a01e1af99cd5b25c4ae5f884895663d14ea05.pdf",
+          "byteSize": 309884,
+          "pages": 8,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2020.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 8
+        }
+      ],
+      "sourceNote": "年度按卷面。本入口为一般卷，见 PDF 第 1–8 页。"
+    },
+    {
+      "id": "nitech-ee-2019",
+      "universityId": "nitech",
+      "title": "2019年度 · 電気電子 · 工学合册",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2019,
+      "yearBasis": "academic",
+      "originalYear": "2019",
+      "yearEvidence": "source-directory",
+      "subjects": [
+        "電磁気学",
+        "電気回路・電子回路",
+        "制御工学"
+      ],
+      "files": [
+        {
+          "label": "工学合册 · 电路题起（第 5 页）",
+          "kind": "question",
+          "originalName": "NITech-EE-2019.pdf",
+          "sha256": "932aef857a4477ce95ecb81310bb99682dd6fec4b674647685a4c3ce8cb63d74",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/932aef857a4477ce95ecb81310bb99682dd6fec4b674647685a4c3ce8cb63d74.pdf",
+          "byteSize": 1137737,
+          "pages": 19,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2019.pdf"
+          ],
+          "startPage": 5,
+          "endPage": 19
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。多科合册，仅索引部分相关科目，不代表全部必答。打开定位至电路题（PDF 第 5 页），其余科目可在原册中翻阅。"
+    },
+    {
+      "id": "nitech-ee-2018",
+      "universityId": "nitech",
+      "title": "2018年度 · 電気電子 · 工学合册",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2018,
+      "yearBasis": "academic",
+      "originalYear": "2018",
+      "yearEvidence": "source-directory",
+      "subjects": [
+        "電磁気学",
+        "電気回路・電子回路",
+        "制御工学"
+      ],
+      "files": [
+        {
+          "label": "工学合册 · 电路题起（第 6 页）",
+          "kind": "question",
+          "originalName": "NITech-EE-2018.pdf",
+          "sha256": "50a3c5a305035fa324bf329fb5beacfdd232fb47b6f4d106ed41a04640bb76c5",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/50a3c5a305035fa324bf329fb5beacfdd232fb47b6f4d106ed41a04640bb76c5.pdf",
+          "byteSize": 3698059,
+          "pages": 25,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2018.pdf"
+          ],
+          "startPage": 6,
+          "endPage": 25
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。多科合册，仅索引部分相关科目，不代表全部必答。打开定位至电路题（PDF 第 6 页），其余科目可在原册中翻阅。"
+    },
+    {
+      "id": "nitech-ee-2017",
+      "universityId": "nitech",
+      "title": "2017年度 · 電気電子 · 工学合册",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2017,
+      "yearBasis": "academic",
+      "originalYear": "2017",
+      "yearEvidence": "source-directory",
+      "subjects": [
+        "電磁気学",
+        "電気回路・電子回路",
+        "制御工学"
+      ],
+      "files": [
+        {
+          "label": "工学合册 · 电路题起（第 6 页）",
+          "kind": "question",
+          "originalName": "NITech-EE-2017.pdf",
+          "sha256": "6fe559be8db1ded02b3984d47f592e9e95ae65fd627a308f62ee3420b8832ea0",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/6fe559be8db1ded02b3984d47f592e9e95ae65fd627a308f62ee3420b8832ea0.pdf",
+          "byteSize": 5257278,
+          "pages": 29,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2017.pdf"
+          ],
+          "startPage": 6,
+          "endPage": 29
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。多科合册，仅索引部分相关科目，不代表全部必答。打开定位至电路题（PDF 第 6 页），其余科目可在原册中翻阅。"
+    },
+    {
+      "id": "nitech-ee-2016",
+      "universityId": "nitech",
+      "title": "2016年度 · 電気電子 · 工学合册",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2016,
+      "yearBasis": "academic",
+      "originalYear": "2016",
+      "yearEvidence": "source-directory",
+      "subjects": [
+        "電磁気学",
+        "電気回路・電子回路",
+        "制御工学",
+        "微分積分・線形代数"
+      ],
+      "files": [
+        {
+          "label": "工学合册 · 电路题起（第 29 页）",
+          "kind": "question",
+          "originalName": "NITech-EE-2016.pdf",
+          "sha256": "b5ffdd707c98285a6d06ab71c8131d1e09a037b66a0a188064dd8d18496d6cb9",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/b5ffdd707c98285a6d06ab71c8131d1e09a037b66a0a188064dd8d18496d6cb9.pdf",
+          "byteSize": 6738324,
+          "pages": 66,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2016.pdf"
+          ],
+          "startPage": 29,
+          "endPage": 66
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。多科合册，仅索引部分相关科目，不代表全部必答。打开定位至电路题（PDF 第 29 页），其余科目可在原册中翻阅。微积分与线性代数见第 1 页，电磁学见第 2 页。"
+    },
+    {
+      "id": "nitech-ee-2015",
+      "universityId": "nitech",
+      "title": "2015年度 · 電気電子 · 工学合册",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2015,
+      "yearBasis": "academic",
+      "originalYear": "2015",
+      "yearEvidence": "source-directory",
+      "subjects": [
+        "電磁気学",
+        "電気回路・電子回路",
+        "制御工学"
+      ],
+      "files": [
+        {
+          "label": "工学合册 · 电路题起（第 1 页）",
+          "kind": "question",
+          "originalName": "NITech-EE-2015.pdf",
+          "sha256": "eca552cb20307cf9f97a386c3dcacb3bcc57bd1bee8632baba2156d5e074fafd",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/eca552cb20307cf9f97a386c3dcacb3bcc57bd1bee8632baba2156d5e074fafd.pdf",
+          "byteSize": 5870387,
+          "pages": 38,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2015.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 38
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。多科合册，仅索引部分相关科目，不代表全部必答。打开定位至电路题（PDF 第 1 页），其余科目可在原册中翻阅。"
+    },
+    {
+      "id": "nitech-ee-2014",
+      "universityId": "nitech",
+      "title": "2014年度 · 電気電子 · 工学合册",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2014,
+      "yearBasis": "academic",
+      "originalYear": "2014",
+      "yearEvidence": "source-directory",
+      "subjects": [
+        "電磁気学",
+        "電気回路・電子回路",
+        "微分積分・線形代数"
+      ],
+      "files": [
+        {
+          "label": "工学合册 · 电路题起（第 33 页）",
+          "kind": "question",
+          "originalName": "NITech-EE-2014.pdf",
+          "sha256": "982029f619280e2c82a895f3f2bebde2cadc612e588f2cae8df88e0e63d3347c",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/982029f619280e2c82a895f3f2bebde2cadc612e588f2cae8df88e0e63d3347c.pdf",
+          "byteSize": 6296368,
+          "pages": 63,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2014.pdf"
+          ],
+          "startPage": 33,
+          "endPage": 63
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。多科合册，仅索引部分相关科目，不代表全部必答。打开定位至电路题（PDF 第 33 页），其余科目可在原册中翻阅。微积分与线性代数见第 1 页，电磁学见第 2 页。"
+    },
+    {
+      "id": "nitech-ee-2013",
+      "universityId": "nitech",
+      "title": "2013年度 · 電気電子 · 工学合册",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2013,
+      "yearBasis": "academic",
+      "originalYear": "2013",
+      "yearEvidence": "source-directory",
+      "subjects": [
+        "電磁気学",
+        "電気回路・電子回路",
+        "微分積分・線形代数"
+      ],
+      "files": [
+        {
+          "label": "工学合册 · 电路题起（第 32 页）",
+          "kind": "question",
+          "originalName": "NITech-EE-2013.pdf",
+          "sha256": "93ba1e3455bd082a47cb9781c26d13e46d74ebf46679e47638d4a83860987e99",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/93ba1e3455bd082a47cb9781c26d13e46d74ebf46679e47638d4a83860987e99.pdf",
+          "byteSize": 6751436,
+          "pages": 63,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2013.pdf"
+          ],
+          "startPage": 32,
+          "endPage": 63
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。多科合册，仅索引部分相关科目，不代表全部必答。打开定位至电路题（PDF 第 32 页），其余科目可在原册中翻阅。微积分与线性代数见第 1 页，电磁学见第 2 页。"
+    },
+    {
+      "id": "nitech-ee-2012",
+      "universityId": "nitech",
+      "title": "2012年度 · 電気電子 · 工学合册",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2012,
+      "yearBasis": "academic",
+      "originalYear": "2012",
+      "yearEvidence": "source-directory",
+      "subjects": [
+        "電磁気学",
+        "電気回路・電子回路",
+        "微分積分・線形代数"
+      ],
+      "files": [
+        {
+          "label": "工学合册 · 电路题起（第 30 页）",
+          "kind": "question",
+          "originalName": "NITech-EE-2012.pdf",
+          "sha256": "db16ee10a15098faddccf13d55a060bc86e188290624c2ecbccd0676537b1fdd",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/db16ee10a15098faddccf13d55a060bc86e188290624c2ecbccd0676537b1fdd.pdf",
+          "byteSize": 17555155,
+          "pages": 93,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2012.pdf"
+          ],
+          "startPage": 30,
+          "endPage": 93
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。多科合册，仅索引部分相关科目，不代表全部必答。打开定位至电路题（PDF 第 30 页），其余科目可在原册中翻阅。微积分与线性代数见第 1 页，电磁学见第 2 页。"
+    },
+    {
+      "id": "nitech-ee-2011",
+      "universityId": "nitech",
+      "title": "2011年度 · 電気電子 · 工学合册",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2011,
+      "yearBasis": "academic",
+      "originalYear": "2011",
+      "yearEvidence": "source-directory",
+      "subjects": [
+        "電磁気学",
+        "電気回路・電子回路",
+        "微分積分・線形代数"
+      ],
+      "files": [
+        {
+          "label": "工学合册 · 电路题起（第 31 页）",
+          "kind": "question",
+          "originalName": "NITech-EE-2011.pdf",
+          "sha256": "ef6ffa62de33bd4d9fee1d5d4b73ef7ef5ccf220fdc3006ff7387b5d25ca3d9f",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/ef6ffa62de33bd4d9fee1d5d4b73ef7ef5ccf220fdc3006ff7387b5d25ca3d9f.pdf",
+          "byteSize": 20108229,
+          "pages": 74,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2011.pdf"
+          ],
+          "startPage": 31,
+          "endPage": 74
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。多科合册，仅索引部分相关科目，不代表全部必答。打开定位至电路题（PDF 第 31 页），其余科目可在原册中翻阅。微积分与线性代数见第 1 页，电磁学见第 2 页。"
+    },
+    {
+      "id": "nitech-ee-2010",
+      "universityId": "nitech",
+      "title": "2010年度 · 電気電子 · 工学合册",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2010,
+      "yearBasis": "academic",
+      "originalYear": "2010",
+      "yearEvidence": "source-directory",
+      "subjects": [
+        "電磁気学",
+        "電気回路・電子回路",
+        "微分積分・線形代数"
+      ],
+      "files": [
+        {
+          "label": "工学合册 · 电路题起（第 29 页）",
+          "kind": "question",
+          "originalName": "NITech-EE-2010.pdf",
+          "sha256": "5f547ec2d36201329d5b1f8626187505dc34e9510b537f9cca4df6a26d212f62",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/5f547ec2d36201329d5b1f8626187505dc34e9510b537f9cca4df6a26d212f62.pdf",
+          "byteSize": 20904125,
+          "pages": 77,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2010.pdf"
+          ],
+          "startPage": 29,
+          "endPage": 77
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。多科合册，仅索引部分相关科目，不代表全部必答。打开定位至电路题（PDF 第 29 页），其余科目可在原册中翻阅。微积分与线性代数见第 1 页，电磁学见第 2 页。"
+    },
+    {
+      "id": "nitech-ee-2009",
+      "universityId": "nitech",
+      "title": "2009年度 · 電気電子 · 工学合册",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2009,
+      "yearBasis": "academic",
+      "originalYear": "2009",
+      "yearEvidence": "source-directory",
+      "subjects": [
+        "電磁気学",
+        "電気回路・電子回路",
+        "微分積分・線形代数"
+      ],
+      "files": [
+        {
+          "label": "工学合册 · 电路题起（第 26 页）",
+          "kind": "question",
+          "originalName": "NITech-EE-2009.pdf",
+          "sha256": "bbc2ea76538520f65cc1fefacd0d9af23468b401542c5d68c9686161f5107181",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/bbc2ea76538520f65cc1fefacd0d9af23468b401542c5d68c9686161f5107181.pdf",
+          "byteSize": 18624487,
+          "pages": 67,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2009.pdf"
+          ],
+          "startPage": 26,
+          "endPage": 67
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。多科合册，仅索引部分相关科目，不代表全部必答。打开定位至电路题（PDF 第 26 页），其余科目可在原册中翻阅。微积分与线性代数见第 1 页，电磁学见第 2 页。"
+    },
+    {
+      "id": "nitech-ee-2008",
+      "universityId": "nitech",
+      "title": "2008年度 · 電気電子 · 工学合册",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2008,
+      "yearBasis": "academic",
+      "originalYear": "2008",
+      "yearEvidence": "source-directory",
+      "subjects": [
+        "電磁気学",
+        "電気回路・電子回路",
+        "微分積分・線形代数"
+      ],
+      "files": [
+        {
+          "label": "工学合册 · 电路题起（第 22 页）",
+          "kind": "question",
+          "originalName": "NITech-EE-2008.pdf",
+          "sha256": "14a539e88b2022ffa87c3d12d3b20cbadab3ea453bda9391a5865c57953650b5",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/14a539e88b2022ffa87c3d12d3b20cbadab3ea453bda9391a5865c57953650b5.pdf",
+          "byteSize": 3168835,
+          "pages": 61,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2008.pdf"
+          ],
+          "startPage": 22,
+          "endPage": 61
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。多科合册，仅索引部分相关科目，不代表全部必答。打开定位至电路题（PDF 第 22 页），其余科目可在原册中翻阅。微积分与线性代数见第 1 页，电磁学见第 2 页。"
+    },
+    {
+      "id": "nitech-ee-2007",
+      "universityId": "nitech",
+      "title": "2007年度 · 電気電子 · 工学合册",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2007,
+      "yearBasis": "academic",
+      "originalYear": "2007",
+      "yearEvidence": "source-directory",
+      "subjects": [
+        "電磁気学",
+        "電気回路",
+        "電子回路"
+      ],
+      "files": [
+        {
+          "label": "工学合册 · 原件",
+          "kind": "question",
+          "originalName": "NITech-EE-2007.pdf",
+          "sha256": "23e6adc716d8398c80082d52bd6310228b4ab895d4a66879ffd078771767ed0f",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/23e6adc716d8398c80082d52bd6310228b4ab895d4a66879ffd078771767ed0f.pdf",
+          "byteSize": 3294246,
+          "pages": 51,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2007.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 51
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。多科合册，仅索引部分相关科目，不代表全部必答。"
+    },
+    {
+      "id": "nitech-ee-2006",
+      "universityId": "nitech",
+      "title": "2006年度 · 電気電子 · 工学合册",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2006,
+      "yearBasis": "academic",
+      "originalYear": "2006",
+      "yearEvidence": "source-directory",
+      "subjects": [
+        "電磁気学",
+        "電気回路",
+        "電子回路"
+      ],
+      "files": [
+        {
+          "label": "工学合册 · 原件",
+          "kind": "question",
+          "originalName": "NITech-EE-2006.pdf",
+          "sha256": "1279f1f8d833b54a150d4fca742d2f864cc6378428f6befb39046390748fb548",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/1279f1f8d833b54a150d4fca742d2f864cc6378428f6befb39046390748fb548.pdf",
+          "byteSize": 3359976,
+          "pages": 45,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2006.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 45
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。多科合册，仅索引部分相关科目，不代表全部必答。"
+    },
+    {
+      "id": "nitech-ee-2005",
+      "universityId": "nitech",
+      "title": "2005年度 · 電気電子 · 工学合册",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2005,
+      "yearBasis": "academic",
+      "originalYear": "2005",
+      "yearEvidence": "source-directory",
+      "subjects": [
+        "電磁気学",
+        "電気回路",
+        "電子回路"
+      ],
+      "files": [
+        {
+          "label": "工学合册 · 原件",
+          "kind": "question",
+          "originalName": "NITech-EE-2005.pdf",
+          "sha256": "f1ac058f69cc09ff55bf0168e423f66d3491e11e18d90c1884b6f4473e195af5",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/f1ac058f69cc09ff55bf0168e423f66d3491e11e18d90c1884b6f4473e195af5.pdf",
+          "byteSize": 9199549,
+          "pages": 45,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2005.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 45
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。多科合册，仅索引部分相关科目，不代表全部必答。"
+    },
+    {
+      "id": "nitech-ee-2004",
+      "universityId": "nitech",
+      "title": "2004年度 · 電気電子 · 工学合册",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2004,
+      "yearBasis": "academic",
+      "originalYear": "平成16年度",
+      "yearEvidence": "cover",
+      "admissionYears": [
+        2004
+      ],
+      "subjects": [
+        "電磁気学",
+        "電気回路",
+        "電子回路"
+      ],
+      "files": [
+        {
+          "label": "工学合册 · 原件",
+          "kind": "question",
+          "originalName": "NITech-EE-2004.pdf",
+          "sha256": "f67e66501844b1b25b1565083df5ae8484a432b5f88123f83ff952c4781d639a",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/f67e66501844b1b25b1565083df5ae8484a432b5f88123f83ff952c4781d639a.pdf",
+          "byteSize": 9074073,
+          "pages": 41,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2004.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 41
+        }
+      ],
+      "sourceNote": "年度按卷面。多科合册，仅索引部分相关科目，不代表全部必答。"
+    },
+    {
+      "id": "nitech-ee-2003",
+      "universityId": "nitech",
+      "title": "2003年度 · 電気電子 · 電気磁気学（单科）",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2003,
+      "yearBasis": "academic",
+      "originalYear": "平成15年度",
+      "yearEvidence": "cover",
+      "admissionYears": [
+        2003
+      ],
+      "completeness": "partial",
+      "subjects": [
+        "電気磁気学"
+      ],
+      "files": [
+        {
+          "label": "電気磁気学 · 原件",
+          "kind": "question",
+          "originalName": "NITech-EE-2003.pdf",
+          "sha256": "78d86781f3a2d7070240d803d841f3534cf54b9d7623c701f3b06a703a5bd145",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/78d86781f3a2d7070240d803d841f3534cf54b9d7623c701f3b06a703a5bd145.pdf",
+          "byteSize": 707448,
+          "pages": 3,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2003.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 3
+        }
+      ],
+      "sourceNote": "年度按卷面。仅收录电磁学单科扫描件，非全科试卷。"
+    },
+    {
+      "id": "nitech-ee-2002",
+      "universityId": "nitech",
+      "title": "2002年度 · 電気電子 · 電気磁気学（单科）",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2002,
+      "yearBasis": "academic",
+      "originalYear": "2002",
+      "yearEvidence": "source-directory",
+      "completeness": "partial",
+      "subjects": [
+        "電気磁気学"
+      ],
+      "files": [
+        {
+          "label": "電気磁気学 · 原件",
+          "kind": "question",
+          "originalName": "NITech-EE-2002.pdf",
+          "sha256": "99af9fc28aeba2b1a2b0bf20138aca5171163228c0daad887bb078f55e35882c",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/99af9fc28aeba2b1a2b0bf20138aca5171163228c0daad887bb078f55e35882c.pdf",
+          "byteSize": 2493447,
+          "pages": 4,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2002.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 4
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。仅收录电磁学单科扫描件，非全科试卷。附手写资料，来源及对应年份未核定，不作为官方解答。"
+    },
+    {
+      "id": "nitech-ee-2001",
+      "universityId": "nitech",
+      "title": "2001年度 · 電気電子 · 電気磁気学（单科）",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2001,
+      "yearBasis": "academic",
+      "originalYear": "平成13年度",
+      "yearEvidence": "cover",
+      "admissionYears": [
+        2001
+      ],
+      "completeness": "partial",
+      "subjects": [
+        "電気磁気学"
+      ],
+      "files": [
+        {
+          "label": "電気磁気学 · 原件",
+          "kind": "question",
+          "originalName": "NITech-EE-2001.pdf",
+          "sha256": "90e9d60aa877f11a740cb453c7da6654918be10e030f3348ea64b3cb2ed32b41",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/90e9d60aa877f11a740cb453c7da6654918be10e030f3348ea64b3cb2ed32b41.pdf",
+          "byteSize": 1894477,
+          "pages": 3,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2001.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 3
+        }
+      ],
+      "sourceNote": "年度按卷面。仅收录电磁学单科扫描件，非全科试卷。附手写资料，来源及对应年份未核定，不作为官方解答。"
+    },
+    {
+      "id": "nitech-ee-2000",
+      "universityId": "nitech",
+      "title": "2000年度 · 電気電子 · 電気磁気学（单科）",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 2000,
+      "yearBasis": "academic",
+      "originalYear": "2000",
+      "yearEvidence": "source-directory",
+      "completeness": "partial",
+      "subjects": [
+        "電気磁気学"
+      ],
+      "files": [
+        {
+          "label": "電気磁気学 · 原件",
+          "kind": "question",
+          "originalName": "NITech-EE-2000.pdf",
+          "sha256": "f5965f6c928ce7ac4c81ffa2fcb2de676862f81f03cf3553670c88ee9bf1d11d",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/f5965f6c928ce7ac4c81ffa2fcb2de676862f81f03cf3553670c88ee9bf1d11d.pdf",
+          "byteSize": 1935729,
+          "pages": 3,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-2000.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 3
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。仅收录电磁学单科扫描件，非全科试卷。附手写资料，来源及对应年份未核定，不作为官方解答。"
+    },
+    {
+      "id": "nitech-ee-1999",
+      "universityId": "nitech",
+      "title": "1999年度 · 電気電子 · 電気磁気学（单科）",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 1999,
+      "yearBasis": "academic",
+      "originalYear": "1999",
+      "yearEvidence": "source-directory",
+      "completeness": "partial",
+      "subjects": [
+        "電気磁気学"
+      ],
+      "files": [
+        {
+          "label": "電気磁気学 · 原件",
+          "kind": "question",
+          "originalName": "NITech-EE-1999.pdf",
+          "sha256": "a851b0c3fdf0d519863dcd3d2b1f1f7a45be50d8048c08416b3367e2d72718c4",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/a851b0c3fdf0d519863dcd3d2b1f1f7a45be50d8048c08416b3367e2d72718c4.pdf",
+          "byteSize": 1095557,
+          "pages": 2,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-1999.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 2
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。仅收录电磁学单科扫描件，非全科试卷。附手写资料，来源及对应年份未核定，不作为官方解答。"
+    },
+    {
+      "id": "nitech-ee-1998",
+      "universityId": "nitech",
+      "title": "1998年度 · 電気電子 · 電気磁気学（单科）",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 1998,
+      "yearBasis": "academic",
+      "originalYear": "1998",
+      "yearEvidence": "source-directory",
+      "completeness": "partial",
+      "subjects": [
+        "電気磁気学"
+      ],
+      "files": [
+        {
+          "label": "電気磁気学 · 原件",
+          "kind": "question",
+          "originalName": "NITech-EE-1998.pdf",
+          "sha256": "38af3387342d6254b6e1a3ba47cbeb10d6cd81fa15807980ee438979df6ee712",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/38af3387342d6254b6e1a3ba47cbeb10d6cd81fa15807980ee438979df6ee712.pdf",
+          "byteSize": 149709,
+          "pages": 1,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-1998.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 1
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。仅收录电磁学单科扫描件，非全科试卷。"
+    },
+    {
+      "id": "nitech-ee-1997",
+      "universityId": "nitech",
+      "title": "1997年度 · 電気電子 · 電気磁気学（单科）",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 1997,
+      "yearBasis": "academic",
+      "originalYear": "1997",
+      "yearEvidence": "source-directory",
+      "completeness": "partial",
+      "subjects": [
+        "電気磁気学"
+      ],
+      "files": [
+        {
+          "label": "電気磁気学 · 原件",
+          "kind": "question",
+          "originalName": "NITech-EE-1997.pdf",
+          "sha256": "847777bbec34eb8339bf907850eeb930502f697213b8bd5dfb52410b33e45843",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/847777bbec34eb8339bf907850eeb930502f697213b8bd5dfb52410b33e45843.pdf",
+          "byteSize": 255693,
+          "pages": 1,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-1997.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 1
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。仅收录电磁学单科扫描件，非全科试卷。"
+    },
+    {
+      "id": "nitech-ee-1996",
+      "universityId": "nitech",
+      "title": "1996年度 · 電気電子 · 電気磁気学（单科）",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 1996,
+      "yearBasis": "academic",
+      "originalYear": "1996",
+      "yearEvidence": "source-directory",
+      "completeness": "partial",
+      "subjects": [
+        "電気磁気学"
+      ],
+      "files": [
+        {
+          "label": "電気磁気学 · 原件",
+          "kind": "question",
+          "originalName": "NITech-EE-1996.pdf",
+          "sha256": "a553e15c55baeef7f6284d485d7d39dcc34f76aba3037682f214ba6f64cfc7e9",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/a553e15c55baeef7f6284d485d7d39dcc34f76aba3037682f214ba6f64cfc7e9.pdf",
+          "byteSize": 357039,
+          "pages": 1,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-1996.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 1
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。仅收录电磁学单科扫描件，非全科试卷。"
+    },
+    {
+      "id": "nitech-ee-1995",
+      "universityId": "nitech",
+      "title": "1995年度 · 電気電子 · 電気磁気学（单科）",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 1995,
+      "yearBasis": "academic",
+      "originalYear": "1995",
+      "yearEvidence": "source-directory",
+      "completeness": "partial",
+      "subjects": [
+        "電気磁気学"
+      ],
+      "files": [
+        {
+          "label": "電気磁気学 · 原件",
+          "kind": "question",
+          "originalName": "NITech-EE-1995.pdf",
+          "sha256": "6df40ac6e3570b536472db339a5a741fa0912b2518269e2e8b9bd384451ec6fc",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/6df40ac6e3570b536472db339a5a741fa0912b2518269e2e8b9bd384451ec6fc.pdf",
+          "byteSize": 319981,
+          "pages": 1,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-1995.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 1
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。仅收录电磁学单科扫描件，非全科试卷。"
+    },
+    {
+      "id": "nitech-ee-1994",
+      "universityId": "nitech",
+      "title": "1994年度 · 電気電子 · 電気磁気学（单科）",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 1994,
+      "yearBasis": "academic",
+      "originalYear": "1994",
+      "yearEvidence": "source-directory",
+      "completeness": "partial",
+      "subjects": [
+        "電気磁気学"
+      ],
+      "files": [
+        {
+          "label": "電気磁気学 · 原件",
+          "kind": "question",
+          "originalName": "NITech-EE-1994.pdf",
+          "sha256": "926a6a209e0bbd1abe3f4e12e88702610e28643df5eb4ed2508f951f8e0dc5cc",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/926a6a209e0bbd1abe3f4e12e88702610e28643df5eb4ed2508f951f8e0dc5cc.pdf",
+          "byteSize": 292443,
+          "pages": 1,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-1994.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 1
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。仅收录电磁学单科扫描件，非全科试卷。"
+    },
+    {
+      "id": "nitech-ee-1993",
+      "universityId": "nitech",
+      "title": "1993年度 · 電気電子 · 電気磁気学（单科）",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 1993,
+      "yearBasis": "academic",
+      "originalYear": "1993",
+      "yearEvidence": "source-directory",
+      "completeness": "partial",
+      "subjects": [
+        "電気磁気学"
+      ],
+      "files": [
+        {
+          "label": "電気磁気学 · 原件",
+          "kind": "question",
+          "originalName": "NITech-EE-1993.pdf",
+          "sha256": "533e86c3e636cbc6ecbba2cd0c34898aec29b47ae78c0a5e0788e9650fe738c8",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/533e86c3e636cbc6ecbba2cd0c34898aec29b47ae78c0a5e0788e9650fe738c8.pdf",
+          "byteSize": 1239943,
+          "pages": 1,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-1993.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 1
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。仅收录电磁学单科扫描件，非全科试卷。"
+    },
+    {
+      "id": "nitech-ee-1992",
+      "universityId": "nitech",
+      "title": "1992年度 · 電気電子 · 電気磁気学（单科）",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 1992,
+      "yearBasis": "academic",
+      "originalYear": "1992",
+      "yearEvidence": "source-directory",
+      "completeness": "partial",
+      "subjects": [
+        "電気磁気学"
+      ],
+      "files": [
+        {
+          "label": "電気磁気学 · 原件",
+          "kind": "question",
+          "originalName": "NITech-EE-1992.pdf",
+          "sha256": "238cfe7df2dbc78a100da71bac94d808cf7c30adaded603d8025b958e8e1a3ae",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/238cfe7df2dbc78a100da71bac94d808cf7c30adaded603d8025b958e8e1a3ae.pdf",
+          "byteSize": 249518,
+          "pages": 1,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-1992.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 1
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。仅收录电磁学单科扫描件，非全科试卷。"
+    },
+    {
+      "id": "nitech-ee-1991",
+      "universityId": "nitech",
+      "title": "1991年度 · 電気電子 · 電気磁気学（单科）",
+      "graduateSchool": "工学研究科",
+      "department": "電気電子（EE）",
+      "selectionName": "電気電子関連資料（選抜区分未確認）",
+      "paperYear": 1991,
+      "yearBasis": "academic",
+      "originalYear": "1991",
+      "yearEvidence": "source-directory",
+      "completeness": "partial",
+      "subjects": [
+        "電気磁気学"
+      ],
+      "files": [
+        {
+          "label": "電気磁気学 · 原件",
+          "kind": "question",
+          "originalName": "NITech-EE-1991.pdf",
+          "sha256": "82206fd98651927c1d39621004a84ed67c18b4e7879137e5f52e79b30bca8808",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/82206fd98651927c1d39621004a84ed67c18b4e7879137e5f52e79b30bca8808.pdf",
+          "byteSize": 267321,
+          "pages": 1,
+          "sourcePaths": [
+            "名古屋工业大学/NITech-EE-1991.pdf"
+          ],
+          "startPage": 1,
+          "endPage": 1
+        }
+      ],
+      "sourceNote": "年度按原文件名归档，未据此推算笔试日期。仅收录电磁学单科扫描件，非全科试卷。"
     }
   ],
   "schoolNotes": {
@@ -45016,6 +46555,9 @@
     },
     "utokyo": {
       "text": "本校16组／47个唯一PDF、443页，无解答。全部归入工学系研究科電気系工学専攻，目录 department 只有这一专攻。2007年8月28日实施的数学日文、数学英文、物理英文以封面日期为准；文件名200709和随包说明里的「2007年9月」与封面8月28日不一致。封面旧称是電気工学・電子工学専攻／Department of Electrical and Electronic Engineering，只写在原卷说明里，不另建筛选。日文物理未取得。2012–2019、2021–2024按 open_inshi 的 fyYYYY（考试实施会计年度）收录，卷面未印实施日，yearBasis 为 exam，yearEvidence 为 source-directory，不写 admissionYears，也不编 examDates。2012年为第1–10问日英对译合册；2013–2019年为問題1–4与問題A–F日英对译合册。2021年英文 Problem 1–6 为正规问题，和文是参考和訳，不是完整日文试题，也不是解答。2022、2023年为問題1–6的日文与英文分册。2024年日文在第1–14页、英文在第15–28页。页上 Sample 或「2020年度以前」红字是样本说明，不改试题。fy2020 没有文件，不补。unofficial-solutions 四份民间解答不入库。未做逐题拆分。不声明其他专攻或缺失年份已经补齐。2026-11-07补录4个唯一PDF、60页，新增2008、2011、2025三组，不并入已有年份。2008年9月1日物理・情報（日文）与9月2日数学（日文）以封面实施日为准，合成一组，封面已印電気系工学専攻。2011年数学（日文）封面印「平成24年度」「大学院入学試験問題」「数学」，未印公历实施日、大学名和専攻名；实施年2011由用户确认，卷面未印该公历年，yearEvidence 为 user-confirmed，不把平成24年度当成实施日，也不并入 fy2012。2025年扫描卷25页，用户确认年份；卷面未见实施日、年度、大学名或専攻名，不编 examDates。同一PDF中日文問題1–6在第1–12页，英文 Problem 1–6在第13–20页和第22–25页，第21页只有 Sample 水印。内容不是单独的数学或物理。目录 department 仍只有電気系工学専攻。"
+    },
+    "nitech": {
+      "text": "电气电子方向 · 1991–2027 年，37 册、1,009 页。1991–2003 年仅收录电磁学，2004–2019 年为多科合册。2020 年收录一般卷，2021–2027 年一般与私费外国人留学生分列，同年下载为同一份 PDF。"
     }
   }
 };if(typeof module!=='undefined'&&module.exports)module.exports=data;else root.PAST_PAPERS_DATA=data;})(typeof globalThis!=='undefined'?globalThis:this);

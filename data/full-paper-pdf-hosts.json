@@ -27,7 +27,8 @@
         "utokyo",
         "nagoya",
         "kobe",
-        "waseda"
+        "waseda",
+        "nitech"
       ]
     }
   ],
@@ -64,9 +65,9 @@
     "ee2377adc9e4a2bc5471dae22f7d8588bc7bf372f09e7643848e214d1ec1af05"
   ],
   "counts": {
-    "uniquePdfs": 1495,
+    "uniquePdfs": 1532,
     "papers1": 727,
-    "papers2": 768,
+    "papers2": 805,
     "bySchool": {
       "keio": 46,
       "tus": 219,
@@ -80,7 +81,8 @@
       "kobe": 157,
       "nagoya": 184,
       "utokyo": 47,
-      "waseda": 48
+      "waseda": 48,
+      "nitech": 37
     }
   },
   "files": {
@@ -13541,6 +13543,339 @@
       "byteSize": 11008382,
       "referencedBy": [
         "nagoya"
+      ]
+    },
+    "1144338a6f23eafdf93443f2ff1f11f9d88e411a7d9effb5b7830cb862e438e3": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/1144338a6f23eafdf93443f2ff1f11f9d88e411a7d9effb5b7830cb862e438e3.pdf",
+      "byteSize": 4575073,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "1279f1f8d833b54a150d4fca742d2f864cc6378428f6befb39046390748fb548": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/1279f1f8d833b54a150d4fca742d2f864cc6378428f6befb39046390748fb548.pdf",
+      "byteSize": 3359976,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "14a539e88b2022ffa87c3d12d3b20cbadab3ea453bda9391a5865c57953650b5": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/14a539e88b2022ffa87c3d12d3b20cbadab3ea453bda9391a5865c57953650b5.pdf",
+      "byteSize": 3168835,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "175ed4130aa10a31419909101e32e2c1e70188159c112d74ae0e1a118f883d6a": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/175ed4130aa10a31419909101e32e2c1e70188159c112d74ae0e1a118f883d6a.pdf",
+      "byteSize": 1971681,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "238cfe7df2dbc78a100da71bac94d808cf7c30adaded603d8025b958e8e1a3ae": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/238cfe7df2dbc78a100da71bac94d808cf7c30adaded603d8025b958e8e1a3ae.pdf",
+      "byteSize": 249518,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "23e6adc716d8398c80082d52bd6310228b4ab895d4a66879ffd078771767ed0f": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/23e6adc716d8398c80082d52bd6310228b4ab895d4a66879ffd078771767ed0f.pdf",
+      "byteSize": 3294246,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "38af3387342d6254b6e1a3ba47cbeb10d6cd81fa15807980ee438979df6ee712": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/38af3387342d6254b6e1a3ba47cbeb10d6cd81fa15807980ee438979df6ee712.pdf",
+      "byteSize": 149709,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "50a3c5a305035fa324bf329fb5beacfdd232fb47b6f4d106ed41a04640bb76c5": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/50a3c5a305035fa324bf329fb5beacfdd232fb47b6f4d106ed41a04640bb76c5.pdf",
+      "byteSize": 3698059,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "533e86c3e636cbc6ecbba2cd0c34898aec29b47ae78c0a5e0788e9650fe738c8": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/533e86c3e636cbc6ecbba2cd0c34898aec29b47ae78c0a5e0788e9650fe738c8.pdf",
+      "byteSize": 1239943,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "5f547ec2d36201329d5b1f8626187505dc34e9510b537f9cca4df6a26d212f62": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/5f547ec2d36201329d5b1f8626187505dc34e9510b537f9cca4df6a26d212f62.pdf",
+      "byteSize": 20904125,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "6df40ac6e3570b536472db339a5a741fa0912b2518269e2e8b9bd384451ec6fc": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/6df40ac6e3570b536472db339a5a741fa0912b2518269e2e8b9bd384451ec6fc.pdf",
+      "byteSize": 319981,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "6fe559be8db1ded02b3984d47f592e9e95ae65fd627a308f62ee3420b8832ea0": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/6fe559be8db1ded02b3984d47f592e9e95ae65fd627a308f62ee3420b8832ea0.pdf",
+      "byteSize": 5257278,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "78d86781f3a2d7070240d803d841f3534cf54b9d7623c701f3b06a703a5bd145": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/78d86781f3a2d7070240d803d841f3534cf54b9d7623c701f3b06a703a5bd145.pdf",
+      "byteSize": 707448,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "7a1e3888eaf80442c3c4bb4634b412530f601599a4e8bf8e234ace2457dcdece": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/7a1e3888eaf80442c3c4bb4634b412530f601599a4e8bf8e234ace2457dcdece.pdf",
+      "byteSize": 613660,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "82206fd98651927c1d39621004a84ed67c18b4e7879137e5f52e79b30bca8808": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/82206fd98651927c1d39621004a84ed67c18b4e7879137e5f52e79b30bca8808.pdf",
+      "byteSize": 267321,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "847777bbec34eb8339bf907850eeb930502f697213b8bd5dfb52410b33e45843": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/847777bbec34eb8339bf907850eeb930502f697213b8bd5dfb52410b33e45843.pdf",
+      "byteSize": 255693,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "90e9d60aa877f11a740cb453c7da6654918be10e030f3348ea64b3cb2ed32b41": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/90e9d60aa877f11a740cb453c7da6654918be10e030f3348ea64b3cb2ed32b41.pdf",
+      "byteSize": 1894477,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "926a6a209e0bbd1abe3f4e12e88702610e28643df5eb4ed2508f951f8e0dc5cc": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/926a6a209e0bbd1abe3f4e12e88702610e28643df5eb4ed2508f951f8e0dc5cc.pdf",
+      "byteSize": 292443,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "932aef857a4477ce95ecb81310bb99682dd6fec4b674647685a4c3ce8cb63d74": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/932aef857a4477ce95ecb81310bb99682dd6fec4b674647685a4c3ce8cb63d74.pdf",
+      "byteSize": 1137737,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "93ba1e3455bd082a47cb9781c26d13e46d74ebf46679e47638d4a83860987e99": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/93ba1e3455bd082a47cb9781c26d13e46d74ebf46679e47638d4a83860987e99.pdf",
+      "byteSize": 6751436,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "982029f619280e2c82a895f3f2bebde2cadc612e588f2cae8df88e0e63d3347c": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/982029f619280e2c82a895f3f2bebde2cadc612e588f2cae8df88e0e63d3347c.pdf",
+      "byteSize": 6296368,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "99af9fc28aeba2b1a2b0bf20138aca5171163228c0daad887bb078f55e35882c": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/99af9fc28aeba2b1a2b0bf20138aca5171163228c0daad887bb078f55e35882c.pdf",
+      "byteSize": 2493447,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "a553e15c55baeef7f6284d485d7d39dcc34f76aba3037682f214ba6f64cfc7e9": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/a553e15c55baeef7f6284d485d7d39dcc34f76aba3037682f214ba6f64cfc7e9.pdf",
+      "byteSize": 357039,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "a851b0c3fdf0d519863dcd3d2b1f1f7a45be50d8048c08416b3367e2d72718c4": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/a851b0c3fdf0d519863dcd3d2b1f1f7a45be50d8048c08416b3367e2d72718c4.pdf",
+      "byteSize": 1095557,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "b5ffdd707c98285a6d06ab71c8131d1e09a037b66a0a188064dd8d18496d6cb9": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/b5ffdd707c98285a6d06ab71c8131d1e09a037b66a0a188064dd8d18496d6cb9.pdf",
+      "byteSize": 6738324,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "bbc2ea76538520f65cc1fefacd0d9af23468b401542c5d68c9686161f5107181": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/bbc2ea76538520f65cc1fefacd0d9af23468b401542c5d68c9686161f5107181.pdf",
+      "byteSize": 18624487,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "bd864937b1b283d83d76f10beb6a01e1af99cd5b25c4ae5f884895663d14ea05": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/bd864937b1b283d83d76f10beb6a01e1af99cd5b25c4ae5f884895663d14ea05.pdf",
+      "byteSize": 309884,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "c884650cfbf30a44d40b32d3398b8b19b9f0b1d620899517c56d174d424e00c5": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/c884650cfbf30a44d40b32d3398b8b19b9f0b1d620899517c56d174d424e00c5.pdf",
+      "byteSize": 635823,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "d85b55cb0b10da40a8a96e87256889f6e244e26851e2539b3929b0adbb6dce65": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/d85b55cb0b10da40a8a96e87256889f6e244e26851e2539b3929b0adbb6dce65.pdf",
+      "byteSize": 657109,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "db16ee10a15098faddccf13d55a060bc86e188290624c2ecbccd0676537b1fdd": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/db16ee10a15098faddccf13d55a060bc86e188290624c2ecbccd0676537b1fdd.pdf",
+      "byteSize": 17555155,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "eca552cb20307cf9f97a386c3dcacb3bcc57bd1bee8632baba2156d5e074fafd": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/eca552cb20307cf9f97a386c3dcacb3bcc57bd1bee8632baba2156d5e074fafd.pdf",
+      "byteSize": 5870387,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "ef6ffa62de33bd4d9fee1d5d4b73ef7ef5ccf220fdc3006ff7387b5d25ca3d9f": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/ef6ffa62de33bd4d9fee1d5d4b73ef7ef5ccf220fdc3006ff7387b5d25ca3d9f.pdf",
+      "byteSize": 20108229,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "f1ac058f69cc09ff55bf0168e423f66d3491e11e18d90c1884b6f4473e195af5": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/f1ac058f69cc09ff55bf0168e423f66d3491e11e18d90c1884b6f4473e195af5.pdf",
+      "byteSize": 9199549,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "f3ed220e5f9c893103de471456ea2e5a037ac05d0c7ee55010b75a4f2353da2d": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/f3ed220e5f9c893103de471456ea2e5a037ac05d0c7ee55010b75a4f2353da2d.pdf",
+      "byteSize": 598095,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "f48da304ff8b7135a49696bc966f15549d6af2dc8e13630061cff3af40b1fc10": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/f48da304ff8b7135a49696bc966f15549d6af2dc8e13630061cff3af40b1fc10.pdf",
+      "byteSize": 1003485,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "f5965f6c928ce7ac4c81ffa2fcb2de676862f81f03cf3553670c88ee9bf1d11d": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/f5965f6c928ce7ac4c81ffa2fcb2de676862f81f03cf3553670c88ee9bf1d11d.pdf",
+      "byteSize": 1935729,
+      "referencedBy": [
+        "nitech"
+      ]
+    },
+    "f67e66501844b1b25b1565083df5ae8484a432b5f88123f83ff952c4781d639a": {
+      "school": "nitech",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/f67e66501844b1b25b1565083df5ae8484a432b5f88123f83ff952c4781d639a.pdf",
+      "byteSize": 9074073,
+      "referencedBy": [
+        "nitech"
       ]
     }
   }

@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
   // 全站搜索：学校、考试范围、过去问、逐题卷、知识点与页面。索引在第一次打开搜索时才下载。
-  const INDEX_PATH = 'data/search-index.json?v=20261225-nitech';
+  const INDEX_PATH = 'data/search-index.json?v=20261225-nitech-ee';
   const TYPES = {
     page: { label: '页面', weight: 6 },
     school: { label: '学校', weight: 5 },
