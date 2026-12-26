@@ -4,15 +4,15 @@ const papers=data.papers.filter(p=>p.universityId==='utokyo'),root=path.join(__d
 const find=id=>papers.find(p=>p.id===id);
 const DEPT='電気系工学専攻';
 test('UTokyo electrical papers stay on one department and keep original PDF bytes',()=>{
- assert.equal(papers.length,16);assert.equal(manifest.groups,16);assert.equal(manifest.uniquePDFs,47);assert.equal(manifest.files.length,47);assert.equal(manifest.questionPDFs,47);assert.equal(manifest.answerPDFs,0);assert.equal(manifest.duplicateByteCopies,0);assert.equal(manifest.totalPages,443);assert.equal(manifest.yearBasis,'exam');assert.equal(manifest.department,DEPT);assert.equal(manifest.graduateSchool,'工学系研究科');assert.deepEqual(manifest.yearGap,['fy2020']);assert.equal(manifest.skippedAnswers.length,4);assert.deepEqual(manifest.sharedWithExistingSchools,[]);
+ assert.equal(papers.length,18);assert.equal(manifest.groups,16);assert.equal(manifest.uniquePDFs,47);assert.equal(manifest.files.length,47);assert.equal(manifest.questionPDFs,47);assert.equal(manifest.answerPDFs,0);assert.equal(manifest.duplicateByteCopies,0);assert.equal(manifest.totalPages,443);assert.equal(manifest.yearBasis,'exam');assert.equal(manifest.department,DEPT);assert.equal(manifest.graduateSchool,'工学系研究科');assert.deepEqual(manifest.yearGap,['fy2020']);assert.equal(manifest.skippedAnswers.length,4);assert.deepEqual(manifest.sharedWithExistingSchools,[]);
  assert.equal(manifest.files.reduce((n,f)=>n+f.pages,0),443);
- assert.equal(new Set(papers.flatMap(p=>p.files.map(f=>f.sha256))).size,47);
- assert.equal(papers.reduce((n,p)=>n+p.files.reduce((m,f)=>m+((p.files.filter(x=>x.sha256===f.sha256).indexOf(f)===0)?f.pages:0),0),0),443);
- for(const p of papers){assert.equal(p.universityId,'utokyo');assert.equal(p.graduateSchool,'工学系研究科');assert.equal(p.department,DEPT);assert.equal(p.filterDepartments,undefined);assert.equal(p.originalMajor,undefined);assert.equal(p.yearBasis,'exam');assert.equal(p.examYear,p.paperYear);assert.equal(p.admissionYears,undefined);assert.equal(p.sourceBatch,'utokyo-ee-archive-20261107');assert.ok(core.validPaper(p,catalog.universities));assert.ok(p.files.every(f=>f.kind==='question'));assert.ok(!/unofficial-solutions|解答/.test(p.files.map(f=>f.originalName+f.label).join(' ')));}
+ assert.equal(new Set(papers.flatMap(p=>p.files.map(f=>f.sha256))).size,49);
+ assert.equal(papers.reduce((n,p)=>n+p.files.reduce((m,f)=>m+((p.files.filter(x=>x.sha256===f.sha256).indexOf(f)===0)?f.pages:0),0),0),479);
+ for(const p of papers){assert.equal(p.universityId,'utokyo');assert.equal(p.graduateSchool,'工学系研究科');assert.equal(p.department,DEPT);assert.equal(p.filterDepartments,undefined);assert.equal(p.originalMajor,undefined);assert.equal(p.yearBasis,'exam');assert.equal(p.examYear,p.paperYear);assert.equal(p.admissionYears,undefined);assert.equal(p.sourceBatch,[2009,2010].includes(p.paperYear)?'csee-ee':'utokyo-ee-archive-20261107');assert.ok(core.validPaper(p,catalog.universities));assert.ok(p.files.every(f=>f.kind==='question'));assert.ok(!/unofficial-solutions|解答/.test(p.files.map(f=>f.originalName+f.label).join(' ')));}
  for(const f of manifest.files){require('./hosted-pdf.cjs').assertRecord(assert,f);assert.ok(f.sourcePaths.every(p=>p.startsWith('东京大学/工学系研究科/電気系工学専攻/')));}
  for(const skipped of manifest.skippedAnswers){assert.match(skipped.reason,/民间解答/);assert.match(skipped.sourcePath,/unofficial-solutions/);assert.equal(papers.some(p=>p.files.some(f=>f.sha256===skipped.sha256)),false);}
- assert.match(data.schoolNotes.utokyo.text,/16组／47个唯一PDF、443页/);assert.match(data.schoolNotes.utokyo.text,/電気系工学専攻/);assert.match(data.schoolNotes.utokyo.text,/fy2020/);assert.match(data.schoolNotes.utokyo.text,/不入库/);assert.match(data.schoolNotes.utokyo.text,/用户确认/);
- assert.equal(core.filter(papers,catalog.universities,{school:'utokyo',graduate:'工学系研究科',department:DEPT,year:'all',query:''}).length,16);
+ assert.match(data.schoolNotes.utokyo.text,/18组／49个唯一PDF、479页/);assert.match(data.schoolNotes.utokyo.text,/電気系工学専攻/);assert.match(data.schoolNotes.utokyo.text,/fy2020/);assert.match(data.schoolNotes.utokyo.text,/不入库/);assert.match(data.schoolNotes.utokyo.text,/用户确认/);
+ assert.equal(core.filter(papers,catalog.universities,{school:'utokyo',graduate:'工学系研究科',department:DEPT,year:'all',query:''}).length,18);
  assert.equal(core.filter(papers,catalog.universities,{school:'utokyo',graduate:'all',department:'電気工学・電子工学専攻',year:'all',query:''}).length,0);
  assert.equal(core.filter(papers,catalog.universities,{school:'utokyo',graduate:'all',department:'all',year:'2020',query:''}).length,0);
 });
@@ -23,7 +23,7 @@ test('UTokyo 2007 uses the printed August date, and later years use the open_ins
  assert.match(early.sourceNote,/平成19年8月28日|平成１９年８月２８日|8月28日/);assert.match(early.sourceNote,/2007年9月/);assert.match(early.sourceNote,/電気工学・電子工学専攻/);assert.match(early.sourceNote,/日文物理/);
  assert.equal(early.title.includes('電気工学・電子工学専攻'),false);assert.equal(early.selectionName.includes('電気工学'),false);
  const years=[2012,2013,2014,2015,2016,2017,2018,2019,2021,2022,2023,2024];
- assert.deepEqual(papers.map(p=>p.paperYear),[2007,2008,2011,...years,2025]);
+ assert.deepEqual(papers.map(p=>p.paperYear),[2007,2008,2011,...years,2025,2009,2010]);
  for(const year of years){const p=find('utokyo-ee-fy'+year);assert.equal(p.yearEvidence,'source-directory');assert.equal(p.originalYear,'fy'+year);assert.equal(p.examDates,undefined);assert.equal(p.selectionName,'過去問サンプル');assert.match(p.sourceNote,/实施的会计年度|实施会计年度/);assert.match(p.sourceNote,/電気系工学専攻/);}
  assert.equal(find('utokyo-ee-fy2012').files.length,1);assert.match(find('utokyo-ee-fy2012').files[0].label,/第1–10問/);
  assert.match(find('utokyo-ee-fy2016').files[0].label,/問題1–4・A–F/);assert.equal(find('utokyo-ee-fy2019').files[0].pages,34);

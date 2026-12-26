@@ -10031,7 +10031,7 @@
     {
       "id": "kobe-ee-2013",
       "universityId": "kobe",
-      "title": "2013年度 · 電気電子工学専攻（部分科目）",
+      "title": "2013年度 · 電気電子工学専攻",
       "graduateSchool": "工学研究科",
       "department": "電気電子工学専攻",
       "selectionName": "一般入試（博士課程前期課程）",
@@ -10050,7 +10050,8 @@
         "物性工学",
         "自動制御",
         "論理回路",
-        "情報理論"
+        "情報理論",
+        "電力工学"
       ],
       "files": [
         {
@@ -10156,11 +10157,23 @@
             "神户大学/電気電子工学/2013/it-25.pdf"
           ],
           "startPage": 1
+        },
+        {
+          "label": "電力工学",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/0f960d98c9de49d7b303537a002d571e78669db72b5ab90e337c9195f00d94e0.pdf",
+          "originalName": "denryoku-25.pdf",
+          "sha256": "0f960d98c9de49d7b303537a002d571e78669db72b5ab90e337c9195f00d94e0",
+          "byteSize": 217624,
+          "pages": 2,
+          "sourcePaths": [
+            "神戸大学/denryoku-25.pdf"
+          ],
+          "startPage": 1
         }
       ],
-      "completeness": "partial",
       "sourceBatch": "kobe-ee-backfill-20261101",
-      "sourceNote": "用户提供的神户大学电气电子过去问压缩包，PDF原样保存。yearBasis为academic，paperYear按入学年度。页眉或封面印平成25年度神戸大学大学院工学研究科博士課程前期課程入学試験。数学封面另印「数学：電気電子工学専攻」，注意事项在第1页，从第2页打开；其余科目设问在第1页。未见電力工学。未印公历考试日。部分科目。"
+      "sourceNote": "按卷面入学年度归档。保留原有文件顺序，另从 Natsume0129 / jpCSEE 补入電力工学。共九个科目，数学从第2页打开。"
     },
     {
       "id": "kobe-ee-2014",
@@ -10312,7 +10325,7 @@
     {
       "id": "kobe-ee-2015",
       "universityId": "kobe",
-      "title": "2015年度 · 電気電子工学専攻（部分科目）",
+      "title": "2015年度 · 電気電子工学専攻",
       "graduateSchool": "工学研究科",
       "department": "電気電子工学専攻",
       "selectionName": "一般入試（博士課程前期課程）",
@@ -10328,7 +10341,11 @@
         "物性工学",
         "電力工学",
         "自動制御",
-        "情報理論"
+        "情報理論",
+        "数学",
+        "電気回路・電子回路",
+        "論理回路",
+        "量子物理学"
       ],
       "files": [
         {
@@ -10395,16 +10412,67 @@
             "神户大学/電気電子工学/2015/it-27.pdf"
           ],
           "startPage": 1
+        },
+        {
+          "label": "数学",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/98c1f383343326380b65b846dbc6a77b7010aa7f9c3ef3e7052de365299815f7.pdf",
+          "originalName": "math-27.pdf",
+          "sha256": "98c1f383343326380b65b846dbc6a77b7010aa7f9c3ef3e7052de365299815f7",
+          "byteSize": 42392,
+          "pages": 2,
+          "sourcePaths": [
+            "神戸大学/math-27.pdf"
+          ],
+          "startPage": 2
+        },
+        {
+          "label": "電気回路・電子回路",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/fd36eabaefc9ecd530999c6cf6a18ceb4abd549727a265fe996f972b83f91715.pdf",
+          "originalName": "kairo-27.pdf",
+          "sha256": "fd36eabaefc9ecd530999c6cf6a18ceb4abd549727a265fe996f972b83f91715",
+          "byteSize": 67854,
+          "pages": 2,
+          "sourcePaths": [
+            "神戸大学/kairo-27.pdf"
+          ],
+          "startPage": 1
+        },
+        {
+          "label": "論理回路",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/c1c46002b6fe63bfc826da9d95a86a855c1bed3799430a579f5fe653eeed3315.pdf",
+          "originalName": "ronri-27.pdf",
+          "sha256": "c1c46002b6fe63bfc826da9d95a86a855c1bed3799430a579f5fe653eeed3315",
+          "byteSize": 52480,
+          "pages": 1,
+          "sourcePaths": [
+            "神戸大学/ronri-27.pdf"
+          ],
+          "startPage": 1
+        },
+        {
+          "label": "量子物理学",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/a1c532e9e697bbd4f1c740c66bf696a8c42e4bccb853fc0c9c8d582af1048a84.pdf",
+          "originalName": "ryoushi-27.pdf",
+          "sha256": "a1c532e9e697bbd4f1c740c66bf696a8c42e4bccb853fc0c9c8d582af1048a84",
+          "byteSize": 108138,
+          "pages": 2,
+          "sourcePaths": [
+            "神戸大学/ryoushi-27.pdf"
+          ],
+          "startPage": 1
         }
       ],
-      "completeness": "partial",
       "sourceBatch": "kobe-ee-backfill-20261101",
-      "sourceNote": "用户提供的神户大学电气电子过去问压缩包，PDF原样保存。yearBasis为academic，paperYear按入学年度。页眉印平成27年度神戸大学大学院工学研究科博士課程前期課程入学試験。仅物性工学、電磁気学、電力工学、自動制御、情報理論。未见数学、電気回路・電子回路、量子物理学、論理回路。未印公历考试日。从第1页打开。部分科目。"
+      "sourceNote": "按卷面入学年度归档。保留原有文件顺序，另从 Natsume0129 / jpCSEE 补入数学、電気回路・電子回路、論理回路、量子物理学。共九个科目，数学从第2页打开。"
     },
     {
       "id": "kobe-ee-2019",
       "universityId": "kobe",
-      "title": "2019年度 · 電気電子工学専攻（部分科目）",
+      "title": "2019年度 · 電気電子工学専攻",
       "graduateSchool": "工学研究科",
       "department": "電気電子工学専攻",
       "selectionName": "一般入試（博士課程前期課程）",
@@ -10421,7 +10489,10 @@
         "量子物理学",
         "電力工学",
         "自動制御",
-        "情報理論"
+        "情報理論",
+        "数学",
+        "物性工学",
+        "論理回路"
       ],
       "files": [
         {
@@ -10501,16 +10572,54 @@
             "神户大学/電気電子工学/2019/it-31.pdf"
           ],
           "startPage": 1
+        },
+        {
+          "label": "数学",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/ff708879cc8a88a8c89301f176792bab56146daa20d390366afec50834b25ff3.pdf",
+          "originalName": "math-31.pdf",
+          "sha256": "ff708879cc8a88a8c89301f176792bab56146daa20d390366afec50834b25ff3",
+          "byteSize": 279737,
+          "pages": 2,
+          "sourcePaths": [
+            "神戸大学/math-31.pdf"
+          ],
+          "startPage": 2
+        },
+        {
+          "label": "物性工学",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/e8dac2a843734a5462f38efe4710d0986816835d9d2c7939b08fd95d82ca5e6f.pdf",
+          "originalName": "bussei-31.pdf",
+          "sha256": "e8dac2a843734a5462f38efe4710d0986816835d9d2c7939b08fd95d82ca5e6f",
+          "byteSize": 452341,
+          "pages": 2,
+          "sourcePaths": [
+            "神戸大学/bussei-31.pdf"
+          ],
+          "startPage": 1
+        },
+        {
+          "label": "論理回路",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/356e2692e81fa248cf7ac4f596482c50cd009192284cb69f9fa7e398325b7002.pdf",
+          "originalName": "ronri-31.pdf",
+          "sha256": "356e2692e81fa248cf7ac4f596482c50cd009192284cb69f9fa7e398325b7002",
+          "byteSize": 221744,
+          "pages": 2,
+          "sourcePaths": [
+            "神戸大学/ronri-31.pdf"
+          ],
+          "startPage": 1
         }
       ],
-      "completeness": "partial",
       "sourceBatch": "kobe-ee-backfill-20261101",
-      "sourceNote": "用户提供的神户大学电气电子过去问压缩包，PDF原样保存。yearBasis为academic，paperYear按入学年度。页眉印平成31年度神戸大学大学院工学研究科博士課程前期課程入学試験，即2019年度。科目为電気回路・電子回路、電磁気学、量子物理学、電力工学、自動制御、情報理論。未见数学、物性工学、論理回路。未印公历考试日。从第1页打开。部分科目。"
+      "sourceNote": "按卷面入学年度归档。保留原有文件顺序，另从 Natsume0129 / jpCSEE 补入数学、物性工学、論理回路。共九个科目，数学从第2页打开。"
     },
     {
       "id": "kobe-ee-2020",
       "universityId": "kobe",
-      "title": "2020年度 · 電気電子工学専攻（部分科目）",
+      "title": "2020年度 · 電気電子工学専攻",
       "graduateSchool": "工学研究科",
       "department": "電気電子工学専攻",
       "selectionName": "一般入試（博士課程前期課程）",
@@ -10527,7 +10636,10 @@
         "電力工学",
         "自動制御",
         "論理回路",
-        "情報理論"
+        "情報理論",
+        "数学",
+        "電気回路・電子回路",
+        "量子物理学"
       ],
       "files": [
         {
@@ -10607,11 +10719,49 @@
             "神户大学/電気電子工学/2020/it-2020.pdf"
           ],
           "startPage": 1
+        },
+        {
+          "label": "数学",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/c9110968c00c7539f8582a0f9706e0291aa77658bbadcd53596b852cf92be71d.pdf",
+          "originalName": "math-2020.pdf",
+          "sha256": "c9110968c00c7539f8582a0f9706e0291aa77658bbadcd53596b852cf92be71d",
+          "byteSize": 45881,
+          "pages": 3,
+          "sourcePaths": [
+            "神戸大学/math-2020.pdf"
+          ],
+          "startPage": 2
+        },
+        {
+          "label": "電気回路・電子回路",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/d0e635a549efd58bc055574113b71c0112de51480b7539be31387c70cc1f86ba.pdf",
+          "originalName": "kairo-2020.pdf",
+          "sha256": "d0e635a549efd58bc055574113b71c0112de51480b7539be31387c70cc1f86ba",
+          "byteSize": 73477,
+          "pages": 2,
+          "sourcePaths": [
+            "神戸大学/kairo-2020.pdf"
+          ],
+          "startPage": 1
+        },
+        {
+          "label": "量子物理学",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/310c498f096b9a23bb96f814217c6617164e935b86b28861dfe15befa6c57cec.pdf",
+          "originalName": "ryoushi-2020.pdf",
+          "sha256": "310c498f096b9a23bb96f814217c6617164e935b86b28861dfe15befa6c57cec",
+          "byteSize": 47862,
+          "pages": 2,
+          "sourcePaths": [
+            "神戸大学/ryoushi-2020.pdf"
+          ],
+          "startPage": 1
         }
       ],
-      "completeness": "partial",
       "sourceBatch": "kobe-ee-backfill-20261101",
-      "sourceNote": "用户提供的神户大学电气电子过去问压缩包，PDF原样保存。yearBasis为academic，paperYear按入学年度。页眉印2020年度神戸大学大学院工学研究科博士課程前期課程入学試験。科目为電磁気学、物性工学、電力工学、自動制御、論理回路、情報理論。未见数学、電気回路・電子回路、量子物理学。未印公历考试日。从第1页打开。部分科目。"
+      "sourceNote": "按卷面入学年度归档。保留原有文件顺序，另从 Natsume0129 / jpCSEE 补入数学、電気回路・電子回路、量子物理学。共九个科目，数学从第2页打开。"
     },
     {
       "id": "kobe-ee-2021",
@@ -46417,6 +46567,1197 @@
         }
       ],
       "sourceNote": "年度按原文件名归档，未据此推算笔试日期。仅收录电磁学单科扫描件，非全科试卷。"
+    },
+    {
+      "universityId": "hokkaido",
+      "graduateSchool": "情報科学院",
+      "department": "情報科学専攻／情報エレクトロニクスコース",
+      "selectionName": "情報エレクトロニクスコース入学試験",
+      "yearBasis": "academic",
+      "yearEvidence": "cover-exam-date",
+      "subjects": [
+        "専門科目1",
+        "専門科目2",
+        "応用数学",
+        "半導体デバイス工学",
+        "電磁気学",
+        "電気回路",
+        "電子回路",
+        "ディジタル回路",
+        "量子力学",
+        "物性工学",
+        "情報通信工学",
+        "光エレクトロニクス"
+      ],
+      "id": "hokkaido-joele-2022",
+      "paperYear": 2022,
+      "files": [
+        {
+          "label": "専門科目1",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/hokkaido/b27c2d024aaefcff9b4859ec2a4f153ce14d58fcd7e595f3a001b72296a1ac23.pdf",
+          "originalName": "R4情報エレクトロニクス1.pdf",
+          "sha256": "b27c2d024aaefcff9b4859ec2a4f153ce14d58fcd7e595f3a001b72296a1ac23",
+          "byteSize": 708496,
+          "pages": 6,
+          "sourcePaths": [
+            "北海道大学/情報エレクトロニクス/R4情報エレクトロニクス1.pdf"
+          ],
+          "startPage": 2
+        },
+        {
+          "label": "専門科目2",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/hokkaido/5d1c8cb669369be2dc9c0e18dd4ca0f5cfbff309425b1e70a44a2c5f61241120.pdf",
+          "originalName": "R4情報エレクトロニクス2.pdf",
+          "sha256": "5d1c8cb669369be2dc9c0e18dd4ca0f5cfbff309425b1e70a44a2c5f61241120",
+          "byteSize": 764499,
+          "pages": 6,
+          "sourcePaths": [
+            "北海道大学/情報エレクトロニクス/R4情報エレクトロニクス2.pdf"
+          ],
+          "startPage": 2
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。封面实施日为令和3年8月19日。按该课程8月场规则归入下一学年，专业科目1和2分别在上午、下午实施，均从第2页打开。",
+      "examYear": 2021,
+      "admissionYears": [
+        2022
+      ],
+      "examDates": [
+        "2021-08-19"
+      ],
+      "dateEvidence": "cover",
+      "title": "2022年度 · 情報科学専攻／情報エレクトロニクスコース"
+    },
+    {
+      "universityId": "kyushu",
+      "graduateSchool": "システム情報科学研究科",
+      "department": "電気電子システム工学専攻・電子デバイス工学専攻",
+      "selectionName": "大学院入学試験",
+      "yearBasis": "academic",
+      "yearEvidence": "cover",
+      "subjects": [
+        "数学",
+        "電気回路",
+        "電磁気学・計算機工学",
+        "電気システム工学",
+        "電子工学"
+      ],
+      "id": "kyushu-isee-ee-1999",
+      "paperYear": 1999,
+      "files": [
+        {
+          "label": "問題 · 整卷（封面起）",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/b372ecceaa41ece874032be98c70565dfa3be2057007a4ac5374cea6d6bc9e76.pdf",
+          "originalName": "H11ee.pdf",
+          "sha256": "b372ecceaa41ece874032be98c70565dfa3be2057007a4ac5374cea6d6bc9e76",
+          "byteSize": 991805,
+          "pages": 33,
+          "sourcePaths": [
+            "九州大学/ISEE/EE/H11ee.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。按封面入学年度收录，保留旧专攻名与整册。",
+      "admissionYears": [
+        1999
+      ],
+      "originalYear": "平成11年度入学試験問題",
+      "title": "1999年度 · 電気電子システム工学専攻・電子デバイス工学専攻",
+      "examYear": 1998,
+      "examDates": [
+        "1998-09-01",
+        "1998-09-02"
+      ],
+      "dateEvidence": "cover"
+    },
+    {
+      "universityId": "kyushu",
+      "graduateSchool": "システム情報科学府",
+      "department": "電気電子システム工学専攻・電子デバイス工学専攻",
+      "selectionName": "大学院入学試験",
+      "yearBasis": "academic",
+      "yearEvidence": "cover",
+      "subjects": [
+        "数学",
+        "電気回路",
+        "電磁気学・計算機工学",
+        "電気システム工学",
+        "電子工学"
+      ],
+      "id": "kyushu-isee-ee-2000",
+      "paperYear": 2000,
+      "files": [
+        {
+          "label": "問題 · 整卷（封面起）",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/8fab0ce83e5fc0da4e590d34e861b144c66d3d01a90f2dca5fe89e05cc654802.pdf",
+          "originalName": "H12ee.pdf",
+          "sha256": "8fab0ce83e5fc0da4e590d34e861b144c66d3d01a90f2dca5fe89e05cc654802",
+          "byteSize": 1143694,
+          "pages": 36,
+          "sourcePaths": [
+            "九州大学/ISEE/EE/H12ee.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。按封面入学年度收录，保留旧专攻名与整册。",
+      "admissionYears": [
+        2000
+      ],
+      "originalYear": "平成12年度入学試験問題",
+      "title": "2000年度 · 電気電子システム工学専攻・電子デバイス工学専攻",
+      "examYear": 1999,
+      "examDates": [
+        "1999-08-31",
+        "1999-09-01"
+      ],
+      "dateEvidence": "cover"
+    },
+    {
+      "universityId": "kyushu",
+      "graduateSchool": "システム情報科学府",
+      "department": "電気電子システム工学専攻・電子デバイス工学専攻",
+      "selectionName": "大学院入学試験",
+      "yearBasis": "academic",
+      "yearEvidence": "cover",
+      "subjects": [
+        "数学",
+        "電気回路",
+        "電磁気学・計算機工学",
+        "電気システム工学",
+        "電子工学"
+      ],
+      "id": "kyushu-isee-ee-2001",
+      "paperYear": 2001,
+      "files": [
+        {
+          "label": "問題 · 整卷（封面起）",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/8ba7a7d1a235767009b8faf616e84d29fa94b5acc8380e428ab6f5710b3584fa.pdf",
+          "originalName": "H13ee.pdf",
+          "sha256": "8ba7a7d1a235767009b8faf616e84d29fa94b5acc8380e428ab6f5710b3584fa",
+          "byteSize": 1012581,
+          "pages": 35,
+          "sourcePaths": [
+            "九州大学/ISEE/EE/H13ee.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。按封面入学年度收录，保留旧专攻名与整册。",
+      "admissionYears": [
+        2001
+      ],
+      "originalYear": "平成13年度入学試験問題",
+      "title": "2001年度 · 電気電子システム工学専攻・電子デバイス工学専攻",
+      "examYear": 2000,
+      "examDates": [
+        "2000-09-05",
+        "2000-09-06"
+      ],
+      "dateEvidence": "cover"
+    },
+    {
+      "universityId": "kyushu",
+      "graduateSchool": "システム情報科学府",
+      "department": "電気電子システム工学専攻・電子デバイス工学専攻",
+      "selectionName": "大学院入学試験",
+      "yearBasis": "academic",
+      "yearEvidence": "cover",
+      "subjects": [
+        "数学",
+        "電気回路",
+        "電磁気学・計算機工学",
+        "電気システム工学",
+        "電子工学"
+      ],
+      "id": "kyushu-isee-ee-2002",
+      "paperYear": 2002,
+      "files": [
+        {
+          "label": "問題 · 整卷（封面起）",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/d87bc220a06db0c372825bda587465a472c1ad5e2e7879ce3086bfbbbdfe758c.pdf",
+          "originalName": "H14ee.pdf",
+          "sha256": "d87bc220a06db0c372825bda587465a472c1ad5e2e7879ce3086bfbbbdfe758c",
+          "byteSize": 1191602,
+          "pages": 36,
+          "sourcePaths": [
+            "九州大学/ISEE/EE/H14ee.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。按封面入学年度收录，保留旧专攻名与整册。",
+      "admissionYears": [
+        2002
+      ],
+      "originalYear": "平成14年度入学試験問題",
+      "title": "2002年度 · 電気電子システム工学専攻・電子デバイス工学専攻",
+      "examYear": 2001,
+      "examDates": [
+        "2001-09-04",
+        "2001-09-05"
+      ],
+      "dateEvidence": "cover"
+    },
+    {
+      "universityId": "kyushu",
+      "graduateSchool": "システム情報科学府",
+      "department": "電気電子システム工学専攻・電子デバイス工学専攻",
+      "selectionName": "大学院入学試験",
+      "yearBasis": "academic",
+      "yearEvidence": "cover",
+      "subjects": [
+        "数学",
+        "電気回路",
+        "電磁気学・計算機工学",
+        "電気システム工学",
+        "電子工学"
+      ],
+      "id": "kyushu-isee-ee-2003",
+      "paperYear": 2003,
+      "files": [
+        {
+          "label": "問題 · 整卷（封面起）",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/4b3f18dc2b9dccff26e94c903df651c243e940fd9c392c69904ce22a2b603a74.pdf",
+          "originalName": "H15ee.pdf",
+          "sha256": "4b3f18dc2b9dccff26e94c903df651c243e940fd9c392c69904ce22a2b603a74",
+          "byteSize": 1520480,
+          "pages": 59,
+          "sourcePaths": [
+            "九州大学/ISEE/EE/H15ee.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。按封面入学年度收录，保留旧专攻名与整册。",
+      "admissionYears": [
+        2003
+      ],
+      "originalYear": "平成15年度入学試験問題",
+      "title": "2003年度 · 電気電子システム工学専攻・電子デバイス工学専攻",
+      "examYear": 2002,
+      "examDates": [
+        "2002-09-03",
+        "2002-09-04"
+      ],
+      "dateEvidence": "cover"
+    },
+    {
+      "universityId": "kyushu",
+      "graduateSchool": "システム情報科学府",
+      "department": "電気電子システム工学専攻・電子デバイス工学専攻",
+      "selectionName": "大学院入学試験",
+      "yearBasis": "academic",
+      "yearEvidence": "cover",
+      "subjects": [
+        "数学",
+        "電気回路",
+        "電磁気学・計算機工学",
+        "電気システム工学",
+        "電子工学"
+      ],
+      "id": "kyushu-isee-ee-2004",
+      "paperYear": 2004,
+      "files": [
+        {
+          "label": "問題 · 整卷（封面起）",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/9bee8f660c7fa513f3de48bd16dfb5badac02921f8ed8adaeba5cfd4692dd716.pdf",
+          "originalName": "H16ee.pdf",
+          "sha256": "9bee8f660c7fa513f3de48bd16dfb5badac02921f8ed8adaeba5cfd4692dd716",
+          "byteSize": 1509546,
+          "pages": 63,
+          "sourcePaths": [
+            "九州大学/ISEE/EE/H16ee.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。按封面入学年度收录，保留旧专攻名与整册。封面印「平成16年度」，日期栏却印「平成14年9月2日（火）、9月3日（水）」，年与星期不符，实施年待核。",
+      "admissionYears": [
+        2004
+      ],
+      "originalYear": "平成16年度入学試験問題",
+      "title": "2004年度 · 電気電子システム工学専攻・電子デバイス工学専攻"
+    },
+    {
+      "universityId": "kyushu",
+      "graduateSchool": "システム情報科学府",
+      "department": "電気電子システム工学専攻・電子デバイス工学専攻",
+      "selectionName": "大学院入学試験",
+      "yearBasis": "academic",
+      "yearEvidence": "cover",
+      "subjects": [
+        "数学",
+        "電気回路",
+        "電磁気学・計算機工学",
+        "電気システム工学",
+        "電子工学"
+      ],
+      "id": "kyushu-isee-ee-2005",
+      "paperYear": 2005,
+      "files": [
+        {
+          "label": "問題 · 整卷（封面起）",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/3c8db64a0413fc9c37fd82d0d327d79ce23612512e42fc03e7fa59fdd0281803.pdf",
+          "originalName": "H17ee.pdf",
+          "sha256": "3c8db64a0413fc9c37fd82d0d327d79ce23612512e42fc03e7fa59fdd0281803",
+          "byteSize": 1973148,
+          "pages": 54,
+          "sourcePaths": [
+            "九州大学/ISEE/EE/H17ee.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。按封面入学年度收录，保留旧专攻名与整册。",
+      "admissionYears": [
+        2005
+      ],
+      "originalYear": "平成17年度入学試験問題",
+      "title": "2005年度 · 電気電子システム工学専攻・電子デバイス工学専攻",
+      "examYear": 2004,
+      "examDates": [
+        "2004-08-31",
+        "2004-09-01"
+      ],
+      "dateEvidence": "cover"
+    },
+    {
+      "universityId": "kyushu",
+      "graduateSchool": "システム情報科学府",
+      "department": "電気電子システム工学専攻・電子デバイス工学専攻",
+      "selectionName": "大学院入学試験",
+      "yearBasis": "academic",
+      "yearEvidence": "cover",
+      "subjects": [
+        "数学",
+        "電気回路",
+        "電磁気学・計算機工学",
+        "電気システム工学",
+        "電子工学"
+      ],
+      "id": "kyushu-isee-ee-2006",
+      "paperYear": 2006,
+      "files": [
+        {
+          "label": "問題 · 整卷（封面起）",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/606a1778c70ebd7db33b61fd12f376f6d1ca3c9896a8e1a45085a65c3cff8cfd.pdf",
+          "originalName": "H18ee.pdf",
+          "sha256": "606a1778c70ebd7db33b61fd12f376f6d1ca3c9896a8e1a45085a65c3cff8cfd",
+          "byteSize": 1933624,
+          "pages": 55,
+          "sourcePaths": [
+            "九州大学/ISEE/EE/H18ee.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。按封面入学年度收录，保留旧专攻名与整册。",
+      "admissionYears": [
+        2006
+      ],
+      "originalYear": "平成18年度入学試験問題",
+      "title": "2006年度 · 電気電子システム工学専攻・電子デバイス工学専攻",
+      "examYear": 2005,
+      "examDates": [
+        "2005-09-07",
+        "2005-09-08"
+      ],
+      "dateEvidence": "cover"
+    },
+    {
+      "universityId": "kyushu",
+      "graduateSchool": "システム情報科学府",
+      "department": "電気電子システム工学専攻・電子デバイス工学専攻",
+      "selectionName": "大学院入学試験",
+      "yearBasis": "academic",
+      "yearEvidence": "cover",
+      "subjects": [
+        "数学",
+        "電気回路",
+        "電磁気学・計算機工学",
+        "電気システム工学",
+        "電子工学"
+      ],
+      "id": "kyushu-isee-ee-2007",
+      "paperYear": 2007,
+      "files": [
+        {
+          "label": "問題 · 整卷（封面起）",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/ca4b4ffdefbe409245c45c15fa6e1e47ede296ae0d5597d6710d7f876da33a04.pdf",
+          "originalName": "H19ee.pdf",
+          "sha256": "ca4b4ffdefbe409245c45c15fa6e1e47ede296ae0d5597d6710d7f876da33a04",
+          "byteSize": 1833778,
+          "pages": 62,
+          "sourcePaths": [
+            "九州大学/ISEE/EE/H19ee.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。按封面入学年度收录，保留旧专攻名与整册。",
+      "admissionYears": [
+        2007
+      ],
+      "originalYear": "平成19年度入学試験問題",
+      "title": "2007年度 · 電気電子システム工学専攻・電子デバイス工学専攻",
+      "examYear": 2006,
+      "examDates": [
+        "2006-09-05",
+        "2006-09-06"
+      ],
+      "dateEvidence": "cover"
+    },
+    {
+      "universityId": "tohoku",
+      "graduateSchool": "工学研究科",
+      "department": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+      "selectionName": "大学院入学試験（页眉未印専攻名）",
+      "yearBasis": "exam",
+      "yearEvidence": "cover",
+      "subjects": [
+        "基礎科目",
+        "専門科目",
+        "電磁気学",
+        "電気工学"
+      ],
+      "id": "tohoku-ee-2017-03",
+      "paperYear": 2017,
+      "files": [
+        {
+          "label": "基礎科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/af40e48f6faa1c31022bd24ee296e5a3cdd1d6585dd2e11e1d882b8e68132d62.pdf",
+          "originalName": "201703kiso.pdf",
+          "sha256": "af40e48f6faa1c31022bd24ee296e5a3cdd1d6585dd2e11e1d882b8e68132d62",
+          "byteSize": 314369,
+          "pages": 13,
+          "sourcePaths": [
+            "東北大学/201703kiso.pdf"
+          ],
+          "startPage": 1
+        },
+        {
+          "label": "専門科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/38c0e0ea2af83eaf324c3c4fd82361da17a1d11a22cbe084d21de283ff2a9b07.pdf",
+          "originalName": "201703senmon.pdf",
+          "sha256": "38c0e0ea2af83eaf324c3c4fd82361da17a1d11a22cbe084d21de283ff2a9b07",
+          "byteSize": 311455,
+          "pages": 15,
+          "sourcePaths": [
+            "東北大学/201703senmon.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。按题头实施年月及电气系基础、专业卷配对，未印具体日和专攻名。",
+      "examYear": 2017,
+      "title": "2017年3月実施 · 基礎科目／専門科目",
+      "originalMajor": "页眉未印専攻名"
+    },
+    {
+      "universityId": "tohoku",
+      "graduateSchool": "工学研究科",
+      "department": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+      "selectionName": "大学院入学試験（页眉未印専攻名）",
+      "yearBasis": "exam",
+      "yearEvidence": "cover",
+      "subjects": [
+        "基礎科目",
+        "専門科目",
+        "電磁気学",
+        "電気工学"
+      ],
+      "id": "tohoku-ee-2017-08",
+      "paperYear": 2017,
+      "files": [
+        {
+          "label": "基礎科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/792691d4ff11ba6f0aaeabdc3d7971b6ffd9c167b6eaab635436e3ceeaaf978b.pdf",
+          "originalName": "201708kiso.pdf",
+          "sha256": "792691d4ff11ba6f0aaeabdc3d7971b6ffd9c167b6eaab635436e3ceeaaf978b",
+          "byteSize": 431543,
+          "pages": 14,
+          "sourcePaths": [
+            "東北大学/201708kiso.pdf"
+          ],
+          "startPage": 1
+        },
+        {
+          "label": "専門科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/ceb8fa16aa113834ac3cd0e968bd7b9a7ec8da3cc5fe9b7091e052d2bf177ef5.pdf",
+          "originalName": "201708senmon.pdf",
+          "sha256": "ceb8fa16aa113834ac3cd0e968bd7b9a7ec8da3cc5fe9b7091e052d2bf177ef5",
+          "byteSize": 390630,
+          "pages": 14,
+          "sourcePaths": [
+            "東北大学/201708senmon.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。按题头实施年月及电气系基础、专业卷配对，未印具体日和专攻名。",
+      "examYear": 2017,
+      "title": "2017年8月実施 · 基礎科目／専門科目",
+      "originalMajor": "页眉未印専攻名"
+    },
+    {
+      "universityId": "tohoku",
+      "graduateSchool": "工学研究科",
+      "department": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+      "selectionName": "大学院入学試験（页眉未印専攻名）",
+      "yearBasis": "exam",
+      "yearEvidence": "cover",
+      "subjects": [
+        "基礎科目",
+        "専門科目",
+        "電磁気学",
+        "電気工学"
+      ],
+      "id": "tohoku-ee-2018-03",
+      "paperYear": 2018,
+      "files": [
+        {
+          "label": "基礎科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/c26b17ec4d5d4285d59d771ceaf7c788ee5781e66e99873a239048b434633724.pdf",
+          "originalName": "201803kiso.pdf",
+          "sha256": "c26b17ec4d5d4285d59d771ceaf7c788ee5781e66e99873a239048b434633724",
+          "byteSize": 524339,
+          "pages": 14,
+          "sourcePaths": [
+            "東北大学/201803kiso.pdf"
+          ],
+          "startPage": 1
+        },
+        {
+          "label": "専門科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/426258c06f86cb9058b5b595cd216c0092dd394a281335e71cd3e10c467c36ee.pdf",
+          "originalName": "201803senmon.pdf",
+          "sha256": "426258c06f86cb9058b5b595cd216c0092dd394a281335e71cd3e10c467c36ee",
+          "byteSize": 652464,
+          "pages": 15,
+          "sourcePaths": [
+            "東北大学/201803senmon.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。按题头实施年月及电气系基础、专业卷配对，未印具体日和专攻名。",
+      "examYear": 2018,
+      "title": "2018年3月実施 · 基礎科目／専門科目",
+      "originalMajor": "页眉未印専攻名"
+    },
+    {
+      "universityId": "tohoku",
+      "graduateSchool": "工学研究科",
+      "department": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+      "selectionName": "大学院入学試験（页眉未印専攻名）",
+      "yearBasis": "exam",
+      "yearEvidence": "cover",
+      "subjects": [
+        "基礎科目",
+        "専門科目",
+        "電磁気学",
+        "電気工学"
+      ],
+      "id": "tohoku-ee-2018-08",
+      "paperYear": 2018,
+      "files": [
+        {
+          "label": "基礎科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/3fba1c196e50acce0f2b85cb1d7cd590b84f863bc70d4cd27bdca9afd0ff45fa.pdf",
+          "originalName": "201808kiso.pdf",
+          "sha256": "3fba1c196e50acce0f2b85cb1d7cd590b84f863bc70d4cd27bdca9afd0ff45fa",
+          "byteSize": 1034463,
+          "pages": 15,
+          "sourcePaths": [
+            "東北大学/201808kiso.pdf"
+          ],
+          "startPage": 1
+        },
+        {
+          "label": "専門科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/af1a47d2dcd3c7e80d27b9785fe468a20ef883b6a0c8b98036425d77edbd27a5.pdf",
+          "originalName": "201808senmon.pdf",
+          "sha256": "af1a47d2dcd3c7e80d27b9785fe468a20ef883b6a0c8b98036425d77edbd27a5",
+          "byteSize": 940447,
+          "pages": 14,
+          "sourcePaths": [
+            "東北大学/201808senmon.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。按题头实施年月及电气系基础、专业卷配对，未印具体日和专攻名。",
+      "examYear": 2018,
+      "title": "2018年8月実施 · 基礎科目／専門科目",
+      "originalMajor": "页眉未印専攻名"
+    },
+    {
+      "universityId": "tohoku",
+      "graduateSchool": "工学研究科",
+      "department": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+      "selectionName": "大学院入学試験（页眉未印専攻名）",
+      "yearBasis": "exam",
+      "yearEvidence": "cover",
+      "subjects": [
+        "基礎科目",
+        "専門科目",
+        "電磁気学",
+        "電気工学"
+      ],
+      "id": "tohoku-ee-2019-03",
+      "paperYear": 2019,
+      "files": [
+        {
+          "label": "基礎科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/74814fa86e6f50138d0cd23a57b702cee59120c2a7216d91d73018a317cd88a3.pdf",
+          "originalName": "201903kiso.pdf",
+          "sha256": "74814fa86e6f50138d0cd23a57b702cee59120c2a7216d91d73018a317cd88a3",
+          "byteSize": 7933860,
+          "pages": 13,
+          "sourcePaths": [
+            "東北大学/201903kiso.pdf"
+          ],
+          "startPage": 1
+        },
+        {
+          "label": "専門科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/930c46920ec4b08308e3a585d6bd80657a5608c7fbbf34b4259579d6a89e042d.pdf",
+          "originalName": "201903senmon.pdf",
+          "sha256": "930c46920ec4b08308e3a585d6bd80657a5608c7fbbf34b4259579d6a89e042d",
+          "byteSize": 9439544,
+          "pages": 15,
+          "sourcePaths": [
+            "東北大学/201903senmon.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。按题头实施年月及电气系基础、专业卷配对，未印具体日和专攻名。",
+      "examYear": 2019,
+      "title": "2019年3月実施 · 基礎科目／専門科目",
+      "originalMajor": "页眉未印専攻名"
+    },
+    {
+      "universityId": "tohoku",
+      "graduateSchool": "工学研究科",
+      "department": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+      "selectionName": "大学院入学試験（页眉未印専攻名）",
+      "yearBasis": "exam",
+      "yearEvidence": "cover",
+      "subjects": [
+        "基礎科目",
+        "専門科目",
+        "電磁気学",
+        "電気工学"
+      ],
+      "id": "tohoku-ee-2019-08",
+      "paperYear": 2019,
+      "files": [
+        {
+          "label": "基礎科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/9657261d65c4d8a11e4c323031f8e0209a9e97c7d93ac001e47b2daa5aad8c38.pdf",
+          "originalName": "201908kiso.pdf",
+          "sha256": "9657261d65c4d8a11e4c323031f8e0209a9e97c7d93ac001e47b2daa5aad8c38",
+          "byteSize": 425307,
+          "pages": 13,
+          "sourcePaths": [
+            "東北大学/201908kiso.pdf"
+          ],
+          "startPage": 1
+        },
+        {
+          "label": "専門科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/6c05591286727c855e8e52f8423e41e9ca980c9cd34550ceb2859b37a6d15278.pdf",
+          "originalName": "201908senmon.pdf",
+          "sha256": "6c05591286727c855e8e52f8423e41e9ca980c9cd34550ceb2859b37a6d15278",
+          "byteSize": 492637,
+          "pages": 14,
+          "sourcePaths": [
+            "東北大学/201908senmon.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。按题头实施年月及电气系基础、专业卷配对，未印具体日和专攻名。",
+      "examYear": 2019,
+      "title": "2019年8月実施 · 基礎科目／専門科目",
+      "originalMajor": "页眉未印専攻名"
+    },
+    {
+      "universityId": "tohoku",
+      "graduateSchool": "工学研究科",
+      "department": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+      "selectionName": "大学院入学試験（页眉未印専攻名）",
+      "yearBasis": "exam",
+      "yearEvidence": "cover",
+      "subjects": [
+        "基礎科目",
+        "専門科目",
+        "電磁気学",
+        "電気工学"
+      ],
+      "id": "tohoku-ee-2020-03",
+      "paperYear": 2020,
+      "files": [
+        {
+          "label": "基礎科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/5cf4eb6cea9b45de23477dc2cb42f00fd786e333015f850f9016da756a4de1b6.pdf",
+          "originalName": "202003kiso.pdf",
+          "sha256": "5cf4eb6cea9b45de23477dc2cb42f00fd786e333015f850f9016da756a4de1b6",
+          "byteSize": 8179582,
+          "pages": 15,
+          "sourcePaths": [
+            "東北大学/202003kiso.pdf"
+          ],
+          "startPage": 1
+        },
+        {
+          "label": "専門科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/c0d47aa2cf66d180f7ddcb888ae1c642fcbde87e7e5676a2cebe47e367aafba1.pdf",
+          "originalName": "202003senmon.pdf",
+          "sha256": "c0d47aa2cf66d180f7ddcb888ae1c642fcbde87e7e5676a2cebe47e367aafba1",
+          "byteSize": 7072771,
+          "pages": 13,
+          "sourcePaths": [
+            "東北大学/202003senmon.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。按题头实施年月及电气系基础、专业卷配对，未印具体日和专攻名。",
+      "examYear": 2020,
+      "title": "2020年3月実施 · 基礎科目／専門科目",
+      "originalMajor": "页眉未印専攻名"
+    },
+    {
+      "universityId": "tohoku",
+      "graduateSchool": "工学研究科",
+      "department": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+      "selectionName": "大学院入学試験（页眉未印専攻名）",
+      "yearBasis": "exam",
+      "yearEvidence": "cover",
+      "subjects": [
+        "基礎科目",
+        "専門科目",
+        "電磁気学",
+        "電気工学"
+      ],
+      "id": "tohoku-ee-2020-08",
+      "paperYear": 2020,
+      "files": [
+        {
+          "label": "基礎科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/fc8b3be295ea4233e98afe0edcdaec3012180938f6c24720ee74775ae43d0d81.pdf",
+          "originalName": "202008kiso.pdf",
+          "sha256": "fc8b3be295ea4233e98afe0edcdaec3012180938f6c24720ee74775ae43d0d81",
+          "byteSize": 709604,
+          "pages": 19,
+          "sourcePaths": [
+            "東北大学/202008kiso.pdf"
+          ],
+          "startPage": 1
+        },
+        {
+          "label": "専門科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/47f9be903b52eb17d188c945bc2c8dcbc4d54a5b1f40145a0423c856e251130a.pdf",
+          "originalName": "202008senmon.pdf",
+          "sha256": "47f9be903b52eb17d188c945bc2c8dcbc4d54a5b1f40145a0423c856e251130a",
+          "byteSize": 609148,
+          "pages": 18,
+          "sourcePaths": [
+            "東北大学/202008senmon.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。按题头实施年月及电气系基础、专业卷配对，未印具体日和专攻名。",
+      "examYear": 2020,
+      "title": "2020年8月実施 · 基礎科目／専門科目",
+      "originalMajor": "页眉未印専攻名"
+    },
+    {
+      "universityId": "tohoku",
+      "graduateSchool": "工学研究科",
+      "department": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+      "selectionName": "大学院入学試験（電気系共通）",
+      "yearBasis": "exam",
+      "yearEvidence": "cover",
+      "subjects": [
+        "基礎科目",
+        "専門科目",
+        "電磁気学",
+        "電気工学"
+      ],
+      "id": "tohoku-ee-2021-03",
+      "paperYear": 2021,
+      "files": [
+        {
+          "label": "基礎科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/06187f4624ba34fd4d1e2835af4dbb8e4de35463f2c4c5340d7ee21cadc3b518.pdf",
+          "originalName": "202103kiso.pdf",
+          "sha256": "06187f4624ba34fd4d1e2835af4dbb8e4de35463f2c4c5340d7ee21cadc3b518",
+          "byteSize": 630793,
+          "pages": 12,
+          "sourcePaths": [
+            "東北大学/202103kiso.pdf"
+          ],
+          "startPage": 1
+        },
+        {
+          "label": "専門科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/9bfb6303b0718e09f5c507b14f1818f5e3b15ba5cb01166cc657d2a970ec6889.pdf",
+          "originalName": "202103senmon.pdf",
+          "sha256": "9bfb6303b0718e09f5c507b14f1818f5e3b15ba5cb01166cc657d2a970ec6889",
+          "byteSize": 632697,
+          "pages": 12,
+          "sourcePaths": [
+            "東北大学/202103senmon.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。基础与专业分两日实施，按首日归档。",
+      "examYear": 2021,
+      "title": "2021-03-01・2021-03-02実施 · 基礎科目／専門科目",
+      "examDates": [
+        "2021-03-01",
+        "2021-03-02"
+      ],
+      "dateEvidence": "cover"
+    },
+    {
+      "universityId": "tohoku",
+      "graduateSchool": "工学研究科",
+      "department": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+      "selectionName": "大学院入学試験（電気系共通）",
+      "yearBasis": "exam",
+      "yearEvidence": "cover",
+      "subjects": [
+        "基礎科目",
+        "専門科目",
+        "電磁気学",
+        "電気工学"
+      ],
+      "id": "tohoku-ee-2021-08",
+      "paperYear": 2021,
+      "files": [
+        {
+          "label": "基礎科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/206b47942396b06684fda6b30e9d3e8b7b509205a66e10ed1083de944fe1dcca.pdf",
+          "originalName": "202108kiso.pdf",
+          "sha256": "206b47942396b06684fda6b30e9d3e8b7b509205a66e10ed1083de944fe1dcca",
+          "byteSize": 617838,
+          "pages": 13,
+          "sourcePaths": [
+            "東北大学/202108kiso.pdf"
+          ],
+          "startPage": 1
+        },
+        {
+          "label": "専門科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/159bf8fec4a1c5955581e2395aaad221b222af4db03ea73b2fb1d4d3813efa4f.pdf",
+          "originalName": "202108senmon.pdf",
+          "sha256": "159bf8fec4a1c5955581e2395aaad221b222af4db03ea73b2fb1d4d3813efa4f",
+          "byteSize": 654440,
+          "pages": 13,
+          "sourcePaths": [
+            "東北大学/202108senmon.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。基础与专业分两日实施，按首日归档。",
+      "examYear": 2021,
+      "title": "2021-08-24・2021-08-25実施 · 基礎科目／専門科目",
+      "examDates": [
+        "2021-08-24",
+        "2021-08-25"
+      ],
+      "dateEvidence": "cover"
+    },
+    {
+      "universityId": "tohoku",
+      "graduateSchool": "工学研究科",
+      "department": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+      "selectionName": "大学院入学試験（電気系共通）",
+      "yearBasis": "exam",
+      "yearEvidence": "cover",
+      "subjects": [
+        "基礎科目",
+        "専門科目",
+        "電磁気学",
+        "電気工学"
+      ],
+      "id": "tohoku-ee-2022-02",
+      "paperYear": 2022,
+      "files": [
+        {
+          "label": "基礎科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/5e8ac662d8ff1d93bd542d7c9e886f3ac762da5052ad8072a81a3ff8b25f595f.pdf",
+          "originalName": "202203kiso.pdf",
+          "sha256": "5e8ac662d8ff1d93bd542d7c9e886f3ac762da5052ad8072a81a3ff8b25f595f",
+          "byteSize": 551031,
+          "pages": 15,
+          "sourcePaths": [
+            "東北大学/202203kiso.pdf"
+          ],
+          "startPage": 1
+        },
+        {
+          "label": "専門科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/919fd450fb62b3a2b40ff66d217133a4aba6658fde494b33f30f73038103471d.pdf",
+          "originalName": "202203senmon.pdf",
+          "sha256": "919fd450fb62b3a2b40ff66d217133a4aba6658fde494b33f30f73038103471d",
+          "byteSize": 531813,
+          "pages": 15,
+          "sourcePaths": [
+            "東北大学/202203senmon.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。基础与专业分两日实施，按首日归档。原文件名的03对应专业卷月份，基础卷在2月28日。",
+      "examYear": 2022,
+      "title": "2022-02-28・2022-03-01実施 · 基礎科目／専門科目",
+      "examDates": [
+        "2022-02-28",
+        "2022-03-01"
+      ],
+      "dateEvidence": "cover"
+    },
+    {
+      "universityId": "tohoku",
+      "graduateSchool": "工学研究科",
+      "department": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+      "selectionName": "大学院入学試験（電気系共通）",
+      "yearBasis": "exam",
+      "yearEvidence": "cover",
+      "subjects": [
+        "基礎科目",
+        "専門科目",
+        "電磁気学",
+        "電気工学"
+      ],
+      "id": "tohoku-ee-2022-08",
+      "paperYear": 2022,
+      "files": [
+        {
+          "label": "基礎科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/6e89ec24bd9380f47d0911a7eacf2f16c485ddb9571226cd5d3256c8cd476fd3.pdf",
+          "originalName": "202208kiso-2.pdf",
+          "sha256": "6e89ec24bd9380f47d0911a7eacf2f16c485ddb9571226cd5d3256c8cd476fd3",
+          "byteSize": 1088240,
+          "pages": 15,
+          "sourcePaths": [
+            "東北大学/202208kiso-2.pdf"
+          ],
+          "startPage": 1
+        },
+        {
+          "label": "専門科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/720c1fc0af18c97ea0c6d79b14565027232385fb720ca9b64f9f6c21ab317516.pdf",
+          "originalName": "202208senmon-2.pdf",
+          "sha256": "720c1fc0af18c97ea0c6d79b14565027232385fb720ca9b64f9f6c21ab317516",
+          "byteSize": 714628,
+          "pages": 15,
+          "sourcePaths": [
+            "東北大学/202208senmon-2.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。基础与专业分两日实施，按首日归档。",
+      "examYear": 2022,
+      "title": "2022-08-30・2022-08-31実施 · 基礎科目／専門科目",
+      "examDates": [
+        "2022-08-30",
+        "2022-08-31"
+      ],
+      "dateEvidence": "cover"
+    },
+    {
+      "universityId": "tohoku",
+      "graduateSchool": "工学研究科",
+      "department": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+      "selectionName": "大学院入学試験（電気系共通）",
+      "yearBasis": "exam",
+      "yearEvidence": "cover",
+      "subjects": [
+        "基礎科目",
+        "専門科目",
+        "電磁気学",
+        "電気工学"
+      ],
+      "id": "tohoku-ee-2023-02",
+      "paperYear": 2023,
+      "files": [
+        {
+          "label": "基礎科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/52142bd1e45b202eaddfb69403e85d268b08c5ea7d7edd6e3e665c476d37d0f9.pdf",
+          "originalName": "202303kiso.pdf",
+          "sha256": "52142bd1e45b202eaddfb69403e85d268b08c5ea7d7edd6e3e665c476d37d0f9",
+          "byteSize": 666435,
+          "pages": 12,
+          "sourcePaths": [
+            "東北大学/202303kiso.pdf"
+          ],
+          "startPage": 1
+        },
+        {
+          "label": "専門科目",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/daf2bbec4222138da9ddac216c866f112605a7d135b79678f5cf4786006fddff.pdf",
+          "originalName": "202303senmon.pdf",
+          "sha256": "daf2bbec4222138da9ddac216c866f112605a7d135b79678f5cf4786006fddff",
+          "byteSize": 699902,
+          "pages": 13,
+          "sourcePaths": [
+            "東北大学/202303senmon.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。基础与专业分两日实施，按首日归档。原文件名的03对应专业卷月份，基础卷在2月28日。",
+      "examYear": 2023,
+      "title": "2023-02-28・2023-03-01実施 · 基礎科目／専門科目",
+      "examDates": [
+        "2023-02-28",
+        "2023-03-01"
+      ],
+      "dateEvidence": "cover"
+    },
+    {
+      "universityId": "utokyo",
+      "graduateSchool": "工学系研究科",
+      "department": "電気系工学専攻",
+      "selectionName": "大学院入試",
+      "yearBasis": "exam",
+      "yearEvidence": "cover",
+      "subjects": [
+        "物理・情報"
+      ],
+      "id": "utokyo-ee-2009",
+      "paperYear": 2009,
+      "files": [
+        {
+          "label": "物理・情報（日文）",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/utokyo/2625e98bef3522d0e4df2d33b966f2d1e1dbc6095bc6e2a4accce9f291fc653a.pdf",
+          "originalName": "過去問H22年度.pdf",
+          "sha256": "2625e98bef3522d0e4df2d33b966f2d1e1dbc6095bc6e2a4accce9f291fc653a",
+          "byteSize": 846594,
+          "pages": 18,
+          "sourcePaths": [
+            "東京大学/工学系研究科/電気系工学/過去問H22年度.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。文件名为平成22年度，目录按封面实施日 2009-08-31 归档。仅物理・情報日文卷，12题，不含数学。",
+      "examYear": 2009,
+      "examDates": [
+        "2009-08-31"
+      ],
+      "dateEvidence": "cover",
+      "title": "2009-08-31実施 · 物理・情報"
+    },
+    {
+      "universityId": "utokyo",
+      "graduateSchool": "工学系研究科",
+      "department": "電気系工学専攻",
+      "selectionName": "大学院入試",
+      "yearBasis": "exam",
+      "yearEvidence": "cover",
+      "subjects": [
+        "物理・情報"
+      ],
+      "id": "utokyo-ee-2010",
+      "paperYear": 2010,
+      "files": [
+        {
+          "label": "物理・情報（日文）",
+          "kind": "question",
+          "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/utokyo/eb8efc2be9c2bcaa31c9c1f77f80a0f53ef902ba322960e84b92adb51689f665.pdf",
+          "originalName": "過去問H23年度.pdf",
+          "sha256": "eb8efc2be9c2bcaa31c9c1f77f80a0f53ef902ba322960e84b92adb51689f665",
+          "byteSize": 1060767,
+          "pages": 18,
+          "sourcePaths": [
+            "東京大学/工学系研究科/電気系工学/過去問H23年度.pdf"
+          ],
+          "startPage": 1
+        }
+      ],
+      "sourceBatch": "csee-ee",
+      "sourceNote": "来源：Natsume0129 / jpCSEE。文件名为平成23年度，目录按封面实施日 2010-08-30 归档。仅物理・情報日文卷，12题，不含数学。",
+      "examYear": 2010,
+      "examDates": [
+        "2010-08-30"
+      ],
+      "dateEvidence": "cover",
+      "title": "2010-08-30実施 · 物理・情報"
     }
   ],
   "schoolNotes": {
@@ -46442,10 +47783,10 @@
       "text": "本校11组／11个唯一PDF、553页。2026-10-14已上线的2025入学年度9月、2月两场，机械／电气电子／信息学共6组，共享4个完整原合册（2个问题、2个解答／解答例），实际笔试分别为2024-09-11、2025-02-16，保持不变。2026-11-01补录電気・電子工学基礎，新增5组、7个唯一PDF、384页：2016—2018入学年度9月入试（无解答；来自2018年官网过去问机器人／历史快照的官方合册），以及2026入学年度9月（2025-09-10）、2月（2026-02-15）。2026问题与解答均与学校官网发布PDF逐字节一致。只建电气电子题群入口，不补机械／信息。选择题群不与志望领域强行绑定；整册其他题群原样保留。2月解答合册电气电子在PDF第18页，随包对照中的第15—17页仍是机械题群。2019—2024以及2016—2018的2月入试未取得，不声明连续年份完整覆盖。未做逐题拆分。"
     },
     "kobe": {
-      "text": "本校48组／157个唯一PDF、404页。2026-10-14已上线的12组／45个PDF、111页保持不变：电气电子2024—2026入学年度；机械2019（平成31）、2020、2021、2023—2025年度，仅数学与生産工学・制御工学；系统信息2025年度三期，实际笔试为2024-08-22、2024-11-27、2025-01-22。2026-10-18补录原先排除的理学研究科数学専攻与物理学専攻，新增22组、32个唯一PDF、159页。数学按封面入学年度2015–2026，实施日为上一年8月。物理封面只印实施日，paperYear按入学年度＝实施年+1（2017–2026），与数学専攻封面换算一致；物理I与物理II同年合成一组。2026-11-01补录电气电子更早整卷，新增14组、80个唯一PDF、134页：工学研究科2007（仅物性工学，卷面未印校名与年度）、2008–2009、2013–2015、2019–2022；自然科学研究科电气电子平成14–17年度，封面入学年2002–2005，考试在上一公历年8月。2024–2026共27个科目PDF与已入库原件相同，不重复保存。英语、解答例、出題意図、html/jpg不入库。学部「志」特别选拔仍不入库、不建入口。均保留原件。不声明其他年度或全校齐全。"
+      "text": "本校48组／168个唯一PDF、426页。2026-10-14已上线的12组／45个PDF、111页保持不变：电气电子2024—2026入学年度；机械2019（平成31）、2020、2021、2023—2025年度，仅数学与生産工学・制御工学；系统信息2025年度三期，实际笔试为2024-08-22、2024-11-27、2025-01-22。2026-10-18补录原先排除的理学研究科数学専攻与物理学専攻，新增22组、32个唯一PDF、159页。数学按封面入学年度2015–2026，实施日为上一年8月。物理封面只印实施日，paperYear按入学年度＝实施年+1（2017–2026），与数学専攻封面换算一致；物理I与物理II同年合成一组。2026-11-01补录电气电子更早整卷，新增14组、80个唯一PDF、134页：工学研究科2007（仅物性工学，卷面未印校名与年度）、2008–2009、2013–2015、2019–2022；自然科学研究科电气电子平成14–17年度，封面入学年2002–2005，考试在上一公历年8月。2024–2026共27个科目PDF与已入库原件相同，不重复保存。英语、解答例、出題意図、html/jpg不入库。学部「志」特别选拔仍不入库、不建入口。均保留原件。不声明其他年度或全校齐全。 CSEE 补录：电气电子2013、2015、2019、2020年度补入11个科目文件。"
     },
     "hokkaido": {
-      "text": "本校49组／80个唯一PDF、751页。2026-11-14补录情報科学専攻／情報エレクトロニクスコース整卷，新增6组、11个唯一PDF、82页。归档里2024年8月27日与2025年8月25日两场共4个PDF与已上线 hokkaido-joele-2025、hokkaido-joele-2026 字节相同，不重复保存。封面印实施日、未印「○○年度」；8月场 paperYear 为实施年+1。2015年实施卷本批只有専門科目2。2018年11月10日不是夏季筆答，paperYear 为2019。2004、2011、2015封面专攻为情報科学研究科情報エレクトロニクス専攻，记在 originalMajor。未取得的实施年不补造。未做逐题拆分。此前43组／69个唯一PDF、669页。2026-10-15已上线的16组／29个PDF、241页保持不变：工学院応用物理学専攻、機械・宇宙航空工学系及応用量子科学系共通卷，情報科学院情報科学専攻5课程；26个问题原卷及3个出题意图。文件后缀2024、2025是实施年。云盘媒体网络内的2024系统信息卷已据封面归回系统信息。机械2026合册订正页完整保留。2026-10-18补录原先排除的工学院环境共通卷、理学院物性物理学専攻・宇宙理学専攻和自然史科学専攻，新增27组、40个唯一PDF、428页。yearBasis为academic，paperYear按封面入学年度。平成18–22年度封面专攻名为量子理学専攻・宇宙理学専攻，平成23年度（2011）起为物性物理学専攻・宇宙理学専攻，照封面分写。环境两卷封面不印实施日，云盘没有専門1。平成18年度2月卷封面只印「2月7日」，未印实施年，不补考试日期。令和3年度只有午前。云盘没有理学院物性物理学令和7年度（2025）卷。22份无封面的grad_H21与p2002–p2006不入库。自然史2024年8月卷首页为订正、封面在第2页，整册保留。未提供解答，不声明其他年度或全校专业齐全。"
+      "text": "本校50组／82个唯一PDF、763页。2026-11-14补录情報科学専攻／情報エレクトロニクスコース整卷，新增6组、11个唯一PDF、82页。归档里2024年8月27日与2025年8月25日两场共4个PDF与已上线 hokkaido-joele-2025、hokkaido-joele-2026 字节相同，不重复保存。封面印实施日、未印「○○年度」；8月场 paperYear 为实施年+1。2015年实施卷本批只有専門科目2。2018年11月10日不是夏季筆答，paperYear 为2019。2004、2011、2015封面专攻为情報科学研究科情報エレクトロニクス専攻，记在 originalMajor。未取得的实施年不补造。当批仅导入整卷。此前43组／69个唯一PDF、669页。2026-10-15已上线的16组／29个PDF、241页保持不变：工学院応用物理学専攻、機械・宇宙航空工学系及応用量子科学系共通卷，情報科学院情報科学専攻5课程；26个问题原卷及3个出题意图。文件后缀2024、2025是实施年。云盘媒体网络内的2024系统信息卷已据封面归回系统信息。机械2026合册订正页完整保留。2026-10-18补录原先排除的工学院环境共通卷、理学院物性物理学専攻・宇宙理学専攻和自然史科学専攻，新增27组、40个唯一PDF、428页。yearBasis为academic，paperYear按封面入学年度。平成18–22年度封面专攻名为量子理学専攻・宇宙理学専攻，平成23年度（2011）起为物性物理学専攻・宇宙理学専攻，照封面分写。环境两卷封面不印实施日，云盘没有専門1。平成18年度2月卷封面只印「2月7日」，未印实施年，不补考试日期。令和3年度只有午前。云盘没有理学院物性物理学令和7年度（2025）卷。22份无封面的grad_H21与p2002–p2006不入库。自然史2024年8月卷首页为订正、封面在第2页，整册保留。未提供解答，不声明其他年度或全校专业齐全。 CSEE 补录：信息电子补入2022入学年度专业科目1、2。"
     },
     "uec": {
       "text": "本校22组／40个问题PDF，按2019—2025年8月实施日索引，无随卷解答。封面为情報理工学研究科博士前期課程一般入試，只印实施日期，不印入学年度，故不推定次年4月入学。情報学、情報・ネットワーク工学每年必須与選択各一册；機械知能2020—2021年数学与物理同册，2022年起分册，另有選択；基盤理工学2019—2025各一年，只有選択群11科目。2019年基盤専門科目文件名是2020-试卷.pdf，封面实施日为2019年8月16日，共23页，第2页就是科目1，设问从第2页打开。其余PDF第2页为空白或「問題は次のページからです」的插入页，设问从第3页打开。24.8云盘里情报学与情报网络工学文件夹和文件名代号相反，已按封面归类并保留原路径。2024年机械物理学保留問題訂正页。用户上传的2026-试卷.pdf按封面归入2025年8月19日基盤理工学専攻，末页官方勘误随卷保留。不声明其他年度或全校齐全。"
@@ -46485,10 +47826,10 @@
       "text": "本校171组／330个PDF、3005页，无随卷解答。2026-11-03补入电气电子信息通信及前身资料，实施年2004—2025共110份，其中7份复用原件；扫描卷部分年度按目录推定，具体以卷面为准。2026-10-15已上线的57组／95个PDF、720页保持不变：电气电子信息通信2022—2025含基礎科目和补入的专业卷，2026为3课程数学・専門科目；精密2022—2026；知能系统2021—2026；电子光科学2022—2026；机械科学2014—2026；生体系统／旧生物工学2009—2013、2015—2025，其中2013、2015仅Ⅰ，2019仅Ⅱ，2014缺卷；信息工学2021—2025五专攻共通卷。知能R2文件实际为2021年度。情报数理目录的2022文件是信息工学重复卷，不新增数理试卷。2026-10-18补录原先排除的理学数学、理学物理、基础工学数理科学、物性物理科学和情报基础数学，新增97组、132个唯一PDF、819页。理学数学按封面入学年度，8月的数学問題A／B合成一组；封面印「第2次募集」的2022、2023另组；其余11月或2月场封面未印二次，不按文件名写成二次募集。本目录没有2021年度数学册。理学物理封面只印实施年月，paperYear用入学年度（8月或9月实施对应次年4月入学），2012—2021各页未印日期，不补实施日。数理科学与物性物理科学按封面入学年度，科目名加「専門科目」，不虚构专攻。情報基礎数学専攻2005—2025按封面平成／令和年度。環境工学コース小論文5份和口述試問サンプル不建真题入口。年度按卷面入学年度。基礎工学既有科目仍按「専門科目」分组。不声明全校或所有年份齐全。"
     },
     "kyushu": {
-      "text": "本校42组／30个PDF、1183页，无解答。システム情報科学府修士課程入学試験10册：情報理工学専攻与電気電子工学専攻各令和3–7年度入学（2021–2025），实施日按封面为2020-12-05至06、2021-08-30至31、2022-08-29至30、2023-08-29至30、2024-09-10至11。paperYear按封面令和入学年度，examYear按实施年；R03是2021年入学、2020年12月实施。第1页为封面，其后到专门科目前是两专攻共用的数学（同年两册该段提取文本一致），专门科目从R03第9页、R04第7页、R05第8页、R06第9页、R07第8页打开，整册不拆。R04专门科目为扫描图；R06封面与数学页文字层乱码，封面经渲染核对。另有理工学専攻合册6份：2023–2025年度的2月与9月，封面只印理工学専攻（博士前期／修士・博士後期・前後期共通）和理工基礎题群，未印学府名，不写成総合理工学府，也不把题群当成独立专攻。只为機械工学基礎、電気・電子工学基礎、情報学基礎设入口；化学基礎、数学基礎、物理学基礎、生物科学基礎留在原册。2025年2月册未见生物科学基礎页眉，2024年2月册未见物理学基礎页眉。2025年度9月、2月两册与已上线的上智大学问题册字节相同，不另存、不改上智记录。不声明其他年度或全校齐全。 2026-10-30补充历史整卷：电气电子方向现覆盖2008–2026入学年度；本批19份中5份与已有2021–2025年度PDF哈希一致，复用原记录，新增2008–2020及2026共14份、537页。2008年度合册保留電気電子システム工学専攻／電子デバイス工学専攻旧名称，英语部分为示例题；2009年度起封面为電気電子工学専攻。新增册从封面阅读，未做逐题拆分。"
+      "text": "本校51组／39个PDF、1616页，无解答。システム情報科学府修士課程入学試験10册：情報理工学専攻与電気電子工学専攻各令和3–7年度入学（2021–2025），实施日按封面为2020-12-05至06、2021-08-30至31、2022-08-29至30、2023-08-29至30、2024-09-10至11。paperYear按封面令和入学年度，examYear按实施年；R03是2021年入学、2020年12月实施。第1页为封面，其后到专门科目前是两专攻共用的数学（同年两册该段提取文本一致），专门科目从R03第9页、R04第7页、R05第8页、R06第9页、R07第8页打开，整册不拆。R04专门科目为扫描图；R06封面与数学页文字层乱码，封面经渲染核对。另有理工学専攻合册6份：2023–2025年度的2月与9月，封面只印理工学専攻（博士前期／修士・博士後期・前後期共通）和理工基礎题群，未印学府名，不写成総合理工学府，也不把题群当成独立专攻。只为機械工学基礎、電気・電子工学基礎、情報学基礎设入口；化学基礎、数学基礎、物理学基礎、生物科学基礎留在原册。2025年2月册未见生物科学基礎页眉，2024年2月册未见物理学基礎页眉。2025年度9月、2月两册与已上线的上智大学问题册字节相同，不另存、不改上智记录。不声明其他年度或全校齐全。 2026-10-30补充历史整卷：电气电子方向当时覆盖2008–2026入学年度；本批19份中5份与已有2021–2025年度PDF哈希一致，复用原记录，新增2008–2020及2026共14份、537页。2008年度合册保留電気電子システム工学専攻／電子デバイス工学専攻旧名称，英语部分为示例题；2009年度起封面为電気電子工学専攻。新增册从封面阅读，当批仅导入整卷。 CSEE 补录：电气电子方向补入1999–2007年度，含旧制。"
     },
     "tohoku": {
-      "text": "本校110组／165个有封面年度或封面年月的PDF，另4个応用物理学册没有封面年度，只放在学校说明里。2026-11-02补录电气情报2003–2016，新增26组、52个唯一PDF、681页。此前84组／113个有封面年度的PDF、117个唯一PDF、871页保持原记录。云盘119个PDF中入库118个路径、117个唯一PDF、871页；2508comments.pdf与「2508comments (1).pdf」字节相同，两个路径都保留。2026-10-18补录原先排除的理学数学、理学物理和土木，新增17组、31个唯一PDF、207页。误放在情报科学／数学的「东北 理学 募集.pdf」是2027年度理学研究科自己推薦入学試験学生募集要項，不是试题，不建真题入口，也不入库。yearBasis为mixed：封面印「〇〇年度」时paperYear用该年度（令和N＝2018+N，平成N＝1988+N），只有封面写明「N年4月入学」才记admissionYears；只印实施日或页眉「YYYY年M月」时paperYear与examYear用该年，不写admissionYears，也不从文件名补年度。没有公历日就不写examDates。応用物理学2014—2020年8月按实施日；文件名带R6的出题意图封面是令和7年度。机械系4専攻三册按令和年度整册收录，封面只显示数学A；2026年春季1页是出题范围。电气情报按封面公历年，2024年8月起基础与专门合一册；2023年8月和2024年2月封面列情報科学研究科情報・生命系群，其后没有。 2026-11-02补录2003–2016共26组。2005年8月至2008年封面専攻名为電気・通信工学専攻／電子工学専攻。2005年2月封面印電気系・物理情報系群，专业册日期为2005年3月1日，文件名仍为200502senmon.pdf。2006年2月、2007年2月、2008年2月封面列情報科学研究科情報・生命系群（物理・情報系）；2008年2月另列医工学研究科工学系コース電気工学系，不是2023年以降的電気・情報系。2008年8月封面列情報科学研究科，系群括号未写入抽查可见范围。2009–2016抽查页眉只印「YYYY年M月実施」和問題科目，未印専攻名。封面不把未印的専攻写成卷面原文；目录 department 按用户要求与2023年以降电气情报条目同为電気エネルギーシステム専攻／通信工学専攻／電子工学専攻，封面原文记在 originalMajor。也没有公历日。2003年9月、2004年9月抽查第1页为問題，页眉页脚未见実施年月或専攻名，场次按来源文件名，yearEvidence为source-folder。基礎科目／専門科目分册，kind为question。未做逐题拆分。量子年度以封面为准，允许与文件名错开。情報科学（数学）按云盘文件夹归类，封面无研究科／专攻名，不声称属于情報科学研究科的某个专攻；2025年度只有出題意図・解答例，没有试题，不补。理学数学按封面令和年度，同一日的共通、选择、英语合成一组；令和7年度附出題意図，令和8年度附出題意図・講評，都不是解答。理学物理按封面令和年度，令和3年度封面为两日，其后封面只印一日；令和7、令和8年度的出題意図附在同年试题上。土木封面只印「YYYY春」或「YYYY秋」和「基礎科目」，不印専攻名，不写admissionYears，也不写examDates。不声明其他年度或全校齐全。",
+      "text": "本校123组／191个有封面年度或封面年月的PDF，另4个応用物理学册没有封面年度，只放在学校说明里。2026-11-02补录电气情报2003–2016，新增26组、52个唯一PDF、681页。此前84组／113个有封面年度的PDF、117个唯一PDF、871页保持原记录。云盘119个PDF中入库118个路径、117个唯一PDF、871页；2508comments.pdf与「2508comments (1).pdf」字节相同，两个路径都保留。2026-10-18补录原先排除的理学数学、理学物理和土木，新增17组、31个唯一PDF、207页。误放在情报科学／数学的「东北 理学 募集.pdf」是2027年度理学研究科自己推薦入学試験学生募集要項，不是试题，不建真题入口，也不入库。yearBasis为mixed：封面印「〇〇年度」时paperYear用该年度（令和N＝2018+N，平成N＝1988+N），只有封面写明「N年4月入学」才记admissionYears；只印实施日或页眉「YYYY年M月」时paperYear与examYear用该年，不写admissionYears，也不从文件名补年度。没有公历日就不写examDates。応用物理学2014—2020年8月按实施日；文件名带R6的出题意图封面是令和7年度。机械系4専攻三册按令和年度整册收录，封面只显示数学A；2026年春季1页是出题范围。电气情报按封面公历年，2024年8月起基础与专门合一册；2023年8月和2024年2月封面列情報科学研究科情報・生命系群，其后没有。 2026-11-02补录2003–2016共26组。2005年8月至2008年封面専攻名为電気・通信工学専攻／電子工学専攻。2005年2月封面印電気系・物理情報系群，专业册日期为2005年3月1日，文件名仍为200502senmon.pdf。2006年2月、2007年2月、2008年2月封面列情報科学研究科情報・生命系群（物理・情報系）；2008年2月另列医工学研究科工学系コース電気工学系，不是2023年以降的電気・情報系。2008年8月封面列情報科学研究科，系群括号未写入抽查可见范围。2009–2016抽查页眉只印「YYYY年M月実施」和問題科目，未印専攻名。封面不把未印的専攻写成卷面原文；目录 department 按用户要求与2023年以降电气情报条目同为電気エネルギーシステム専攻／通信工学専攻／電子工学専攻，封面原文记在 originalMajor。也没有公历日。2003年9月、2004年9月抽查第1页为問題，页眉页脚未见実施年月或専攻名，场次按来源文件名，yearEvidence为source-folder。基礎科目／専門科目分册，kind为question。当批仅导入整卷。量子年度以封面为准，允许与文件名错开。情報科学（数学）按云盘文件夹归类，封面无研究科／专攻名，不声称属于情報科学研究科的某个专攻；2025年度只有出題意図・解答例，没有试题，不补。理学数学按封面令和年度，同一日的共通、选择、英语合成一组；令和7年度附出題意図，令和8年度附出題意図・講評，都不是解答。理学物理按封面令和年度，令和3年度封面为两日，其后封面只印一日；令和7、令和8年度的出題意図附在同年试题上。土木封面只印「YYYY春」或「YYYY秋」和「基礎科目」，不印専攻名，不写admissionYears，也不写examDates。不声明其他年度或全校齐全。 CSEE 补录：2017年春至2023年春补入13场基础与专业卷，跨月按首日归档。",
       "supplements": [
         {
           "label": "応用物理学（封面无年度，文件名2024秋季大学院入試_応物.pdf）",
@@ -46554,7 +47895,7 @@
       "text": "本校117组／219个唯一PDF、1187页。2026-10-11已上线的61组／121个唯一PDF、643页保持不变。2026-10-18全量补录原先排除的数学、物理、建筑、火灾、经营、药学、生命、化学生物及其他工程范围外专攻，新增56组、98个唯一PDF、544页。yearBasis一律academic。封面印有「YYYY年度」的，paperYear用该年度，yearEvidence=cover；药科学2023、2024封面未印年度，按23东理／24东理目录年度，yearEvidence=source-directory，实施日另列。夏期／冬期、一般／留学生分不同组；国际火災科学専攻夏期封面为一般・外国人留学生共用，不拆组。同专攻同年度多科目合成一组。问题订正页整册保留，从第2页封面打开。学部编入4份、社会人特别选拔2份、小論文16份不建入口、不入库。不声明其他年度或全校齐全。"
     },
     "utokyo": {
-      "text": "本校16组／47个唯一PDF、443页，无解答。全部归入工学系研究科電気系工学専攻，目录 department 只有这一专攻。2007年8月28日实施的数学日文、数学英文、物理英文以封面日期为准；文件名200709和随包说明里的「2007年9月」与封面8月28日不一致。封面旧称是電気工学・電子工学専攻／Department of Electrical and Electronic Engineering，只写在原卷说明里，不另建筛选。日文物理未取得。2012–2019、2021–2024按 open_inshi 的 fyYYYY（考试实施会计年度）收录，卷面未印实施日，yearBasis 为 exam，yearEvidence 为 source-directory，不写 admissionYears，也不编 examDates。2012年为第1–10问日英对译合册；2013–2019年为問題1–4与問題A–F日英对译合册。2021年英文 Problem 1–6 为正规问题，和文是参考和訳，不是完整日文试题，也不是解答。2022、2023年为問題1–6的日文与英文分册。2024年日文在第1–14页、英文在第15–28页。页上 Sample 或「2020年度以前」红字是样本说明，不改试题。fy2020 没有文件，不补。unofficial-solutions 四份民间解答不入库。未做逐题拆分。不声明其他专攻或缺失年份已经补齐。2026-11-07补录4个唯一PDF、60页，新增2008、2011、2025三组，不并入已有年份。2008年9月1日物理・情報（日文）与9月2日数学（日文）以封面实施日为准，合成一组，封面已印電気系工学専攻。2011年数学（日文）封面印「平成24年度」「大学院入学試験問題」「数学」，未印公历实施日、大学名和専攻名；实施年2011由用户确认，卷面未印该公历年，yearEvidence 为 user-confirmed，不把平成24年度当成实施日，也不并入 fy2012。2025年扫描卷25页，用户确认年份；卷面未见实施日、年度、大学名或専攻名，不编 examDates。同一PDF中日文問題1–6在第1–12页，英文 Problem 1–6在第13–20页和第22–25页，第21页只有 Sample 水印。内容不是单独的数学或物理。目录 department 仍只有電気系工学専攻。"
+      "text": "本校18组／49个唯一PDF、479页，无解答。全部归入工学系研究科電気系工学専攻，目录 department 只有这一专攻。2007年8月28日实施的数学日文、数学英文、物理英文以封面日期为准；文件名200709和随包说明里的「2007年9月」与封面8月28日不一致。封面旧称是電気工学・電子工学専攻／Department of Electrical and Electronic Engineering，只写在原卷说明里，不另建筛选。日文物理未取得。2012–2019、2021–2024按 open_inshi 的 fyYYYY（考试实施会计年度）收录，卷面未印实施日，yearBasis 为 exam，yearEvidence 为 source-directory，不写 admissionYears，也不编 examDates。2012年为第1–10问日英对译合册；2013–2019年为問題1–4与問題A–F日英对译合册。2021年英文 Problem 1–6 为正规问题，和文是参考和訳，不是完整日文试题，也不是解答。2022、2023年为問題1–6的日文与英文分册。2024年日文在第1–14页、英文在第15–28页。页上 Sample 或「2020年度以前」红字是样本说明，不改试题。fy2020 没有文件，不补。unofficial-solutions 四份民间解答不入库。当批仅导入整卷。不声明其他专攻或缺失年份已经补齐。2026-11-07补录4个唯一PDF、60页，新增2008、2011、2025三组，不并入已有年份。2008年9月1日物理・情報（日文）与9月2日数学（日文）以封面实施日为准，合成一组，封面已印電気系工学専攻。2011年数学（日文）封面印「平成24年度」「大学院入学試験問題」「数学」，未印公历实施日、大学名和専攻名；实施年2011由用户确认，卷面未印该公历年，yearEvidence 为 user-confirmed，不把平成24年度当成实施日，也不并入 fy2012。2025年扫描卷25页，用户确认年份；卷面未见实施日、年度、大学名或専攻名，不编 examDates。同一PDF中日文問題1–6在第1–12页，英文 Problem 1–6在第13–20页和第22–25页，第21页只有 Sample 水印。内容不是单独的数学或物理。目录 department 仍只有電気系工学専攻。 CSEE 补录：新增2009、2010年实施的物理・情報日文卷，未含数学。"
     },
     "nitech": {
       "text": "电气电子方向 · 1991–2027 年，37 册、1,009 页。1991–2003 年仅收录电磁学，2004–2019 年为多科合册。2020 年收录一般卷，2021–2027 年一般与私费外国人留学生分列，同年下载为同一份 PDF。"

@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
   // 全站搜索：学校、考试范围、过去问、逐题卷、知识点与页面。索引在第一次打开搜索时才下载。
-  const INDEX_PATH = 'data/search-index.json?v=20261226-nitech';
+  const INDEX_PATH = 'data/search-index.json?v=20261226-csee';
   const TYPES = {
     page: { label: '页面', weight: 6 },
     school: { label: '学校', weight: 5 },
@@ -42,7 +42,7 @@
   }
 
   // ---------- 组合搜索：学校、年份、近 N 年、科目或知识点、难度 ----------
-  const QUESTIONS_PATH = 'data/search-questions.json?v=20261226-nitech';
+  const QUESTIONS_PATH = 'data/search-questions.json?v=20261226-csee';
   const NUMERALS = { 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
   // 题目之外的常见附加词，出现时不影响筛选。
   const FILLERS = ['真题', '过去问', '过去题', '题目', '大学院', '的', '题', '年'].map(normalize).sort((a, b) => b.length - a.length);

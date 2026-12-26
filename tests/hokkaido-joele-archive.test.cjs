@@ -11,7 +11,7 @@ test('Hokkaido information electronics archive adds six academic groups and leav
  assert.equal(added.length,6);assert.equal(added.reduce((n,p)=>n+p.files.reduce((m,f)=>m+f.pages,0),0),82);assert.equal(new Set(added.flatMap(p=>p.files.map(f=>f.sha256))).size,11);
  assert.deepEqual(added.map(p=>p.id),['hokkaido-joele-2005','hokkaido-joele-2012','hokkaido-joele-2016','hokkaido-joele-2019','hokkaido-joele-2023','hokkaido-joele-2024']);
  const ids=data.papers.filter(p=>p.id.startsWith('hokkaido-joele-')).map(p=>p.id).sort();
- assert.deepEqual(ids,['hokkaido-joele-2005','hokkaido-joele-2012','hokkaido-joele-2016','hokkaido-joele-2019','hokkaido-joele-2023','hokkaido-joele-2024','hokkaido-joele-2025','hokkaido-joele-2026']);
+ assert.deepEqual(ids,['hokkaido-joele-2005','hokkaido-joele-2012','hokkaido-joele-2016','hokkaido-joele-2019','hokkaido-joele-2022','hokkaido-joele-2023','hokkaido-joele-2024','hokkaido-joele-2025','hokkaido-joele-2026']);
  for(const p of added){
   assert.equal(p.universityId,'hokkaido');assert.equal(p.graduateSchool,'情報科学院');assert.equal(p.department,dept);assert.equal(p.yearBasis,'academic');assert.equal(p.yearEvidence,'cover-exam-date');assert.equal(p.paperYear,p.examYear+1);assert.deepEqual(p.admissionYears,[p.paperYear]);assert.equal(p.originalYear,undefined);assert.ok(core.validPaper(p,catalog.universities));assert.ok(p.files.every(f=>f.kind==='question'));assert.doesNotMatch(p.selectionName,/夏季筆答|修士課程/);
   for(const f of p.files){require('./hosted-pdf.cjs').assertRecord(assert,f,'url');assert.ok(f.startPage<=f.pages);assert.match(core.fileURL(f),new RegExp('#page='+f.startPage+'$'));}
@@ -26,5 +26,5 @@ test('Hokkaido information electronics archive adds six academic groups and leav
  assert.equal(kept25.sourceBatch,undefined);assert.equal(kept26.sourceBatch,undefined);assert.equal(kept25.paperYear,2025);assert.equal(kept26.paperYear,2026);assert.equal(kept25.selectionName,'修士課程入学試験（夏季筆答）');
  assert.deepEqual(arch.reused.map(f=>f.sha256),kept25.files.concat(kept26.files).map(f=>f.sha256));
  for(const y of arch.missingExamYearsNotInvented)assert.equal(data.papers.some(p=>p.sourceBatch===batch&&p.examYear===y),false);
- assert.match(data.schoolNotes.hokkaido.text,/49组／80个唯一PDF、751页/);assert.match(data.schoolNotes.hokkaido.text,/新增6组、11个唯一PDF、82页/);assert.match(data.schoolNotes.hokkaido.text,/未做逐题拆分/);assert.match(data.schoolNotes.hokkaido.text,/43组／69个唯一PDF、669页/);
+ assert.match(data.schoolNotes.hokkaido.text,/50组／82个唯一PDF、763页/);assert.match(data.schoolNotes.hokkaido.text,/新增6组、11个唯一PDF、82页/);assert.match(data.schoolNotes.hokkaido.text,/当批仅导入整卷/);assert.match(data.schoolNotes.hokkaido.text,/43组／69个唯一PDF、669页/);
 });

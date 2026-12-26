@@ -3,7 +3,7 @@ const core=require('../past-papers-core.js'),catalog=require('../campus-map-data
 const all={school:'all',graduate:'all',year:'all',query:''};
 // Synthetic metadata tests only; these are not past questions and never enter the production catalog.
 const sample=(changes={})=>({id:'test-paper-1',universityId:'utokyo',title:'Test metadata',graduateSchool:'工学系研究科',department:'テスト専攻',selectionName:'テスト選抜',examYear:2025,subjects:['電気回路'],files:[{label:'問題',kind:'question',url:'assets/past-papers/test-only.pdf'}],...changes});
-test('production publishes fourteen university archives and all question sets enter whole-paper practice',()=>{assert.equal(production.version,2);assert.equal(production.papers.length,1005);for(const p of production.papers){assert.ok(['waseda','tus','science-tokyo','sophia','kobe','hokkaido','uec','nagoya','osaka','kyushu','tohoku','keio','utokyo','nitech'].includes(p.universityId));assert.ok(core.validPaper(p,catalog.universities));}assert.equal(new Set(production.papers.flatMap(p=>p.files.map(f=>f.url))).size,1521);assert.equal(require('../questions.js').filter(q=>q.type==='paper').length,production.papers.filter(p=>p.files.some(f=>f.kind==='question')).length);assert.equal(catalog.universities.length,24);});
+test('production publishes fourteen university archives and all question sets enter whole-paper practice',()=>{assert.equal(production.version,2);assert.equal(production.papers.length,1030);for(const p of production.papers){assert.ok(['waseda','tus','science-tokyo','sophia','kobe','hokkaido','uec','nagoya','osaka','kyushu','tohoku','keio','utokyo','nitech'].includes(p.universityId));assert.ok(core.validPaper(p,catalog.universities));}assert.equal(new Set(production.papers.flatMap(p=>p.files.map(f=>f.url))).size,1571);assert.equal(require('../questions.js').filter(q=>q.type==='paper').length,production.papers.filter(p=>p.files.some(f=>f.kind==='question')).length);assert.equal(catalog.universities.length,24);});
 test('Sophia shares original combined PDFs with correct exam dates and question/answer offsets',()=>{
  const crypto=require('node:crypto'),manifest=require('../assets/past-papers/sophia-import-manifest.json'),papers=production.papers.filter(p=>p.universityId==='sophia'&&p.sourceBatch!=='sophia-ee-archive-20261101');
  assert.equal(papers.length,6);assert.equal(manifest.files.length,4);assert.equal(manifest.sourceFiles,4);assert.equal(new Set(papers.flatMap(p=>p.files.map(f=>f.url))).size,4);
@@ -52,7 +52,7 @@ test('Kobe preserves originals, partial mechanical coverage and three distinct s
  const crypto=require('node:crypto'),manifest=require('../assets/past-papers/kobe-import-manifest.json'),papers=production.papers.filter(p=>p.universityId==='kobe');
  assert.equal(papers.length,48);assert.equal(manifest.sourceFiles,158);assert.equal(manifest.files.length,157);assert.equal(manifest.uniquePDFs,157);assert.equal(manifest.groups,48);assert.equal(manifest.totalPages,404);assert.equal(manifest.duplicateByteCopies,0);assert.equal(manifest.excluded.length,1);assert.equal(manifest.excludedFolders.length,0);
  assert.equal(manifest.backfill.addedGroups,22);assert.equal(manifest.backfill.addedUniquePDFs,32);assert.equal(manifest.backfill.addedPages,159);assert.equal(manifest.files.reduce((n,f)=>n+f.pages,0),404);
- assert.equal(new Set(papers.flatMap(p=>p.files.map(f=>f.url))).size,157);
+ assert.equal(new Set(papers.flatMap(p=>p.files.map(f=>f.url))).size,168);
  for(const f of manifest.files)require('./hosted-pdf.cjs').assertRecord(assert,f);
  for(const p of papers){assert.equal(p.yearBasis,'academic');assert.deepEqual(p.admissionYears,[p.paperYear]);for(const f of p.files){assert.equal(f.kind,'question');assert.ok(f.startPage<=f.pages);}}
  const mechanical=papers.filter(p=>p.department==='機械工学専攻');assert.deepEqual(mechanical.map(p=>p.paperYear),[2019,2020,2021,2023,2024,2025]);
@@ -77,7 +77,7 @@ test('Kobe backfill adds science math and physics as separate departments',()=>{
  assert.equal(math.find(p=>p.paperYear===2015).examDates[0],'2014-08-25');assert.equal(math.find(p=>p.paperYear===2026).examDates[0],'2025-08-21');assert.equal(math.find(p=>p.paperYear===2015).files[0].startPage,1);assert.equal(math.find(p=>p.paperYear===2015).files[0].pages,7);
  assert.equal(phys.find(p=>p.paperYear===2017).examDates[0],'2016-08-23');assert.equal(phys.find(p=>p.paperYear===2017).examYear,2016);assert.equal(phys.find(p=>p.paperYear===2026).examDates[0],'2025-08-19');assert.deepEqual(phys.find(p=>p.paperYear===2017).files.map(f=>f.label),['物理 I','物理 II']);assert.ok(phys.every(p=>p.files.every(f=>f.startPage===1)));
  assert.ok(!papers.some(p=>p.department==='数学専攻'&&p.graduateSchool!=='理学研究科'));assert.ok(!papers.some(p=>['電気電子工学専攻','機械工学専攻','システム情報学専攻'].includes(p.department)&&p.graduateSchool==='理学研究科'));
- assert.match(production.schoolNotes.kobe.text,/48组／157个唯一PDF、404页/);assert.match(production.schoolNotes.kobe.text,/新增22组、32个唯一PDF、159页/);assert.match(production.schoolNotes.kobe.text,/新增14组、80个唯一PDF、134页/);assert.doesNotMatch(production.schoolNotes.kobe.text,/纯数学／纯物理专属目录不录入/);
+ assert.match(production.schoolNotes.kobe.text,/48组／168个唯一PDF、426页/);assert.match(production.schoolNotes.kobe.text,/新增22组、32个唯一PDF、159页/);assert.match(production.schoolNotes.kobe.text,/新增14组、80个唯一PDF、134页/);assert.doesNotMatch(production.schoolNotes.kobe.text,/纯数学／纯物理专属目录不录入/);
  assert.equal(core.filter(papers,catalog.universities,{school:'kobe',graduate:'理学研究科',department:'数学専攻',year:'2015',query:''}).length,1);
  assert.equal(core.filter(papers,catalog.universities,{school:'kobe',graduate:'理学研究科',department:'物理学専攻',year:'2017',query:''}).length,1);
  assert.equal(core.filter(papers,catalog.universities,{school:'kobe',graduate:'工学研究科',department:'数学専攻',year:'all',query:''}).length,0);
@@ -88,7 +88,7 @@ test('Kobe EE backfill adds pre-2024 subject PDFs and Heisei natural-science yea
  const added=papers.filter(p=>p.sourceBatch==='kobe-ee-backfill-20261101');
  assert.equal(manifest.eeBackfill.addedGroups,14);assert.equal(manifest.eeBackfill.addedUniquePDFs,80);assert.equal(manifest.eeBackfill.addedPages,134);
  assert.equal(manifest.eeBackfill.examinedPDFs,122);assert.equal(manifest.eeBackfill.alreadyPresentPDFs,27);assert.equal(manifest.eeBackfill.skippedPDFs,15);assert.equal(manifest.eeBackfill.skippedNonPDF,4);
- assert.equal(added.length,14);assert.equal(added.reduce((n,p)=>n+p.files.reduce((m,f)=>m+f.pages,0),0),134);
+ assert.equal(added.length,14);assert.equal(added.reduce((n,p)=>n+p.files.reduce((m,f)=>m+f.pages,0),0),156);
  assert.deepEqual(added.map(p=>p.paperYear),[2002,2003,2004,2005,2007,2008,2009,2013,2014,2015,2019,2020,2021,2022]);
  assert.deepEqual(added.filter(p=>p.graduateSchool==='自然科学研究科').map(p=>p.paperYear),[2002,2003,2004,2005]);
  assert.ok(added.filter(p=>p.paperYear>=2007).every(p=>p.graduateSchool==='工学研究科'&&p.department==='電気電子工学専攻'&&p.yearBasis==='academic'));
@@ -97,7 +97,7 @@ test('Kobe EE backfill adds pre-2024 subject PDFs and Heisei natural-science yea
  assert.deepEqual(added.find(p=>p.id==='kobe-ee-2005').examDates,['2004-08-05','2004-08-06']);
  assert.equal(added.find(p=>p.id==='kobe-ee-2007').yearEvidence,'source-directory');assert.equal(added.find(p=>p.id==='kobe-ee-2007').examDates,undefined);assert.deepEqual(added.find(p=>p.id==='kobe-ee-2007').files.map(f=>f.label),['物性工学']);
  assert.equal(added.find(p=>p.id==='kobe-ee-2008').examDates[0],'2007-08-23');
- assert.deepEqual(added.find(p=>p.id==='kobe-ee-2013').files.map(f=>f.startPage),[2,1,1,1,1,1,1,1]);assert.equal(added.find(p=>p.id==='kobe-ee-2013').completeness,'partial');assert.ok(!added.find(p=>p.id==='kobe-ee-2013').subjects.includes('電力工学'));
+ assert.deepEqual(added.find(p=>p.id==='kobe-ee-2013').files.map(f=>f.startPage),[2,1,1,1,1,1,1,1,1]);assert.equal(added.find(p=>p.id==='kobe-ee-2013').completeness,undefined);assert.ok(added.find(p=>p.id==='kobe-ee-2013').subjects.includes('電力工学'));
  for(const year of [2014,2021,2022]){const p=added.find(x=>x.paperYear===year);assert.equal(p.completeness,undefined);assert.equal(p.files.length,9);assert.equal(p.files[0].label,'数学');assert.equal(p.files[0].startPage,2);assert.ok(p.files.slice(1).every(f=>f.startPage===1));assert.equal(p.examYear,undefined);}
  assert.equal(added.find(p=>p.id==='kobe-ee-2004').files.find(f=>f.originalName==='jouhou-riron.pdf').kind,'question');assert.equal(added.find(p=>p.id==='kobe-ee-2004').files.find(f=>f.label==='数学').startPage,1);
  assert.ok(added.every(p=>p.files.every(f=>f.kind==='question'&&f.startPage<=f.pages)));
