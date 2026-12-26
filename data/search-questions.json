@@ -1764,7 +1764,7 @@
     ["tohoku-ee-2017-03-kiso","tohoku-ee-2017-03-kiso-q2","tohoku",2017,"問題2 电桥阻抗与短路线匹配","circuit.ac circuit.line",4.8],
     ["tohoku-ee-2017-03-kiso","tohoku-ee-2017-03-kiso-q3","tohoku",2017,"問題3 布尔差分与异或展开","computer.logic",3.6],
     ["tohoku-ee-2017-03-kiso","tohoku-ee-2017-03-kiso-q4","tohoku",2017,"問題4 格点路径与动态规划","computer.algo",4.3],
-    ["tohoku-ee-2017-03-kiso","tohoku-ee-2017-03-kiso-q5","tohoku",2017,"問題5 旋转系中脱离轮缘的质点","physics.mechanics",4.9],
+    ["tohoku-ee-2017-03-kiso","tohoku-ee-2017-03-kiso-q5","tohoku",2017,"問題5 旋转系中脱离轮缘的质点","physics.mechanics",4.6],
     ["tohoku-ee-2017-03-kiso","tohoku-ee-2017-03-kiso-q6","tohoku",2017,"問題6 正定二次型与留数积分","math.complex math.linalg",4.9],
     ["tohoku-ee-2017-03-senmon","tohoku-ee-2017-03-senmon-q1","tohoku",2017,"問題1 直线电机建模与反馈控制","control.stability control.tf control.time",4.6],
     ["tohoku-ee-2017-03-senmon","tohoku-ee-2017-03-senmon-q2","tohoku",2017,"問題2 相干解调与白噪声","math.fourier signal.modulation",4.4],
