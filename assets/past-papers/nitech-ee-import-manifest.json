@@ -1,0 +1,709 @@
+{
+  "sourceFolder": "用户主云盘／名古屋工业大学",
+  "inventoryPDFs": 37,
+  "totalPages": 1009,
+  "groups": 44,
+  "files": [
+    {
+      "originalName": "NITech-EE-2027.pdf",
+      "sha256": "175ed4130aa10a31419909101e32e2c1e70188159c112d74ae0e1a118f883d6a",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/175ed4130aa10a31419909101e32e2c1e70188159c112d74ae0e1a118f883d6a.pdf",
+      "byteSize": 1971681,
+      "pages": 26,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2027.pdf"
+      ],
+      "yearEvidence": "cover",
+      "group": [
+        {
+          "id": "nitech-ee-2027",
+          "startPage": 1,
+          "endPage": 16
+        },
+        {
+          "id": "nitech-ee-2027-international",
+          "startPage": 17,
+          "endPage": 26
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2026.pdf",
+      "sha256": "f48da304ff8b7135a49696bc966f15549d6af2dc8e13630061cff3af40b1fc10",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/f48da304ff8b7135a49696bc966f15549d6af2dc8e13630061cff3af40b1fc10.pdf",
+      "byteSize": 1003485,
+      "pages": 28,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2026.pdf"
+      ],
+      "yearEvidence": "cover",
+      "group": [
+        {
+          "id": "nitech-ee-2026",
+          "startPage": 1,
+          "endPage": 17
+        },
+        {
+          "id": "nitech-ee-2026-international",
+          "startPage": 18,
+          "endPage": 28
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2025.pdf",
+      "sha256": "d85b55cb0b10da40a8a96e87256889f6e244e26851e2539b3929b0adbb6dce65",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/d85b55cb0b10da40a8a96e87256889f6e244e26851e2539b3929b0adbb6dce65.pdf",
+      "byteSize": 657109,
+      "pages": 15,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2025.pdf"
+      ],
+      "yearEvidence": "cover",
+      "group": [
+        {
+          "id": "nitech-ee-2025",
+          "startPage": 1,
+          "endPage": 9
+        },
+        {
+          "id": "nitech-ee-2025-international",
+          "startPage": 10,
+          "endPage": 15
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2024.pdf",
+      "sha256": "c884650cfbf30a44d40b32d3398b8b19b9f0b1d620899517c56d174d424e00c5",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/c884650cfbf30a44d40b32d3398b8b19b9f0b1d620899517c56d174d424e00c5.pdf",
+      "byteSize": 635823,
+      "pages": 13,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2024.pdf"
+      ],
+      "yearEvidence": "cover",
+      "group": [
+        {
+          "id": "nitech-ee-2024",
+          "startPage": 1,
+          "endPage": 8
+        },
+        {
+          "id": "nitech-ee-2024-international",
+          "startPage": 9,
+          "endPage": 13
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2023.pdf",
+      "sha256": "7a1e3888eaf80442c3c4bb4634b412530f601599a4e8bf8e234ace2457dcdece",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/7a1e3888eaf80442c3c4bb4634b412530f601599a4e8bf8e234ace2457dcdece.pdf",
+      "byteSize": 613660,
+      "pages": 13,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2023.pdf"
+      ],
+      "yearEvidence": "cover",
+      "group": [
+        {
+          "id": "nitech-ee-2023",
+          "startPage": 1,
+          "endPage": 8
+        },
+        {
+          "id": "nitech-ee-2023-international",
+          "startPage": 9,
+          "endPage": 13
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2022.pdf",
+      "sha256": "1144338a6f23eafdf93443f2ff1f11f9d88e411a7d9effb5b7830cb862e438e3",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/1144338a6f23eafdf93443f2ff1f11f9d88e411a7d9effb5b7830cb862e438e3.pdf",
+      "byteSize": 4575073,
+      "pages": 13,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2022.pdf"
+      ],
+      "yearEvidence": "cover",
+      "group": [
+        {
+          "id": "nitech-ee-2022",
+          "startPage": 1,
+          "endPage": 8
+        },
+        {
+          "id": "nitech-ee-2022-international",
+          "startPage": 9,
+          "endPage": 13
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2021.pdf",
+      "sha256": "f3ed220e5f9c893103de471456ea2e5a037ac05d0c7ee55010b75a4f2353da2d",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/f3ed220e5f9c893103de471456ea2e5a037ac05d0c7ee55010b75a4f2353da2d.pdf",
+      "byteSize": 598095,
+      "pages": 13,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2021.pdf"
+      ],
+      "yearEvidence": "cover",
+      "group": [
+        {
+          "id": "nitech-ee-2021",
+          "startPage": 1,
+          "endPage": 8
+        },
+        {
+          "id": "nitech-ee-2021-international",
+          "startPage": 9,
+          "endPage": 13
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2020.pdf",
+      "sha256": "bd864937b1b283d83d76f10beb6a01e1af99cd5b25c4ae5f884895663d14ea05",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/bd864937b1b283d83d76f10beb6a01e1af99cd5b25c4ae5f884895663d14ea05.pdf",
+      "byteSize": 309884,
+      "pages": 8,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2020.pdf"
+      ],
+      "yearEvidence": "cover",
+      "group": [
+        {
+          "id": "nitech-ee-2020",
+          "startPage": 1,
+          "endPage": 8
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2019.pdf",
+      "sha256": "932aef857a4477ce95ecb81310bb99682dd6fec4b674647685a4c3ce8cb63d74",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/932aef857a4477ce95ecb81310bb99682dd6fec4b674647685a4c3ce8cb63d74.pdf",
+      "byteSize": 1137737,
+      "pages": 19,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2019.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-2019",
+          "startPage": 5,
+          "endPage": 19
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2018.pdf",
+      "sha256": "50a3c5a305035fa324bf329fb5beacfdd232fb47b6f4d106ed41a04640bb76c5",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/50a3c5a305035fa324bf329fb5beacfdd232fb47b6f4d106ed41a04640bb76c5.pdf",
+      "byteSize": 3698059,
+      "pages": 25,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2018.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-2018",
+          "startPage": 6,
+          "endPage": 25
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2017.pdf",
+      "sha256": "6fe559be8db1ded02b3984d47f592e9e95ae65fd627a308f62ee3420b8832ea0",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/6fe559be8db1ded02b3984d47f592e9e95ae65fd627a308f62ee3420b8832ea0.pdf",
+      "byteSize": 5257278,
+      "pages": 29,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2017.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-2017",
+          "startPage": 6,
+          "endPage": 29
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2016.pdf",
+      "sha256": "b5ffdd707c98285a6d06ab71c8131d1e09a037b66a0a188064dd8d18496d6cb9",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/b5ffdd707c98285a6d06ab71c8131d1e09a037b66a0a188064dd8d18496d6cb9.pdf",
+      "byteSize": 6738324,
+      "pages": 66,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2016.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-2016",
+          "startPage": 29,
+          "endPage": 66
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2015.pdf",
+      "sha256": "eca552cb20307cf9f97a386c3dcacb3bcc57bd1bee8632baba2156d5e074fafd",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/eca552cb20307cf9f97a386c3dcacb3bcc57bd1bee8632baba2156d5e074fafd.pdf",
+      "byteSize": 5870387,
+      "pages": 38,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2015.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-2015",
+          "startPage": 1,
+          "endPage": 38
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2014.pdf",
+      "sha256": "982029f619280e2c82a895f3f2bebde2cadc612e588f2cae8df88e0e63d3347c",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/982029f619280e2c82a895f3f2bebde2cadc612e588f2cae8df88e0e63d3347c.pdf",
+      "byteSize": 6296368,
+      "pages": 63,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2014.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-2014",
+          "startPage": 33,
+          "endPage": 63
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2013.pdf",
+      "sha256": "93ba1e3455bd082a47cb9781c26d13e46d74ebf46679e47638d4a83860987e99",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/93ba1e3455bd082a47cb9781c26d13e46d74ebf46679e47638d4a83860987e99.pdf",
+      "byteSize": 6751436,
+      "pages": 63,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2013.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-2013",
+          "startPage": 32,
+          "endPage": 63
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2012.pdf",
+      "sha256": "db16ee10a15098faddccf13d55a060bc86e188290624c2ecbccd0676537b1fdd",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/db16ee10a15098faddccf13d55a060bc86e188290624c2ecbccd0676537b1fdd.pdf",
+      "byteSize": 17555155,
+      "pages": 93,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2012.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-2012",
+          "startPage": 30,
+          "endPage": 93
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2011.pdf",
+      "sha256": "ef6ffa62de33bd4d9fee1d5d4b73ef7ef5ccf220fdc3006ff7387b5d25ca3d9f",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/ef6ffa62de33bd4d9fee1d5d4b73ef7ef5ccf220fdc3006ff7387b5d25ca3d9f.pdf",
+      "byteSize": 20108229,
+      "pages": 74,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2011.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-2011",
+          "startPage": 31,
+          "endPage": 74
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2010.pdf",
+      "sha256": "5f547ec2d36201329d5b1f8626187505dc34e9510b537f9cca4df6a26d212f62",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/5f547ec2d36201329d5b1f8626187505dc34e9510b537f9cca4df6a26d212f62.pdf",
+      "byteSize": 20904125,
+      "pages": 77,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2010.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-2010",
+          "startPage": 29,
+          "endPage": 77
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2009.pdf",
+      "sha256": "bbc2ea76538520f65cc1fefacd0d9af23468b401542c5d68c9686161f5107181",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/bbc2ea76538520f65cc1fefacd0d9af23468b401542c5d68c9686161f5107181.pdf",
+      "byteSize": 18624487,
+      "pages": 67,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2009.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-2009",
+          "startPage": 26,
+          "endPage": 67
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2008.pdf",
+      "sha256": "14a539e88b2022ffa87c3d12d3b20cbadab3ea453bda9391a5865c57953650b5",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/14a539e88b2022ffa87c3d12d3b20cbadab3ea453bda9391a5865c57953650b5.pdf",
+      "byteSize": 3168835,
+      "pages": 61,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2008.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-2008",
+          "startPage": 22,
+          "endPage": 61
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2007.pdf",
+      "sha256": "23e6adc716d8398c80082d52bd6310228b4ab895d4a66879ffd078771767ed0f",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/23e6adc716d8398c80082d52bd6310228b4ab895d4a66879ffd078771767ed0f.pdf",
+      "byteSize": 3294246,
+      "pages": 51,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2007.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-2007",
+          "startPage": 1,
+          "endPage": 51
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2006.pdf",
+      "sha256": "1279f1f8d833b54a150d4fca742d2f864cc6378428f6befb39046390748fb548",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/1279f1f8d833b54a150d4fca742d2f864cc6378428f6befb39046390748fb548.pdf",
+      "byteSize": 3359976,
+      "pages": 45,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2006.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-2006",
+          "startPage": 1,
+          "endPage": 45
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2005.pdf",
+      "sha256": "f1ac058f69cc09ff55bf0168e423f66d3491e11e18d90c1884b6f4473e195af5",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/f1ac058f69cc09ff55bf0168e423f66d3491e11e18d90c1884b6f4473e195af5.pdf",
+      "byteSize": 9199549,
+      "pages": 45,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2005.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-2005",
+          "startPage": 1,
+          "endPage": 45
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2004.pdf",
+      "sha256": "f67e66501844b1b25b1565083df5ae8484a432b5f88123f83ff952c4781d639a",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/f67e66501844b1b25b1565083df5ae8484a432b5f88123f83ff952c4781d639a.pdf",
+      "byteSize": 9074073,
+      "pages": 41,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2004.pdf"
+      ],
+      "yearEvidence": "cover",
+      "group": [
+        {
+          "id": "nitech-ee-2004",
+          "startPage": 1,
+          "endPage": 41
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2003.pdf",
+      "sha256": "78d86781f3a2d7070240d803d841f3534cf54b9d7623c701f3b06a703a5bd145",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/78d86781f3a2d7070240d803d841f3534cf54b9d7623c701f3b06a703a5bd145.pdf",
+      "byteSize": 707448,
+      "pages": 3,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2003.pdf"
+      ],
+      "yearEvidence": "cover",
+      "group": [
+        {
+          "id": "nitech-ee-2003",
+          "startPage": 1,
+          "endPage": 3
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2002.pdf",
+      "sha256": "99af9fc28aeba2b1a2b0bf20138aca5171163228c0daad887bb078f55e35882c",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/99af9fc28aeba2b1a2b0bf20138aca5171163228c0daad887bb078f55e35882c.pdf",
+      "byteSize": 2493447,
+      "pages": 4,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2002.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-2002",
+          "startPage": 1,
+          "endPage": 4
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2001.pdf",
+      "sha256": "90e9d60aa877f11a740cb453c7da6654918be10e030f3348ea64b3cb2ed32b41",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/90e9d60aa877f11a740cb453c7da6654918be10e030f3348ea64b3cb2ed32b41.pdf",
+      "byteSize": 1894477,
+      "pages": 3,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2001.pdf"
+      ],
+      "yearEvidence": "cover",
+      "group": [
+        {
+          "id": "nitech-ee-2001",
+          "startPage": 1,
+          "endPage": 3
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-2000.pdf",
+      "sha256": "f5965f6c928ce7ac4c81ffa2fcb2de676862f81f03cf3553670c88ee9bf1d11d",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/f5965f6c928ce7ac4c81ffa2fcb2de676862f81f03cf3553670c88ee9bf1d11d.pdf",
+      "byteSize": 1935729,
+      "pages": 3,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-2000.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-2000",
+          "startPage": 1,
+          "endPage": 3
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-1999.pdf",
+      "sha256": "a851b0c3fdf0d519863dcd3d2b1f1f7a45be50d8048c08416b3367e2d72718c4",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/a851b0c3fdf0d519863dcd3d2b1f1f7a45be50d8048c08416b3367e2d72718c4.pdf",
+      "byteSize": 1095557,
+      "pages": 2,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-1999.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-1999",
+          "startPage": 1,
+          "endPage": 2
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-1998.pdf",
+      "sha256": "38af3387342d6254b6e1a3ba47cbeb10d6cd81fa15807980ee438979df6ee712",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/38af3387342d6254b6e1a3ba47cbeb10d6cd81fa15807980ee438979df6ee712.pdf",
+      "byteSize": 149709,
+      "pages": 1,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-1998.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-1998",
+          "startPage": 1,
+          "endPage": 1
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-1997.pdf",
+      "sha256": "847777bbec34eb8339bf907850eeb930502f697213b8bd5dfb52410b33e45843",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/847777bbec34eb8339bf907850eeb930502f697213b8bd5dfb52410b33e45843.pdf",
+      "byteSize": 255693,
+      "pages": 1,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-1997.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-1997",
+          "startPage": 1,
+          "endPage": 1
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-1996.pdf",
+      "sha256": "a553e15c55baeef7f6284d485d7d39dcc34f76aba3037682f214ba6f64cfc7e9",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/a553e15c55baeef7f6284d485d7d39dcc34f76aba3037682f214ba6f64cfc7e9.pdf",
+      "byteSize": 357039,
+      "pages": 1,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-1996.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-1996",
+          "startPage": 1,
+          "endPage": 1
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-1995.pdf",
+      "sha256": "6df40ac6e3570b536472db339a5a741fa0912b2518269e2e8b9bd384451ec6fc",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/6df40ac6e3570b536472db339a5a741fa0912b2518269e2e8b9bd384451ec6fc.pdf",
+      "byteSize": 319981,
+      "pages": 1,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-1995.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-1995",
+          "startPage": 1,
+          "endPage": 1
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-1994.pdf",
+      "sha256": "926a6a209e0bbd1abe3f4e12e88702610e28643df5eb4ed2508f951f8e0dc5cc",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/926a6a209e0bbd1abe3f4e12e88702610e28643df5eb4ed2508f951f8e0dc5cc.pdf",
+      "byteSize": 292443,
+      "pages": 1,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-1994.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-1994",
+          "startPage": 1,
+          "endPage": 1
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-1993.pdf",
+      "sha256": "533e86c3e636cbc6ecbba2cd0c34898aec29b47ae78c0a5e0788e9650fe738c8",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/533e86c3e636cbc6ecbba2cd0c34898aec29b47ae78c0a5e0788e9650fe738c8.pdf",
+      "byteSize": 1239943,
+      "pages": 1,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-1993.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-1993",
+          "startPage": 1,
+          "endPage": 1
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-1992.pdf",
+      "sha256": "238cfe7df2dbc78a100da71bac94d808cf7c30adaded603d8025b958e8e1a3ae",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/238cfe7df2dbc78a100da71bac94d808cf7c30adaded603d8025b958e8e1a3ae.pdf",
+      "byteSize": 249518,
+      "pages": 1,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-1992.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-1992",
+          "startPage": 1,
+          "endPage": 1
+        }
+      ]
+    },
+    {
+      "originalName": "NITech-EE-1991.pdf",
+      "sha256": "82206fd98651927c1d39621004a84ed67c18b4e7879137e5f52e79b30bca8808",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/82206fd98651927c1d39621004a84ed67c18b4e7879137e5f52e79b30bca8808.pdf",
+      "byteSize": 267321,
+      "pages": 1,
+      "sourcePaths": [
+        "名古屋工业大学/NITech-EE-1991.pdf"
+      ],
+      "yearEvidence": "source-directory",
+      "group": [
+        {
+          "id": "nitech-ee-1991",
+          "startPage": 1,
+          "endPage": 1
+        }
+      ]
+    }
+  ]
+}

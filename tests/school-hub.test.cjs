@@ -49,5 +49,5 @@ test('名工大保留中部地区和书桌 ID，考试资料独立于校区和�
  const school=data.schools.find(s=>s.id==='nitech');
  assert.deepEqual(school.regions,['chubu']);
  assert.ok(school.aliases.includes('名工大')&&!school.profileOnly);
- assert.deepEqual([school.records,school.general,school.international,school.papers,school.campuses.length],[24,12,24,0,1]);
+ assert.deepEqual([school.records,school.general,school.international,school.papers,school.campuses.length],[24,12,24,44,1]);
 });
