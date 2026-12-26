@@ -10,8 +10,10 @@ const files = paper => paper.schemaVersion === 2 ? paper.source.files : [paper.s
 const byYear = year => read(index.find(p => read(p).source.year === year));
 
 test('Tokyo electrical catalog has one annual question entry with the official program and exam-year basis', () => {
-  assert.equal(index.length, catalog.length);
-  assert.deepEqual(index.map(e => read(e).source.year).sort((a,b) => a-b), catalog.map(p => p.paperYear).sort((a,b) => a-b));
+  const wholeOnly = catalog.filter(p => p.sourceBatch === 'csee-ee');
+  assert.deepEqual(wholeOnly.map(p => p.paperYear), [2009, 2010]);
+  assert.equal(index.length + wholeOnly.length, catalog.length);
+  assert.deepEqual(index.map(e => read(e).source.year).sort((a,b) => a-b), catalog.filter(p => !wholeOnly.includes(p)).map(p => p.paperYear).sort((a,b) => a-b));
   assert.equal(index.reduce((n,e) => n + e.questionCount, 0), 145);
   for (const entry of index) {
     const paper = read(entry);

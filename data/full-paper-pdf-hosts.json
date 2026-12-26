@@ -65,22 +65,22 @@
     "ee2377adc9e4a2bc5471dae22f7d8588bc7bf372f09e7643848e214d1ec1af05"
   ],
   "counts": {
-    "uniquePdfs": 1532,
-    "papers1": 727,
-    "papers2": 805,
+    "uniquePdfs": 1582,
+    "papers1": 764,
+    "papers2": 818,
     "bySchool": {
       "keio": 46,
       "tus": 219,
-      "tohoku": 169,
-      "hokkaido": 82,
+      "tohoku": 195,
+      "hokkaido": 84,
       "uec": 40,
       "science-tokyo": 132,
-      "kyushu": 30,
+      "kyushu": 39,
       "sophia": 9,
       "osaka": 332,
-      "kobe": 157,
+      "kobe": 168,
       "nagoya": 184,
-      "utokyo": 47,
+      "utokyo": 49,
       "waseda": 48,
       "nitech": 37
     }
@@ -13876,6 +13876,456 @@
       "byteSize": 9074073,
       "referencedBy": [
         "nitech"
+      ]
+    },
+    "2625e98bef3522d0e4df2d33b966f2d1e1dbc6095bc6e2a4accce9f291fc653a": {
+      "school": "utokyo",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/utokyo/2625e98bef3522d0e4df2d33b966f2d1e1dbc6095bc6e2a4accce9f291fc653a.pdf",
+      "byteSize": 846594,
+      "referencedBy": [
+        "utokyo"
+      ]
+    },
+    "eb8efc2be9c2bcaa31c9c1f77f80a0f53ef902ba322960e84b92adb51689f665": {
+      "school": "utokyo",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/utokyo/eb8efc2be9c2bcaa31c9c1f77f80a0f53ef902ba322960e84b92adb51689f665.pdf",
+      "byteSize": 1060767,
+      "referencedBy": [
+        "utokyo"
+      ]
+    },
+    "792691d4ff11ba6f0aaeabdc3d7971b6ffd9c167b6eaab635436e3ceeaaf978b": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/792691d4ff11ba6f0aaeabdc3d7971b6ffd9c167b6eaab635436e3ceeaaf978b.pdf",
+      "byteSize": 431543,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "ceb8fa16aa113834ac3cd0e968bd7b9a7ec8da3cc5fe9b7091e052d2bf177ef5": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/ceb8fa16aa113834ac3cd0e968bd7b9a7ec8da3cc5fe9b7091e052d2bf177ef5.pdf",
+      "byteSize": 390630,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "af40e48f6faa1c31022bd24ee296e5a3cdd1d6585dd2e11e1d882b8e68132d62": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/af40e48f6faa1c31022bd24ee296e5a3cdd1d6585dd2e11e1d882b8e68132d62.pdf",
+      "byteSize": 314369,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "38c0e0ea2af83eaf324c3c4fd82361da17a1d11a22cbe084d21de283ff2a9b07": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/38c0e0ea2af83eaf324c3c4fd82361da17a1d11a22cbe084d21de283ff2a9b07.pdf",
+      "byteSize": 311455,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "3fba1c196e50acce0f2b85cb1d7cd590b84f863bc70d4cd27bdca9afd0ff45fa": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/3fba1c196e50acce0f2b85cb1d7cd590b84f863bc70d4cd27bdca9afd0ff45fa.pdf",
+      "byteSize": 1034463,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "af1a47d2dcd3c7e80d27b9785fe468a20ef883b6a0c8b98036425d77edbd27a5": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/af1a47d2dcd3c7e80d27b9785fe468a20ef883b6a0c8b98036425d77edbd27a5.pdf",
+      "byteSize": 940447,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "c26b17ec4d5d4285d59d771ceaf7c788ee5781e66e99873a239048b434633724": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/c26b17ec4d5d4285d59d771ceaf7c788ee5781e66e99873a239048b434633724.pdf",
+      "byteSize": 524339,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "426258c06f86cb9058b5b595cd216c0092dd394a281335e71cd3e10c467c36ee": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/426258c06f86cb9058b5b595cd216c0092dd394a281335e71cd3e10c467c36ee.pdf",
+      "byteSize": 652464,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "9657261d65c4d8a11e4c323031f8e0209a9e97c7d93ac001e47b2daa5aad8c38": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/9657261d65c4d8a11e4c323031f8e0209a9e97c7d93ac001e47b2daa5aad8c38.pdf",
+      "byteSize": 425307,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "6c05591286727c855e8e52f8423e41e9ca980c9cd34550ceb2859b37a6d15278": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/6c05591286727c855e8e52f8423e41e9ca980c9cd34550ceb2859b37a6d15278.pdf",
+      "byteSize": 492637,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "74814fa86e6f50138d0cd23a57b702cee59120c2a7216d91d73018a317cd88a3": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/74814fa86e6f50138d0cd23a57b702cee59120c2a7216d91d73018a317cd88a3.pdf",
+      "byteSize": 7933860,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "930c46920ec4b08308e3a585d6bd80657a5608c7fbbf34b4259579d6a89e042d": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/930c46920ec4b08308e3a585d6bd80657a5608c7fbbf34b4259579d6a89e042d.pdf",
+      "byteSize": 9439544,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "fc8b3be295ea4233e98afe0edcdaec3012180938f6c24720ee74775ae43d0d81": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/fc8b3be295ea4233e98afe0edcdaec3012180938f6c24720ee74775ae43d0d81.pdf",
+      "byteSize": 709604,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "47f9be903b52eb17d188c945bc2c8dcbc4d54a5b1f40145a0423c856e251130a": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/47f9be903b52eb17d188c945bc2c8dcbc4d54a5b1f40145a0423c856e251130a.pdf",
+      "byteSize": 609148,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "5cf4eb6cea9b45de23477dc2cb42f00fd786e333015f850f9016da756a4de1b6": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/5cf4eb6cea9b45de23477dc2cb42f00fd786e333015f850f9016da756a4de1b6.pdf",
+      "byteSize": 8179582,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "c0d47aa2cf66d180f7ddcb888ae1c642fcbde87e7e5676a2cebe47e367aafba1": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/c0d47aa2cf66d180f7ddcb888ae1c642fcbde87e7e5676a2cebe47e367aafba1.pdf",
+      "byteSize": 7072771,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "06187f4624ba34fd4d1e2835af4dbb8e4de35463f2c4c5340d7ee21cadc3b518": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/06187f4624ba34fd4d1e2835af4dbb8e4de35463f2c4c5340d7ee21cadc3b518.pdf",
+      "byteSize": 630793,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "9bfb6303b0718e09f5c507b14f1818f5e3b15ba5cb01166cc657d2a970ec6889": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/9bfb6303b0718e09f5c507b14f1818f5e3b15ba5cb01166cc657d2a970ec6889.pdf",
+      "byteSize": 632697,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "206b47942396b06684fda6b30e9d3e8b7b509205a66e10ed1083de944fe1dcca": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/206b47942396b06684fda6b30e9d3e8b7b509205a66e10ed1083de944fe1dcca.pdf",
+      "byteSize": 617838,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "159bf8fec4a1c5955581e2395aaad221b222af4db03ea73b2fb1d4d3813efa4f": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/159bf8fec4a1c5955581e2395aaad221b222af4db03ea73b2fb1d4d3813efa4f.pdf",
+      "byteSize": 654440,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "5e8ac662d8ff1d93bd542d7c9e886f3ac762da5052ad8072a81a3ff8b25f595f": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/5e8ac662d8ff1d93bd542d7c9e886f3ac762da5052ad8072a81a3ff8b25f595f.pdf",
+      "byteSize": 551031,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "919fd450fb62b3a2b40ff66d217133a4aba6658fde494b33f30f73038103471d": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/919fd450fb62b3a2b40ff66d217133a4aba6658fde494b33f30f73038103471d.pdf",
+      "byteSize": 531813,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "6e89ec24bd9380f47d0911a7eacf2f16c485ddb9571226cd5d3256c8cd476fd3": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/6e89ec24bd9380f47d0911a7eacf2f16c485ddb9571226cd5d3256c8cd476fd3.pdf",
+      "byteSize": 1088240,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "720c1fc0af18c97ea0c6d79b14565027232385fb720ca9b64f9f6c21ab317516": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/720c1fc0af18c97ea0c6d79b14565027232385fb720ca9b64f9f6c21ab317516.pdf",
+      "byteSize": 714628,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "52142bd1e45b202eaddfb69403e85d268b08c5ea7d7edd6e3e665c476d37d0f9": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/52142bd1e45b202eaddfb69403e85d268b08c5ea7d7edd6e3e665c476d37d0f9.pdf",
+      "byteSize": 666435,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "daf2bbec4222138da9ddac216c866f112605a7d135b79678f5cf4786006fddff": {
+      "school": "tohoku",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/daf2bbec4222138da9ddac216c866f112605a7d135b79678f5cf4786006fddff.pdf",
+      "byteSize": 699902,
+      "referencedBy": [
+        "tohoku"
+      ]
+    },
+    "b372ecceaa41ece874032be98c70565dfa3be2057007a4ac5374cea6d6bc9e76": {
+      "school": "kyushu",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/b372ecceaa41ece874032be98c70565dfa3be2057007a4ac5374cea6d6bc9e76.pdf",
+      "byteSize": 991805,
+      "referencedBy": [
+        "kyushu"
+      ]
+    },
+    "8fab0ce83e5fc0da4e590d34e861b144c66d3d01a90f2dca5fe89e05cc654802": {
+      "school": "kyushu",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/8fab0ce83e5fc0da4e590d34e861b144c66d3d01a90f2dca5fe89e05cc654802.pdf",
+      "byteSize": 1143694,
+      "referencedBy": [
+        "kyushu"
+      ]
+    },
+    "8ba7a7d1a235767009b8faf616e84d29fa94b5acc8380e428ab6f5710b3584fa": {
+      "school": "kyushu",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/8ba7a7d1a235767009b8faf616e84d29fa94b5acc8380e428ab6f5710b3584fa.pdf",
+      "byteSize": 1012581,
+      "referencedBy": [
+        "kyushu"
+      ]
+    },
+    "d87bc220a06db0c372825bda587465a472c1ad5e2e7879ce3086bfbbbdfe758c": {
+      "school": "kyushu",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/d87bc220a06db0c372825bda587465a472c1ad5e2e7879ce3086bfbbbdfe758c.pdf",
+      "byteSize": 1191602,
+      "referencedBy": [
+        "kyushu"
+      ]
+    },
+    "4b3f18dc2b9dccff26e94c903df651c243e940fd9c392c69904ce22a2b603a74": {
+      "school": "kyushu",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/4b3f18dc2b9dccff26e94c903df651c243e940fd9c392c69904ce22a2b603a74.pdf",
+      "byteSize": 1520480,
+      "referencedBy": [
+        "kyushu"
+      ]
+    },
+    "9bee8f660c7fa513f3de48bd16dfb5badac02921f8ed8adaeba5cfd4692dd716": {
+      "school": "kyushu",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/9bee8f660c7fa513f3de48bd16dfb5badac02921f8ed8adaeba5cfd4692dd716.pdf",
+      "byteSize": 1509546,
+      "referencedBy": [
+        "kyushu"
+      ]
+    },
+    "3c8db64a0413fc9c37fd82d0d327d79ce23612512e42fc03e7fa59fdd0281803": {
+      "school": "kyushu",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/3c8db64a0413fc9c37fd82d0d327d79ce23612512e42fc03e7fa59fdd0281803.pdf",
+      "byteSize": 1973148,
+      "referencedBy": [
+        "kyushu"
+      ]
+    },
+    "606a1778c70ebd7db33b61fd12f376f6d1ca3c9896a8e1a45085a65c3cff8cfd": {
+      "school": "kyushu",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/606a1778c70ebd7db33b61fd12f376f6d1ca3c9896a8e1a45085a65c3cff8cfd.pdf",
+      "byteSize": 1933624,
+      "referencedBy": [
+        "kyushu"
+      ]
+    },
+    "ca4b4ffdefbe409245c45c15fa6e1e47ede296ae0d5597d6710d7f876da33a04": {
+      "school": "kyushu",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/ca4b4ffdefbe409245c45c15fa6e1e47ede296ae0d5597d6710d7f876da33a04.pdf",
+      "byteSize": 1833778,
+      "referencedBy": [
+        "kyushu"
+      ]
+    },
+    "b27c2d024aaefcff9b4859ec2a4f153ce14d58fcd7e595f3a001b72296a1ac23": {
+      "school": "hokkaido",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/hokkaido/b27c2d024aaefcff9b4859ec2a4f153ce14d58fcd7e595f3a001b72296a1ac23.pdf",
+      "byteSize": 708496,
+      "referencedBy": [
+        "hokkaido"
+      ]
+    },
+    "5d1c8cb669369be2dc9c0e18dd4ca0f5cfbff309425b1e70a44a2c5f61241120": {
+      "school": "hokkaido",
+      "host": "papers-1",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/hokkaido/5d1c8cb669369be2dc9c0e18dd4ca0f5cfbff309425b1e70a44a2c5f61241120.pdf",
+      "byteSize": 764499,
+      "referencedBy": [
+        "hokkaido"
+      ]
+    },
+    "0f960d98c9de49d7b303537a002d571e78669db72b5ab90e337c9195f00d94e0": {
+      "school": "kobe",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/0f960d98c9de49d7b303537a002d571e78669db72b5ab90e337c9195f00d94e0.pdf",
+      "byteSize": 217624,
+      "referencedBy": [
+        "kobe"
+      ]
+    },
+    "98c1f383343326380b65b846dbc6a77b7010aa7f9c3ef3e7052de365299815f7": {
+      "school": "kobe",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/98c1f383343326380b65b846dbc6a77b7010aa7f9c3ef3e7052de365299815f7.pdf",
+      "byteSize": 42392,
+      "referencedBy": [
+        "kobe"
+      ]
+    },
+    "fd36eabaefc9ecd530999c6cf6a18ceb4abd549727a265fe996f972b83f91715": {
+      "school": "kobe",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/fd36eabaefc9ecd530999c6cf6a18ceb4abd549727a265fe996f972b83f91715.pdf",
+      "byteSize": 67854,
+      "referencedBy": [
+        "kobe"
+      ]
+    },
+    "c1c46002b6fe63bfc826da9d95a86a855c1bed3799430a579f5fe653eeed3315": {
+      "school": "kobe",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/c1c46002b6fe63bfc826da9d95a86a855c1bed3799430a579f5fe653eeed3315.pdf",
+      "byteSize": 52480,
+      "referencedBy": [
+        "kobe"
+      ]
+    },
+    "a1c532e9e697bbd4f1c740c66bf696a8c42e4bccb853fc0c9c8d582af1048a84": {
+      "school": "kobe",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/a1c532e9e697bbd4f1c740c66bf696a8c42e4bccb853fc0c9c8d582af1048a84.pdf",
+      "byteSize": 108138,
+      "referencedBy": [
+        "kobe"
+      ]
+    },
+    "ff708879cc8a88a8c89301f176792bab56146daa20d390366afec50834b25ff3": {
+      "school": "kobe",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/ff708879cc8a88a8c89301f176792bab56146daa20d390366afec50834b25ff3.pdf",
+      "byteSize": 279737,
+      "referencedBy": [
+        "kobe"
+      ]
+    },
+    "e8dac2a843734a5462f38efe4710d0986816835d9d2c7939b08fd95d82ca5e6f": {
+      "school": "kobe",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/e8dac2a843734a5462f38efe4710d0986816835d9d2c7939b08fd95d82ca5e6f.pdf",
+      "byteSize": 452341,
+      "referencedBy": [
+        "kobe"
+      ]
+    },
+    "356e2692e81fa248cf7ac4f596482c50cd009192284cb69f9fa7e398325b7002": {
+      "school": "kobe",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/356e2692e81fa248cf7ac4f596482c50cd009192284cb69f9fa7e398325b7002.pdf",
+      "byteSize": 221744,
+      "referencedBy": [
+        "kobe"
+      ]
+    },
+    "c9110968c00c7539f8582a0f9706e0291aa77658bbadcd53596b852cf92be71d": {
+      "school": "kobe",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/c9110968c00c7539f8582a0f9706e0291aa77658bbadcd53596b852cf92be71d.pdf",
+      "byteSize": 45881,
+      "referencedBy": [
+        "kobe"
+      ]
+    },
+    "d0e635a549efd58bc055574113b71c0112de51480b7539be31387c70cc1f86ba": {
+      "school": "kobe",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/d0e635a549efd58bc055574113b71c0112de51480b7539be31387c70cc1f86ba.pdf",
+      "byteSize": 73477,
+      "referencedBy": [
+        "kobe"
+      ]
+    },
+    "310c498f096b9a23bb96f814217c6617164e935b86b28861dfe15befa6c57cec": {
+      "school": "kobe",
+      "host": "papers-2",
+      "url": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/310c498f096b9a23bb96f814217c6617164e935b86b28861dfe15befa6c57cec.pdf",
+      "byteSize": 47862,
+      "referencedBy": [
+        "kobe"
       ]
     }
   }

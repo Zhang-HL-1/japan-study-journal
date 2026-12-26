@@ -16,7 +16,7 @@
 | [多校横向对比](../targets-compare.html)和[智能选考组合](../targets-compare.html?view=plans) | [招生记录映射、共同考点和组合排序](targets-compare.md) | targets-compare、targets |
 | [题库收录进度](../coverage.html) | [统计与年份](question-workflow.md)、[数据审计](bank-audit.md) | coverage |
 | [练习室](../practice.html) | [资料入口](study-room.md)、[继续上次](search-navigation.md) | study-room、resume |
-| [过去问题库](../past-papers.html) | [导入与原卷来源](past-paper-imports.md)、[筛选布局](past-paper-filter-layout.md)、[原卷完成](question-workflow.md) | nitech-past-papers、study-room、navigation、paper-practice |
+| [过去问题库](../past-papers.html) | [导入与原卷来源](past-paper-imports.md)、[CSEE 五校补录](past-paper-imports.md#csee-五校电气系补录)、[筛选布局](past-paper-filter-layout.md)、[原卷完成](question-workflow.md) | csee-past-papers、nitech-past-papers、study-room、navigation、paper-practice |
 | [刷题练习](../drill.html) | [练习题录入与判题](practice-authoring.md)、[整卷与逐题区分](question-bank.md) | practice、practice-ui、question-bank-drill、paper-practice |
 | [旧刷题入口](../question-hub.html) | 仅重定向到 drill.html，保留已有书签，实际逻辑在 [practice.js](../practice.js)。 | question-demo |
 | [逐题练习](../question-practice.html) | [逐题格式](question-bank.md)、[题图外部发布](question-images-deployment.md)、[评分准则](difficulty-rubric.md)、[名大电气系全量复评](question-bank-batch-nagoya-ee-2004-2026.md#全量复评) | question-demo、question-year-nav、reader |
