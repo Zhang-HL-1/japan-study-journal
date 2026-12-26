@@ -36,6 +36,7 @@
 | 东京大学、大阪大学、九州大学 | [东大](../report-utokyo.js)、[大阪](../report-osaka.js)、[九州](../report-kyushu.js) |
 | 东北大学、神户大学、电气通信大学 | [东北](../report-tohoku.js)、[神户](../report-kobe.js)、[电通](../report-uec.js) |
 | 北海道大学、上智大学、庆应义塾大学 | [北海道](../report-hokkaido.js)、[上智](../report-sophia.js)、[庆应](../report-keio.js) |
+| 名古屋工业大学 | [名工大电气电子](../report-nitech.js) · [六组统计口径](question-bank-batch-nitech-ee.md) |
 | 名古屋大学 | [名大电气系](../report-nagoya.js) |
 
 公共逻辑按研究科、专攻、方向和年份口径区分项目。常规近五年取最新年份向前的日历区间，缺考年不补零；东科合看和各校制度切换要查专用逻辑。多校对比的“最近五个收录年”有不同含义。公共 `stats` 只对有限数值的题目分求均值，年份去重，个人完成数另算。小问分布要追到各校的评分明细，不用大题均分补齐缺失小问。

@@ -12,7 +12,7 @@ test('名工大 EE 原卷按文件去重，整卷入口与拆题进度独立', (
   assert.equal(new Set(manifest.files.map(f => f.sha256)).size, 37);
   assert.equal(manifest.files.reduce((n, f) => n + f.pages, 0), 1009);
   assert.deepEqual(coverage.years.map(row => row.year), Array.from({length: 37}, (_, i) => 2027 - i));
-  assert.deepEqual([coverage.papers, coverage.split, coverage.questions], [44, 0, 0]);
+  assert.deepEqual([coverage.papers, coverage.split, coverage.questions], [44, 44, 141]);
   for (const file of manifest.files) {
     assertRecord(assert, file, 'url');
     assert.match(file.url, /papers-2\/nitech\//);

@@ -49,7 +49,7 @@
   }
 
   function difficultyRow(name, group, index, ratings) {
-    const useParts = ['keio', 'sophia', 'hokkaido', 'uec', 'kobe', 'tohoku', 'science-tokyo', 'waseda', 'utokyo', 'osaka', 'kyushu', 'nagoya'].includes(school.value) ||
+    const useParts = ['keio', 'sophia', 'hokkaido', 'uec', 'kobe', 'tohoku', 'science-tokyo', 'waseda', 'utokyo', 'osaka', 'kyushu', 'nagoya', 'nitech'].includes(school.value) ||
       group.rows.every(row => row.p.startsWith('tus-electrical-'));
     const stats = useParts && EEReport.distribution(group.rows, ratings);
     if (!stats?.total) return groupRow(name, score(group), group.mean / 10, group, index);
@@ -80,7 +80,7 @@
     const body = el('div', undefined, 'row-body');
     head.append(el('strong', label), el('b', value), stats ? partBar(stats) : bar(fraction));
     if (stats) head.append(el('span', '≥6 分 ' + stats.hard.length + '/' + stats.total +
-      (['keio', 'sophia', 'hokkaido', 'uec', 'kobe', 'tohoku', 'nagoya'].includes(school.value) ? ' 问（' + Math.round(100 * stats.hard.length / stats.total) + '%）' : ' 问') + ' · 大题均分 ' + group.mean.toFixed(1), 'part-summary'));
+      (['keio', 'sophia', 'hokkaido', 'uec', 'kobe', 'tohoku', 'nagoya', 'nitech'].includes(school.value) ? ' 问（' + Math.round(100 * stats.hard.length / stats.total) + '%）' : ' 问') + ' · 大题均分 ' + group.mean.toFixed(1), 'part-summary'));
     head.append(
       el('small', group.rows.length + ' 题 · 已练 ' + group.done + ' · 已评分 ' + group.rated));
     details.append(head, body);
@@ -590,7 +590,7 @@
     controls.replaceChildren();
     controls.setAttribute('aria-label', '考试制度');
     controls.hidden = school.value !== 'science-tokyo';
-    const hideProgram = !controls.hidden || ['kyushu', 'tohoku', 'kobe', 'uec', 'hokkaido', 'sophia', 'keio', 'nagoya'].includes(school.value);
+    const hideProgram = !controls.hidden || ['kyushu', 'tohoku', 'kobe', 'uec', 'hokkaido', 'sophia', 'keio', 'nagoya', 'nitech'].includes(school.value);
     major.closest('label').hidden = hideProgram;
     document.querySelector('.filters').classList.toggle('ee-filters', hideProgram);
     span.disabled = false;
@@ -854,6 +854,98 @@
       summary.append(section);
     }
     history.replaceState(null, '', '?' + url);
+  }
+
+  function nitech(index, ratings, records, requested) {
+    const { periods, sample } = NitechReport;
+    const options = [...periods, { id: 'all', label: '全部分列' }];
+    const mode = options.find(p => p.id === requested)?.id || 'general';
+    const controls = $('eras');
+    controls.hidden = false;
+    controls.setAttribute('aria-label', '选拔方式与历史合册');
+    for (const { id, label } of options) {
+      const button = el('button', label);
+      button.id = 'nitech-' + id;
+      button.setAttribute('aria-pressed', mode === id);
+      button.onclick = () => {
+        render(index, ratings, null, id);
+        $(button.id).focus({ preventScroll: true });
+      };
+      controls.append(button);
+    }
+    $('status').textContent = '电气电子 · 1991–2027 年度。一般卷和私费卷有同题，按各自卷首分列。早期按合册内容分段，分界年份不代表官方改革时间。';
+    const summary = $('summary');
+    const nav = el('div', undefined, 'related');
+    nav.append(link('一般募集要项 ↗', 'exam-scope.html?record=nitech-ee-general'),
+      link('私费募集要项 ↗', 'exam-scope.html?record=nitech-ee-international'),
+      link('历年原卷 ↗', 'past-papers.html?school=nitech'), link('知识点热力图 ↗', 'topics.html?school=nitech'));
+    summary.append(nav, el('p', '2027 年度要项规定一般卷 180 分钟、私费卷 120 分钟，专业考试各 300 分，英语 100 分，另有面试。电路不含三相交流，电磁学不含电磁波。单题配分未列，难度按站内十分制估计。'));
+    const fieldOf = r => r.examSubject === 'math' && r.q.endsWith('-q12') ? 'numerical' : r.examSubject;
+    const nameOf = r => fieldOf(r) === 'numerical' ? '计测数理解析' :
+      ratings[r.p].subjects.find(s => s.id === r.examSubject).label;
+    for (const period of periods) {
+      const { id, label, start, end, rule, finding, fields } = period;
+      if (mode !== 'all' && mode !== id) continue;
+      const bank = sample(index, period);
+      const data = analyze({ ...index, questions: bank }, ratings, records, 'nitech', major.value, 0);
+      const { total, years } = data;
+      for (const r of total.rows) r.reference = id === 'single' ? r.n : nameOf(r) + ' · ' + r.n;
+      const section = el('section', undefined, 'tohoku-era');
+      section.id = 'nitech-' + id + '-report';
+      section.append(el('h2', start >= 2020 ? label + ' · ' + start + '–' + end : label), el('p', rule),
+        el('p', years.length + ' 年 · ' + total.rows.length + ' 道大题 · 已练 ' + total.done + ' 题', 'tohoku-count'),
+        el('p', finding));
+      appendDistribution(section, data, ratings);
+      if (id === 'options') {
+        const choices = el('details', undefined, 'more ee-comparison');
+        choices.append(el('summary', '题内选答对比 · 按原卷分支'));
+        choices.append(el('p', '每个分支单列小问均分与 ≥6 分问数。0.2 分以内视为接近。大题难度按各合法组合等权估计。'));
+        for (const row of total.rows) {
+          const { parts, partSelection } = ratings[row.p].questions[row.q];
+          if (!partSelection) continue;
+          let offset = 0;
+          const labels = row.year >= 2006 && row.q.endsWith('-q14') ? ['I', 'II', 'III'] : ['A', 'B', 'C'];
+          const values = partSelection.sizes.map((size, i) => {
+            const group = parts.slice(offset, offset + size);
+            offset += size;
+            const average = group.reduce((sum, p) => sum + p[1], 0) / size;
+            return labels[i] + ' ' + average.toFixed(1) + ' 分（' + group.filter(p => p[1] >= 6).length + '/' + size + '）';
+          });
+          choices.append(link(row.year + ' · ' + row.n + ' ↗', TopicIndex.practiceURL(row, {})), el('p', values.join(' · ')));
+        }
+        section.append(choices);
+      }
+      const subjects = el('div'), topics = el('section'), annual = el('section');
+      subjects.id = 'nitech-' + id + '-fields';
+      topics.id = 'nitech-' + id + '-topics';
+      annual.id = 'nitech-' + id + '-years';
+      subjects.append(el('h2', '分科命题特点'), el('p', '展开查看常见设问、失分环节和跨年原题。'));
+      appendFoldableRows(subjects, Object.entries(fields).map(([key, notes]) => {
+        const rows = total.rows.filter(r => fieldOf(r) === key);
+        const item = difficultyRow(nameOf(rows[0]), SchoolReport.stats(rows), index, ratings);
+        const intro = el('div', undefined, 'tohoku-method');
+        const pair = [rows[0], rows.at(-1)];
+        intro.append(el('p', notes), link('对比 ' + pair.map(r => r.year).join(' 与 ') + ' 年度 ↗',
+          'compare.html?' + new URLSearchParams({ school: 'nitech', q: pair.map(r => r.q).join(',') })));
+        item.querySelector('summary').after(intro);
+        return item;
+      }), '科目');
+      topics.append(el('h2', '高频考点'), el('p', '同年命中多题只算一年，一道题可以涉及多个考点。'));
+      appendFoldableRows(topics, data.topics.map(t => {
+        const ratio = t.years / years.length;
+        const hits = [...new Set(t.rows.map(r => r.year))];
+        const item = groupRow(t.name, t.years + '/' + years.length + ' 年 · ' + Math.round(ratio * 100) + '%', ratio, t, index);
+        item.querySelector('summary').after(el('p', '出现年度 · ' + hits.join('、'), 'ee-note'));
+        return item;
+      }), '考点');
+      annual.append(el('h2', '历年题目难度'), el('p', '按小问计数，展开可跳转到难题。历史选录不计算整卷分。'));
+      appendFoldableRows(annual, years.map(y => difficultyRow(y.year, y, index, ratings)), '年份');
+      const columns = el('div', undefined, 'columns');
+      columns.append(topics, annual);
+      section.append(subjects, columns);
+      summary.append(section);
+    }
+    history.replaceState(null, '', '?school=nitech&period=' + mode);
   }
 
   function nagoya(index, ratings, records, requested) {
@@ -1871,7 +1963,7 @@
     eraControls(index, ratings);
     const id = school.value;
     const uec = id === 'uec';
-    span.closest('label').hidden = uec || id === 'keio' || id === 'sophia' || id === 'hokkaido' || id === 'tohoku' || id === 'kobe' || id === 'nagoya';
+    span.closest('label').hidden = uec || id === 'keio' || id === 'sophia' || id === 'hokkaido' || id === 'tohoku' || id === 'kobe' || id === 'nagoya' || id === 'nitech';
     $('back').href = 'schools.html?school=' + encodeURIComponent(id);
     let records = {};
     try { records = QuestionBank.loadQuestionRecords(localStorage).records; } catch { /* Storage disabled */ }
@@ -1884,6 +1976,7 @@
     if (id === 'hokkaido') return hokkaido(index, ratings, records, periodId);
     if (id === 'kobe') return kobe(index, ratings, records, periodId);
     if (id === 'tohoku') return tohoku(index, ratings, records, periodId);
+    if (id === 'nitech') return nitech(index, ratings, records, periodId);
     if (id === 'nagoya') return nagoya(index, ratings, records, periodId);
     const combined = major.value === combinedEE;
     const report = id === 'utokyo' ? UTokyoReport : id === 'osaka' ? OsakaReport : id === 'kyushu' ? KyushuReport : null;
@@ -2025,7 +2118,7 @@
 
   async function start() {
     const [index, ratings] = await Promise.all([
-      fetch(TopicIndex.INDEX_PATH + '?v=20261222-nagoya2').then(r => {
+      fetch(TopicIndex.INDEX_PATH + '?v=20261226-nitech').then(r => {
         if (!r.ok) throw new Error('index');
         return r.json();
       }), QuestionDifficulty.load()

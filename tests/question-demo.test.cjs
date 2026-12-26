@@ -17,7 +17,10 @@ test('published question papers preserve catalog sources, unique IDs and complet
   const manifest=JSON.parse(fs.readFileSync(path.join(root,'data/question-manifests',entry.id+'.json')));
   assert.equal(data.id,entry.id);assert.equal(data.questions.length,entry.questionCount);assert.deepEqual(data.source,manifest.source);assert.deepEqual(data.coverage,manifest.coverage);
   assert.equal(hash(data.source.pdf),data.source.sha256);
-  if(data.source.normalization){
+  if(['nitech-ee-2018','nitech-ee-2019'].includes(entry.id)){
+   assert.deepEqual(data.source.normalization,{method:'remove_rotation'});
+   assert.ok(data.questions.every(q=>q.parts.every(p=>p.page<=19)));
+  } else if(data.source.normalization){
    const norm=data.source.normalization;
    assert.equal(hash(norm.derivedPdf),norm.derivedSha256);
    assert.equal(norm.pages.length,data.source.pageCount);

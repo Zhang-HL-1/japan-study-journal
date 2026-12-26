@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "nitech-ee-1992",
+  "title": "名古屋工业大学 · 电气电子 · 1992年度 · 电磁学单科",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nitech-ee-1992",
+    "schoolId": "nitech",
+    "school": "名古屋工業大学",
+    "graduate": "工学研究科",
+    "major": "電気電子（EE）",
+    "year": 1992,
+    "yearBasis": "academic",
+    "subject": "电磁学",
+    "subjects": [
+      "电磁学"
+    ],
+    "originalSubject": "電気磁気学",
+    "originalName": "NITech-EE-1992.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/238cfe7df2dbc78a100da71bac94d808cf7c30adaded603d8025b958e8e1a3ae.pdf",
+    "sha256": "238cfe7df2dbc78a100da71bac94d808cf7c30adaded603d8025b958e8e1a3ae",
+    "pageCount": 1,
+    "note": "年度按原文件名归档，未据此推算笔试日期。仅收录电磁学单科扫描件，非全科试卷。仅评收录题，未据选录范围推定整卷选答规则。"
+  },
+  "renderScale": 2.5,
+  "commonRegions": [],
+  "questions": [
+    {
+      "id": "nitech-ee-1992-q1",
+      "number": "電気磁気学",
+      "title": "旋转线圈与超导穿透深度",
+      "titleKind": "editorial",
+      "topics": [
+        "电磁感应·电感",
+        "电流与静磁场",
+        "电介质·磁性材料"
+      ],
+      "summary": "电磁学 · 10 个评分项。仅评收录题，未据选录范围推定整卷选答规则。",
+      "regions": [
+        {
+          "page": 1,
+          "label": "電気磁気学 · 电磁学（1/1）",
+          "box": [
+            0,
+            0,
+            543,
+            496
+          ]
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 1 页，保留电磁学题干、设问及所附图表。仅评收录题，未据选录范围推定整卷选答规则。"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [
+        "nitech-ee-1992-q1"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    }
+  ]
+}

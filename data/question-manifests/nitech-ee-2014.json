@@ -1,0 +1,712 @@
+{
+  "schemaVersion": 1,
+  "id": "nitech-ee-2014",
+  "title": "名古屋工业大学 · 电气电子 · 2014年度 · 合册选录",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nitech-ee-2014",
+    "schoolId": "nitech",
+    "school": "名古屋工業大学",
+    "graduate": "工学研究科",
+    "major": "電気電子（EE）",
+    "year": 2014,
+    "yearBasis": "academic",
+    "subject": "电气电子专业科目",
+    "subjects": [
+      "数学",
+      "电磁学",
+      "电气回路",
+      "控制工程",
+      "电子物性"
+    ],
+    "originalSubject": "電磁気学、電気回路・電子回路、微分積分・線形代数",
+    "originalName": "NITech-EE-2014.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/982029f619280e2c82a895f3f2bebde2cadc612e588f2cae8df88e0e63d3347c.pdf",
+    "sha256": "982029f619280e2c82a895f3f2bebde2cadc612e588f2cae8df88e0e63d3347c",
+    "pageCount": 63,
+    "note": "年度按原文件名归档，未据此推算笔试日期。多科合册，仅索引部分相关科目，不代表全部必答。打开定位至电路题（PDF 第 33 页），其余科目可在原册中翻阅。微积分与线性代数见第 1 页，电磁学见第 2 页。仅评收录题，未据选录范围推定整卷选答规则。"
+  },
+  "renderScale": 2.5,
+  "commonRegions": [],
+  "questions": [
+    {
+      "id": "nitech-ee-2014-q1",
+      "number": "問題 1",
+      "title": "复合偏导与换基",
+      "titleKind": "editorial",
+      "topics": [
+        "微积分·级数",
+        "线性代数"
+      ],
+      "summary": "数学 · 6 个评分项。仅评收录题，未据选录范围推定整卷选答规则。",
+      "regions": [
+        {
+          "page": 1,
+          "label": "問題 1 · 数学（1/1）",
+          "box": [
+            74,
+            63,
+            508,
+            705
+          ]
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 1 页，保留数学题干、设问及所附图表。仅评收录题，未据选录范围推定整卷选答规则。"
+      }
+    },
+    {
+      "id": "nitech-ee-2014-q2",
+      "number": "問題 2",
+      "title": "偏心电荷叠加与有限导线",
+      "titleKind": "editorial",
+      "topics": [
+        "静电场",
+        "电流与静磁场"
+      ],
+      "summary": "电磁学 · 9 个评分项。仅评收录题，未据选录范围推定整卷选答规则。",
+      "regions": [
+        {
+          "page": 2,
+          "label": "問題 2 · 电磁学（1/2）",
+          "box": [
+            38,
+            63,
+            545,
+            705
+          ]
+        },
+        {
+          "page": 3,
+          "label": "問題 2 · 电磁学（2/2）",
+          "box": [
+            39,
+            62,
+            546,
+            664
+          ]
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 2-3 页，保留电磁学题干、设问及所附图表。仅评收录题，未据选录范围推定整卷选答规则。"
+      }
+    },
+    {
+      "id": "nitech-ee-2014-q11",
+      "number": "問題 11",
+      "title": "换源暂态与有源滤波",
+      "titleKind": "editorial",
+      "topics": [
+        "交流回路·相量",
+        "过渡现象",
+        "运算放大器"
+      ],
+      "summary": "电气与电子回路 · 8 个评分项。仅评收录题，未据选录范围推定整卷选答规则。",
+      "regions": [
+        {
+          "page": 33,
+          "label": "問題 11 · 电气与电子回路（1/2）",
+          "box": [
+            43,
+            62,
+            549,
+            619
+          ]
+        },
+        {
+          "page": 34,
+          "label": "問題 11 · 电气与电子回路（2/2）",
+          "box": [
+            68,
+            63,
+            589,
+            740
+          ]
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 33-34 页，保留电气与电子回路题干、设问及所附图表。仅评收录题，未据选录范围推定整卷选答规则。"
+      }
+    },
+    {
+      "id": "nitech-ee-2014-q12",
+      "number": "問題 12",
+      "title": "条件二项分布与改进欧拉法",
+      "titleKind": "editorial",
+      "topics": [
+        "概率统计",
+        "常微分方程"
+      ],
+      "summary": "计测数理解析 · 8 个评分项。仅评收录题，未据选录范围推定整卷选答规则。",
+      "regions": [
+        {
+          "page": 35,
+          "label": "問題 12 · 计测数理解析（1/2）",
+          "box": [
+            55,
+            64,
+            533,
+            537
+          ]
+        },
+        {
+          "page": 36,
+          "label": "問題 12 · 计测数理解析（2/2）",
+          "box": [
+            67,
+            62,
+            589,
+            539
+          ]
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 35-36 页，保留计测数理解析题干、设问及所附图表。仅评收录题，未据选录范围推定整卷选答规则。"
+      }
+    },
+    {
+      "id": "nitech-ee-2014-q13",
+      "number": "問題 13",
+      "title": "RC网络与波特图识别",
+      "titleKind": "editorial",
+      "topics": [
+        "传递函数·框图",
+        "时间响应·稳态偏差",
+        "频率响应",
+        "稳定性判别"
+      ],
+      "summary": "控制工程 · 8 个评分项。仅评收录题，未据选录范围推定整卷选答规则。",
+      "regions": [
+        {
+          "page": 37,
+          "label": "問題 13 · 控制工程（1/2）",
+          "box": [
+            41,
+            63,
+            547,
+            746
+          ]
+        },
+        {
+          "page": 38,
+          "label": "問題 13 · 控制工程（2/2）",
+          "box": [
+            42,
+            58,
+            590,
+            726
+          ]
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 37-38 页，保留控制工程题干、设问及所附图表。仅评收录题，未据选录范围推定整卷选答规则。"
+      }
+    },
+    {
+      "id": "nitech-ee-2014-q19",
+      "number": "問題 19",
+      "title": "硅的温区与光激发",
+      "titleKind": "editorial",
+      "topics": [
+        "半导体基础"
+      ],
+      "summary": "电子物性 · 5 个评分项。仅评收录题，未据选录范围推定整卷选答规则。",
+      "regions": [
+        {
+          "page": 49,
+          "label": "問題 19 · 电子物性（1/1）",
+          "box": [
+            46,
+            62,
+            552,
+            743
+          ]
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 49 页，保留电子物性题干、设问及所附图表。仅评收录题，未据选录范围推定整卷选答规则。"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [
+        "nitech-ee-2014-q1"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "nitech-ee-2014-q2"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "nitech-ee-2014-q2"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 16,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 17,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 18,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 19,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 20,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 21,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 22,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 23,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 24,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 25,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 26,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 27,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 28,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 29,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 30,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 31,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 32,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 33,
+      "questionIds": [
+        "nitech-ee-2014-q11"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 34,
+      "questionIds": [
+        "nitech-ee-2014-q11"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 35,
+      "questionIds": [
+        "nitech-ee-2014-q12"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 36,
+      "questionIds": [
+        "nitech-ee-2014-q12"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 37,
+      "questionIds": [
+        "nitech-ee-2014-q13"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 38,
+      "questionIds": [
+        "nitech-ee-2014-q13"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 39,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 40,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 41,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 42,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 43,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 44,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 45,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 46,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 47,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 48,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 49,
+      "questionIds": [
+        "nitech-ee-2014-q19"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 50,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 51,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 52,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 53,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 54,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 55,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 56,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 57,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 58,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 59,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 60,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 61,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 62,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 63,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    }
+  ]
+}

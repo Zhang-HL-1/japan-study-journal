@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "id": "nitech-ee-2022-international",
+  "title": "名古屋工业大学 · 电气电子 · 2022年度 · 私费留学生",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nitech-ee-2022-international",
+    "schoolId": "nitech",
+    "school": "名古屋工業大学",
+    "graduate": "工学研究科",
+    "major": "電気電子（EE）",
+    "year": 2022,
+    "yearBasis": "academic",
+    "subject": "电气电子专业科目",
+    "subjects": [
+      "电气回路",
+      "电磁学"
+    ],
+    "originalSubject": "電気回路、電磁気学",
+    "originalName": "NITech-EE-2022.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/1144338a6f23eafdf93443f2ff1f11f9d88e411a7d9effb5b7830cb862e438e3.pdf",
+    "sha256": "1144338a6f23eafdf93443f2ff1f11f9d88e411a7d9effb5b7830cb862e438e3",
+    "pageCount": 13,
+    "note": "年度按卷面。本入口为私费外国人留学生卷，见 PDF 第 9–13 页。下载为两种选拔的原合册。私费留学生专业卷，卷首列出的两题全部必答。"
+  },
+  "commonParts": [
+    {
+      "src": "assets/question-bank/nitech-ee-2022-international/common-01.png",
+      "page": 9,
+      "box": [
+        4,
+        55,
+        542,
+        664
+      ],
+      "width": 1345,
+      "height": 1523,
+      "label": "卷首 · 科目与作答要求",
+      "sha256": "611b9db90617d094051461f6fcd17025ce2ed033d99f6373415eccc9271e9614"
+    }
+  ],
+  "questions": [
+    {
+      "id": "nitech-ee-2022-international-q7",
+      "number": "問題 7",
+      "title": "耦合线圈调谐与周期RL",
+      "titleKind": "editorial",
+      "topics": [
+        "互感·变压器",
+        "交流回路·相量",
+        "过渡现象"
+      ],
+      "summary": "电气回路 · 9 个评分项。与同年度一般卷有重题，按本卷题号练习。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 10-11 页，保留电气回路题干、设问及所附图表。私费留学生专业卷，卷首列出的两题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2022-international/nitech-ee-2022-international-q7-01.png",
+          "page": 10,
+          "box": [
+            53,
+            75,
+            558,
+            841
+          ],
+          "width": 1263,
+          "height": 1916,
+          "label": "問題 7 · 电气回路（1/2）",
+          "sha256": "26d7c69106aea53a94ae5f74afe38fbcd140400de063162b6ae3a9c945d483b9"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2022-international/nitech-ee-2022-international-q7-02.png",
+          "page": 11,
+          "box": [
+            54,
+            90,
+            543,
+            840
+          ],
+          "width": 1223,
+          "height": 1875,
+          "label": "問題 7 · 电气回路（2/2）",
+          "sha256": "bb1a6ce67b78d6fb5bd20adcf88c366c1babce6edb17740f79ace29ef9dc55bd"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ee-2022-international-q8",
+      "number": "問題 8",
+      "title": "接地平面镜像与矩形环受力",
+      "titleKind": "editorial",
+      "topics": [
+        "静电场",
+        "电容·电介质·静电能",
+        "电流与静磁场",
+        "电磁感应·电感"
+      ],
+      "summary": "电磁学 · 12 个评分项。与同年度一般卷有重题，按本卷题号练习。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 12-13 页，保留电磁学题干、设问及所附图表。私费留学生专业卷，卷首列出的两题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2022-international/nitech-ee-2022-international-q8-01.png",
+          "page": 12,
+          "box": [
+            47,
+            75,
+            552,
+            840
+          ],
+          "width": 1263,
+          "height": 1913,
+          "label": "問題 8 · 电磁学（1/2）",
+          "sha256": "27821109a48b65a1a40aaddc281ccfce60694c4df28087d6d6730fd618fb2661"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2022-international/nitech-ee-2022-international-q8-02.png",
+          "page": 13,
+          "box": [
+            49,
+            72,
+            555,
+            840
+          ],
+          "width": 1266,
+          "height": 1920,
+          "label": "問題 8 · 电磁学（2/2）",
+          "sha256": "61f299b98206581ea60ea4334d4590191cedd28039429eb07e11a3afa8d6af32"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [],
+      "common": true,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "nitech-ee-2022-international-q7"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "nitech-ee-2022-international-q7"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "nitech-ee-2022-international-q8"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "nitech-ee-2022-international-q8"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    }
+  ]
+}

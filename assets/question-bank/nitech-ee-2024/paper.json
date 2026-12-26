@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "id": "nitech-ee-2024",
+  "title": "名古屋工业大学 · 电气电子 · 2024年度 · 一般",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nitech-ee-2024",
+    "schoolId": "nitech",
+    "school": "名古屋工業大学",
+    "graduate": "工学研究科",
+    "major": "電気電子（EE）",
+    "year": 2024,
+    "yearBasis": "academic",
+    "subject": "电气电子专业科目",
+    "subjects": [
+      "控制工程",
+      "电气回路",
+      "电磁学",
+      "电子回路"
+    ],
+    "originalSubject": "制御工学、電気回路、電磁気学、電子回路",
+    "originalName": "NITech-EE-2024.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/c884650cfbf30a44d40b32d3398b8b19b9f0b1d620899517c56d174d424e00c5.pdf",
+    "sha256": "c884650cfbf30a44d40b32d3398b8b19b9f0b1d620899517c56d174d424e00c5",
+    "pageCount": 13,
+    "note": "年度按卷面。本入口为一般卷，见 PDF 第 1–8 页。下载为两种选拔的原合册。一般专业卷，卷首列出的四题全部必答。"
+  },
+  "commonParts": [
+    {
+      "src": "assets/question-bank/nitech-ee-2024/common-01.png",
+      "page": 1,
+      "box": [
+        51,
+        63,
+        542,
+        667
+      ],
+      "width": 1228,
+      "height": 1511,
+      "label": "卷首 · 科目与作答要求",
+      "sha256": "8f9eac05b0f8df567dced2e49f068f34324f672ca177ed5459ba336bdca7d0ca"
+    }
+  ],
+  "questions": [
+    {
+      "id": "nitech-ee-2024-q19",
+      "number": "問題 19",
+      "title": "双环稳定与极零点辨识",
+      "titleKind": "editorial",
+      "topics": [
+        "传递函数·框图",
+        "时间响应·稳态偏差",
+        "稳定性判别",
+        "频率响应"
+      ],
+      "summary": "控制工程 · 6 个评分项。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 2-3 页，保留控制工程题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2024/nitech-ee-2024-q19-01.png",
+          "page": 2,
+          "box": [
+            50,
+            77,
+            555,
+            548
+          ],
+          "width": 1263,
+          "height": 1178,
+          "label": "問題 19 · 控制工程（1/2）",
+          "sha256": "0969d5a1241f5a8f298f9d1be8ee3147a9206bfe65de2fbef257d42c75223d48"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2024/nitech-ee-2024-q19-02.png",
+          "page": 3,
+          "box": [
+            44,
+            77,
+            565,
+            723
+          ],
+          "width": 1303,
+          "height": 1616,
+          "label": "問題 19 · 控制工程（2/2）",
+          "sha256": "33dcc7c0768c6d5049638df2c2179b9e316daccd45b590ce67f4a7cb9630e44d"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ee-2024-q20",
+      "number": "問題 20",
+      "title": "谐波功率因数与周期换路",
+      "titleKind": "editorial",
+      "topics": [
+        "交流回路·相量",
+        "过渡现象"
+      ],
+      "summary": "电气回路 · 10 个评分项。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 4-5 页，保留电气回路题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2024/nitech-ee-2024-q20-01.png",
+          "page": 4,
+          "box": [
+            51,
+            74,
+            557,
+            639
+          ],
+          "width": 1266,
+          "height": 1413,
+          "label": "問題 20 · 电气回路（1/2）",
+          "sha256": "c65c9dce7a278a9d2eaea43b3fcb4ef0c718d5fb23eaa747bbfe6acbbed8bc1d"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2024/nitech-ee-2024-q20-02.png",
+          "page": 5,
+          "box": [
+            52,
+            79,
+            556,
+            738
+          ],
+          "width": 1260,
+          "height": 1648,
+          "label": "問題 20 · 电气回路（2/2）",
+          "sha256": "c0a59524a354aac8fb9de04c66427fdaf3f37294bb945dc3ba2e06b91f792188"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ee-2024-q21",
+      "number": "問題 21",
+      "title": "偶极远场与正六边形线圈",
+      "titleKind": "editorial",
+      "topics": [
+        "静电场",
+        "电流与静磁场"
+      ],
+      "summary": "电磁学 · 14 个评分项。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 6-7 页，保留电磁学题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2024/nitech-ee-2024-q21-01.png",
+          "page": 6,
+          "box": [
+            45,
+            75,
+            551,
+            767
+          ],
+          "width": 1266,
+          "height": 1731,
+          "label": "問題 21 · 电磁学（1/2）",
+          "sha256": "60079cda016d30779b66856573db34d280d47f6531c34397b8affc4993de5c70"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2024/nitech-ee-2024-q21-02.png",
+          "page": 7,
+          "box": [
+            52,
+            71,
+            558,
+            763
+          ],
+          "width": 1265,
+          "height": 1731,
+          "label": "問題 21 · 电磁学（2/2）",
+          "sha256": "880e47d9c8b752aabc81f6aa267b4f93dc7761d647c1b729bba93cf6daf4dbb8"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ee-2024-q22",
+      "number": "問題 22",
+      "title": "不同偏置方式的工作点",
+      "titleKind": "editorial",
+      "topics": [
+        "双极晶体管电路"
+      ],
+      "summary": "电子回路 · 5 个评分项。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 8 页，保留电子回路题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2024/nitech-ee-2024-q22-01.png",
+          "page": 8,
+          "box": [
+            50,
+            75,
+            557,
+            758
+          ],
+          "width": 1268,
+          "height": 1708,
+          "label": "問題 22 · 电子回路（1/1）",
+          "sha256": "83b4885b56ca0315d618f24c1f5bd6545bfa57cc647eb2ea8e3671cb28af1f9b"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": true,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "nitech-ee-2024-q19"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "nitech-ee-2024-q19"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "nitech-ee-2024-q20"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "nitech-ee-2024-q20"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "nitech-ee-2024-q21"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "nitech-ee-2024-q21"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "nitech-ee-2024-q22"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    }
+  ]
+}

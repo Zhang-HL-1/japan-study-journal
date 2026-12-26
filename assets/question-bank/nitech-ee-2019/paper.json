@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "id": "nitech-ee-2019",
+  "title": "名古屋工业大学 · 电气电子 · 2019年度 · 合册选录",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nitech-ee-2019",
+    "schoolId": "nitech",
+    "school": "名古屋工業大学",
+    "graduate": "工学研究科",
+    "major": "電気電子（EE）",
+    "year": 2019,
+    "yearBasis": "academic",
+    "subject": "电气电子专业科目",
+    "subjects": [
+      "电气回路",
+      "电磁学",
+      "电子物性",
+      "控制工程"
+    ],
+    "originalSubject": "電磁気学、電気回路・電子回路、制御工学",
+    "originalName": "NITech-EE-2019.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/932aef857a4477ce95ecb81310bb99682dd6fec4b674647685a4c3ce8cb63d74.pdf",
+    "sha256": "932aef857a4477ce95ecb81310bb99682dd6fec4b674647685a4c3ce8cb63d74",
+    "pageCount": 19,
+    "note": "年度按原文件名归档，未据此推算笔试日期。多科合册，仅索引部分相关科目，不代表全部必答。打开定位至电路题（PDF 第 5 页），其余科目可在原册中翻阅。仅评收录题，未据选录范围推定整卷选答规则。",
+    "normalization": {
+      "method": "remove_rotation"
+    }
+  },
+  "commonParts": [],
+  "questions": [
+    {
+      "id": "nitech-ee-2019-q14",
+      "number": "問題 14",
+      "title": "双源匹配与有限增益",
+      "titleKind": "editorial",
+      "topics": [
+        "交流回路·相量",
+        "运算放大器"
+      ],
+      "summary": "电气与电子回路 · 9 个评分项。仅评收录题，未据选录范围推定整卷选答规则。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 5-6 页，保留电气与电子回路题干、设问及所附图表。仅评收录题，未据选录范围推定整卷选答规则。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2019/nitech-ee-2019-q14-01.png",
+          "page": 5,
+          "box": [
+            42,
+            59,
+            547,
+            625
+          ],
+          "width": 1263,
+          "height": 1416,
+          "label": "問題 14 · 电气与电子回路（1/2）",
+          "sha256": "1ccaaf00469a6bc224a9f72d3b18ed6e43cf6feae19632645cac4c4d89518742"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2019/nitech-ee-2019-q14-02.png",
+          "page": 6,
+          "box": [
+            33,
+            63,
+            539,
+            610
+          ],
+          "width": 1266,
+          "height": 1368,
+          "label": "問題 14 · 电气与电子回路（2/2）",
+          "sha256": "8d2599269dae6b824ff87382edd734783cf280e504c889eb5958d75cdf4a91f6"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ee-2019-q15",
+      "number": "問題 15",
+      "title": "介质镜像与共轴圆环",
+      "titleKind": "editorial",
+      "topics": [
+        "静电场",
+        "电流与静磁场",
+        "电磁感应·电感"
+      ],
+      "summary": "电磁学 · 13 个评分项。仅评收录题，未据选录范围推定整卷选答规则。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 7-8 页，保留电磁学题干、设问及所附图表。仅评收录题，未据选录范围推定整卷选答规则。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2019/nitech-ee-2019-q15-01.png",
+          "page": 7,
+          "box": [
+            41,
+            63,
+            548,
+            757
+          ],
+          "width": 1268,
+          "height": 1736,
+          "label": "問題 15 · 电磁学（1/2）",
+          "sha256": "db29a7a4e1b5a158aa7883e47b3424feac696c9ffd4231a9d95325ea14c562e2"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2019/nitech-ee-2019-q15-02.png",
+          "page": 8,
+          "box": [
+            31,
+            62,
+            542,
+            745
+          ],
+          "width": 1278,
+          "height": 1708,
+          "label": "問題 15 · 电磁学（2/2）",
+          "sha256": "2a5bd5157deadc7a82967eb80074c2952b9e9398411d99575892732e9ae18ff8"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ee-2019-q16",
+      "number": "問題 16",
+      "title": "本征电阻率与光电导",
+      "titleKind": "editorial",
+      "topics": [
+        "半导体基础"
+      ],
+      "summary": "电子物性 · 9 个评分项。仅评收录题，未据选录范围推定整卷选答规则。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 9-10 页，保留电子物性题干、设问及所附图表。仅评收录题，未据选录范围推定整卷选答规则。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2019/nitech-ee-2019-q16-01.png",
+          "page": 9,
+          "box": [
+            39,
+            60,
+            545,
+            755
+          ],
+          "width": 1266,
+          "height": 1738,
+          "label": "問題 16 · 电子物性（1/2）",
+          "sha256": "c91f35b7ca7ad9a10b308aac3693072ed62c5d2362cd88459b8a095ff00c9bcb"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2019/nitech-ee-2019-q16-02.png",
+          "page": 10,
+          "box": [
+            34,
+            64,
+            538,
+            413
+          ],
+          "width": 1260,
+          "height": 873,
+          "label": "問題 16 · 电子物性（2/2）",
+          "sha256": "5c814450f2c37757e4facde4c706c09deb2d9de12cbbfc584f71fd5f027e7d15"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ee-2019-q17",
+      "number": "問題 17",
+      "title": "脉冲分解与三积分反馈",
+      "titleKind": "editorial",
+      "topics": [
+        "传递函数·框图",
+        "时间响应·稳态偏差",
+        "频率响应",
+        "稳定性判别"
+      ],
+      "summary": "控制工程 · 10 个评分项。仅评收录题，未据选录范围推定整卷选答规则。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 11-12 页，保留控制工程题干、设问及所附图表。仅评收录题，未据选录范围推定整卷选答规则。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2019/nitech-ee-2019-q17-01.png",
+          "page": 11,
+          "box": [
+            56,
+            62,
+            530,
+            566
+          ],
+          "width": 1185,
+          "height": 1260,
+          "label": "問題 17 · 控制工程（1/2）",
+          "sha256": "5727d4cf5b4c6cdc3633151a4df850afc97126dc15c1ce27db04e924e49766a3"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2019/nitech-ee-2019-q17-02.png",
+          "page": 12,
+          "box": [
+            30,
+            50,
+            536,
+            606
+          ],
+          "width": 1265,
+          "height": 1390,
+          "label": "問題 17 · 控制工程（2/2）",
+          "sha256": "2f86b7557a1c7ecc495be3b2e2fa538ad1007d9abe0d98bdc4f4ec3242b7a530"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "nitech-ee-2019-q14"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "nitech-ee-2019-q14"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "nitech-ee-2019-q15"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "nitech-ee-2019-q15"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "nitech-ee-2019-q16"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "nitech-ee-2019-q16"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "nitech-ee-2019-q17"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "nitech-ee-2019-q17"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 16,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 17,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 18,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 19,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 1,
+  "id": "nitech-ee-2017",
+  "title": "名古屋工业大学 · 电气电子 · 2017年度 · 合册选录",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nitech-ee-2017",
+    "schoolId": "nitech",
+    "school": "名古屋工業大学",
+    "graduate": "工学研究科",
+    "major": "電気電子（EE）",
+    "year": 2017,
+    "yearBasis": "academic",
+    "subject": "电气电子专业科目",
+    "subjects": [
+      "电气回路",
+      "电磁学",
+      "电子物性",
+      "控制工程"
+    ],
+    "originalSubject": "電磁気学、電気回路・電子回路、制御工学",
+    "originalName": "NITech-EE-2017.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/6fe559be8db1ded02b3984d47f592e9e95ae65fd627a308f62ee3420b8832ea0.pdf",
+    "sha256": "6fe559be8db1ded02b3984d47f592e9e95ae65fd627a308f62ee3420b8832ea0",
+    "pageCount": 29,
+    "note": "年度按原文件名归档，未据此推算笔试日期。多科合册，仅索引部分相关科目，不代表全部必答。打开定位至电路题（PDF 第 6 页），其余科目可在原册中翻阅。仅评收录题，未据选录范围推定整卷选答规则。"
+  },
+  "renderScale": 2.5,
+  "commonRegions": [],
+  "questions": [
+    {
+      "id": "nitech-ee-2017-q14",
+      "number": "問題 14",
+      "title": "并联振荡与广义阻抗变换",
+      "titleKind": "editorial",
+      "topics": [
+        "过渡现象",
+        "运算放大器"
+      ],
+      "summary": "电气与电子回路 · 10 个评分项。仅评收录题，未据选录范围推定整卷选答规则。",
+      "regions": [
+        {
+          "page": 6,
+          "label": "問題 14 · 电气与电子回路（1/2）",
+          "box": [
+            38,
+            58,
+            546,
+            569
+          ]
+        },
+        {
+          "page": 7,
+          "label": "問題 14 · 电气与电子回路（2/2）",
+          "box": [
+            29,
+            55,
+            537,
+            581
+          ]
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 6-7 页，保留电气与电子回路题干、设问及所附图表。仅评收录题，未据选录范围推定整卷选答规则。"
+      }
+    },
+    {
+      "id": "nitech-ee-2017-q15",
+      "number": "問題 15",
+      "title": "介质拔出与带电粒子",
+      "titleKind": "editorial",
+      "topics": [
+        "电容·电介质·静电能",
+        "静电场",
+        "电流与静磁场"
+      ],
+      "summary": "电磁学 · 9 个评分项。仅评收录题，未据选录范围推定整卷选答规则。",
+      "regions": [
+        {
+          "page": 8,
+          "label": "問題 15 · 电磁学（1/2）",
+          "box": [
+            33,
+            40,
+            499,
+            730
+          ]
+        },
+        {
+          "page": 9,
+          "label": "問題 15 · 电磁学（2/2）",
+          "box": [
+            28,
+            53,
+            539,
+            515
+          ]
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 8-9 页，保留电磁学题干、设问及所附图表。仅评收录题，未据选录范围推定整卷选答规则。"
+      }
+    },
+    {
+      "id": "nitech-ee-2017-q16",
+      "number": "問題 16",
+      "title": "空穴浓度与能带参数",
+      "titleKind": "editorial",
+      "topics": [
+        "半导体基础"
+      ],
+      "summary": "电子物性 · 6 个评分项。仅评收录题，未据选录范围推定整卷选答规则。",
+      "regions": [
+        {
+          "page": 10,
+          "label": "問題 16 · 电子物性（1/1）",
+          "box": [
+            34,
+            57,
+            540,
+            491
+          ]
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 10 页，保留电子物性题干、设问及所附图表。仅评收录题，未据选录范围推定整卷选答规则。"
+      }
+    },
+    {
+      "id": "nitech-ee-2017-q17",
+      "number": "問題 17",
+      "title": "方框图等效与模型匹配",
+      "titleKind": "editorial",
+      "topics": [
+        "传递函数·框图",
+        "时间响应·稳态偏差",
+        "频率响应",
+        "稳定性判别"
+      ],
+      "summary": "控制工程 · 8 个评分项。仅评收录题，未据选录范围推定整卷选答规则。",
+      "regions": [
+        {
+          "page": 11,
+          "label": "問題 17 · 控制工程（1/2）",
+          "box": [
+            43,
+            58,
+            524,
+            774
+          ]
+        },
+        {
+          "page": 12,
+          "label": "問題 17 · 控制工程（2/2）",
+          "box": [
+            26,
+            59,
+            510,
+            747
+          ]
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 11-12 页，保留控制工程题干、设问及所附图表。仅评收录题，未据选录范围推定整卷选答规则。"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [],
+      "common": false,
+      "excluded": "合册其他内容",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "nitech-ee-2017-q14"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "nitech-ee-2017-q14"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "nitech-ee-2017-q15"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "nitech-ee-2017-q15"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "nitech-ee-2017-q16"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "nitech-ee-2017-q17"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "nitech-ee-2017-q17"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 16,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 17,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 18,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 19,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 20,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 21,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 22,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 23,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 24,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 25,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 26,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 27,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 28,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    },
+    {
+      "page": 29,
+      "questionIds": [],
+      "common": false,
+      "excluded": "非本次选录科目、重复页或附录解答",
+      "reviewed": true
+    }
+  ]
+}

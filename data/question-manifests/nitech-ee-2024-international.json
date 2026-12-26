@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "id": "nitech-ee-2024-international",
+  "title": "名古屋工业大学 · 电气电子 · 2024年度 · 私费留学生",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nitech-ee-2024-international",
+    "schoolId": "nitech",
+    "school": "名古屋工業大学",
+    "graduate": "工学研究科",
+    "major": "電気電子（EE）",
+    "year": 2024,
+    "yearBasis": "academic",
+    "subject": "电气电子专业科目",
+    "subjects": [
+      "电气回路",
+      "电磁学"
+    ],
+    "originalSubject": "電気回路、電磁気学",
+    "originalName": "NITech-EE-2024.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/c884650cfbf30a44d40b32d3398b8b19b9f0b1d620899517c56d174d424e00c5.pdf",
+    "sha256": "c884650cfbf30a44d40b32d3398b8b19b9f0b1d620899517c56d174d424e00c5",
+    "pageCount": 13,
+    "note": "年度按卷面。本入口为私费外国人留学生卷，见 PDF 第 9–13 页。下载为两种选拔的原合册。私费留学生专业卷，卷首列出的两题全部必答。"
+  },
+  "renderScale": 2.5,
+  "commonRegions": [
+    {
+      "page": 9,
+      "label": "卷首 · 科目与作答要求",
+      "box": [
+        51,
+        62,
+        542,
+        671
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "nitech-ee-2024-international-q7",
+      "number": "問題 7",
+      "title": "谐波功率因数与周期换路",
+      "titleKind": "editorial",
+      "topics": [
+        "交流回路·相量",
+        "过渡现象"
+      ],
+      "summary": "电气回路 · 10 个评分项。与同年度一般卷有重题，按本卷题号练习。",
+      "regions": [
+        {
+          "page": 10,
+          "label": "問題 7 · 电气回路（1/2）",
+          "box": [
+            51,
+            73,
+            557,
+            638
+          ]
+        },
+        {
+          "page": 11,
+          "label": "問題 7 · 电气回路（2/2）",
+          "box": [
+            45,
+            76,
+            563,
+            736
+          ]
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 10-11 页，保留电气回路题干、设问及所附图表。私费留学生专业卷，卷首列出的两题全部必答。"
+      }
+    },
+    {
+      "id": "nitech-ee-2024-international-q8",
+      "number": "問題 8",
+      "title": "偶极远场与正六边形线圈",
+      "titleKind": "editorial",
+      "topics": [
+        "静电场",
+        "电流与静磁场"
+      ],
+      "summary": "电磁学 · 14 个评分项。与同年度一般卷有重题，按本卷题号练习。",
+      "regions": [
+        {
+          "page": 12,
+          "label": "問題 8 · 电磁学（1/2）",
+          "box": [
+            45,
+            75,
+            551,
+            766
+          ]
+        },
+        {
+          "page": 13,
+          "label": "問題 8 · 电磁学（2/2）",
+          "box": [
+            5,
+            67,
+            553,
+            758
+          ]
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 12-13 页，保留电磁学题干、设问及所附图表。私费留学生专业卷，卷首列出的两题全部必答。"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [],
+      "common": true,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "nitech-ee-2024-international-q7"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "nitech-ee-2024-international-q7"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "nitech-ee-2024-international-q8"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "nitech-ee-2024-international-q8"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "id": "nitech-ee-2021-international",
+  "title": "名古屋工业大学 · 电气电子 · 2021年度 · 私费留学生",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nitech-ee-2021-international",
+    "schoolId": "nitech",
+    "school": "名古屋工業大学",
+    "graduate": "工学研究科",
+    "major": "電気電子（EE）",
+    "year": 2021,
+    "yearBasis": "academic",
+    "subject": "电气电子专业科目",
+    "subjects": [
+      "电气回路",
+      "电磁学"
+    ],
+    "originalSubject": "電気回路、電磁気学",
+    "originalName": "NITech-EE-2021.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/f3ed220e5f9c893103de471456ea2e5a037ac05d0c7ee55010b75a4f2353da2d.pdf",
+    "sha256": "f3ed220e5f9c893103de471456ea2e5a037ac05d0c7ee55010b75a4f2353da2d",
+    "pageCount": 13,
+    "note": "年度按卷面。本入口为私费外国人留学生卷，见 PDF 第 9–13 页。下载为两种选拔的原合册。私费留学生专业卷，卷首列出的两题全部必答。"
+  },
+  "renderScale": 2.5,
+  "commonRegions": [
+    {
+      "page": 9,
+      "label": "卷首 · 科目与作答要求",
+      "box": [
+        50,
+        59,
+        541,
+        669
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "nitech-ee-2021-international-q7",
+      "number": "問題 7",
+      "title": "复阻抗电桥与储能暂态",
+      "titleKind": "editorial",
+      "topics": [
+        "交流回路·相量",
+        "过渡现象"
+      ],
+      "summary": "电气回路 · 8 个评分项。与同年度一般卷有重题，按本卷题号练习。",
+      "regions": [
+        {
+          "page": 10,
+          "label": "問題 7 · 电气回路（1/2）",
+          "box": [
+            52,
+            72,
+            558,
+            841
+          ]
+        },
+        {
+          "page": 11,
+          "label": "問題 7 · 电气回路（2/2）",
+          "box": [
+            48,
+            71,
+            584,
+            841
+          ]
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 10-11 页，保留电气回路题干、设问及所附图表。私费留学生专业卷，卷首列出的两题全部必答。"
+      }
+    },
+    {
+      "id": "nitech-ee-2021-international-q8",
+      "number": "問題 8",
+      "title": "液体介质与同轴电感",
+      "titleKind": "editorial",
+      "topics": [
+        "电容·电介质·静电能",
+        "电流与静磁场"
+      ],
+      "summary": "电磁学 · 9 个评分项。与同年度一般卷有重题，按本卷题号练习。",
+      "regions": [
+        {
+          "page": 12,
+          "label": "問題 8 · 电磁学（1/2）",
+          "box": [
+            50,
+            77,
+            556,
+            841
+          ]
+        },
+        {
+          "page": 13,
+          "label": "問題 8 · 电磁学（2/2）",
+          "box": [
+            54,
+            95,
+            559,
+            841
+          ]
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 12-13 页，保留电磁学题干、设问及所附图表。私费留学生专业卷，卷首列出的两题全部必答。"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [],
+      "common": true,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "nitech-ee-2021-international-q7"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "nitech-ee-2021-international-q7"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "nitech-ee-2021-international-q8"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "nitech-ee-2021-international-q8"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    }
+  ]
+}
