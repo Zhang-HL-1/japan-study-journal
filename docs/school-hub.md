@@ -63,12 +63,13 @@ CI 通过 `--check` 检查索引与目录同步。一般入试与留学生相关
 | 实施年月 | 场次 | 册 | 大题 | 小问 | 工学研究科卷首 |
 | --- | ---: | ---: | ---: | ---: | --- |
 | 2024.08–2026.03 | 4 | 4 | 24 | 142 | 基础专门六选三，150 分钟 |
-| 2023.08、2024.02 | 2 | 4 | 24 | 114 | 两册各六选二，各 60 分钟 |
+| 2021.03–2024.02 | 7 | 14 | 84 | 394 | 两册各六选二，各 60 分钟 |
+| 2017–2020 | 8 | 16 | 96 | 514 | 每册六题，缺封面 |
 | 2009–2016 | 16 | 32 | 208 | 968 | 缺封面 |
 | 2005–2008 | 8 | 16 | 104 | 465 | 基础六选二、专门七选二，各 120 分钟，2005.02 时长未标 |
 | 2003.09、2004.09 | 2 | 4 | 26 | 117 | 缺封面 |
 
-2017–2022 无逐题卷。依据各场 paper.json 共用说明、题图和 ratings.json 的 selection，参见[近期拆卷核对](question-bank-batch-tohoku-ee-2023-2026.md)。[2027 年 4 月一般选拔要项第 15 页](https://www.eng.tohoku.ac.jp/media/files/pdf/admission/grad/1_m1_r0904.pdf#page=15)用于核对现行制度。新增场次时先核对工学研究科封面、实际题号及选答范围，再更新 report-tohoku.js 的时期边界、分析和 tests/report-tohoku.test.cjs。
+[2017.03–2023.02 补录核对](tohoku-csee.md)。依据各场 paper.json 共用说明、题图和 ratings.json 的 selection，参见[近期拆卷核对](question-bank-batch-tohoku-ee-2023-2026.md)。[2027 年 4 月一般选拔要项第 15 页](https://www.eng.tohoku.ac.jp/media/files/pdf/admission/grad/1_m1_r0904.pdf#page=15)用于核对现行制度。新增场次时先核对工学研究科封面、实际题号及选答范围，再更新 report-tohoku.js 的时期边界、分析和 tests/report-tohoku.test.cjs。
 
 ### 神户大学电气电子工学专攻
 

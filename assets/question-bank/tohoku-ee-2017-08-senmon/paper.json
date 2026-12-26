@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 1,
+  "id": "tohoku-ee-2017-08-senmon",
+  "title": "东北大学 · 2017年8月实施 · 专门科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "tohoku-ee-2017-08",
+    "schoolId": "tohoku",
+    "school": "東北大学",
+    "graduate": "工学研究科",
+    "major": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+    "year": 2017,
+    "yearBasis": "exam",
+    "subject": "専門科目",
+    "originalSubject": "専門科目",
+    "originalName": "201708senmon.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/ceb8fa16aa113834ac3cd0e968bd7b9a7ec8da3cc5fe9b7091e052d2bf177ef5.pdf",
+    "sha256": "ceb8fa16aa113834ac3cd0e968bd7b9a7ec8da3cc5fe9b7091e052d2bf177ef5",
+    "pageCount": 14,
+    "note": "未附封面，专攻据目录，未推定选答与配分。实施年月按同场首日或题页记录，跨月场次沿用目录月份。保留原文件名，日英同题合并。"
+  },
+  "commonParts": [],
+  "questions": [
+    {
+      "id": "tohoku-ee-2017-08-senmon-q1",
+      "number": "問題1",
+      "title": "闭环稳定裕度与电路框图",
+      "titleKind": "editorial",
+      "topics": [
+        "電気工学",
+        "闭环稳定裕度与电路框图"
+      ],
+      "summary": "問題1 電気工学 · PDF 第1至3页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-senmon/tohoku-ee-2017-08-senmon-q1-01.png",
+          "page": 1,
+          "box": [
+            3,
+            0,
+            539,
+            475
+          ],
+          "width": 1072,
+          "height": 950,
+          "label": "問題1 電気工学（PDF 第1页）",
+          "sha256": "478553d61e4d958a1ba21980cd364164c0f4f86b5cb5c4a50b37a0e414ceae81"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-senmon/tohoku-ee-2017-08-senmon-q1-02.png",
+          "page": 2,
+          "box": [
+            3,
+            0,
+            538,
+            476
+          ],
+          "width": 1070,
+          "height": 952,
+          "label": "問題1 電気工学（PDF 第2页）",
+          "sha256": "356b379b265f74ad84694b198b5bb15b67faa42077d8190c1b444f96ab3b9080"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-senmon/tohoku-ee-2017-08-senmon-q1-03.png",
+          "page": 3,
+          "box": [
+            3,
+            0,
+            530,
+            746
+          ],
+          "width": 1054,
+          "height": 1492,
+          "label": "問題1 電気工学（PDF 第3页）",
+          "sha256": "f9a66bea6e446b410fb097b4ac31106f25f7a05b0ff55d2dd41ce93bbde74c50"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2017-08-senmon-q2",
+      "number": "問題2",
+      "title": "脉冲列滤波与载波调制",
+      "titleKind": "editorial",
+      "topics": [
+        "通信工学",
+        "脉冲列滤波与载波调制"
+      ],
+      "summary": "問題2 通信工学 · PDF 第4至5页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-senmon/tohoku-ee-2017-08-senmon-q2-01.png",
+          "page": 4,
+          "box": [
+            3,
+            0,
+            539,
+            673
+          ],
+          "width": 1072,
+          "height": 1346,
+          "label": "問題2 通信工学（PDF 第4页）",
+          "sha256": "df331be280134092acddce355761397994febefb15748ee977bb0745b811c028"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-senmon/tohoku-ee-2017-08-senmon-q2-02.png",
+          "page": 5,
+          "box": [
+            3,
+            0,
+            537,
+            791
+          ],
+          "width": 1068,
+          "height": 1582,
+          "label": "問題2 通信工学（PDF 第5页）",
+          "sha256": "29847c60fe8dffb150ded4184504a116b2279d6548de0613e172d7034f69abfc"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2017-08-senmon-q3",
+      "number": "問題3",
+      "title": "双极晶体管与低频截止",
+      "titleKind": "editorial",
+      "topics": [
+        "電子工学",
+        "双极晶体管与低频截止"
+      ],
+      "summary": "問題3 電子工学 · PDF 第6至8页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-senmon/tohoku-ee-2017-08-senmon-q3-01.png",
+          "page": 6,
+          "box": [
+            3,
+            0,
+            540,
+            565
+          ],
+          "width": 1074,
+          "height": 1130,
+          "label": "問題3 電子工学（PDF 第6页）",
+          "sha256": "4dee0a2c0536e41c1426261e096688af1500178e9a01bbb16b5dab8ef038a134"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-senmon/tohoku-ee-2017-08-senmon-q3-02.png",
+          "page": 7,
+          "box": [
+            3,
+            0,
+            541,
+            632
+          ],
+          "width": 1076,
+          "height": 1264,
+          "label": "問題3 電子工学（PDF 第7页）",
+          "sha256": "ba65fd203a37fb8eacb5ec1f5cf3b3107678a247570b17ef2d423d166e99066c"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-senmon/tohoku-ee-2017-08-senmon-q3-03.png",
+          "page": 8,
+          "box": [
+            3,
+            0,
+            463,
+            769
+          ],
+          "width": 920,
+          "height": 1538,
+          "label": "問題3 電子工学（PDF 第8页）",
+          "sha256": "29606141cd4083af27917db3676c05e1b4f4b9ade8e79c6264b9a75f854441fe"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2017-08-senmon-q4",
+      "number": "問題4",
+      "title": "进位状态机与JK实现",
+      "titleKind": "editorial",
+      "topics": [
+        "計算機1",
+        "进位状态机与JK实现"
+      ],
+      "summary": "問題4 計算機1 · PDF 第9至10页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-senmon/tohoku-ee-2017-08-senmon-q4-01.png",
+          "page": 9,
+          "box": [
+            3,
+            0,
+            539,
+            490
+          ],
+          "width": 1072,
+          "height": 980,
+          "label": "問題4 計算機1（PDF 第9页）",
+          "sha256": "6434e47af691675e763a61c01aa8ad62217847942271edda3933b2482bd6c51d"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-senmon/tohoku-ee-2017-08-senmon-q4-02.png",
+          "page": 10,
+          "box": [
+            3,
+            0,
+            542,
+            601
+          ],
+          "width": 1078,
+          "height": 1202,
+          "label": "問題4 計算機1（PDF 第10页）",
+          "sha256": "7534c1ebdb34c4a7eb2ccf522a99df0c078961bb41526b04a742e3cef1fc0032"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2017-08-senmon-q5",
+      "number": "問題5",
+      "title": "递归文法与求值次数",
+      "titleKind": "editorial",
+      "topics": [
+        "計算機2",
+        "递归文法与求值次数"
+      ],
+      "summary": "問題5 計算機2 · PDF 第11至12页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-senmon/tohoku-ee-2017-08-senmon-q5-01.png",
+          "page": 11,
+          "box": [
+            3,
+            0,
+            540,
+            771
+          ],
+          "width": 1074,
+          "height": 1542,
+          "label": "問題5 計算機2（PDF 第11页）",
+          "sha256": "c802e0d4edf5c992124379fb4f5d5542e651c3585ac25f265786550ba100c0e3"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-senmon/tohoku-ee-2017-08-senmon-q5-02.png",
+          "page": 12,
+          "box": [
+            2,
+            0,
+            540,
+            773
+          ],
+          "width": 1076,
+          "height": 1546,
+          "label": "問題5 計算機2（PDF 第12页）",
+          "sha256": "f3315721a495c5889d15d705e8699009c1a69c2b86bdde4a8f2b8a484fb6cf4b"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2017-08-senmon-q6",
+      "number": "問題6",
+      "title": "势阶反射与相移",
+      "titleKind": "editorial",
+      "topics": [
+        "物理専門",
+        "势阶反射与相移"
+      ],
+      "summary": "問題6 物理専門 · PDF 第13至14页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-senmon/tohoku-ee-2017-08-senmon-q6-01.png",
+          "page": 13,
+          "box": [
+            3,
+            0,
+            540,
+            765
+          ],
+          "width": 1074,
+          "height": 1530,
+          "label": "問題6 物理専門（PDF 第13页）",
+          "sha256": "46e6f857dcc70a9720c7a7cd5fbce5d2b81bdd539110e2bf5d864273060a715c"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2017-08-senmon/tohoku-ee-2017-08-senmon-q6-02.png",
+          "page": 14,
+          "box": [
+            2,
+            0,
+            539,
+            604
+          ],
+          "width": 1074,
+          "height": 1208,
+          "label": "問題6 物理専門（PDF 第14页）",
+          "sha256": "84aa15dff0a650299d49aa3e669c9cfbbc21eaf7cb3628d1deea5bbf7e2479db"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [
+        "tohoku-ee-2017-08-senmon-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "tohoku-ee-2017-08-senmon-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "tohoku-ee-2017-08-senmon-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "tohoku-ee-2017-08-senmon-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "tohoku-ee-2017-08-senmon-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "tohoku-ee-2017-08-senmon-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "tohoku-ee-2017-08-senmon-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "tohoku-ee-2017-08-senmon-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "tohoku-ee-2017-08-senmon-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "tohoku-ee-2017-08-senmon-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "tohoku-ee-2017-08-senmon-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "tohoku-ee-2017-08-senmon-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "tohoku-ee-2017-08-senmon-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [
+        "tohoku-ee-2017-08-senmon-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    }
+  ]
+}
