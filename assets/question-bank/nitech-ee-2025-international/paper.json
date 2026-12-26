@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "id": "nitech-ee-2025-international",
+  "title": "名古屋工业大学 · 电气电子 · 2025年度 · 私费留学生",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nitech-ee-2025-international",
+    "schoolId": "nitech",
+    "school": "名古屋工業大学",
+    "graduate": "工学研究科",
+    "major": "電気電子（EE）",
+    "year": 2025,
+    "yearBasis": "academic",
+    "subject": "电气电子专业科目",
+    "subjects": [
+      "电气回路",
+      "电磁学"
+    ],
+    "originalSubject": "電気回路、電磁気学",
+    "originalName": "NITech-EE-2025.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/d85b55cb0b10da40a8a96e87256889f6e244e26851e2539b3929b0adbb6dce65.pdf",
+    "sha256": "d85b55cb0b10da40a8a96e87256889f6e244e26851e2539b3929b0adbb6dce65",
+    "pageCount": 15,
+    "note": "年度按卷面。本入口为私费外国人留学生卷，见 PDF 第 10–15 页。下载为两种选拔的原合册。私费留学生专业卷，卷首列出的两题全部必答。"
+  },
+  "commonParts": [
+    {
+      "src": "assets/question-bank/nitech-ee-2025-international/common-01.png",
+      "page": 10,
+      "box": [
+        49,
+        62,
+        544,
+        673
+      ],
+      "width": 1238,
+      "height": 1528,
+      "label": "卷首 · 科目与作答要求",
+      "sha256": "c08adb0cc26360d84c65a0c816410284d7562220e68a5a98cef17159a4b4aaa0"
+    }
+  ],
+  "questions": [
+    {
+      "id": "nitech-ee-2025-international-q7",
+      "number": "問題 7",
+      "title": "并联谐振与二次换路",
+      "titleKind": "editorial",
+      "topics": [
+        "交流回路·相量",
+        "过渡现象"
+      ],
+      "summary": "电气回路 · 12 个评分项。与同年度一般卷有重题，按本卷题号练习。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 11-13 页，保留电气回路题干、设问及所附图表。私费留学生专业卷，卷首列出的两题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2025-international/nitech-ee-2025-international-q7-01.png",
+          "page": 11,
+          "box": [
+            50,
+            76,
+            554,
+            841
+          ],
+          "width": 1260,
+          "height": 1913,
+          "label": "問題 7 · 电气回路（1/3）",
+          "sha256": "02ecdcb284f4eb418dd1a396ff2c09867eab09807872bdb7d68f54edb8ad8d7a"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2025-international/nitech-ee-2025-international-q7-02.png",
+          "page": 12,
+          "box": [
+            48,
+            78,
+            559,
+            841
+          ],
+          "width": 1278,
+          "height": 1908,
+          "label": "問題 7 · 电气回路（2/3）",
+          "sha256": "6d139bcc87afa0e4276c8f631336f157d916bed2051159f613318b225ccd90b8"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2025-international/nitech-ee-2025-international-q7-03.png",
+          "page": 13,
+          "box": [
+            58,
+            77,
+            557,
+            841
+          ],
+          "width": 1248,
+          "height": 1911,
+          "label": "問題 7 · 电气回路（3/3）",
+          "sha256": "c082d39677808041e7aa157eaff0536c42da144b4f97f96fb1decc15490be30f"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ee-2025-international-q8",
+      "number": "問題 8",
+      "title": "圆环轴向场与偏置导线力矩",
+      "titleKind": "editorial",
+      "topics": [
+        "静电场",
+        "电流与静磁场"
+      ],
+      "summary": "电磁学 · 13 个评分项。与同年度一般卷有重题，按本卷题号练习。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 14-15 页，保留电磁学题干、设问及所附图表。私费留学生专业卷，卷首列出的两题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2025-international/nitech-ee-2025-international-q8-01.png",
+          "page": 14,
+          "box": [
+            54,
+            80,
+            559,
+            841
+          ],
+          "width": 1263,
+          "height": 1903,
+          "label": "問題 8 · 电磁学（1/2）",
+          "sha256": "f0722b24ae7f568e9fea7a7dfa311c85b8195d4cff9ca1c351a44d63cf440859"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2025-international/nitech-ee-2025-international-q8-02.png",
+          "page": 15,
+          "box": [
+            49,
+            80,
+            555,
+            841
+          ],
+          "width": 1266,
+          "height": 1903,
+          "label": "問題 8 · 电磁学（2/2）",
+          "sha256": "b1861dddbdc738c3f833806542f6d018a50ce2fd1f83098aa232144933660f37"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [],
+      "common": true,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "nitech-ee-2025-international-q7"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "nitech-ee-2025-international-q7"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "nitech-ee-2025-international-q7"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [
+        "nitech-ee-2025-international-q8"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "questionIds": [
+        "nitech-ee-2025-international-q8"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    }
+  ]
+}

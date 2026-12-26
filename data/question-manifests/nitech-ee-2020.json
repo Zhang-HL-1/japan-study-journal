@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "id": "nitech-ee-2020",
+  "title": "名古屋工业大学 · 电气电子 · 2020年度 · 一般",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nitech-ee-2020",
+    "schoolId": "nitech",
+    "school": "名古屋工業大学",
+    "graduate": "工学研究科",
+    "major": "電気電子（EE）",
+    "year": 2020,
+    "yearBasis": "academic",
+    "subject": "电气电子专业科目",
+    "subjects": [
+      "控制工程",
+      "电气回路",
+      "电磁学",
+      "电子回路"
+    ],
+    "originalSubject": "制御工学、電気回路、電磁気学、電子回路",
+    "originalName": "NITech-EE-2020.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/bd864937b1b283d83d76f10beb6a01e1af99cd5b25c4ae5f884895663d14ea05.pdf",
+    "sha256": "bd864937b1b283d83d76f10beb6a01e1af99cd5b25c4ae5f884895663d14ea05",
+    "pageCount": 8,
+    "note": "年度按卷面。本入口为一般卷，见 PDF 第 1–8 页。一般专业卷，卷首列出的四题全部必答。"
+  },
+  "renderScale": 2.5,
+  "commonRegions": [
+    {
+      "page": 1,
+      "label": "卷首 · 科目与作答要求",
+      "box": [
+        53,
+        62,
+        545,
+        665
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "nitech-ee-2020-q18",
+      "number": "問題 18",
+      "title": "机电网络与反馈频域指标",
+      "titleKind": "editorial",
+      "topics": [
+        "传递函数·框图",
+        "频率响应",
+        "时间响应·稳态偏差"
+      ],
+      "summary": "控制工程 · 6 个评分项。",
+      "regions": [
+        {
+          "page": 2,
+          "label": "問題 18 · 控制工程（1/2）",
+          "box": [
+            46,
+            77,
+            551,
+            808
+          ]
+        },
+        {
+          "page": 3,
+          "label": "問題 18 · 控制工程（2/2）",
+          "box": [
+            49,
+            78,
+            551,
+            802
+          ]
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 2-3 页，保留控制工程题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      }
+    },
+    {
+      "id": "nitech-ee-2020-q19",
+      "number": "問題 19",
+      "title": "双源最小损耗与储能切换",
+      "titleKind": "editorial",
+      "topics": [
+        "交流回路·相量",
+        "过渡现象"
+      ],
+      "summary": "电气回路 · 8 个评分项。",
+      "regions": [
+        {
+          "page": 4,
+          "label": "問題 19 · 电气回路（1/2）",
+          "box": [
+            49,
+            73,
+            553,
+            802
+          ]
+        },
+        {
+          "page": 5,
+          "label": "問題 19 · 电气回路（2/2）",
+          "box": [
+            60,
+            95,
+            545,
+            803
+          ]
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 4-5 页，保留电气回路题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      }
+    },
+    {
+      "id": "nitech-ee-2020-q20",
+      "number": "問題 20",
+      "title": "球壳电位与平行载流导体",
+      "titleKind": "editorial",
+      "topics": [
+        "静电场",
+        "电容·电介质·静电能",
+        "电流与静磁场"
+      ],
+      "summary": "电磁学 · 12 个评分项。",
+      "regions": [
+        {
+          "page": 6,
+          "label": "問題 20 · 电磁学（1/2）",
+          "box": [
+            48,
+            75,
+            553,
+            804
+          ]
+        },
+        {
+          "page": 7,
+          "label": "問題 20 · 电磁学（2/2）",
+          "box": [
+            48,
+            97,
+            554,
+            806
+          ]
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 6-7 页，保留电磁学题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      }
+    },
+    {
+      "id": "nitech-ee-2020-q21",
+      "number": "問題 21",
+      "title": "三种接法的混合参数变换",
+      "titleKind": "editorial",
+      "topics": [
+        "双极晶体管电路",
+        "放大电路·小信号分析"
+      ],
+      "summary": "电子回路 · 4 个评分项。",
+      "regions": [
+        {
+          "page": 8,
+          "label": "問題 21 · 电子回路（1/1）",
+          "box": [
+            52,
+            73,
+            558,
+            796
+          ]
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 8 页，保留电子回路题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": true,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "nitech-ee-2020-q18"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "nitech-ee-2020-q18"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "nitech-ee-2020-q19"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "nitech-ee-2020-q19"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "nitech-ee-2020-q20"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "nitech-ee-2020-q20"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "nitech-ee-2020-q21"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    }
+  ]
+}

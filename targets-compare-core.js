@@ -30,6 +30,10 @@
   register([1,2,3].map(n => 'nagoya-electrical-' + n + '-general'), /^nagoya-ee-\d{4}$/,
     '基础 5 题选 3，专业 6 题选 3，电气、电子、逻辑回路最多选 2 题', [],
     ['math','electromagnetism','circuits','information','power','solid-state'], '三专攻共用卷，含旧制');
+  register(['nitech-ee-general'], /^nitech-ee-202[0-7]$/,
+    '控制、电气回路、电磁学、电子回路四题全答，180 分钟', ['circuits','electromagnetism','control'], [], '仅一般卷，2020 年度起');
+  register(['nitech-ee-international'], /^nitech-ee-202[1-7]-international$/,
+    '电气回路、电磁学两题全答，120 分钟', ['circuits','electromagnetism'], [], '仅私费留学生卷，2021 年度起');
   register(['hokkaido-ist-electronics-general'], /^hokkaido-joele-/, '专业一五选三，专业二五选二', [],
     ['math','electromagnetism','circuits','quantum','solid-state','communications'], '含不完整分册');
   for (const term of ['april','october']) {

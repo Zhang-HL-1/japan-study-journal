@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "id": "nitech-ee-2027-international",
+  "title": "名古屋工业大学 · 电气电子 · 2027年度 · 私费留学生",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nitech-ee-2027-international",
+    "schoolId": "nitech",
+    "school": "名古屋工業大学",
+    "graduate": "工学研究科",
+    "major": "電気電子（EE）",
+    "year": 2027,
+    "yearBasis": "academic",
+    "subject": "电气电子专业科目",
+    "subjects": [
+      "电气回路",
+      "电磁学"
+    ],
+    "originalSubject": "電気回路、電磁気学",
+    "originalName": "NITech-EE-2027.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/175ed4130aa10a31419909101e32e2c1e70188159c112d74ae0e1a118f883d6a.pdf",
+    "sha256": "175ed4130aa10a31419909101e32e2c1e70188159c112d74ae0e1a118f883d6a",
+    "pageCount": 26,
+    "note": "年度按卷面。本入口为私费外国人留学生卷，见 PDF 第 17–26 页。下载为两种选拔的原合册。私费留学生专业卷，卷首列出的两题全部必答。"
+  },
+  "commonParts": [
+    {
+      "src": "assets/question-bank/nitech-ee-2027-international/common-01.png",
+      "page": 17,
+      "box": [
+        50,
+        62,
+        541,
+        671
+      ],
+      "width": 1228,
+      "height": 1523,
+      "label": "卷首 · 科目与作答要求",
+      "sha256": "ce0e20ed6a19ac99bf9a1a8f39d9d0f30797e27c3b603fd65cda5da19251ed93"
+    }
+  ],
+  "questions": [
+    {
+      "id": "nitech-ee-2027-international-q9",
+      "number": "問題 9",
+      "title": "互感调谐与四状态换路",
+      "titleKind": "editorial",
+      "topics": [
+        "交流回路·相量",
+        "互感·变压器",
+        "过渡现象"
+      ],
+      "summary": "电气回路 · 15 个评分项。与同年度一般卷有重题，按本卷题号练习。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 19-20 页，保留电气回路题干、设问及所附图表。私费留学生专业卷，卷首列出的两题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2027-international/nitech-ee-2027-international-q9-01.png",
+          "page": 19,
+          "box": [
+            49,
+            77,
+            554,
+            841
+          ],
+          "width": 1263,
+          "height": 1911,
+          "label": "問題 9 · 电气回路（1/2）",
+          "sha256": "1496cbe18a0e5286a2b5598ddac4fddcbbf37c0c2b228e2a2284d12520e20041"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2027-international/nitech-ee-2027-international-q9-02.png",
+          "page": 20,
+          "box": [
+            50,
+            81,
+            551,
+            841
+          ],
+          "width": 1253,
+          "height": 1901,
+          "label": "問題 9 · 电气回路（2/2）",
+          "sha256": "39e28725653fbd8e77f6e4b52f2026b07e1a7d8353d262251fe60517640ee4b0"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ee-2027-international-q10",
+      "number": "問題 10",
+      "title": "分层同轴击穿与滑杆感应",
+      "titleKind": "editorial",
+      "topics": [
+        "静电场",
+        "电容·电介质·静电能",
+        "电磁感应·电感",
+        "电流与静磁场"
+      ],
+      "summary": "电磁学 · 11 个评分项。与同年度一般卷有重题，按本卷题号练习。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 21-22 页，保留电磁学题干、设问及所附图表。私费留学生专业卷，卷首列出的两题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2027-international/nitech-ee-2027-international-q10-01.png",
+          "page": 21,
+          "box": [
+            50,
+            77,
+            555,
+            841
+          ],
+          "width": 1263,
+          "height": 1911,
+          "label": "問題 10 · 电磁学（1/2）",
+          "sha256": "497945d31211e05153f902f6a54316d9cf7305abbffd04996510221858bd757a"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2027-international/nitech-ee-2027-international-q10-02.png",
+          "page": 22,
+          "box": [
+            51,
+            77,
+            555,
+            841
+          ],
+          "width": 1261,
+          "height": 1911,
+          "label": "問題 10 · 电磁学（2/2）",
+          "sha256": "8a9b022015dd801a8d0951190b1234becc338f1a667dc1f3f0bb0e9f7d3cd347"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 16,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 17,
+      "questionIds": [],
+      "common": true,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 18,
+      "questionIds": [],
+      "common": false,
+      "excluded": "空白页或卷后解答",
+      "reviewed": true
+    },
+    {
+      "page": 19,
+      "questionIds": [
+        "nitech-ee-2027-international-q9"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 20,
+      "questionIds": [
+        "nitech-ee-2027-international-q9"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 21,
+      "questionIds": [
+        "nitech-ee-2027-international-q10"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 22,
+      "questionIds": [
+        "nitech-ee-2027-international-q10"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 23,
+      "questionIds": [],
+      "common": false,
+      "excluded": "空白页或卷后解答",
+      "reviewed": true
+    },
+    {
+      "page": 24,
+      "questionIds": [],
+      "common": false,
+      "excluded": "空白页或卷后解答",
+      "reviewed": true
+    },
+    {
+      "page": 25,
+      "questionIds": [],
+      "common": false,
+      "excluded": "空白页或卷后解答",
+      "reviewed": true
+    },
+    {
+      "page": 26,
+      "questionIds": [],
+      "common": false,
+      "excluded": "空白页或卷后解答",
+      "reviewed": true
+    }
+  ]
+}

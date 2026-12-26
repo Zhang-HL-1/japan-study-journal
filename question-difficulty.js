@@ -1,6 +1,6 @@
 (function (root) {
   'use strict';
-  const path = 'data/difficulty/ratings.json?v=47';
+  const path = 'data/difficulty/ratings.json?v=48';
   let pending;
 
   function average(items, usePoints = true) {
@@ -60,6 +60,18 @@
       const items = Array.from(groups.values(), group => {
         const combinations = group.reduce((routes, question) => {
           const parts = scoredParts(question);
+          // A printed option may itself contain several scored prompts (NITech 2004–07).
+          if (question.partSelection) {
+            const { sizes, count } = question.partSelection;
+            let start = 0;
+            const groups = sizes.map(size => {
+              const group = parts.slice(start, start + size);
+              start += size;
+              return group;
+            });
+            const selections = questionCombinations(groups, count);
+            return routes.flatMap(route => selections.map(selection => [...route, ...selection.flat()]));
+          }
           const choices = question.chooseParts ? questionCombinations(parts, question.chooseParts) : [parts];
           return routes.flatMap(route => choices.map(choice => [...route, ...choice]));
         }, [[]]);

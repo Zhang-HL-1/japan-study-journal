@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "id": "nitech-ee-2023",
+  "title": "名古屋工业大学 · 电气电子 · 2023年度 · 一般",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nitech-ee-2023",
+    "schoolId": "nitech",
+    "school": "名古屋工業大学",
+    "graduate": "工学研究科",
+    "major": "電気電子（EE）",
+    "year": 2023,
+    "yearBasis": "academic",
+    "subject": "电气电子专业科目",
+    "subjects": [
+      "控制工程",
+      "电气回路",
+      "电磁学",
+      "电子回路"
+    ],
+    "originalSubject": "制御工学、電気回路、電磁気学、電子回路",
+    "originalName": "NITech-EE-2023.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/7a1e3888eaf80442c3c4bb4634b412530f601599a4e8bf8e234ace2457dcdece.pdf",
+    "sha256": "7a1e3888eaf80442c3c4bb4634b412530f601599a4e8bf8e234ace2457dcdece",
+    "pageCount": 13,
+    "note": "年度按卷面。本入口为一般卷，见 PDF 第 1–8 页。下载为两种选拔的原合册。一般专业卷，卷首列出的四题全部必答。"
+  },
+  "commonParts": [
+    {
+      "src": "assets/question-bank/nitech-ee-2023/common-01.png",
+      "page": 1,
+      "box": [
+        50,
+        66,
+        583,
+        670
+      ],
+      "width": 1333,
+      "height": 1510,
+      "label": "卷首 · 科目与作答要求",
+      "sha256": "6d9d98a667d87877eb768a7e458242a81da2d30603eaeb484aef7c04aacb4edc"
+    }
+  ],
+  "questions": [
+    {
+      "id": "nitech-ee-2023-q19",
+      "number": "問題 19",
+      "title": "双质量弹簧与PID整定",
+      "titleKind": "editorial",
+      "topics": [
+        "传递函数·框图",
+        "时间响应·稳态偏差",
+        "稳定性判别",
+        "频率响应"
+      ],
+      "summary": "控制工程 · 6 个评分项。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 2-3 页，保留控制工程题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2023/nitech-ee-2023-q19-01.png",
+          "page": 2,
+          "box": [
+            47,
+            77,
+            552,
+            755
+          ],
+          "width": 1263,
+          "height": 1696,
+          "label": "問題 19 · 控制工程（1/2）",
+          "sha256": "17a85bc98959935c02aadf6fd426cf6cf7cd5cd522d61065025838e1a21aa1fd"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2023/nitech-ee-2023-q19-02.png",
+          "page": 3,
+          "box": [
+            49,
+            77,
+            554,
+            679
+          ],
+          "width": 1263,
+          "height": 1506,
+          "label": "問題 19 · 控制工程（2/2）",
+          "sha256": "aa6e9353eebec1913cb55f0be6347632bfc522e2fd6b1a29bb6996706f5ce92d"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ee-2023-q20",
+      "number": "問題 20",
+      "title": "双源匹配与串并联电荷",
+      "titleKind": "editorial",
+      "topics": [
+        "交流回路·相量",
+        "过渡现象"
+      ],
+      "summary": "电气回路 · 10 个评分项。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 4-5 页，保留电气回路题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2023/nitech-ee-2023-q20-01.png",
+          "page": 4,
+          "box": [
+            46,
+            78,
+            551,
+            494
+          ],
+          "width": 1263,
+          "height": 1040,
+          "label": "問題 20 · 电气回路（1/2）",
+          "sha256": "674f02c20984b97abb93809b763e9779778c69a1f31f2cf9856d0f4526eaf7ce"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2023/nitech-ee-2023-q20-02.png",
+          "page": 5,
+          "box": [
+            50,
+            73,
+            554,
+            641
+          ],
+          "width": 1260,
+          "height": 1421,
+          "label": "問題 20 · 电气回路（2/2）",
+          "sha256": "0b5a3a7b781a13571a81db361ab1f193843dbb91881f36c395f58b162b9f3c0e"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ee-2023-q21",
+      "number": "問題 21",
+      "title": "偏心球腔与螺线管互感",
+      "titleKind": "editorial",
+      "topics": [
+        "静电场",
+        "电流与静磁场",
+        "电磁感应·电感"
+      ],
+      "summary": "电磁学 · 9 个评分项。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 6-7 页，保留电磁学题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2023/nitech-ee-2023-q21-01.png",
+          "page": 6,
+          "box": [
+            47,
+            76,
+            552,
+            545
+          ],
+          "width": 1263,
+          "height": 1173,
+          "label": "問題 21 · 电磁学（1/2）",
+          "sha256": "ffc335eb38590031019fd617cbae255084ac5c8dadf1c227e465c419c2b4700f"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2023/nitech-ee-2023-q21-02.png",
+          "page": 7,
+          "box": [
+            56,
+            77,
+            561,
+            765
+          ],
+          "width": 1263,
+          "height": 1721,
+          "label": "問題 21 · 电磁学（2/2）",
+          "sha256": "31e38a220af73ab6b6f3d8994fb896babc39ca92ea5de5280f47148729738308"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ee-2023-q22",
+      "number": "問題 22",
+      "title": "差动对双端激励",
+      "titleKind": "editorial",
+      "topics": [
+        "双极晶体管电路",
+        "放大电路·小信号分析"
+      ],
+      "summary": "电子回路 · 6 个评分项。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 8 页，保留电子回路题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2023/nitech-ee-2023-q22-01.png",
+          "page": 8,
+          "box": [
+            49,
+            77,
+            554,
+            738
+          ],
+          "width": 1263,
+          "height": 1653,
+          "label": "問題 22 · 电子回路（1/1）",
+          "sha256": "9b6893747ccc0d0d09ad37f27cd153447c1da3b8c8fb6f7a818bd4d2c73f20e7"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": true,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "nitech-ee-2023-q19"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "nitech-ee-2023-q19"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "nitech-ee-2023-q20"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "nitech-ee-2023-q20"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "nitech-ee-2023-q21"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "nitech-ee-2023-q21"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "nitech-ee-2023-q22"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    }
+  ]
+}

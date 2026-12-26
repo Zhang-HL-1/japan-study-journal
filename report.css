@@ -273,3 +273,9 @@
 
 .report :is(.sophia-method, .keio-method) .part-overview { margin-top: 12px; }
 .report .sophia-era .ee-comparison th { text-wrap: balance; }
+
+/* 名工大按选拔与合册分组，窄屏按两列排，保持年度完整。 */
+@media (max-width: 960px) {
+  .report #eras:has(#nitech-general) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .report #nitech-all { grid-column: 1 / -1; }
+}

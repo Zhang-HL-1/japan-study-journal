@@ -21,7 +21,7 @@ def inside(root, relative):
 
 
 
-PDF_URL = re.compile(r'https://zhang-hl-1\.github\.io/japan-study-journal-papers-[12]/(?:tohoku|tus|science-tokyo|kyushu|hokkaido|keio|uec|sophia|osaka|utokyo|nagoya|kobe|waseda)/([a-f0-9]{64})\.pdf')
+PDF_URL = re.compile(r'https://zhang-hl-1\.github\.io/japan-study-journal-papers-[12]/(?:tohoku|tus|science-tokyo|kyushu|hokkaido|keio|uec|sophia|osaka|utokyo|nagoya|kobe|waseda|nitech)/([a-f0-9]{64})\.pdf')
 
 
 def source_pdf(root, source):
@@ -98,6 +98,16 @@ def open_render_document(root, source, original, referenced_pages=None):
         if not any(original[page - 1].rotation for page in used_pages):
             return original
         raise ValueError('Rotated page: normalize a derived copy and re-review coordinates first')
+    if normalization == {"method": "remove_rotation"}:
+        # Use the hash-verified PDF in memory. Never save over the original.
+        for number in sorted(referenced_pages or range(1, len(original) + 1)):
+            page = original[number - 1]
+            if page.rotation:
+                before = page.get_pixmap(alpha=False).tobytes()
+                page.remove_rotation()
+                if page.rotation or before != page.get_pixmap(alpha=False).tobytes():
+                    raise ValueError("Page rotation changed source pixels")
+        return original
     derived_path = inside(root, normalization['derivedPdf'])
     if hashlib.sha256(derived_path.read_bytes()).hexdigest() != normalization['derivedSha256']:
         raise ValueError('Derived PDF SHA-256 mismatch; re-review before rebuilding')

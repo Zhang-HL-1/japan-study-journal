@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "id": "nitech-ee-2025",
+  "title": "名古屋工业大学 · 电气电子 · 2025年度 · 一般",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nitech-ee-2025",
+    "schoolId": "nitech",
+    "school": "名古屋工業大学",
+    "graduate": "工学研究科",
+    "major": "電気電子（EE）",
+    "year": 2025,
+    "yearBasis": "academic",
+    "subject": "电气电子专业科目",
+    "subjects": [
+      "控制工程",
+      "电气回路",
+      "电磁学",
+      "电子回路"
+    ],
+    "originalSubject": "制御工学、電気回路、電磁気学、電子回路",
+    "originalName": "NITech-EE-2025.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/d85b55cb0b10da40a8a96e87256889f6e244e26851e2539b3929b0adbb6dce65.pdf",
+    "sha256": "d85b55cb0b10da40a8a96e87256889f6e244e26851e2539b3929b0adbb6dce65",
+    "pageCount": 15,
+    "note": "年度按卷面。本入口为一般卷，见 PDF 第 1–9 页。下载为两种选拔的原合册。一般专业卷，卷首列出的四题全部必答。"
+  },
+  "commonParts": [
+    {
+      "src": "assets/question-bank/nitech-ee-2025/common-01.png",
+      "page": 1,
+      "box": [
+        49,
+        59,
+        544,
+        665
+      ],
+      "width": 1238,
+      "height": 1516,
+      "label": "卷首 · 科目与作答要求",
+      "sha256": "dda222f40ddd6186c9479859bf440e47b92f35e777937a133d672ea34390e0f0"
+    }
+  ],
+  "questions": [
+    {
+      "id": "nitech-ee-2025-q19",
+      "number": "問題 19",
+      "title": "从折线增益反推元件与稳态误差",
+      "titleKind": "editorial",
+      "topics": [
+        "传递函数·框图",
+        "时间响应·稳态偏差",
+        "频率响应"
+      ],
+      "summary": "控制工程 · 6 个评分项。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 2-3 页，保留控制工程题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2025/nitech-ee-2025-q19-01.png",
+          "page": 2,
+          "box": [
+            50,
+            74,
+            555,
+            841
+          ],
+          "width": 1263,
+          "height": 1918,
+          "label": "問題 19 · 控制工程（1/2）",
+          "sha256": "4ca1e5e03c51eb11aaf9629892dc06fb9f0607f857e46ad04dc800855b09384f"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2025/nitech-ee-2025-q19-02.png",
+          "page": 3,
+          "box": [
+            50,
+            75,
+            555,
+            841
+          ],
+          "width": 1263,
+          "height": 1916,
+          "label": "問題 19 · 控制工程（2/2）",
+          "sha256": "4b49c58c7a2e61b2e10ee93fd300fed5d0d55eb2ef4bb508a071d9ab89ef1d76"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ee-2025-q20",
+      "number": "問題 20",
+      "title": "并联谐振与二次换路",
+      "titleKind": "editorial",
+      "topics": [
+        "交流回路·相量",
+        "过渡现象"
+      ],
+      "summary": "电气回路 · 12 个评分项。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 4-6 页，保留电气回路题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2025/nitech-ee-2025-q20-01.png",
+          "page": 4,
+          "box": [
+            49,
+            73,
+            554,
+            841
+          ],
+          "width": 1263,
+          "height": 1921,
+          "label": "問題 20 · 电气回路（1/3）",
+          "sha256": "43c18b7d51698aca8857737069adef2f50c35f3f63761dfd6d77f9a8d0ce60f2"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2025/nitech-ee-2025-q20-02.png",
+          "page": 5,
+          "box": [
+            49,
+            77,
+            559,
+            841
+          ],
+          "width": 1276,
+          "height": 1911,
+          "label": "問題 20 · 电气回路（2/3）",
+          "sha256": "332798f5614808cf3786541bddb5a3bb58a6dff90d165591978edec844ab852d"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2025/nitech-ee-2025-q20-03.png",
+          "page": 6,
+          "box": [
+            58,
+            77,
+            558,
+            841
+          ],
+          "width": 1250,
+          "height": 1911,
+          "label": "問題 20 · 电气回路（3/3）",
+          "sha256": "b41c4a5c4f5ba3a971598dc0ca89b8c55755001d60f1a6fbf447e1cab54fbaa4"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ee-2025-q21",
+      "number": "問題 21",
+      "title": "圆环轴向场与偏置导线力矩",
+      "titleKind": "editorial",
+      "topics": [
+        "静电场",
+        "电流与静磁场"
+      ],
+      "summary": "电磁学 · 13 个评分项。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 7-8 页，保留电磁学题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2025/nitech-ee-2025-q21-01.png",
+          "page": 7,
+          "box": [
+            56,
+            77,
+            560,
+            841
+          ],
+          "width": 1260,
+          "height": 1911,
+          "label": "問題 21 · 电磁学（1/2）",
+          "sha256": "6eff9da17374c7a42cbb4753099a42deba635f5b351d97fe18cd2b6ec35a8f30"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2025/nitech-ee-2025-q21-02.png",
+          "page": 8,
+          "box": [
+            49,
+            77,
+            556,
+            841
+          ],
+          "width": 1268,
+          "height": 1911,
+          "label": "問題 21 · 电磁学（2/2）",
+          "sha256": "cb590a9348fb38b737d48e1b8d4113b93d0a41890a0a9b548b24994cfafac0da"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ee-2025-q22",
+      "number": "問題 22",
+      "title": "差动级与仪表放大器",
+      "titleKind": "editorial",
+      "topics": [
+        "运算放大器",
+        "放大电路·小信号分析"
+      ],
+      "summary": "电子回路 · 6 个评分项。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 9 页，保留电子回路题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2025/nitech-ee-2025-q22-01.png",
+          "page": 9,
+          "box": [
+            49,
+            74,
+            556,
+            841
+          ],
+          "width": 1268,
+          "height": 1918,
+          "label": "問題 22 · 电子回路（1/1）",
+          "sha256": "405b96548bb5021ffa5e0beb3e899c9b3c61e40bafd17132efba05f6fa2cb1b3"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": true,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "nitech-ee-2025-q19"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "nitech-ee-2025-q19"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "nitech-ee-2025-q20"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "nitech-ee-2025-q20"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "nitech-ee-2025-q20"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "nitech-ee-2025-q21"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "nitech-ee-2025-q21"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "nitech-ee-2025-q22"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    }
+  ]
+}

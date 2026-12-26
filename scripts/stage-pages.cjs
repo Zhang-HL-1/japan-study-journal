@@ -3,7 +3,7 @@ const { readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } = requi
 const path = require('node:path');
 
 const imageHost = 'https://zhang-hl-1.github.io/japan-study-journal-question-images/';
-const hostedPath = /^assets\/question-bank\/(?:osaka|utokyo|nagoya)-[a-z0-9-]+\/[a-z0-9-]+\.png$/;
+const hostedPath = /^assets\/question-bank\/(?:osaka|utokyo|nagoya|nitech)-[a-z0-9-]+\/[a-z0-9-]+\.png$/;
 const sizeBudget = 900_000_000;
 
 function stagePages(directory, publishedInventory) {

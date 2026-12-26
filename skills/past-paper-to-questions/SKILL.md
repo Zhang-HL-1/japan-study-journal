@@ -40,3 +40,5 @@ description: 将留日手记的日本大学院过去问 PDF 整理为有出处�
 `build_question_assets.py` 校验来源哈希、页面范围、坐标、ID、coverage 对应和审核标记；它**不能**判断裁掉了几个字、漏了哪张图或科目是否正确。`--check` 重建并逐字节比对，需相同 PyMuPDF 版本；新机器渲染差异应先核对依赖，不能为通过测试随意更新图。
 
 默认沿用已验证的单卷渲染器。需要改数据结构或 UI 时先升级 schema、迁移/兼容旧资料并补验收，不让某一卷的特殊布局变成所有试卷的假设。
+
+名工大 2018、2019 的旋转页采用 source.normalization.method = remove_rotation。生成器在内存中移除 PDF 旋转标记并保持显示方向，清单坐标按处理后的可见页面填写，原件及其哈希不变。复核时逐页比对渲染结果，见 [名工大批次](../../docs/question-bank-batch-nitech-ee.md)。

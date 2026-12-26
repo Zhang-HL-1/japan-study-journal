@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "id": "nitech-ee-2021",
+  "title": "名古屋工业大学 · 电气电子 · 2021年度 · 一般",
+  "source": {
+    "kind": "exam",
+    "catalogId": "nitech-ee-2021",
+    "schoolId": "nitech",
+    "school": "名古屋工業大学",
+    "graduate": "工学研究科",
+    "major": "電気電子（EE）",
+    "year": 2021,
+    "yearBasis": "academic",
+    "subject": "电气电子专业科目",
+    "subjects": [
+      "控制工程",
+      "电气回路",
+      "电磁学",
+      "电子回路"
+    ],
+    "originalSubject": "制御工学、電気回路、電磁気学、電子回路",
+    "originalName": "NITech-EE-2021.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/nitech/f3ed220e5f9c893103de471456ea2e5a037ac05d0c7ee55010b75a4f2353da2d.pdf",
+    "sha256": "f3ed220e5f9c893103de471456ea2e5a037ac05d0c7ee55010b75a4f2353da2d",
+    "pageCount": 13,
+    "note": "年度按卷面。本入口为一般卷，见 PDF 第 1–8 页。下载为两种选拔的原合册。一般专业卷，卷首列出的四题全部必答。"
+  },
+  "commonParts": [
+    {
+      "src": "assets/question-bank/nitech-ee-2021/common-01.png",
+      "page": 1,
+      "box": [
+        26,
+        58,
+        541,
+        696
+      ],
+      "width": 1288,
+      "height": 1595,
+      "label": "卷首 · 科目与作答要求",
+      "sha256": "c0e8ba1980e52dd79a1efc467365a22fc7eaa3ec54e82482ec9dc13d88480a38"
+    }
+  ],
+  "questions": [
+    {
+      "id": "nitech-ee-2021-q18",
+      "number": "問題 18",
+      "title": "机械网络与根轨迹",
+      "titleKind": "editorial",
+      "topics": [
+        "传递函数·框图",
+        "时间响应·稳态偏差",
+        "频率响应",
+        "稳定性判别"
+      ],
+      "summary": "控制工程 · 7 个评分项。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 2-3 页，保留控制工程题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2021/nitech-ee-2021-q18-01.png",
+          "page": 2,
+          "box": [
+            71,
+            67,
+            552,
+            841
+          ],
+          "width": 1203,
+          "height": 1936,
+          "label": "問題 18 · 控制工程（1/2）",
+          "sha256": "672665b6551d42f3761e405871385ec254a83a13b1fd28d44e6955ca5bb94424"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2021/nitech-ee-2021-q18-02.png",
+          "page": 3,
+          "box": [
+            55,
+            64,
+            547,
+            840
+          ],
+          "width": 1231,
+          "height": 1940,
+          "label": "問題 18 · 控制工程（2/2）",
+          "sha256": "6be4871d01f846068c5bd6abc21e4c0872f461fb466f53e01c45aea962f404bc"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ee-2021-q19",
+      "number": "問題 19",
+      "title": "复阻抗电桥与储能暂态",
+      "titleKind": "editorial",
+      "topics": [
+        "交流回路·相量",
+        "过渡现象"
+      ],
+      "summary": "电气回路 · 8 个评分项。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 4-5 页，保留电气回路题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2021/nitech-ee-2021-q19-01.png",
+          "page": 4,
+          "box": [
+            51,
+            79,
+            556,
+            841
+          ],
+          "width": 1263,
+          "height": 1906,
+          "label": "問題 19 · 电气回路（1/2）",
+          "sha256": "e8c309938c0533f18efea00d6b832d16cc1de16eae4f8c596e56360796649294"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2021/nitech-ee-2021-q19-02.png",
+          "page": 5,
+          "box": [
+            51,
+            79,
+            555,
+            841
+          ],
+          "width": 1261,
+          "height": 1906,
+          "label": "問題 19 · 电气回路（2/2）",
+          "sha256": "f9cc70a8e3976e5bd9f1228d65c6d9c918322678eb40d885b661602e1e679611"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ee-2021-q20",
+      "number": "問題 20",
+      "title": "液体介质与同轴电感",
+      "titleKind": "editorial",
+      "topics": [
+        "电容·电介质·静电能",
+        "电流与静磁场"
+      ],
+      "summary": "电磁学 · 9 个评分项。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 6-7 页，保留电磁学题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2021/nitech-ee-2021-q20-01.png",
+          "page": 6,
+          "box": [
+            49,
+            77,
+            556,
+            840
+          ],
+          "width": 1268,
+          "height": 1908,
+          "label": "問題 20 · 电磁学（1/2）",
+          "sha256": "98d09d20d9d8adfd35ddbac241abe2a96b946a512c0efe446257de0f2a7e53d8"
+        },
+        {
+          "src": "assets/question-bank/nitech-ee-2021/nitech-ee-2021-q20-02.png",
+          "page": 7,
+          "box": [
+            54,
+            97,
+            558,
+            841
+          ],
+          "width": 1260,
+          "height": 1861,
+          "label": "問題 20 · 电磁学（2/2）",
+          "sha256": "7abe8bae7192bb6d2bef1436c0bc1a901651b3f93c8eadb857886587e7c56e23"
+        }
+      ]
+    },
+    {
+      "id": "nitech-ee-2021-q21",
+      "number": "問題 21",
+      "title": "电流镜的基流补偿",
+      "titleKind": "editorial",
+      "topics": [
+        "双极晶体管电路"
+      ],
+      "summary": "电子回路 · 5 个评分项。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review against original PDF",
+        "date": "2026-12-26",
+        "notes": "核对 PDF 第 8 页，保留电子回路题干、设问及所附图表。一般专业卷，卷首列出的四题全部必答。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/nitech-ee-2021/nitech-ee-2021-q21-01.png",
+          "page": 8,
+          "box": [
+            54,
+            79,
+            559,
+            841
+          ],
+          "width": 1263,
+          "height": 1906,
+          "label": "問題 21 · 电子回路（1/1）",
+          "sha256": "182136428321a5317e47ddecb3ed3a886676ddfe42251443bcf1a1bc92dd7023"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": true,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "nitech-ee-2021-q18"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "nitech-ee-2021-q18"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "nitech-ee-2021-q19"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "nitech-ee-2021-q19"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "nitech-ee-2021-q20"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "nitech-ee-2021-q20"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "nitech-ee-2021-q21"
+      ],
+      "common": false,
+      "excluded": "页边及页脚",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [],
+      "common": false,
+      "excluded": "另一选拔范围",
+      "reviewed": true
+    }
+  ]
+}

@@ -144,6 +144,7 @@
   // A subject suffix (kairo, denjiki, …) is kept when that year has it; otherwise the earliest indexed paper of the year is used.
   function examTrack(id) {
     const value = String(id || '');
+    if (/^nitech-ee-[0-9]{4}-international$/.test(value)) return 'intl';
     if (/(?:^|-)intl(?:-|$)/.test(value)) return 'intl';
     if (/(?:^|-)general(?:-|$)/.test(value)) return 'general';
     return 'standard';
