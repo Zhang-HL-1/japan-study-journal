@@ -331,17 +331,17 @@ test('九大按入学年度核对每个选科组合、逐题解法与小问覆�
   for (const [id, paper] of Object.entries(raw)) if (id.startsWith('kyushu-')) ratings[id] = summarize(paper);
   const run = (period, choice) => analyze(index, ratings, {}, 'kyushu', combinedKyushu, 0, choice, period, kyushu.directions);
   const all = run();
-  assert.equal(all.years.length, 19);
-  assert.equal(all.total.rated, 442);
-  assert.equal(all.tagged, 442);
-  assert.equal(all.pairs.length, 13);
+  assert.equal(all.years.length, 28);
+  assert.equal(all.total.rated, 773);
+  assert.equal(all.tagged, 773);
+  assert.equal(all.pairs.length, 23);
   assert.deepEqual(new Set(all.total.rows.map(r => r.q)), new Set(kyushu.directions.keys()));
-  assert.deepEqual(kyushu.periods.map(p => run(p).total.rows.length), [46, 34, 301, 28, 33]);
+  assert.deepEqual(kyushu.periods.map(p => run(p).total.rows.length), [46, 34, 301, 28, 33, 331]);
   const parts = distribution(all.total.rows, ratings);
-  assert.equal(parts.total, 1417);
-  assert.equal(parts.hard.length, 230);
+  assert.equal(parts.total, 2358);
+  assert.equal(parts.hard.length, 371);
   for (const year of all.years) {
-    const routes = raw[year.rows[0].p].routes.map(route => route.slice(1).join(''));
+    const routes = raw[year.rows[0].p].routes.map(route => year.year < 2008 ? route.slice(2).join('-') : route.slice(1).join(''));
     assert.deepEqual(all.pairs.filter(p => p.years.includes(year.year)).map(p => p.id).sort(), routes.sort());
   }
   for (const period of [undefined, ...kyushu.periods]) {
@@ -355,7 +355,7 @@ test('九大按入学年度核对每个选科组合、逐题解法与小问覆�
       assert.ok(groups.every(g => g.name && g.note && g.rows.every(r => r.examSubject === g.subject)));
       if (option?.years) {
         assert.deepEqual(data.years.map(y => y.year), option.years);
-        assert.deepEqual(new Set(rows.map(r => r.examSubject)), new Set(option.id));
+        assert.deepEqual(new Set(rows.map(r => r.examSubject)), new Set(option.subjects));
       }
     }
   }

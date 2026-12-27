@@ -388,6 +388,9 @@
     const section = el('section', undefined, 'ee-insights kyushu-analysis');
     section.append(el('h2', '九大电气电子 · 命题分析'));
     appendDistribution(section, data, ratings);
+    if (data.years.some(y => y.year <= 2007)) {
+      section.append(el('p', '1999–2007 年按入学年度计。A–H 是本站跨年科目标识，旧卷卷首的 A、B 分别指电磁气学和计算机工学。英语不计入难度。'));
+    }
     const table = el('table');
     const head = table.createTHead().insertRow();
     for (const label of ['入学年', '向量分析', '概率统计']) head.append(el('th', label));
@@ -412,8 +415,9 @@
       box.append(el('summary', '数学二选一 · 2022 年起'), el('p', '每格显示最高小问难度和达到 6 分的小问数／总数。点击年份并排看两题。'), table);
       section.append(box);
     }
-    if (data.pairs.some(p => p.id === data.choice)) {
-      const subjects = data.tracks.filter(t => data.choice.includes(t.id));
+    const selectedPair = data.pairs.find(p => p.id === data.choice);
+    if (selectedPair) {
+      const subjects = selectedPair.subjects.map(id => data.tracks.find(t => t.id === id));
       const compare = el('details', undefined, 'more ee-comparison kyushu-subjects');
       compare.open = data.years.length <= 5;
       compare.append(el('summary', '两科逐年对比 · ' + subjects.map(s => s.name).join(' 与 ')),
@@ -486,15 +490,17 @@
         const picker = el('select', undefined, 'kyushu-pair');
         picker.add(new Option('选择两门专业科目', ''));
         for (const pair of data.pairs) {
-          const text = [...pair.id].map(id => data.tracks.find(t => t.id === id).name).join(' + ');
-          picker.add(new Option(text, pair.id, false, pair.id === data.choice));
+          const text = pair.subjects.map(id => data.tracks.find(t => t.id === id).name).join(' + ');
+          const scope = 'gh'.includes(pair.subjects[1]) ? '系统专攻' : pair.subjects[1] === 'e' ? '器件专攻' : '两专攻均可';
+          const optionText = pair.early ? '1999–2007 · ' + scope + ' · ' + text : text;
+          picker.add(new Option(optionText, pair.id, false, pair.id === data.choice));
         }
         picker.onchange = () => {
           select(picker.value);
           document.querySelector('.kyushu-pair').focus({ preventScroll: true });
         };
         label.append(picker);
-        section.append(label, el('p', '组合只统计允许这样选的年份和两门专业科目，包含科内备选题。数学单独查看。'));
+        section.append(label, el('p', '组合只统计允许这样选的年份和两门专业科目，包含科内备选题。数学单独查看。1999–2007 年还需另答电气回路，不计入选科对比。'));
       }
       section.append(el('h3', '按原卷科目筛选'));
     } else section.append(el('h3', '按题目方向筛选'), el('p', '按题目内容归类，仅用于筛选真题，不代表原卷选答组合。'));
@@ -2118,7 +2124,7 @@
 
   async function start() {
     const [index, ratings] = await Promise.all([
-      fetch(TopicIndex.INDEX_PATH + '?v=20261226-th').then(r => {
+      fetch(TopicIndex.INDEX_PATH + '?v=20261227-ky').then(r => {
         if (!r.ok) throw new Error('index');
         return r.json();
       }), QuestionDifficulty.load()

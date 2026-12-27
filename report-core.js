@@ -8,12 +8,20 @@
   function kyushuPairs(years) {
     const pairs = new Map();
     for (const year of years) {
+      // 旧卷按两层选科的顺序编码，避免与 2009 年起的组合混算。
+      if (year >= 1999 && year <= 2007) {
+        for (const first of 'df') for (const second of 'bcghe') {
+          const id = first + '-' + second;
+          if (!pairs.has(id)) pairs.set(id, { id, subjects: [first, second], years: [], early: true });
+          pairs.get(id).years.push(year);
+        }
+      }
       if (year < 2009) continue;
       const subjects = year < 2022 ? 'abcdef' : 'abcde';
       for (const a of subjects) for (const b of subjects) {
         if (a >= b || (year < 2022 && (a > 'c' || b < 'd'))) continue;
         const id = a + b;
-        if (!pairs.has(id)) pairs.set(id, { id, years: [] });
+        if (!pairs.has(id)) pairs.set(id, { id, subjects: [a, b], years: [] });
         pairs.get(id).years.push(year);
       }
     }
@@ -164,7 +172,7 @@
     const selected = [...options, ...eps, ...tus, ...tracks, ...pairs].find(option => option.id === choice);
     const sample = interval.filter(r => {
       if (!selected) return true;
-      if (pairs.includes(selected)) return selected.years.includes(r.year) && selected.id.includes(r.direction);
+      if (pairs.includes(selected)) return selected.years.includes(r.year) && selected.subjects.includes(r.direction);
       if (tracks.length) return r.direction === selected.id;
       return options.length ? ['math', 'em', selected.id].includes(r.examSubject) : r.examSubject === selected.id;
     });
