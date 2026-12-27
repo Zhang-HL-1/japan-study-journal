@@ -20,6 +20,12 @@ test('published question papers preserve catalog sources, unique IDs and complet
   if(['nitech-ee-2018','nitech-ee-2019'].includes(entry.id)){
    assert.deepEqual(data.source.normalization,{method:'remove_rotation'});
    assert.ok(data.questions.every(q=>q.parts.every(p=>p.page<=19)));
+  } else if(entry.id==='utokyo-ee-2009'){
+   assert.deepEqual(data.source.normalization,{method:'remove_rotation'});
+   const [upright]=data.questions[0].parts;
+   assert.equal(upright.page,2);
+   assert.deepEqual([upright.width,upright.height],[1113,1588]);
+   assert.equal(upright.sha256,'722082f4d456903e1ece9a78e0a6e29567aa53ba9dee3d53e4f3c1157e7d9f7d');
   } else if(data.source.normalization){
    const norm=data.source.normalization;
    assert.equal(hash(norm.derivedPdf),norm.derivedSha256);

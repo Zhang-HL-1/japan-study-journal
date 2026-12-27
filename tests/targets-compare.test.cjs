@@ -38,8 +38,8 @@ test('区分理科大两个研究科与留学生、神户分流和上智出愿�
 
 test('三校覆盖按年去重，各组互斥，综合题只进一次题单且保留全部命中标签', () => {
   const model = C.compare(index,sample);
-  assert.deepEqual([3,2,1].map(n => model.topics.filter(t => t.count === n).length),[32,14,5]);
-  assert.deepEqual(model.columns.map(c => c.years.length),[16,33,24]);
+  assert.deepEqual([3,2,1].map(n => model.topics.filter(t => t.count === n).length),[33,14,4]);
+  assert.deepEqual(model.columns.map(c => c.years.length),[18,33,24]);
   const shared = model.topics.filter(t => t.count === 3);
   assert.ok(shared.every((t,i) => !i || shared[i-1].min >= t.min));
   for (const t of shared) t.hits.forEach((hit,i) => {
@@ -48,7 +48,7 @@ test('三校覆盖按年去重，各组互斥，综合题只进一次题单且�
     assert.equal(hit.rows.length,rows.length);
   });
   const sheet = C.sheet(model,{});
-  assert.equal(sheet.length,773);
+  assert.equal(sheet.length,791);
   assert.equal(new Set(sheet.map(x=>x.row.q)).size,sheet.length);
   for (const item of sheet) assert.deepEqual(item.topics,shared.filter(t=>item.row.k.includes(t.id)).map(t=>t.name));
   const progress = { [sheet[0].row.q]:{ completed:true } };

@@ -2124,7 +2124,7 @@
 
   async function start() {
     const [index, ratings] = await Promise.all([
-      fetch(TopicIndex.INDEX_PATH + '?v=20261227-ky').then(r => {
+      fetch(TopicIndex.INDEX_PATH + '?v=20261227-ut').then(r => {
         if (!r.ok) throw new Error('index');
         return r.json();
       }), QuestionDifficulty.load()

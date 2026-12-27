@@ -1,0 +1,689 @@
+{
+  "schemaVersion": 1,
+  "id": "utokyo-ee-2009",
+  "title": "东京大学 · 2009 年实施 · 物理・情報",
+  "source": {
+    "kind": "exam",
+    "catalogId": "utokyo-ee-2009",
+    "schoolId": "utokyo",
+    "school": "東京大学",
+    "graduate": "工学系研究科",
+    "major": "電気系工学専攻",
+    "year": 2009,
+    "yearBasis": "exam",
+    "subject": "物理・情報",
+    "originalSubject": "物理・情報",
+    "originalName": "過去問H22年度.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/utokyo/2625e98bef3522d0e4df2d33b966f2d1e1dbc6095bc6e2a4accce9f291fc653a.pdf",
+    "sha256": "2625e98bef3522d0e4df2d33b966f2d1e1dbc6095bc6e2a4accce9f291fc653a",
+    "pageCount": 18,
+    "note": "据日文卷封面按实施日 2009-08-31 收录，13:00–16:00，12 选 4。文件名采用入学年度。仅物理・情報。",
+    "normalization": {
+      "method": "remove_rotation"
+    }
+  },
+  "commonParts": [
+    {
+      "src": "assets/question-bank/utokyo-ee-2009/common-01.png",
+      "page": 1,
+      "box": [
+        54,
+        73,
+        541,
+        752
+      ],
+      "width": 1218,
+      "height": 1698,
+      "label": "考试日期、时长、选题与答卷说明",
+      "sha256": "2ae7082e1ef683bdc8b8923c978fe333cff1272117f43d1049167fdf23c8285f"
+    }
+  ],
+  "questions": [
+    {
+      "id": "utokyo-ee-2009-q1",
+      "number": "第1問",
+      "title": "半圆柱的无滑滚动与微振动",
+      "titleKind": "editorial",
+      "topics": [
+        "刚体转动",
+        "小振动"
+      ],
+      "summary": "物理・情報 · 第1問，刚体转动、小振动。卷内十二选四。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/utokyo-ee-2009/utokyo-ee-2009-q1-01.png",
+          "page": 2,
+          "box": [
+            75,
+            101,
+            520,
+            736
+          ],
+          "width": 1113,
+          "height": 1588,
+          "label": "第1問 · PDF 第 2 页",
+          "sha256": "722082f4d456903e1ece9a78e0a6e29567aa53ba9dee3d53e4f3c1157e7d9f7d"
+        }
+      ]
+    },
+    {
+      "id": "utokyo-ee-2009-q2",
+      "number": "第2問",
+      "title": "有损介质叠层与位移电流",
+      "titleKind": "editorial",
+      "topics": [
+        "漏电阻",
+        "电容器",
+        "安培环路定律",
+        "放电"
+      ],
+      "summary": "物理・情報 · 第2問，漏电阻、电容器、安培环路定律、放电。卷内十二选四。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/utokyo-ee-2009/utokyo-ee-2009-q2-01.png",
+          "page": 3,
+          "box": [
+            76,
+            100,
+            520,
+            754
+          ],
+          "width": 1110,
+          "height": 1635,
+          "label": "第2問 · PDF 第 3 页",
+          "sha256": "5b7c060aa8474e81d98fd56769a123748cd498fce4f3b5930757db667dc6e785"
+        }
+      ]
+    },
+    {
+      "id": "utokyo-ee-2009-q3",
+      "number": "第3問",
+      "title": "螺线管的磁芯与趋肤深度",
+      "titleKind": "editorial",
+      "topics": [
+        "自感",
+        "LC谐振",
+        "磁场扩散",
+        "趋肤效应"
+      ],
+      "summary": "物理・情報 · 第3問，自感、LC谐振、磁场扩散、趋肤效应。卷内十二选四。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/utokyo-ee-2009/utokyo-ee-2009-q3-01.png",
+          "page": 4,
+          "box": [
+            75,
+            88,
+            520,
+            656
+          ],
+          "width": 1113,
+          "height": 1420,
+          "label": "第3問 · PDF 第 4 页",
+          "sha256": "d8ecd02efc2861eaa9202fad41feaf61a0ac5eef3c29b0ea368f939d95b3a683"
+        },
+        {
+          "src": "assets/question-bank/utokyo-ee-2009/utokyo-ee-2009-q3-02.png",
+          "page": 5,
+          "box": [
+            140,
+            98,
+            456,
+            318
+          ],
+          "width": 790,
+          "height": 550,
+          "label": "第3問 · PDF 第 5 页",
+          "sha256": "44277755f73533d8a6b25d84e603a310db3b3e86bcc7ba4d617f27034582ab6d"
+        }
+      ]
+    },
+    {
+      "id": "utokyo-ee-2009-q4",
+      "number": "第4問",
+      "title": "法布里–珀罗干涉计的分辨本领",
+      "titleKind": "editorial",
+      "topics": [
+        "多光束干涉",
+        "透射率",
+        "半高全宽"
+      ],
+      "summary": "物理・情報 · 第4問，多光束干涉、透射率、半高全宽。卷内十二选四。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/utokyo-ee-2009/utokyo-ee-2009-q4-01.png",
+          "page": 6,
+          "box": [
+            76,
+            100,
+            520,
+            752
+          ],
+          "width": 1110,
+          "height": 1630,
+          "label": "第4問 · PDF 第 6 页",
+          "sha256": "a047a8a4639d4bfc1e395fc56e0de5f7476dc5efbded613dca8f0894892baee6"
+        }
+      ]
+    },
+    {
+      "id": "utokyo-ee-2009-q5",
+      "number": "第5問",
+      "title": "耦合线圈与理想变压器谐振",
+      "titleKind": "editorial",
+      "topics": [
+        "互感",
+        "阻抗折算",
+        "交流功率"
+      ],
+      "summary": "物理・情報 · 第5問，互感、阻抗折算、交流功率。卷内十二选四。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/utokyo-ee-2009/utokyo-ee-2009-q5-01.png",
+          "page": 7,
+          "box": [
+            62,
+            87,
+            534,
+            728
+          ],
+          "width": 1180,
+          "height": 1603,
+          "label": "第5問 · PDF 第 7 页",
+          "sha256": "ead6b63af81c564523083503f7807848839f5d7fc7338e869235b3c7bcc59b31"
+        }
+      ]
+    },
+    {
+      "id": "utokyo-ee-2009-q6",
+      "number": "第6問",
+      "title": "双二极管反馈运放的分段特性",
+      "titleKind": "editorial",
+      "topics": [
+        "理想运算放大器",
+        "二极管",
+        "小信号等效"
+      ],
+      "summary": "物理・情報 · 第6問，理想运算放大器、二极管、小信号等效。卷内十二选四。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/utokyo-ee-2009/utokyo-ee-2009-q6-01.png",
+          "page": 8,
+          "box": [
+            75,
+            91,
+            520,
+            750
+          ],
+          "width": 1113,
+          "height": 1648,
+          "label": "第6問 · PDF 第 8 页",
+          "sha256": "d854d525bbc86adae606cb6508b784d974067509ce3d0df9ac812d9098c7d483"
+        }
+      ]
+    },
+    {
+      "id": "utokyo-ee-2009-q7",
+      "number": "第7問",
+      "title": "太阳热机与光伏电池的效率上限",
+      "titleKind": "editorial",
+      "topics": [
+        "卡诺循环",
+        "辐射平衡",
+        "pn结",
+        "能带图"
+      ],
+      "summary": "物理・情報 · 第7問，卡诺循环、辐射平衡、pn结、能带图。卷内十二选四。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/utokyo-ee-2009/utokyo-ee-2009-q7-01.png",
+          "page": 9,
+          "box": [
+            75,
+            100,
+            520,
+            606
+          ],
+          "width": 1113,
+          "height": 1265,
+          "label": "第7問 · PDF 第 9 页",
+          "sha256": "be2da1e8480842efcac212bd435a9d12e6fd6862abb96d66c37a2fb1eb29c055"
+        },
+        {
+          "src": "assets/question-bank/utokyo-ee-2009/utokyo-ee-2009-q7-02.png",
+          "page": 10,
+          "box": [
+            75,
+            94,
+            519,
+            740
+          ],
+          "width": 1111,
+          "height": 1615,
+          "label": "第7問 · PDF 第 10 页",
+          "sha256": "3c379671bdaa28d81ac7db448b64fea3a3f9af919302010cdfdcc3d78453b4c0"
+        }
+      ]
+    },
+    {
+      "id": "utokyo-ee-2009-q8",
+      "number": "第8問",
+      "title": "无限深方势阱与子带间跃迁",
+      "titleKind": "editorial",
+      "topics": [
+        "定态薛定谔方程",
+        "波函数正交性",
+        "量子阱",
+        "异质结"
+      ],
+      "summary": "物理・情報 · 第8問，定态薛定谔方程、波函数正交性、量子阱、异质结。卷内十二选四。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/utokyo-ee-2009/utokyo-ee-2009-q8-01.png",
+          "page": 11,
+          "box": [
+            75,
+            94,
+            519,
+            674
+          ],
+          "width": 1111,
+          "height": 1450,
+          "label": "第8問 · PDF 第 11 页",
+          "sha256": "14d6f97f66626194860c5acc8283ca999868b636c460f77056c60cbbcccbba05"
+        }
+      ]
+    },
+    {
+      "id": "utokyo-ee-2009-q9",
+      "number": "第9問",
+      "title": "唯一可译码与信源扩展",
+      "titleKind": "editorial",
+      "topics": [
+        "信息熵",
+        "哈夫曼编码",
+        "平均码长"
+      ],
+      "summary": "物理・情報 · 第9問，信息熵、哈夫曼编码、平均码长。卷内十二选四。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/utokyo-ee-2009/utokyo-ee-2009-q9-01.png",
+          "page": 12,
+          "box": [
+            69,
+            100,
+            525,
+            758
+          ],
+          "width": 1141,
+          "height": 1645,
+          "label": "第9問 · PDF 第 12 页",
+          "sha256": "3271c8276b0120c2cef0498f63b193a9982af819b90bd2b6a91759d9012f1296"
+        }
+      ]
+    },
+    {
+      "id": "utokyo-ee-2009-q10",
+      "number": "第10問",
+      "title": "二进制模五检测器",
+      "titleKind": "editorial",
+      "topics": [
+        "同步时序电路",
+        "D触发器",
+        "卡诺图"
+      ],
+      "summary": "物理・情報 · 第10問，同步时序电路、D触发器、卡诺图。卷内十二选四。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/utokyo-ee-2009/utokyo-ee-2009-q10-01.png",
+          "page": 13,
+          "box": [
+            76,
+            100,
+            520,
+            609
+          ],
+          "width": 1110,
+          "height": 1273,
+          "label": "第10問 · PDF 第 13 页",
+          "sha256": "9939416170dc95d01e4e0b4eb78e800fc8829311e238bc72cc4c6716e4f60820"
+        },
+        {
+          "src": "assets/question-bank/utokyo-ee-2009/utokyo-ee-2009-q10-02.png",
+          "page": 14,
+          "box": [
+            75,
+            115,
+            521,
+            500
+          ],
+          "width": 1116,
+          "height": 963,
+          "label": "第10問 · PDF 第 14 页",
+          "sha256": "68dbd2bc53ad3414b8d676a5e5274bfadffdbcb8265359a027f5613f791665c9"
+        }
+      ]
+    },
+    {
+      "id": "utokyo-ee-2009-q11",
+      "number": "第11問",
+      "title": "共享节点上的递归求值与停机证明",
+      "titleKind": "editorial",
+      "topics": [
+        "C语言",
+        "有向无环图",
+        "拓扑排序",
+        "递归"
+      ],
+      "summary": "物理・情報 · 第11問，C语言、有向无环图、拓扑排序、递归。卷内十二选四。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/utokyo-ee-2009/utokyo-ee-2009-q11-01.png",
+          "page": 15,
+          "box": [
+            63,
+            45,
+            543,
+            743
+          ],
+          "width": 1201,
+          "height": 1746,
+          "label": "第11問 · PDF 第 15 页",
+          "sha256": "d602ac8914bc8fa538c87619dd2e163968816cde437200b83da24bc79bdf8a14"
+        },
+        {
+          "src": "assets/question-bank/utokyo-ee-2009/utokyo-ee-2009-q11-02.png",
+          "page": 16,
+          "box": [
+            71,
+            47,
+            535,
+            186
+          ],
+          "width": 1161,
+          "height": 348,
+          "label": "第11問 · PDF 第 16 页",
+          "sha256": "8a032670614e1c2424892d2977f8ee539caa527b00ebd063070ed81a0ffffe46"
+        }
+      ]
+    },
+    {
+      "id": "utokyo-ee-2009-q12",
+      "number": "第12問",
+      "title": "局域网地址解析与跨网地址转换",
+      "titleKind": "editorial",
+      "topics": [
+        "计算机网络",
+        "DHCP",
+        "DNS",
+        "ARP",
+        "NAT"
+      ],
+      "summary": "物理・情報 · 第12問，计算机网络、DHCP、DNS、ARP、NAT。卷内十二选四。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/utokyo-ee-2009/utokyo-ee-2009-q12-01.png",
+          "page": 17,
+          "box": [
+            75,
+            91,
+            519,
+            755
+          ],
+          "width": 1111,
+          "height": 1661,
+          "label": "第12問 · PDF 第 17 页",
+          "sha256": "97978ce42f34a25b33c52aace9e184bcdd0b5c8f986e028260de9598c9ab1858"
+        },
+        {
+          "src": "assets/question-bank/utokyo-ee-2009/utokyo-ee-2009-q12-02.png",
+          "page": 18,
+          "box": [
+            75,
+            92,
+            527,
+            352
+          ],
+          "width": 1131,
+          "height": 650,
+          "label": "第12問 · PDF 第 18 页",
+          "sha256": "4e3dc6006b6c495732d40fa9b13ceffe42575c734664ff5c2e538415e72a222d"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "common": true,
+      "questionIds": [],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2009-q1"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2009-q2"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2009-q3"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2009-q3"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2009-q4"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2009-q5"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2009-q6"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2009-q7"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2009-q7"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2009-q8"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2009-q9"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2009-q10"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2009-q10"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2009-q11"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 16,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2009-q11"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 17,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2009-q12"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 18,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2009-q12"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    }
+  ]
+}

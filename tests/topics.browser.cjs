@@ -484,9 +484,9 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     assert.match(await m.locator('.osaka-analysis article a').first().getAttribute('href'), /osaka-ee-2026-electrical-q[67]/);
     await m.goto(origin + '/report.html?school=utokyo&span=0');
     await m.waitForSelector('.metrics');
-    assert.match(await m.innerText('#status'), /145 题有细分考点/);
+    assert.match(await m.innerText('#status'), /169 题有细分考点/);
     const ut = m.locator('.ut-analysis');
-    assert.match(await ut.innerText(), /1061 个小问中，145 问/);
+    assert.match(await ut.innerText(), /1187 个小问中，167 问/);
     assert.equal(await ut.locator('tbody tr').count(), 6);
     assert.equal(await ut.locator('.ut-bridges a').count(), 6);
     await m.locator('.ut-controls button[value="control"]').click();
@@ -494,6 +494,14 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     await m.locator('.eps-periods button').filter({ hasText: '十题卷' }).click();
     assert.equal(await ut.locator('table').count(), 0);
     await m.locator('.eps-periods button').filter({ hasText: '分科卷' }).click();
+    assert.match(await m.innerText('.ut-controls'), /2008–2010 物理与信息均为十二选四/);
+    await m.locator('.ut-controls button[value="logic"]').click();
+    const dependencies = ut.locator('details').filter({ hasText: '程序执行中的依赖关系' }).last();
+    await dependencies.locator('summary').click();
+    const compare = dependencies.locator('a[href^="compare.html"]');
+    await compare.waitFor();
+    assert.match(await compare.getAttribute('href'), /utokyo-ee-2010-q11.*utokyo-ee-2009-q11/);
+    assert.equal(await dependencies.locator('article a').count(), 2);
     await m.locator('.ut-controls button[value="math"]').click();
     await m.reload();
     await ut.waitFor();

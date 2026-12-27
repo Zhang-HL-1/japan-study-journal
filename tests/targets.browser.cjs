@@ -105,11 +105,11 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     await page.locator('#skip input[value="device"]').uncheck();
     assert.equal(await page.innerText('#all strong'), '18');
     await page.selectOption('#span','0');
-    assert.equal(await page.innerText('#all strong'), '32');
+    assert.equal(await page.innerText('#all strong'), '33');
     await page.click('#some');
     assert.equal(await page.locator('#content > details').count(), 14);
     await page.click('#one');
-    assert.equal(await page.locator('#content > details').count(), 5);
+    assert.equal(await page.locator('#content > details').count(), 4);
     await page.click('#all');
     await page.selectOption('#span','3');
     assert.equal(await page.innerText('#all strong'), '11');
