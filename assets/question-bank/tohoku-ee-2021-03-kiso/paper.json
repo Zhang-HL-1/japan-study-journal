@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "id": "tohoku-ee-2021-03-kiso",
+  "title": "东北大学 · 2021年3月实施 · 基础科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "tohoku-ee-2021-03",
+    "schoolId": "tohoku",
+    "school": "東北大学",
+    "graduate": "工学研究科",
+    "major": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+    "year": 2021,
+    "yearBasis": "exam",
+    "subject": "基礎科目",
+    "originalSubject": "基礎科目",
+    "originalName": "202103kiso.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/06187f4624ba34fd4d1e2835af4dbb8e4de35463f2c4c5340d7ee21cadc3b518.pdf",
+    "sha256": "06187f4624ba34fd4d1e2835af4dbb8e4de35463f2c4c5340d7ee21cadc3b518",
+    "pageCount": 12,
+    "note": "封面列工学研究科三专攻，其他研究科共用同卷。两册各60分钟、各六选二。实施年月按同场首日或题页记录，跨月场次沿用目录月份。保留原文件名，日英同题合并。"
+  },
+  "commonParts": [
+    {
+      "src": "assets/question-bank/tohoku-ee-2021-03-kiso/common-01.png",
+      "page": 1,
+      "box": [
+        59,
+        15,
+        532,
+        688
+      ],
+      "width": 946,
+      "height": 1346,
+      "label": "封面 · 基礎科目 · 六选二（PDF 第1页）",
+      "sha256": "bc06a8a74b5d56b5cba0a223907421193e372991034785895c31abf68dad5c19"
+    }
+  ],
+  "questions": [
+    {
+      "id": "tohoku-ee-2021-03-kiso-q1",
+      "number": "問題1",
+      "title": "球坐标下的麦克斯韦方程与坡印廷矢量",
+      "titleKind": "editorial",
+      "topics": [
+        "電磁気学",
+        "球坐标下的麦克斯韦方程与坡印廷矢量"
+      ],
+      "summary": "問題1 電磁気学 · PDF 第2至3页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-03-kiso/tohoku-ee-2021-03-kiso-q1-01.png",
+          "page": 2,
+          "box": [
+            68,
+            43,
+            539,
+            538
+          ],
+          "width": 942,
+          "height": 990,
+          "label": "問題1 電磁気学（PDF 第2页）",
+          "sha256": "2490f427263a541cc027fca401a07115383c9b0ce038b3374f23303d7f9760b8"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-03-kiso/tohoku-ee-2021-03-kiso-q1-02.png",
+          "page": 3,
+          "box": [
+            8,
+            42,
+            540,
+            815
+          ],
+          "width": 1064,
+          "height": 1546,
+          "label": "問題1 電磁気学（PDF 第3页）",
+          "sha256": "f63ef9bb6062da9310e1ea69e08579811d1c4e73f88442f44a85fb0ce1fdfa66"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2021-03-kiso-q2",
+      "number": "問題2",
+      "title": "串联RLC临界阻尼放电",
+      "titleKind": "editorial",
+      "topics": [
+        "電気回路",
+        "串联RLC临界阻尼放电"
+      ],
+      "summary": "問題2 電気回路 · PDF 第4至5页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-03-kiso/tohoku-ee-2021-03-kiso-q2-01.png",
+          "page": 4,
+          "box": [
+            68,
+            51,
+            527,
+            714
+          ],
+          "width": 918,
+          "height": 1326,
+          "label": "問題2 電気回路（PDF 第4页）",
+          "sha256": "4b14a0919c823e1f28a8d987dd465907ff940e5e4b4f70fed5de156db968646e"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-03-kiso/tohoku-ee-2021-03-kiso-q2-02.png",
+          "page": 5,
+          "box": [
+            68,
+            60,
+            529,
+            775
+          ],
+          "width": 922,
+          "height": 1430,
+          "label": "問題2 電気回路（PDF 第5页）",
+          "sha256": "5932479998e3f97d19b37df8081d493bdf9316364a4ecfdfc912e3fc9996a552"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2021-03-kiso-q3",
+      "number": "問題3",
+      "title": "布尔函数的自对偶性",
+      "titleKind": "editorial",
+      "topics": [
+        "情報基礎1",
+        "布尔函数的自对偶性"
+      ],
+      "summary": "問題3 情報基礎1 · PDF 第6页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-03-kiso/tohoku-ee-2021-03-kiso-q3-01.png",
+          "page": 6,
+          "box": [
+            69,
+            43,
+            530,
+            839
+          ],
+          "width": 922,
+          "height": 1592,
+          "label": "問題3 情報基礎1（PDF 第6页）",
+          "sha256": "18a4e33a9582da30d9597160a97c17af868cc57308fc34049b0f16594550e8bc"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2021-03-kiso-q4",
+      "number": "問題4",
+      "title": "渐近界与最小生成树",
+      "titleKind": "editorial",
+      "topics": [
+        "情報基礎2",
+        "渐近界与最小生成树"
+      ],
+      "summary": "問題4 情報基礎2 · PDF 第7至8页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-03-kiso/tohoku-ee-2021-03-kiso-q4-01.png",
+          "page": 7,
+          "box": [
+            75,
+            40,
+            590,
+            836
+          ],
+          "width": 1030,
+          "height": 1592,
+          "label": "問題4 情報基礎2（PDF 第7页）",
+          "sha256": "f11dd9bb4a158e79e866f2a5370a172f84126e764fad7259deeeb959e66edee0"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-03-kiso/tohoku-ee-2021-03-kiso-q4-02.png",
+          "page": 8,
+          "box": [
+            76,
+            43,
+            528,
+            742
+          ],
+          "width": 904,
+          "height": 1398,
+          "label": "問題4 情報基礎2（PDF 第8页）",
+          "sha256": "ed68935eaf12ea117288695ff27d6677871efc5b19c5b94e6abee9711052b476"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2021-03-kiso-q5",
+      "number": "問題5",
+      "title": "圆盘与方板的角动量守恒",
+      "titleKind": "editorial",
+      "topics": [
+        "物理基礎",
+        "圆盘与方板的角动量守恒"
+      ],
+      "summary": "問題5 物理基礎 · PDF 第9至10页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-03-kiso/tohoku-ee-2021-03-kiso-q5-01.png",
+          "page": 9,
+          "box": [
+            68,
+            0,
+            551,
+            800
+          ],
+          "width": 966,
+          "height": 1600,
+          "label": "問題5 物理基礎（PDF 第9页）",
+          "sha256": "baabba67b6ba2418a33cacf16ae6419ef2e8def93d8926f593f43bee1242d952"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-03-kiso/tohoku-ee-2021-03-kiso-q5-02.png",
+          "page": 10,
+          "box": [
+            67,
+            36,
+            592,
+            770
+          ],
+          "width": 1050,
+          "height": 1468,
+          "label": "問題5 物理基礎（PDF 第10页）",
+          "sha256": "2617db3c6115c0ca2792b57c1ee58d3c0c2ba805c4ce2a643e48b76e8ddeee6c"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2021-03-kiso-q6",
+      "number": "問題6",
+      "title": "矩阵对角化与拉普拉斯变换",
+      "titleKind": "editorial",
+      "topics": [
+        "数学基礎",
+        "矩阵对角化与拉普拉斯变换"
+      ],
+      "summary": "問題6 数学基礎 · PDF 第11至12页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-03-kiso/tohoku-ee-2021-03-kiso-q6-01.png",
+          "page": 11,
+          "box": [
+            0,
+            35,
+            525,
+            656
+          ],
+          "width": 1050,
+          "height": 1242,
+          "label": "問題6 数学基礎（PDF 第11页）",
+          "sha256": "954b51c0777d20bbb6bd23757f2a931546f23a83ef292b23d638a7b8fdbe0d9c"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2021-03-kiso/tohoku-ee-2021-03-kiso-q6-02.png",
+          "page": 12,
+          "box": [
+            68,
+            37,
+            527,
+            659
+          ],
+          "width": 918,
+          "height": 1244,
+          "label": "問題6 数学基礎（PDF 第12页）",
+          "sha256": "185be755d697741448f260bcd75a8e430d9ae7c8622175c29c2c0726a724ff1b"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": true,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "tohoku-ee-2021-03-kiso-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "tohoku-ee-2021-03-kiso-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "tohoku-ee-2021-03-kiso-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "tohoku-ee-2021-03-kiso-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "tohoku-ee-2021-03-kiso-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "tohoku-ee-2021-03-kiso-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "tohoku-ee-2021-03-kiso-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "tohoku-ee-2021-03-kiso-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "tohoku-ee-2021-03-kiso-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "tohoku-ee-2021-03-kiso-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "tohoku-ee-2021-03-kiso-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    }
+  ]
+}

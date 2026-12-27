@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "id": "tohoku-ee-2021-03-senmon",
+  "title": "东北大学 · 2021年3月实施 · 专门科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "tohoku-ee-2021-03",
+    "schoolId": "tohoku",
+    "school": "東北大学",
+    "graduate": "工学研究科",
+    "major": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+    "year": 2021,
+    "yearBasis": "exam",
+    "subject": "専門科目",
+    "originalSubject": "専門科目",
+    "originalName": "202103senmon.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/9bfb6303b0718e09f5c507b14f1818f5e3b15ba5cb01166cc657d2a970ec6889.pdf",
+    "sha256": "9bfb6303b0718e09f5c507b14f1818f5e3b15ba5cb01166cc657d2a970ec6889",
+    "pageCount": 12,
+    "note": "封面列工学研究科三专攻，其他研究科共用同卷。两册各60分钟、各六选二。实施年月按同场首日或题页记录，跨月场次沿用目录月份。保留原文件名，日英同题合并。"
+  },
+  "renderScale": 2,
+  "commonRegions": [
+    {
+      "page": 1,
+      "box": [
+        68,
+        62,
+        540,
+        687
+      ],
+      "label": "封面 · 専門科目 · 六选二（PDF 第1页）"
+    }
+  ],
+  "questions": [
+    {
+      "id": "tohoku-ee-2021-03-senmon-q1",
+      "number": "問題1",
+      "title": "变压器等效电路与反馈控制",
+      "titleKind": "editorial",
+      "topics": [
+        "電気工学",
+        "变压器等效电路与反馈控制"
+      ],
+      "summary": "問題1 電気工学 · PDF 第2至3页。中文题名用于导航，以原题为准。",
+      "regions": [
+        {
+          "page": 2,
+          "box": [
+            69,
+            37,
+            589,
+            827
+          ],
+          "label": "問題1 電気工学（PDF 第2页）"
+        },
+        {
+          "page": 3,
+          "box": [
+            0,
+            0,
+            529,
+            663
+          ],
+          "label": "問題1 電気工学（PDF 第3页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      }
+    },
+    {
+      "id": "tohoku-ee-2021-03-senmon-q2",
+      "number": "問題2",
+      "title": "白噪声低通滤波与信噪比",
+      "titleKind": "editorial",
+      "topics": [
+        "通信工学",
+        "白噪声低通滤波与信噪比"
+      ],
+      "summary": "問題2 通信工学 · PDF 第4页。中文题名用于导航，以原题为准。",
+      "regions": [
+        {
+          "page": 4,
+          "box": [
+            67,
+            35,
+            530,
+            781
+          ],
+          "label": "問題2 通信工学（PDF 第4页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      }
+    },
+    {
+      "id": "tohoku-ee-2021-03-senmon-q3",
+      "number": "問題3",
+      "title": "JFET偏置与小信号增益",
+      "titleKind": "editorial",
+      "topics": [
+        "電子工学",
+        "JFET偏置与小信号增益"
+      ],
+      "summary": "問題3 電子工学 · PDF 第5至6页。中文题名用于导航，以原题为准。",
+      "regions": [
+        {
+          "page": 5,
+          "box": [
+            68,
+            36,
+            528,
+            746
+          ],
+          "label": "問題3 電子工学（PDF 第5页）"
+        },
+        {
+          "page": 6,
+          "box": [
+            67,
+            36,
+            528,
+            783
+          ],
+          "label": "問題3 電子工学（PDF 第6页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      }
+    },
+    {
+      "id": "tohoku-ee-2021-03-senmon-q4",
+      "number": "問題4",
+      "title": "序列检测与JK触发器",
+      "titleKind": "editorial",
+      "topics": [
+        "計算機1",
+        "序列检测与JK触发器"
+      ],
+      "summary": "問題4 計算機1 · PDF 第7至8页。中文题名用于导航，以原题为准。",
+      "regions": [
+        {
+          "page": 7,
+          "box": [
+            66,
+            37,
+            526,
+            565
+          ],
+          "label": "問題4 計算機1（PDF 第7页）"
+        },
+        {
+          "page": 8,
+          "box": [
+            66,
+            34,
+            592,
+            577
+          ],
+          "label": "問題4 計算機1（PDF 第8页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      }
+    },
+    {
+      "id": "tohoku-ee-2021-03-senmon-q5",
+      "number": "問題5",
+      "title": "BNF文法与语法树",
+      "titleKind": "editorial",
+      "topics": [
+        "計算機2",
+        "BNF文法与语法树"
+      ],
+      "summary": "問題5 計算機2 · PDF 第9至10页。中文题名用于导航，以原题为准。",
+      "regions": [
+        {
+          "page": 9,
+          "box": [
+            19,
+            76,
+            513,
+            807
+          ],
+          "label": "問題5 計算機2（PDF 第9页）"
+        },
+        {
+          "page": 10,
+          "box": [
+            67,
+            76,
+            515,
+            808
+          ],
+          "label": "問題5 計算機2（PDF 第10页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      }
+    },
+    {
+      "id": "tohoku-ee-2021-03-senmon-q6",
+      "number": "問題6",
+      "title": "无限深势阱与周期边界",
+      "titleKind": "editorial",
+      "topics": [
+        "物理専門",
+        "无限深势阱与周期边界"
+      ],
+      "summary": "問題6 物理専門 · PDF 第11至12页。中文题名用于导航，以原题为准。",
+      "regions": [
+        {
+          "page": 11,
+          "box": [
+            68,
+            66,
+            558,
+            763
+          ],
+          "label": "問題6 物理専門（PDF 第11页）"
+        },
+        {
+          "page": 12,
+          "box": [
+            68,
+            66,
+            527,
+            762
+          ],
+          "label": "問題6 物理専門（PDF 第12页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": true,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "tohoku-ee-2021-03-senmon-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "tohoku-ee-2021-03-senmon-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "tohoku-ee-2021-03-senmon-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "tohoku-ee-2021-03-senmon-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "tohoku-ee-2021-03-senmon-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "tohoku-ee-2021-03-senmon-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "tohoku-ee-2021-03-senmon-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "tohoku-ee-2021-03-senmon-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "tohoku-ee-2021-03-senmon-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "tohoku-ee-2021-03-senmon-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "tohoku-ee-2021-03-senmon-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    }
+  ]
+}

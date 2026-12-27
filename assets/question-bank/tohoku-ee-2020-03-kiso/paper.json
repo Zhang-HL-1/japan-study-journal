@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "id": "tohoku-ee-2020-03-kiso",
+  "title": "东北大学 · 2020年3月实施 · 基础科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "tohoku-ee-2020-03",
+    "schoolId": "tohoku",
+    "school": "東北大学",
+    "graduate": "工学研究科",
+    "major": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+    "year": 2020,
+    "yearBasis": "exam",
+    "subject": "基礎科目",
+    "originalSubject": "基礎科目",
+    "originalName": "202003kiso.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/5cf4eb6cea9b45de23477dc2cb42f00fd786e333015f850f9016da756a4de1b6.pdf",
+    "sha256": "5cf4eb6cea9b45de23477dc2cb42f00fd786e333015f850f9016da756a4de1b6",
+    "pageCount": 15,
+    "note": "未附封面，专攻据目录，未推定选答与配分。实施年月按同场首日或题页记录，跨月场次沿用目录月份。保留原文件名，日英同题合并。"
+  },
+  "commonParts": [],
+  "questions": [
+    {
+      "id": "tohoku-ee-2020-03-kiso-q1",
+      "number": "問題1",
+      "title": "电磁波垂直入射介质板",
+      "titleKind": "editorial",
+      "topics": [
+        "電磁気学",
+        "电磁波垂直入射介质板"
+      ],
+      "summary": "問題1 電磁気学 · PDF 第1至3页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2020-03-kiso/tohoku-ee-2020-03-kiso-q1-01.png",
+          "page": 1,
+          "box": [
+            71,
+            44,
+            533,
+            761
+          ],
+          "width": 924,
+          "height": 1434,
+          "label": "問題1 電磁気学（PDF 第1页）",
+          "sha256": "4c9be021292b32fe838bbd9972052eef87841889691c1c1eb536bdd6d1b76e11"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2020-03-kiso/tohoku-ee-2020-03-kiso-q1-02.png",
+          "page": 2,
+          "box": [
+            72,
+            44,
+            533,
+            689
+          ],
+          "width": 922,
+          "height": 1290,
+          "label": "問題1 電磁気学（PDF 第2页）",
+          "sha256": "0ec2bb0631ad40422d88e56db0ff7e04e1a88fe38e5a8e420ceb1ca56ed1547d"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2020-03-kiso/tohoku-ee-2020-03-kiso-q1-03.png",
+          "page": 3,
+          "box": [
+            73,
+            44,
+            527,
+            464
+          ],
+          "width": 908,
+          "height": 840,
+          "label": "問題1 電磁気学（PDF 第3页）",
+          "sha256": "0c2497f1c390b9288ed5cacfc4bd47504f60e3f9a848c73285538f31fe966365"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2020-03-kiso-q2",
+      "number": "問題2",
+      "title": "驻波与RL脉冲响应",
+      "titleKind": "editorial",
+      "topics": [
+        "電気回路",
+        "驻波与RL脉冲响应"
+      ],
+      "summary": "問題2 電気回路 · PDF 第4至6页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2020-03-kiso/tohoku-ee-2020-03-kiso-q2-01.png",
+          "page": 4,
+          "box": [
+            72,
+            44,
+            532,
+            533
+          ],
+          "width": 920,
+          "height": 978,
+          "label": "問題2 電気回路（PDF 第4页）",
+          "sha256": "a7631afbc722fee13de534df7f724c74920fa4658b1ecda4b3380ac32a34478d"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2020-03-kiso/tohoku-ee-2020-03-kiso-q2-02.png",
+          "page": 5,
+          "box": [
+            72,
+            44,
+            534,
+            533
+          ],
+          "width": 924,
+          "height": 978,
+          "label": "問題2 電気回路（PDF 第5页）",
+          "sha256": "468e12b1a053113c62f04cf3df26e60ba2490f506847b04aa7c067b56e6a7c6e"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2020-03-kiso/tohoku-ee-2020-03-kiso-q2-03.png",
+          "page": 6,
+          "box": [
+            72,
+            45,
+            504,
+            603
+          ],
+          "width": 864,
+          "height": 1116,
+          "label": "問題2 電気回路（PDF 第6页）",
+          "sha256": "609473d5cc206f8784d9b953ceb5e8a7d4fa4c147f276e2e6a0d45d72289b19b"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2020-03-kiso-q3",
+      "number": "問題3",
+      "title": "对称与单调布尔函数",
+      "titleKind": "editorial",
+      "topics": [
+        "情報基礎1",
+        "对称与单调布尔函数"
+      ],
+      "summary": "問題3 情報基礎1 · PDF 第7页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2020-03-kiso/tohoku-ee-2020-03-kiso-q3-01.png",
+          "page": 7,
+          "box": [
+            72,
+            50,
+            533,
+            750
+          ],
+          "width": 922,
+          "height": 1400,
+          "label": "問題3 情報基礎1（PDF 第7页）",
+          "sha256": "9b3944cacb5b1175e935bf3d33970c431102a75f9ccef3ff23b012cf07a80c98"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2020-03-kiso-q4",
+      "number": "問題4",
+      "title": "一维聚类与动态规划",
+      "titleKind": "editorial",
+      "topics": [
+        "情報基礎2",
+        "一维聚类与动态规划"
+      ],
+      "summary": "問題4 情報基礎2 · PDF 第8至10页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2020-03-kiso/tohoku-ee-2020-03-kiso-q4-01.png",
+          "page": 8,
+          "box": [
+            71,
+            85,
+            518,
+            645
+          ],
+          "width": 894,
+          "height": 1120,
+          "label": "問題4 情報基礎2（PDF 第8页）",
+          "sha256": "5ac6291442645ac096abe8b6aa2297a36c0ddf86181e107ba508416627a9d8f7"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2020-03-kiso/tohoku-ee-2020-03-kiso-q4-02.png",
+          "page": 9,
+          "box": [
+            70,
+            84,
+            519,
+            667
+          ],
+          "width": 898,
+          "height": 1166,
+          "label": "問題4 情報基礎2（PDF 第9页）",
+          "sha256": "e4f22f4dfedc0fb810b2857b150f1d19ee4a5c86d5f36a4c66b276c66aff23b1"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2020-03-kiso/tohoku-ee-2020-03-kiso-q4-03.png",
+          "page": 10,
+          "box": [
+            71,
+            84,
+            401,
+            441
+          ],
+          "width": 660,
+          "height": 714,
+          "label": "問題4 情報基礎2（PDF 第10页）",
+          "sha256": "45aa877e7683453f1597d79af7b2ac25b6c914e06312b7de86f6928ec4628a00"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2020-03-kiso-q5",
+      "number": "問題5",
+      "title": "球体滚动与越阶冲量",
+      "titleKind": "editorial",
+      "topics": [
+        "物理基礎",
+        "球体滚动与越阶冲量"
+      ],
+      "summary": "問題5 物理基礎 · PDF 第11至13页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2020-03-kiso/tohoku-ee-2020-03-kiso-q5-01.png",
+          "page": 11,
+          "box": [
+            72,
+            44,
+            534,
+            532
+          ],
+          "width": 924,
+          "height": 976,
+          "label": "問題5 物理基礎（PDF 第11页）",
+          "sha256": "f93c1f554769f90ffea69b2c1acf07096a14602d2e02ffad142094639204dc6d"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2020-03-kiso/tohoku-ee-2020-03-kiso-q5-02.png",
+          "page": 12,
+          "box": [
+            72,
+            45,
+            534,
+            586
+          ],
+          "width": 924,
+          "height": 1082,
+          "label": "問題5 物理基礎（PDF 第12页）",
+          "sha256": "edcf5054bb6213157d7e48fdf249fecc5b4023f9f8b5f8f8399230ac57036313"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2020-03-kiso/tohoku-ee-2020-03-kiso-q5-03.png",
+          "page": 13,
+          "box": [
+            73,
+            45,
+            429,
+            378
+          ],
+          "width": 712,
+          "height": 666,
+          "label": "問題5 物理基礎（PDF 第13页）",
+          "sha256": "38cbe39cce4ef428d242c16c52fa79c56c9b3b2176abfde8d833d6c539b4e77b"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2020-03-kiso-q6",
+      "number": "問題6",
+      "title": "矩阵指数与留数积分",
+      "titleKind": "editorial",
+      "topics": [
+        "数学基礎",
+        "矩阵指数与留数积分"
+      ],
+      "summary": "問題6 数学基礎 · PDF 第14至15页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2020-03-kiso/tohoku-ee-2020-03-kiso-q6-01.png",
+          "page": 14,
+          "box": [
+            73,
+            44,
+            527,
+            673
+          ],
+          "width": 908,
+          "height": 1258,
+          "label": "問題6 数学基礎（PDF 第14页）",
+          "sha256": "bc7efeebe3d8b5157d8c0625bb71ca0a5064c52c066f0f82831819e45966153f"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2020-03-kiso/tohoku-ee-2020-03-kiso-q6-02.png",
+          "page": 15,
+          "box": [
+            72,
+            43,
+            532,
+            679
+          ],
+          "width": 920,
+          "height": 1272,
+          "label": "問題6 数学基礎（PDF 第15页）",
+          "sha256": "7b97ef371de37cff5e29ece90786560547740f8e1abf94001ab48e0369b669a0"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [
+        "tohoku-ee-2020-03-kiso-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "tohoku-ee-2020-03-kiso-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "tohoku-ee-2020-03-kiso-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "tohoku-ee-2020-03-kiso-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "tohoku-ee-2020-03-kiso-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "tohoku-ee-2020-03-kiso-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "tohoku-ee-2020-03-kiso-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "tohoku-ee-2020-03-kiso-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "tohoku-ee-2020-03-kiso-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "tohoku-ee-2020-03-kiso-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "tohoku-ee-2020-03-kiso-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "tohoku-ee-2020-03-kiso-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "tohoku-ee-2020-03-kiso-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [
+        "tohoku-ee-2020-03-kiso-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "questionIds": [
+        "tohoku-ee-2020-03-kiso-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    }
+  ]
+}

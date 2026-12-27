@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "id": "tohoku-ee-2018-08-kiso",
+  "title": "东北大学 · 2018年8月实施 · 基础科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "tohoku-ee-2018-08",
+    "schoolId": "tohoku",
+    "school": "東北大学",
+    "graduate": "工学研究科",
+    "major": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+    "year": 2018,
+    "yearBasis": "exam",
+    "subject": "基礎科目",
+    "originalSubject": "基礎科目",
+    "originalName": "201808kiso.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/3fba1c196e50acce0f2b85cb1d7cd590b84f863bc70d4cd27bdca9afd0ff45fa.pdf",
+    "sha256": "3fba1c196e50acce0f2b85cb1d7cd590b84f863bc70d4cd27bdca9afd0ff45fa",
+    "pageCount": 15,
+    "note": "未附封面，专攻据目录，未推定选答与配分。实施年月按同场首日或题页记录，跨月场次沿用目录月份。保留原文件名，日英同题合并。"
+  },
+  "commonParts": [],
+  "questions": [
+    {
+      "id": "tohoku-ee-2018-08-kiso-q1",
+      "number": "問題1",
+      "title": "气隙磁路的自感互感与储能",
+      "titleKind": "editorial",
+      "topics": [
+        "電磁気学",
+        "气隙磁路的自感互感与储能"
+      ],
+      "summary": "問題1 電磁気学 · PDF 第1至3页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2018-08-kiso/tohoku-ee-2018-08-kiso-q1-01.png",
+          "page": 1,
+          "box": [
+            64,
+            19,
+            546,
+            690
+          ],
+          "width": 964,
+          "height": 1342,
+          "label": "問題1 電磁気学（PDF 第1页）",
+          "sha256": "fcdccc6042ea1bfa298ad7ef0053fa21df6e060975b25a9103cae039378a8d36"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2018-08-kiso/tohoku-ee-2018-08-kiso-q1-02.png",
+          "page": 2,
+          "box": [
+            64,
+            19,
+            545,
+            719
+          ],
+          "width": 962,
+          "height": 1400,
+          "label": "問題1 電磁気学（PDF 第2页）",
+          "sha256": "c7b35017c7d482ed2de3b23c2a0dac41fcbabe7b28cd47843a0c0c88f6a5afc6"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2018-08-kiso/tohoku-ee-2018-08-kiso-q1-03.png",
+          "page": 3,
+          "box": [
+            66,
+            18,
+            487,
+            725
+          ],
+          "width": 842,
+          "height": 1414,
+          "label": "問題1 電磁気学（PDF 第3页）",
+          "sha256": "6c046af4b3d52798de23efe5807f09b7c16de3ecacbc0956b0764b27b5aed81f"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2018-08-kiso-q2",
+      "number": "問題2",
+      "title": "传输线戴维南等效与RC响应",
+      "titleKind": "editorial",
+      "topics": [
+        "電気回路",
+        "传输线戴维南等效与RC响应"
+      ],
+      "summary": "問題2 電気回路 · PDF 第4至5页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2018-08-kiso/tohoku-ee-2018-08-kiso-q2-01.png",
+          "page": 4,
+          "box": [
+            63,
+            26,
+            545,
+            716
+          ],
+          "width": 964,
+          "height": 1380,
+          "label": "問題2 電気回路（PDF 第4页）",
+          "sha256": "3c7e8cebc2db9f090d6e6cdf1f9e57e7f1053da32f7d4478303b8cc82a72cc80"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2018-08-kiso/tohoku-ee-2018-08-kiso-q2-02.png",
+          "page": 5,
+          "box": [
+            65,
+            23,
+            512,
+            731
+          ],
+          "width": 894,
+          "height": 1416,
+          "label": "問題2 電気回路（PDF 第5页）",
+          "sha256": "de029328b46debc07df470d1acae6582af9abe11c2fa1b7abb1215d9bffcf19b"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2018-08-kiso-q3",
+      "number": "問題3",
+      "title": "奇偶及多数函数的自动机",
+      "titleKind": "editorial",
+      "topics": [
+        "情報基礎1",
+        "奇偶及多数函数的自动机"
+      ],
+      "summary": "問題3 情報基礎1 · PDF 第6至7页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2018-08-kiso/tohoku-ee-2018-08-kiso-q3-01.png",
+          "page": 6,
+          "box": [
+            57,
+            53,
+            544,
+            771
+          ],
+          "width": 974,
+          "height": 1436,
+          "label": "問題3 情報基礎1（PDF 第6页）",
+          "sha256": "5730b86dbdc5b1479d098cd37318e885887d08715a0442c9d2b04bc1631edb1e"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2018-08-kiso/tohoku-ee-2018-08-kiso-q3-02.png",
+          "page": 7,
+          "box": [
+            56,
+            53,
+            544,
+            782
+          ],
+          "width": 976,
+          "height": 1458,
+          "label": "問題3 情報基礎1（PDF 第7页）",
+          "sha256": "8e4f079af8bb7e3cc81b115af10afcab8a591914a191265fed936155485e9b1a"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2018-08-kiso-q4",
+      "number": "問題4",
+      "title": "编辑距离与动态规划",
+      "titleKind": "editorial",
+      "topics": [
+        "情報基礎2",
+        "编辑距离与动态规划"
+      ],
+      "summary": "問題4 情報基礎2 · PDF 第8至10页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2018-08-kiso/tohoku-ee-2018-08-kiso-q4-01.png",
+          "page": 8,
+          "box": [
+            63,
+            61,
+            529,
+            685
+          ],
+          "width": 932,
+          "height": 1248,
+          "label": "問題4 情報基礎2（PDF 第8页）",
+          "sha256": "e9dc763b690f46e2b7197c480ca8ac48f27a6c6b28a43604aec036d975487691"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2018-08-kiso/tohoku-ee-2018-08-kiso-q4-02.png",
+          "page": 9,
+          "box": [
+            63,
+            63,
+            530,
+            751
+          ],
+          "width": 934,
+          "height": 1376,
+          "label": "問題4 情報基礎2（PDF 第9页）",
+          "sha256": "3b780832f95e156b41a2f675def0aaf6342bd91a91af5f996d6fc4037fe44e86"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2018-08-kiso/tohoku-ee-2018-08-kiso-q4-03.png",
+          "page": 10,
+          "box": [
+            63,
+            62,
+            505,
+            621
+          ],
+          "width": 884,
+          "height": 1118,
+          "label": "問題4 情報基礎2（PDF 第10页）",
+          "sha256": "7bd6e03e4efe67d8f475843c201e5a2b5d9750bd2e984f1b306f7e2519ccf639"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2018-08-kiso-q5",
+      "number": "問題5",
+      "title": "变质量系统的喷气运动",
+      "titleKind": "editorial",
+      "topics": [
+        "物理基礎",
+        "变质量系统的喷气运动"
+      ],
+      "summary": "問題5 物理基礎 · PDF 第11至13页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2018-08-kiso/tohoku-ee-2018-08-kiso-q5-01.png",
+          "page": 11,
+          "box": [
+            56,
+            52,
+            536,
+            670
+          ],
+          "width": 960,
+          "height": 1236,
+          "label": "問題5 物理基礎（PDF 第11页）",
+          "sha256": "10d1040f032feff7838e99f531dc79d6b7c6887b92c132cfecae6ee73ca10e55"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2018-08-kiso/tohoku-ee-2018-08-kiso-q5-02.png",
+          "page": 12,
+          "box": [
+            56,
+            51,
+            536,
+            696
+          ],
+          "width": 960,
+          "height": 1290,
+          "label": "問題5 物理基礎（PDF 第12页）",
+          "sha256": "ad74bab0b8ad2446ddbdba2a5a71fccecc12730da798c6f36f6efea5185ebf35"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2018-08-kiso/tohoku-ee-2018-08-kiso-q5-03.png",
+          "page": 13,
+          "box": [
+            57,
+            52,
+            410,
+            503
+          ],
+          "width": 706,
+          "height": 902,
+          "label": "問題5 物理基礎（PDF 第13页）",
+          "sha256": "9692b189a16678e77850f4fa4d86701099df67775b1ee954e8c64f21caf6a4bb"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-ee-2018-08-kiso-q6",
+      "number": "問題6",
+      "title": "伽马函数与LU分解",
+      "titleKind": "editorial",
+      "topics": [
+        "数学基礎",
+        "伽马函数与LU分解"
+      ],
+      "summary": "問題6 数学基礎 · PDF 第14至15页。中文题名用于导航，以原题为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/tohoku-ee-2018-08-kiso/tohoku-ee-2018-08-kiso-q6-01.png",
+          "page": 14,
+          "box": [
+            66,
+            26,
+            545,
+            728
+          ],
+          "width": 958,
+          "height": 1404,
+          "label": "問題6 数学基礎（PDF 第14页）",
+          "sha256": "6bf6a7ef0521d31ddb2c6344b61f6d01b3fbb20227bdc27a4f15fd53cc734ccf"
+        },
+        {
+          "src": "assets/question-bank/tohoku-ee-2018-08-kiso/tohoku-ee-2018-08-kiso-q6-02.png",
+          "page": 15,
+          "box": [
+            66,
+            26,
+            546,
+            700
+          ],
+          "width": 960,
+          "height": 1348,
+          "label": "問題6 数学基礎（PDF 第15页）",
+          "sha256": "313ea7951ee006a06f46d8e2ab2007f6b2b9e50720413606f09019f44da18266"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [
+        "tohoku-ee-2018-08-kiso-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "tohoku-ee-2018-08-kiso-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "tohoku-ee-2018-08-kiso-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "tohoku-ee-2018-08-kiso-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "tohoku-ee-2018-08-kiso-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "tohoku-ee-2018-08-kiso-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "tohoku-ee-2018-08-kiso-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "tohoku-ee-2018-08-kiso-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "tohoku-ee-2018-08-kiso-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "tohoku-ee-2018-08-kiso-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "tohoku-ee-2018-08-kiso-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "tohoku-ee-2018-08-kiso-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "tohoku-ee-2018-08-kiso-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [
+        "tohoku-ee-2018-08-kiso-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "questionIds": [
+        "tohoku-ee-2018-08-kiso-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    }
+  ]
+}

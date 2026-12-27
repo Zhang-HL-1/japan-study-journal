@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "id": "tohoku-ee-2020-03-senmon",
+  "title": "东北大学 · 2020年3月实施 · 专门科目",
+  "source": {
+    "kind": "exam",
+    "catalogId": "tohoku-ee-2020-03",
+    "schoolId": "tohoku",
+    "school": "東北大学",
+    "graduate": "工学研究科",
+    "major": "電気エネルギーシステム専攻／通信工学専攻／電子工学専攻",
+    "year": 2020,
+    "yearBasis": "exam",
+    "subject": "専門科目",
+    "originalSubject": "専門科目",
+    "originalName": "202003senmon.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/tohoku/c0d47aa2cf66d180f7ddcb888ae1c642fcbde87e7e5676a2cebe47e367aafba1.pdf",
+    "sha256": "c0d47aa2cf66d180f7ddcb888ae1c642fcbde87e7e5676a2cebe47e367aafba1",
+    "pageCount": 13,
+    "note": "未附封面，专攻据目录，未推定选答与配分。实施年月按同场首日或题页记录，跨月场次沿用目录月份。保留原文件名，日英同题合并。"
+  },
+  "renderScale": 2,
+  "commonRegions": [],
+  "questions": [
+    {
+      "id": "tohoku-ee-2020-03-senmon-q1",
+      "number": "問題1",
+      "title": "磁共能与反馈稳定性",
+      "titleKind": "editorial",
+      "topics": [
+        "電気工学",
+        "磁共能与反馈稳定性"
+      ],
+      "summary": "問題1 電気工学 · PDF 第1至3页。中文题名用于导航，以原题为准。",
+      "regions": [
+        {
+          "page": 1,
+          "box": [
+            72,
+            42,
+            536,
+            692
+          ],
+          "label": "問題1 電気工学（PDF 第1页）"
+        },
+        {
+          "page": 2,
+          "box": [
+            71,
+            42,
+            533,
+            762
+          ],
+          "label": "問題1 電気工学（PDF 第2页）"
+        },
+        {
+          "page": 3,
+          "box": [
+            73,
+            42,
+            515,
+            738
+          ],
+          "label": "問題1 電気工学（PDF 第3页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      }
+    },
+    {
+      "id": "tohoku-ee-2020-03-senmon-q2",
+      "number": "問題2",
+      "title": "相位调制与贝塞尔边带",
+      "titleKind": "editorial",
+      "topics": [
+        "通信工学",
+        "相位调制与贝塞尔边带"
+      ],
+      "summary": "問題2 通信工学 · PDF 第4至5页。中文题名用于导航，以原题为准。",
+      "regions": [
+        {
+          "page": 4,
+          "box": [
+            72,
+            42,
+            537,
+            583
+          ],
+          "label": "問題2 通信工学（PDF 第4页）"
+        },
+        {
+          "page": 5,
+          "box": [
+            72,
+            42,
+            534,
+            583
+          ],
+          "label": "問題2 通信工学（PDF 第5页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      }
+    },
+    {
+      "id": "tohoku-ee-2020-03-senmon-q3",
+      "number": "問題3",
+      "title": "半导体漂移与扩散",
+      "titleKind": "editorial",
+      "topics": [
+        "電子工学",
+        "半导体漂移与扩散"
+      ],
+      "summary": "問題3 電子工学 · PDF 第6至7页。中文题名用于导航，以原题为准。",
+      "regions": [
+        {
+          "page": 6,
+          "box": [
+            72,
+            42,
+            533,
+            471
+          ],
+          "label": "問題3 電子工学（PDF 第6页）"
+        },
+        {
+          "page": 7,
+          "box": [
+            72,
+            43,
+            534,
+            714
+          ],
+          "label": "問題3 電子工学（PDF 第7页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      }
+    },
+    {
+      "id": "tohoku-ee-2020-03-senmon-q4",
+      "number": "問題4",
+      "title": "全加器与寄存器时序",
+      "titleKind": "editorial",
+      "topics": [
+        "計算機1",
+        "全加器与寄存器时序"
+      ],
+      "summary": "問題4 計算機1 · PDF 第8页。中文题名用于导航，以原题为准。",
+      "regions": [
+        {
+          "page": 8,
+          "box": [
+            71,
+            42,
+            532,
+            766
+          ],
+          "label": "問題4 計算機1（PDF 第8页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      }
+    },
+    {
+      "id": "tohoku-ee-2020-03-senmon-q5",
+      "number": "問題5",
+      "title": "递归求值与栈空间",
+      "titleKind": "editorial",
+      "topics": [
+        "計算機2",
+        "递归求值与栈空间"
+      ],
+      "summary": "問題5 計算機2 · PDF 第9至10页。中文题名用于导航，以原题为准。",
+      "regions": [
+        {
+          "page": 9,
+          "box": [
+            73,
+            48,
+            533,
+            567
+          ],
+          "label": "問題5 計算機2（PDF 第9页）"
+        },
+        {
+          "page": 10,
+          "box": [
+            73,
+            48,
+            531,
+            646
+          ],
+          "label": "問題5 計算機2（PDF 第10页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      }
+    },
+    {
+      "id": "tohoku-ee-2020-03-senmon-q6",
+      "number": "問題6",
+      "title": "有限势壁与束缚态阈值",
+      "titleKind": "editorial",
+      "topics": [
+        "物理専門",
+        "有限势壁与束缚态阈值"
+      ],
+      "summary": "問題6 物理専門 · PDF 第11至13页。中文题名用于导航，以原题为准。",
+      "regions": [
+        {
+          "page": 11,
+          "box": [
+            72,
+            71,
+            534,
+            715
+          ],
+          "label": "問題6 物理専門（PDF 第11页）"
+        },
+        {
+          "page": 12,
+          "box": [
+            72,
+            72,
+            534,
+            704
+          ],
+          "label": "問題6 物理専門（PDF 第12页）"
+        },
+        {
+          "page": 13,
+          "box": [
+            73,
+            70,
+            418,
+            450
+          ],
+          "label": "問題6 物理専門（PDF 第13页）"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-26",
+        "notes": "核对题号、分野、条件、续页、图表和译文，按原卷大题合并。"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [
+        "tohoku-ee-2020-03-senmon-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [
+        "tohoku-ee-2020-03-senmon-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [
+        "tohoku-ee-2020-03-senmon-q1"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [
+        "tohoku-ee-2020-03-senmon-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [
+        "tohoku-ee-2020-03-senmon-q2"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "tohoku-ee-2020-03-senmon-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "tohoku-ee-2020-03-senmon-q3"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "tohoku-ee-2020-03-senmon-q4"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "tohoku-ee-2020-03-senmon-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "tohoku-ee-2020-03-senmon-q5"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "tohoku-ee-2020-03-senmon-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "tohoku-ee-2020-03-senmon-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "tohoku-ee-2020-03-senmon-q6"
+      ],
+      "common": false,
+      "excluded": "裁框外仅页边空白。",
+      "reviewed": true
+    }
+  ]
+}

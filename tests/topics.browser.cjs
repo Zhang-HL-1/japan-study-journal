@@ -405,7 +405,12 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     assert.match(m.url(), /kobe-ee-2026-math/);
     await m.goto(origin + '/report.html?school=tohoku');
     await m.waitForSelector('#new-subject');
-    assert.equal(await m.locator('.tohoku-era').count(), 5);
+    assert.equal(await m.locator('.tohoku-era').count(), 6);
+    assert.match(await m.innerText('#tohoku-six .tohoku-count'), /96 题.*514 小问/);
+    assert.equal(await m.locator('#six-subject option').count(), 13);
+    await m.selectOption('#late-subject', '12');
+    await m.selectOption('#late-second', '36');
+    assert.match(await m.innerText('#tohoku-late .tohoku-count'), /7 场.*28 题/);
     assert.equal(await m.locator('#new-subject option').count(), 27);
     await m.selectOption('#new-subject', '135');
     assert.match(await m.innerText('#tohoku-new .tohoku-count'), /12 题.*71 小问/);
@@ -421,7 +426,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     assert.equal(await m.locator('#archive-years details:visible').count(), 5);
     assert.equal(await m.evaluate(() => document.documentElement.scrollWidth), 390);
     await m.getByRole('button', { name: '只看旧制' }).click();
-    assert.equal(await m.locator('.tohoku-era').count(), 4);
+    assert.equal(await m.locator('.tohoku-era').count(), 5);
     await m.getByRole('button', { name: '只看新制' }).click();
     assert.equal(await m.locator('.tohoku-era').count(), 1);
     await m.locator('#new-topics summary').first().click();
