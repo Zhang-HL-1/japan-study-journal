@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "id": "kobe-ee-2020-kairo",
+ "title": "神户大学 · 2020 入学年度 · 电气回路与电子回路",
+ "source": {
+  "kind": "exam",
+  "catalogId": "kobe-ee-2020",
+  "schoolId": "kobe",
+  "school": "神戸大学",
+  "graduate": "工学研究科",
+  "major": "電気電子工学専攻",
+  "year": 2020,
+  "yearBasis": "academic",
+  "subject": "电气回路与电子回路",
+  "originalSubject": "電気回路・電子回路",
+  "originalName": "kairo-2020.pdf",
+  "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/d0e635a549efd58bc055574113b71c0112de51480b7539be31387c70cc1f86ba.pdf",
+  "sha256": "d0e635a549efd58bc055574113b71c0112de51480b7539be31387c70cc1f86ba",
+  "pageCount": 2,
+  "note": "来自既有过去问目录。2020 为入学年度，原卷未标实际考试日期，不推断实施年份。"
+ },
+ "renderScale": 2.5,
+ "commonRegions": [
+  {
+   "page": 1,
+   "box": [
+    36,
+    25,
+    560,
+    146
+   ],
+   "label": "卷首与答题说明"
+  }
+ ],
+ "questions": [
+  {
+   "id": "kobe-ee-2020-kairo-q1",
+   "number": "問題 (A)",
+   "title": "变压器耦合与交流电桥的诺顿等效",
+   "titleKind": "editorial",
+   "topics": [
+    "变压器",
+    "互感",
+    "诺顿等效",
+    "最大功率"
+   ],
+   "summary": "注意同名端标记和端口电流方向，末问限制负载为纯电阻。",
+   "regions": [
+    {
+     "page": 1,
+     "box": [
+      36,
+      158,
+      560,
+      804
+     ],
+     "label": "問題 (A) · 第 1 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  },
+  {
+   "id": "kobe-ee-2020-kairo-q2",
+   "number": "問題 (B)",
+   "title": "小信号模型、负反馈与数字电路三选二",
+   "titleKind": "editorial",
+   "topics": [
+    "小信号等效",
+    "负反馈",
+    "运算放大器",
+    "CMOS",
+    "NAND",
+    "NOR"
+   ],
+   "summary": "第 (1) 至 (3) 组选两组，多答扣分。各组分别有 3、4、4 问。",
+   "regions": [
+    {
+     "page": 2,
+     "box": [
+      36,
+      115,
+      560,
+      754
+     ],
+     "label": "問題 (B) · 第 2 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  }
+ ],
+ "coverage": [
+  {
+   "page": 1,
+   "common": true,
+   "questionIds": [
+    "kobe-ee-2020-kairo-q1"
+   ],
+   "excluded": "页边留白、重复页眉和扫描杂点。",
+   "reviewed": true
+  },
+  {
+   "page": 2,
+   "common": false,
+   "questionIds": [
+    "kobe-ee-2020-kairo-q2"
+   ],
+   "excluded": "页边留白、重复页眉和扫描杂点。",
+   "reviewed": true
+  }
+ ]
+}

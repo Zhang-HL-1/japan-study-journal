@@ -960,8 +960,8 @@ test('a choose-two question weights the parts inside each admissible pair', () =
 test('Kobe EE 2019–2021 ratings stay inside this batch and keep the 1997 fragment', () => {
   const years = {
     2021: ['bussei', 'denjiki', 'denryoku', 'it', 'kairo', 'math', 'ronri', 'ryoushi', 'seigyo'],
-    2020: ['bussei', 'denjiki', 'denryoku', 'it', 'ronri', 'seigyo'],
-    2019: ['denjiki', 'denryoku', 'it', 'kairo', 'ryoushi', 'seigyo'],
+    2020: ['bussei', 'denjiki', 'denryoku', 'it', 'ronri', 'seigyo', 'math', 'kairo', 'ryoushi'],
+    2019: ['denjiki', 'denryoku', 'it', 'kairo', 'ryoushi', 'seigyo', 'math', 'bussei', 'ronri'],
   };
   for (const [year, suffixes] of Object.entries(years)) {
     const id = `kobe-ee-${year}`;
@@ -1013,9 +1013,9 @@ test('Kobe EE 2019–2021 ratings stay inside this batch and keep the 1997 fragm
     assert.match(raw.selection, /不套用其他入学年度/);
   }
   assert.deepEqual(difficulty.summarize(ratings['kobe-ee-2020']).subjects.map(subject => difficulty.format(subject.score)),
-    ['3.6/10', '3.4/10', '4.2/10', '4.7/10', '4.7/10', '4.3/10']);
+    ['3.6/10', '3.4/10', '4.2/10', '4.7/10', '4.7/10', '4.3/10', '4.2/10', '3.5/10', '3.3/10']);
   assert.deepEqual(difficulty.summarize(ratings['kobe-ee-2019']).subjects.map(subject => difficulty.format(subject.score)),
-    ['3.6/10', '4.4/10', '3.5/10', '3.4/10', '5.1/10', '5/10']);
+    ['3.6/10', '4.4/10', '3.5/10', '3.4/10', '5.1/10', '5/10', '4.3/10', '2.7/10', '5.1/10']);
   const high = ratings['kobe-ee-2019'].questions['kobe-ee-2019-seigyo-q1'].parts.find(([label]) => label === '3.');
   assert.equal(high[1], 7.5);
   assert.match(ratings['tus-electrical-1997-general'].unratedQuestions['tus-electrical-1997-general-denshi-logic-fragment'], /卡诺图表体缺损/);
@@ -1076,14 +1076,14 @@ test('Kobe EE 2008–2015 rate every collected booklet and leave the whole-exam 
   const batches = {
     2008: [['ryoushi', 'bussei'], [10, 5, 16], ['3.5/10', '2.7/10']],
     2009: [['kairo', 'denjiki', 'ryoushi', 'bussei'], [4, 3, 8, 3, 9, 4, 10], ['4.3/10', '3.1/10', '3.4/10', '2.7/10']],
-    2013: [['math', 'kairo', 'denjiki', 'ryoushi', 'bussei', 'seigyo', 'ronri', 'it'],
-      [2, 3, 3, 2, 10, 9, 7, 3, 8, 12, 10, 3, 4, 1, 2, 3, 3],
-      ['3.7/10', '3/10', '3/10', '3.2/10', '2.3/10', '4/10', '4.4/10', '3.6/10']],
+    2013: [['math', 'kairo', 'denjiki', 'ryoushi', 'bussei', 'seigyo', 'ronri', 'it', 'denryoku'],
+      [2, 3, 3, 2, 10, 9, 7, 3, 8, 12, 10, 3, 4, 1, 2, 3, 3, 6, 8],
+      ['3.7/10', '3/10', '3/10', '3.2/10', '2.3/10', '4/10', '4.4/10', '3.6/10', '3.5/10']],
     2014: [['math', 'kairo', 'denjiki', 'ryoushi', 'bussei', 'denryoku', 'seigyo', 'ronri', 'it'],
       [2, 2, 3, 3, 9, 8, 8, 3, 10, 14, 14, 5, 6, 3, 4, 4, 3, 1, 1, 1, 1, 1, 1],
       ['3.7/10', '3.1/10', '3.6/10', '3.3/10', '2.4/10', '2.7/10', '4.6/10', '4/10', '3.7/10']],
-    2015: [['denjiki', 'bussei', 'denryoku', 'seigyo', 'it'], [8, 3, 17, 8, 1, 5, 5, 4, 3, 3, 3],
-      ['3.1/10', '2.3/10', '2.6/10', '4.7/10', '3.3/10']],
+    2015: [['denjiki', 'bussei', 'denryoku', 'seigyo', 'it', 'math', 'kairo', 'ronri', 'ryoushi'], [8, 3, 17, 8, 1, 5, 5, 4, 3, 3, 3, 2, 2, 2, 3, 7, 7, 2, 2, 10],
+      ['3.1/10', '2.3/10', '2.6/10', '4.7/10', '3.3/10', '3.9/10', '3.7/10', '4.9/10', '3.6/10']],
   };
   for (const [year, [suffixes, partCounts, subjectScores]] of Object.entries(batches)) {
     const id = `kobe-ee-${year}`;

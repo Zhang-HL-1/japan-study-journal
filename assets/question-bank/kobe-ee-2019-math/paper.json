@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "kobe-ee-2019-math",
+  "title": "神户大学 · 2019 入学年度 · 数学",
+  "source": {
+    "kind": "exam",
+    "catalogId": "kobe-ee-2019",
+    "schoolId": "kobe",
+    "school": "神戸大学",
+    "graduate": "工学研究科",
+    "major": "電気電子工学専攻",
+    "year": 2019,
+    "yearBasis": "academic",
+    "subject": "数学",
+    "originalSubject": "数学",
+    "originalName": "math-31.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/ff708879cc8a88a8c89301f176792bab56146daa20d390366afec50834b25ff3.pdf",
+    "sha256": "ff708879cc8a88a8c89301f176792bab56146daa20d390366afec50834b25ff3",
+    "pageCount": 2,
+    "note": "来自既有过去问目录。2019 为入学年度，原卷未标实际考试日期，不推断实施年份。"
+  },
+  "commonParts": [
+    {
+      "src": "assets/question-bank/kobe-ee-2019-math/common-01.png",
+      "page": 1,
+      "box": [
+        36,
+        160,
+        559,
+        430
+      ],
+      "width": 1308,
+      "height": 675,
+      "label": "卷首与答题说明",
+      "sha256": "67a2e06b8280fb5eb9dca50688024858bb1f8cac742a644eaae29e0cdfcb79ac"
+    }
+  ],
+  "questions": [
+    {
+      "id": "kobe-ee-2019-math-q1",
+      "number": "1.",
+      "title": "三角域积分与循环矩阵的幂",
+      "titleKind": "editorial",
+      "topics": [
+        "二重积分",
+        "特征值",
+        "矩阵幂"
+      ],
+      "summary": "选择积分次序，另求带参数循环矩阵的幂的谱。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kobe-ee-2019-math/kobe-ee-2019-math-q1-01.png",
+          "page": 2,
+          "box": [
+            36,
+            84,
+            559,
+            218
+          ],
+          "width": 1308,
+          "height": 335,
+          "label": "1. · 第 2 页",
+          "sha256": "ecd076b62fb0cce9e92aa5e44b716f9cc2fa0028245183340e35545d6b0ab9d9"
+        }
+      ]
+    },
+    {
+      "id": "kobe-ee-2019-math-q2",
+      "number": "2.",
+      "title": "调和共轭与偏心圆积分",
+      "titleKind": "editorial",
+      "topics": [
+        "柯西黎曼条件",
+        "留数定理"
+      ],
+      "summary": "构造解析函数，再对其倒数计算偏心围道积分。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kobe-ee-2019-math/kobe-ee-2019-math-q2-01.png",
+          "page": 2,
+          "box": [
+            36,
+            222,
+            559,
+            377
+          ],
+          "width": 1308,
+          "height": 388,
+          "label": "2. · 第 2 页",
+          "sha256": "adf3581cd88dfbd858684913c2fa56209c800df02a165eab0c8c8730dabd92fa"
+        }
+      ]
+    },
+    {
+      "id": "kobe-ee-2019-math-q3",
+      "number": "3.",
+      "title": "收缩矩形脉冲与正弦积分",
+      "titleKind": "editorial",
+      "topics": [
+        "傅里叶变换",
+        "逐点极限",
+        "反演公式"
+      ],
+      "summary": "分别固定频率与脉冲参数求变换的极限，再通过反演计算反常积分。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kobe-ee-2019-math/kobe-ee-2019-math-q3-01.png",
+          "page": 2,
+          "box": [
+            36,
+            385,
+            559,
+            539
+          ],
+          "width": 1308,
+          "height": 386,
+          "label": "3. · 第 2 页",
+          "sha256": "0c0b98d6746f395d724f2740164aa0c58745fc0a5d93e2b951819e9194e3a9e2"
+        }
+      ]
+    },
+    {
+      "id": "kobe-ee-2019-math-q4",
+      "number": "4.",
+      "title": "旋转矩阵与非齐次线性系统",
+      "titleKind": "editorial",
+      "topics": [
+        "矩阵指数",
+        "常微分方程"
+      ],
+      "summary": "用指数矩阵消去齐次项，由终点条件反求驱动向量。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kobe-ee-2019-math/kobe-ee-2019-math-q4-01.png",
+          "page": 2,
+          "box": [
+            36,
+            546,
+            559,
+            757
+          ],
+          "width": 1308,
+          "height": 528,
+          "label": "4. · 第 2 页",
+          "sha256": "cf5dd73ffc2178e163ce86e9a68c49163963d9f64bf4a52544776d02ba7259f6"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "common": true,
+      "questionIds": [],
+      "excluded": "页边留白、重复页眉和扫描杂点。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "common": false,
+      "questionIds": [
+        "kobe-ee-2019-math-q1",
+        "kobe-ee-2019-math-q2",
+        "kobe-ee-2019-math-q3",
+        "kobe-ee-2019-math-q4"
+      ],
+      "excluded": "页边留白、重复页眉和扫描杂点。",
+      "reviewed": true
+    }
+  ]
+}

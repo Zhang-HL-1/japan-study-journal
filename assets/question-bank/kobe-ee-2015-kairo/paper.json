@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "id": "kobe-ee-2015-kairo",
+  "title": "神户大学 · 2015 入学年度 · 电气回路与电子回路",
+  "source": {
+    "kind": "exam",
+    "catalogId": "kobe-ee-2015",
+    "schoolId": "kobe",
+    "school": "神戸大学",
+    "graduate": "工学研究科",
+    "major": "電気電子工学専攻",
+    "year": 2015,
+    "yearBasis": "academic",
+    "subject": "电气回路与电子回路",
+    "originalSubject": "電気回路・電子回路",
+    "originalName": "kairo-27.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/fd36eabaefc9ecd530999c6cf6a18ceb4abd549727a265fe996f972b83f91715.pdf",
+    "sha256": "fd36eabaefc9ecd530999c6cf6a18ceb4abd549727a265fe996f972b83f91715",
+    "pageCount": 2,
+    "note": "来自既有过去问目录。2015 为入学年度，原卷未标实际考试日期，不推断实施年份。"
+  },
+  "commonParts": [
+    {
+      "src": "assets/question-bank/kobe-ee-2015-kairo/common-01.png",
+      "page": 1,
+      "box": [
+        36,
+        16,
+        559,
+        133
+      ],
+      "width": 1308,
+      "height": 293,
+      "label": "卷首与答题说明",
+      "sha256": "5555d29007dad5be616341b0b7d4001e80ec34df9af23c7adca073e47d23a7c4"
+    }
+  ],
+  "questions": [
+    {
+      "id": "kobe-ee-2015-kairo-q1",
+      "number": "問題 (A)",
+      "title": "交流电桥的端口等效与 RC 开关暂态",
+      "titleKind": "editorial",
+      "topics": [
+        "戴维南等效",
+        "最大功率",
+        "RC暂态"
+      ],
+      "summary": "按三位有效数字限制计算，再分别分析闭合与断开的初始状态。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kobe-ee-2015-kairo/kobe-ee-2015-kairo-q1-01.png",
+          "page": 1,
+          "box": [
+            36,
+            145,
+            559,
+            780
+          ],
+          "width": 1308,
+          "height": 1588,
+          "label": "問題 (A) · 第 1 页",
+          "sha256": "e1f6199c9112345e3b426b328fc581df01718e00ccd395b1e4bd39ce3775912d"
+        }
+      ]
+    },
+    {
+      "id": "kobe-ee-2015-kairo-q2",
+      "number": "問題 (B)",
+      "title": "运放减法器与 CMOS 反相器",
+      "titleKind": "editorial",
+      "topics": [
+        "运算放大器",
+        "差动放大",
+        "CMOS",
+        "反相器"
+      ],
+      "summary": "先设计减法电路，再解释直流放大、器件特性和逻辑电平转移。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kobe-ee-2015-kairo/kobe-ee-2015-kairo-q2-01.png",
+          "page": 2,
+          "box": [
+            36,
+            103,
+            559,
+            491
+          ],
+          "width": 1308,
+          "height": 971,
+          "label": "問題 (B) · 第 2 页",
+          "sha256": "eef776b970ab9a2c8767105375688ddf8157f12caf066ebb0f6922edc5a52a82"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "common": true,
+      "questionIds": [
+        "kobe-ee-2015-kairo-q1"
+      ],
+      "excluded": "页边留白、重复页眉和扫描杂点。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "common": false,
+      "questionIds": [
+        "kobe-ee-2015-kairo-q2"
+      ],
+      "excluded": "页边留白、重复页眉和扫描杂点。",
+      "reviewed": true
+    }
+  ]
+}
