@@ -25,6 +25,9 @@ test('Pages staging keeps local assets and rewrites shared and collected parts a
   write(nagoyaImage, bytes);
   write(nitechImage, bytes);
   write(localImage, bytes);
+  write('docs/screenshots/example.png', bytes);
+  write('docs/example.png', bytes);
+  write('docs/screenshots/example.md', 'notes');
   write('assets/question-bank/osaka-example/paper.json', JSON.stringify({
     commonParts: [{ src: image, sha256: hash }],
     questions: [{ id: 'original-q1', parts: [{ src: image, sha256: hash }] }],
@@ -46,6 +49,9 @@ test('Pages staging keeps local assets and rewrites shared and collected parts a
   write('inventory.json', JSON.stringify({ schemaVersion: 1, images: { [image]: hash, [nagoyaImage]: hash, [nitechImage]: hash } }));
 
   assert.equal(stagePages(root, inventory).hostedImages, 3);
+  assert.equal(fs.existsSync(path.join(root, 'docs/screenshots/example.png')), false);
+  assert.equal(fs.existsSync(path.join(root, 'docs/example.png')), true);
+  assert.equal(fs.existsSync(path.join(root, 'docs/screenshots/example.md')), true);
   for (const file of [image, nagoyaImage, nitechImage]) assert.equal(fs.existsSync(path.join(root, file)), false);
   assert.deepEqual(fs.readFileSync(path.join(root, localImage)), bytes);
   const paper = JSON.parse(fs.readFileSync(path.join(root, 'assets/question-bank/osaka-example/paper.json')));

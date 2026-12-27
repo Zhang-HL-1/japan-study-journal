@@ -6,6 +6,8 @@
 
 [主站发布工作流](../.github/workflows/pages.yml) 从当前 Git 提交生成独立的发布目录。它仅在副本中把对应的题图地址换成独立题图站点的地址，并移出这批 PNG。逐题页面、题号、资源哈希及浏览器记录键保持原值。主站上传前校验题图哈希清单，超过 900 MB 时中止。
 
+发布副本还移除 `docs/screenshots/` 直接目录中的 PNG。这些是 PR 和开发说明截图，仅保留在 Git 中。文档和 PR 应使用仓库链接。原题图、网站插图及 PDF 不受此规则影响。
+
 ## 首次启用
 
 1. 在[题图仓库的 Pages 设置](https://github.com/Zhang-HL-1/japan-study-journal-question-images/settings/pages) 选 **Deploy from a branch**、`main`、`/ (root)`。

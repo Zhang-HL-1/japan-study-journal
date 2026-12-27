@@ -288,7 +288,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     assert.equal(await m.locator('.hokkaido-era').count(), 6);
     assert.equal(await m.locator('#summary > details a[href^="compare"]').count(), 5);
     assert.match(await m.innerText('#hokkaido-d'), /2016、2012 · 10 题/);
-    assert.match(await m.innerText('#hokkaido-a'), /108 个小问 · 最高 5.5/);
+    assert.match(await m.innerText('#hokkaido-a'), /146 个小问 · 最高 5.5/);
     await m.click('#hokkaido-old');
     assert.equal(await m.locator('.hokkaido-era').count(), 4);
     await m.click('#hokkaido-e-subjects button');
@@ -305,10 +305,11 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     assert.ok(await m.isDisabled('#hokkaido-b-2'));
     await m.reload();
     await m.waitForSelector('#hokkaido-a-1:checked');
-    assert.match(await m.innerText('#hokkaido-a .hokkaido-count'), /9 题 · 已练 0 题 · 57 个小问/);
-    assert.match(await m.innerText('#hokkaido-b .hokkaido-count'), /6 题/);
+    assert.match(await m.innerText('#hokkaido-a .hokkaido-count'), /12 题 · 已练 0 题 · 76 个小问/);
+    assert.match(await m.innerText('#hokkaido-b .hokkaido-count'), /8 题/);
     await m.click('#hokkaido-a .ee-comparison summary');
-    assert.equal(await m.locator('#hokkaido-a tbody a').count(), 9);
+    assert.equal(await m.locator('#hokkaido-a tbody a').count(), 12);
+    assert.match(await m.innerText('#hokkaido-a'), /2022 应用数学/);
     await m.locator('#hokkaido-a-subjects summary').first().click();
     assert.match(await m.innerText('#hokkaido-a-subjects'), /链式求导/);
     assert.equal(await m.evaluate(() => document.documentElement.scrollWidth), 390);

@@ -92,7 +92,7 @@
     button.focus({ preventScroll: true });
   });
 
-  fetch('data/coverage.json?v=20261227-ut').then(r => {
+  fetch('data/coverage.json?v=20261227-ho').then(r => {
     if (!r.ok) throw new Error('coverage');
     return r.json();
   }).then(json => {

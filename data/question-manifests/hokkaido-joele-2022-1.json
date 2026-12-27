@@ -1,0 +1,257 @@
+{
+ "schemaVersion": 1,
+ "id": "hokkaido-joele-2022-1",
+ "title": "北海道大学 · 2022 入学年度 · 情報エレクトロニクスコース（専門科目1）",
+ "source": {
+  "kind": "exam",
+  "catalogId": "hokkaido-joele-2022",
+  "schoolId": "hokkaido",
+  "school": "北海道大学",
+  "graduate": "情報科学院",
+  "major": "情報科学専攻／情報エレクトロニクスコース",
+  "year": 2022,
+  "yearBasis": "academic",
+  "subject": "専門科目1",
+  "originalSubject": "専門科目1",
+  "originalName": "R4情報エレクトロニクス1.pdf",
+  "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/hokkaido/b27c2d024aaefcff9b4859ec2a4f153ce14d58fcd7e595f3a001b72296a1ac23.pdf",
+  "sha256": "b27c2d024aaefcff9b4859ec2a4f153ce14d58fcd7e595f3a001b72296a1ac23",
+  "pageCount": 6,
+  "note": "据封面令和3年8月19日 10:00–12:00，按目录归入 2022 入学年度。封面所述 7 枚含白纸，PDF 为封面及 [1]–[5] 各一页。五选3，未印配分。"
+ },
+ "renderScale": 2.5,
+ "commonRegions": [
+  {
+   "page": 1,
+   "box": [
+    100,
+    54,
+    476,
+    265
+   ],
+   "label": "考试名称、科目与日期"
+  },
+  {
+   "page": 1,
+   "box": [
+    62,
+    273,
+    545,
+    820
+   ],
+   "label": "受験上の注意"
+  }
+ ],
+ "questions": [
+  {
+   "id": "hokkaido-joele-2022-1-q1",
+   "number": "[1]",
+   "title": "应用数学：欧拉方程与分段函数变换，矩阵或向量场二选一",
+   "titleKind": "editorial",
+   "topics": [
+    "常微分方程",
+    "拉普拉斯变换",
+    "矩阵对角化",
+    "正交矩阵",
+    "向量分析"
+   ],
+   "summary": "前两问共答，随后从 3（矩阵）和 4（向量场）中任选一组，每组两问。",
+   "regions": [
+    {
+     "page": 2,
+     "box": [
+      66,
+      70,
+      529,
+      738
+     ],
+     "label": "[1] · PDF 第 2 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "对照原卷逐张核对原题号、题内选答、小问、公式与图表边缘。"
+   }
+  },
+  {
+   "id": "hokkaido-joele-2022-1-q2",
+   "number": "[2]",
+   "title": "半导体器件：光生电流与 MOSFET 跨导",
+   "titleKind": "editorial",
+   "topics": [
+    "pn结",
+    "能带图",
+    "光电二极管",
+    "MOSFET"
+   ],
+   "summary": "从载流子统计和结势垒转到光照短路，再分析反型层与器件尺寸。",
+   "regions": [
+    {
+     "page": 3,
+     "box": [
+      66,
+      48,
+      537,
+      784
+     ],
+     "label": "[2] · PDF 第 3 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "对照原卷逐张核对原题号、题内选答、小问、公式与图表边缘。"
+   }
+  },
+  {
+   "id": "hokkaido-joele-2022-1-q3",
+   "number": "[3]",
+   "title": "电磁气学：径向介电常数与圆环电流",
+   "titleKind": "editorial",
+   "topics": [
+    "静电场",
+    "电介质",
+    "球形电容器",
+    "毕奥萨伐尔定律",
+    "磁力矩"
+   ],
+   "summary": "从电势求场，反求球形介质分布，再分析圆环轴向场与外场力矩。",
+   "regions": [
+    {
+     "page": 4,
+     "box": [
+      66,
+      68,
+      526,
+      769
+     ],
+     "label": "[3] · PDF 第 4 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "对照原卷逐张核对原题号、题内选答、小问、公式与图表边缘。"
+   }
+  },
+  {
+   "id": "hokkaido-joele-2022-1-q4",
+   "number": "[4]",
+   "title": "电气回路：梯形网络开短路与级联",
+   "titleKind": "editorial",
+   "topics": [
+    "交流阻抗",
+    "二端口网络",
+    "传输矩阵"
+   ],
+   "summary": "由单节开路、短路条件确定四个端口比值，再处理两节与三节级联。",
+   "regions": [
+    {
+     "page": 5,
+     "box": [
+      66,
+      73,
+      521,
+      774
+     ],
+     "label": "[4] · PDF 第 5 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "对照原卷逐张核对原题号、题内选答、小问、公式与图表边缘。"
+   }
+  },
+  {
+   "id": "hokkaido-joele-2022-1-q5",
+   "number": "[5]",
+   "title": "电子回路：达林顿连接与电压跟随器",
+   "titleKind": "editorial",
+   "topics": [
+    "双极型晶体管",
+    "达林顿连接",
+    "运算放大器",
+    "负反馈"
+   ],
+   "summary": "比较同型与互补管电流路径，分析同相放大器在极限阻值下的端口特性。",
+   "regions": [
+    {
+     "page": 6,
+     "box": [
+      66,
+      63,
+      520,
+      761
+     ],
+     "label": "[5] · PDF 第 6 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "对照原卷逐张核对原题号、题内选答、小问、公式与图表边缘。"
+   }
+  }
+ ],
+ "coverage": [
+  {
+   "page": 1,
+   "common": true,
+   "questionIds": [],
+   "excluded": "页边空白。",
+   "reviewed": true
+  },
+  {
+   "page": 2,
+   "common": false,
+   "questionIds": [
+    "hokkaido-joele-2022-1-q1"
+   ],
+   "excluded": "页边空白与扫描杂点。",
+   "reviewed": true
+  },
+  {
+   "page": 3,
+   "common": false,
+   "questionIds": [
+    "hokkaido-joele-2022-1-q2"
+   ],
+   "excluded": "页边空白与扫描杂点。",
+   "reviewed": true
+  },
+  {
+   "page": 4,
+   "common": false,
+   "questionIds": [
+    "hokkaido-joele-2022-1-q3"
+   ],
+   "excluded": "页边空白与扫描杂点。",
+   "reviewed": true
+  },
+  {
+   "page": 5,
+   "common": false,
+   "questionIds": [
+    "hokkaido-joele-2022-1-q4"
+   ],
+   "excluded": "页边空白与扫描杂点。",
+   "reviewed": true
+  },
+  {
+   "page": 6,
+   "common": false,
+   "questionIds": [
+    "hokkaido-joele-2022-1-q5"
+   ],
+   "excluded": "页边空白与扫描杂点。",
+   "reviewed": true
+  }
+ ]
+}

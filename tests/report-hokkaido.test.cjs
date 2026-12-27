@@ -5,12 +5,12 @@ const index = require('../data/topics/topic-index.json');
 const papers = require('../data/difficulty/ratings.json').papers;
 const bank = index.questions.filter(r => index.papers[r.p].schoolId === 'hokkaido');
 
-test('北大六个入学年度十一册只统计一次，2016 仅第二册', () => {
+test('北大七个入学年度十三册只统计一次，2016 仅第二册', () => {
   const parts = [];
   const rows = books.flatMap(book => sample(book, bank, []));
   assert.deepEqual(rows.map(r => r.q).sort(), bank.map(r => r.q).sort());
-  assert.equal(rows.length, 67);
-  assert.equal(new Set(rows.map(r => r.p)).size, 11);
+  assert.equal(rows.length, 77);
+  assert.equal(new Set(rows.map(r => r.p)).size, 13);
   for (const book of books) {
     for (const year of book.years) {
       const id = 'hokkaido-joele-' + year + '-' + book.volume;
@@ -31,9 +31,9 @@ test('北大六个入学年度十一册只统计一次，2016 仅第二册', () 
       }
     }
   }
-  assert.equal(parts.length, 415);
-  assert.equal(parts.filter(p => p[1] >= 4).length, 55);
-  assert.equal(Math.max(...parts.map(p => p[1])), 5.5);
+  assert.equal(parts.length, 487);
+  assert.equal(parts.filter(p => p[1] >= 4).length, 70);
+  assert.equal(Math.max(...parts.map(p => p[1])), 6.5);
   for (const [a, b] of pairs) for (const key of [a,b]) assert.ok(rows.some(r => r.q === 'hokkaido-joele-' + key));
 });
 

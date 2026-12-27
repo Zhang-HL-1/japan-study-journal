@@ -1490,7 +1490,7 @@
       controls.append(button);
     }
     history.replaceState(null, '', '?' + url);
-    $('status').textContent = '情報科学専攻 · 情報エレクトロニクスコース　按入学年度分册统计。只收录 2005、2012、2016、2019、2023、2024，2016 缺第一册。';
+    $('status').textContent = '情報科学専攻 · 情報エレクトロニクスコース　按入学年度分册统计。只收录 2005、2012、2016、2019、2022、2023、2024，2016 缺第一册。';
     const summary = $('summary');
     if (bank.some(r => !ratings[r.p]?.questions[r.q]?.parts?.length)) {
       summary.append(el('p', '小问评分未完整加载，请刷新重试。'));
@@ -1502,7 +1502,7 @@
       link('第二次募集科目表 ↗', source + '_2nd_Jp.pdf#page=10'),
       link('历年原卷 ↗', 'past-papers.html?school=hokkaido'), link('知识点热力图 ↗', 'topics.html?school=hokkaido'));
     summary.append(el('p', '现行一般选拔专业两册各 120 分钟，分别 5 选 3、5 选 2，另有口试和外部英语成绩。原卷未印各题配分，按大题等权看单册，不合成全年分。'),
-      el('p', '2005、2016 卷面写作情報科学研究科・情報エレクトロニクス専攻，2019 已改为情報科学院・情報エレクトロニクスコース，2023 封面同时列明所属的情報科学専攻。2019 入学卷在 2018 年 11 月实施，已采用现行题数。新旧以收录卷的选题结构划分，缺卷期间不推定改革年份。'), nav);
+      el('p', '2005、2016 卷面写作情報科学研究科・情報エレクトロニクス専攻，2019 已改为情報科学院・情報エレクトロニクスコース，2022、2023 封面同时列明所属的情報科学専攻。2019 入学卷在 2018 年 11 月实施，已采用现行题数。新旧以收录卷的选题结构划分，缺卷期间不推定改革年份。'), nav);
     const jump = el('div', undefined, 'related');
     summary.append(jump);
     if (mode === 'all') {
@@ -1560,11 +1560,14 @@
       const stats = EEReport.distribution(total.rows, ratings);
       section.append(picker, el('p', years.map(y => y.year).join('、') + ' · ' + total.rows.length + ' 题 · 已练 ' + total.done +
         ' 题 · ' + stats.total + ' 个小问 · 最高 ' + stats.peak + '/10 · ≥6 分 ' + stats.hard.length + ' 问', 'hokkaido-count'));
+      if (id === 'a' && (!picked.length || picked.includes(1))) {
+        section.append(el('p', '2022 应用数学第 1、2 问共答，第 3 组（矩阵）和第 4 组（向量场）二选一。考点和分布展示全部 6 问，大题评分按两种合法答法各计 4 问。'));
+      }
       if (!picked.length) section.append(el('p', book.note));
       const groups = fields.map(f => ({ ...f, ...SchoolReport.stats(total.rows.filter(r => r.field === f)) })).filter(g => g.rows.length);
       section.append(hokkaidoTable(groups, years));
       section.append(el('h3', '选题特点与小问难度'),
-        el('p', '颜色由浅到深依次为低于 4 分、4 至不足 6 分、6 分及以上。全库没有达到 6 分的小问，展开可查看各题峰值和推导难点。'));
+        el('p', '颜色由浅到深依次为低于 4 分、4 至不足 6 分、6 分及以上。展开可查看各题峰值和推导难点。'));
       const subjects = el('div');
       subjects.id = section.id + '-subjects';
       appendFoldableRows(subjects, groups.map(g => {
@@ -1593,7 +1596,7 @@
         const marks = [...new Set(t.rows.map(r => r.field.name))];
         item.querySelector('strong').append(el('span', '选答 · ' + marks.join(' / '), 'ee-badge'));
         const recent = book.modern ? '2023、2024 两年出现 ' + new Set(t.rows.filter(r => r.year >= 2023).map(r => r.year)).size +
-          '/2 年，2019 ' + (t.rows.some(r => r.year === 2019) ? '也有' : '未见') + '。' : '';
+          '/2 年，2019、2022 两年出现 ' + new Set(t.rows.filter(r => r.year < 2023).map(r => r.year)).size + '/2 年。' : '';
         item.querySelector('summary').after(el('p', recent + '对应题号　' + t.rows.map(r => r.year + ' ' + r.n).join('、')));
         return item;
       }), '考点');
@@ -2124,7 +2127,7 @@
 
   async function start() {
     const [index, ratings] = await Promise.all([
-      fetch(TopicIndex.INDEX_PATH + '?v=20261227-ut').then(r => {
+      fetch(TopicIndex.INDEX_PATH + '?v=20261227-ho').then(r => {
         if (!r.ok) throw new Error('index');
         return r.json();
       }), QuestionDifficulty.load()
