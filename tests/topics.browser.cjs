@@ -440,9 +440,9 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     assert.match(m.url(), /tohoku-ee-2026-03/);
     await m.goto(origin + '/report.html?school=kyushu&span=0');
     await m.waitForSelector('.kyushu-analysis');
-    assert.match(await m.innerText('.kyushu-analysis'), /1417 个小问中，230 问/);
+    assert.match(await m.innerText('.kyushu-analysis'), /2358 个小问中，371 问/);
     assert.equal(await m.locator('.kyushu-analysis tbody a').count(), 5);
-    assert.equal(await m.locator('.kyushu-analysis .ut-bridges a').count(), 7);
+    assert.equal(await m.locator('.kyushu-analysis .ut-bridges a').count(), 10);
     assert.equal(await m.locator('#major').isVisible(), false);
     await m.selectOption('.kyushu-pair', 'ab');
     await m.reload();
@@ -458,6 +458,15 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     await m.locator('.eps-periods button').filter({ hasText: '两专攻' }).click();
     assert.equal(await m.locator('.kyushu-pair').count(), 0);
     assert.match(await m.innerText('#status'), /33 题有难度评分/);
+    await m.locator('.eps-periods button').filter({ hasText: '分专攻选科' }).click();
+    assert.match(await m.innerText('#status'), /331 题有难度评分/);
+    assert.equal(await m.locator('.kyushu-pair option').count(), 11);
+    await m.selectOption('.kyushu-pair', 'd-g');
+    await m.reload();
+    await m.waitForSelector('.kyushu-subjects');
+    assert.equal(await m.locator('.kyushu-subjects tbody tr').count(), 9);
+    assert.equal(await m.locator('.kyushu-subjects tbody a').count(), 18);
+    assert.equal(await m.evaluate(() => document.documentElement.scrollWidth), 390);
     await m.goto(origin + '/report.html?school=osaka&span=0');
     await m.waitForSelector('.osaka-analysis');
     assert.match(await m.innerText('.osaka-analysis'), /4510 个小问中，160 问/);

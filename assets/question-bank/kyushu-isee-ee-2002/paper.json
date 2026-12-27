@@ -1,0 +1,1676 @@
+{
+  "schemaVersion": 1,
+  "id": "kyushu-isee-ee-2002",
+  "title": "九州大学 · 2002 年度入学 · 电气电子系统工学・电子器件工学（数学・专业科目）",
+  "source": {
+    "kind": "exam",
+    "catalogId": "kyushu-isee-ee-2002",
+    "schoolId": "kyushu",
+    "school": "九州大学",
+    "graduate": "システム情報科学府",
+    "major": "電気電子システム工学専攻・電子デバイス工学専攻",
+    "year": 2002,
+    "yearBasis": "academic",
+    "subject": "数学・専門科目",
+    "originalSubject": "修士課程入学試験問題",
+    "originalName": "H14ee.pdf",
+    "officialName": "平成14年度入学試験問題",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/kyushu/d87bc220a06db0c372825bda587465a472c1ad5e2e7879ce3086bfbbbdfe758c.pdf",
+    "sha256": "d87bc220a06db0c372825bda587465a472c1ad5e2e7879ce3086bfbbbdfe758c",
+    "pageCount": 36,
+    "note": "2002 年度入学，2001 年实施。两专攻共用的电子电路与控制工学只收一次。英语科目不在本批数学与专业题范围内。第8页为电磁气学问2的勘误，按电阻与电容之积。控制工学为英文原题，要求用英语作答。"
+  },
+  "commonParts": [
+    {
+      "src": "assets/question-bank/kyushu-isee-ee-2002/common-01.png",
+      "page": 1,
+      "box": [
+        69.1,
+        153.2,
+        525.3,
+        670.5
+      ],
+      "width": 913,
+      "height": 1035,
+      "label": "考试科目与两专攻选考范围（PDF 第1页）",
+      "sha256": "34be3dcfac88c020679cb0bfd7881e15798adacdbd8a9b107524701f111131a4"
+    },
+    {
+      "src": "assets/question-bank/kyushu-isee-ee-2002/common-02.png",
+      "page": 21,
+      "box": [
+        81.8,
+        57.6,
+        601.3,
+        798.3
+      ],
+      "width": 1040,
+      "height": 1482,
+      "label": "数学 · 五选四（PDF 第21页）",
+      "sha256": "7e41f49ffd5d04a4ca1e69b4253c84ce2689646a0b68e56d93b0e96c08351614"
+    },
+    {
+      "src": "assets/question-bank/kyushu-isee-ee-2002/common-03.png",
+      "page": 26,
+      "box": [
+        89.9,
+        154.4,
+        538.0,
+        721.2
+      ],
+      "width": 897,
+      "height": 1135,
+      "label": "电气电子系统工学 · 四选一（PDF 第26页）",
+      "sha256": "f27d44ac830ad57946852c14c869b6fc9f5adca0e1bc86048e5d9e2b06198020"
+    },
+    {
+      "src": "assets/question-bank/kyushu-isee-ee-2002/common-04.png",
+      "page": 32,
+      "box": [
+        91.0,
+        154.4,
+        538.0,
+        669.3
+      ],
+      "width": 894,
+      "height": 1031,
+      "label": "电子工学 · 三选一（PDF 第32页）",
+      "sha256": "96d29faf3f0787760010e84d4008ebbb416c082ca9a10e2dda9e195ab797b8f5"
+    },
+    {
+      "src": "assets/question-bank/kyushu-isee-ee-2002/common-05.png",
+      "page": 28,
+      "box": [
+        96.8,
+        58.8,
+        554.1,
+        178.6
+      ],
+      "width": 916,
+      "height": 241,
+      "label": "控制工学 · 英语作答（PDF 第28页）",
+      "sha256": "886f767dd804ecdd218b2eb7a5379fc918c9ee12ce47a2f4269c3f8455748b75"
+    }
+  ],
+  "questions": [
+    {
+      "id": "kyushu-isee-ee-2002-m1",
+      "number": "数学 第1题",
+      "title": "市场份额的转移矩阵",
+      "titleKind": "editorial",
+      "topics": [
+        "数学",
+        "市场份额的转移矩阵"
+      ],
+      "summary": "数学 第1题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-m1-01.png",
+          "page": 22,
+          "box": [
+            19.6,
+            54.1,
+            567.9,
+            380.2
+          ],
+          "width": 1097,
+          "height": 653,
+          "label": "数学 第1题（PDF 第22页）",
+          "sha256": "6acab74c6b140ec4c64d7be71e3a5c757ba3ba149e2699d42a69c2b7415c6e0f"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-m2",
+      "number": "数学 第2题",
+      "title": "参数曲面的法线与切平面",
+      "titleKind": "editorial",
+      "topics": [
+        "数学",
+        "参数曲面的法线与切平面"
+      ],
+      "summary": "数学 第2题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-m2-01.png",
+          "page": 22,
+          "box": [
+            89.9,
+            392.8,
+            566.8,
+            531.1
+          ],
+          "width": 955,
+          "height": 278,
+          "label": "数学 第2题（PDF 第22页）",
+          "sha256": "bee1f49b1eb7faee5ba2d6dab97b14da2a3e8dd3fe05d9ea649ce8a39a2ff8d8"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-m3",
+      "number": "数学 第3题",
+      "title": "可分离与齐次微分方程",
+      "titleKind": "editorial",
+      "topics": [
+        "数学",
+        "可分离与齐次微分方程"
+      ],
+      "summary": "数学 第3题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-m3-01.png",
+          "page": 22,
+          "box": [
+            89.9,
+            556.4,
+            391.7,
+            807.6
+          ],
+          "width": 605,
+          "height": 504,
+          "label": "数学 第3题（PDF 第22页）",
+          "sha256": "98d3273f5f691421554e170aa3830648677663693bd20adcdbd1c9165343a80d"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-m4",
+      "number": "数学 第4题",
+      "title": "解析条件与共轭调和函数",
+      "titleKind": "editorial",
+      "topics": [
+        "数学",
+        "解析条件与共轭调和函数"
+      ],
+      "summary": "数学 第4题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-m4-01.png",
+          "page": 23,
+          "box": [
+            89.9,
+            50.7,
+            610.6,
+            266.1
+          ],
+          "width": 1043,
+          "height": 432,
+          "label": "数学 第4题（PDF 第23页）",
+          "sha256": "a83a603884c4353c62eb4f63a86d871812ce95f96eba8572b17c95acee287582"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-m5",
+      "number": "数学 第5题",
+      "title": "偏序与伪补元",
+      "titleKind": "editorial",
+      "topics": [
+        "数学",
+        "偏序与伪补元"
+      ],
+      "summary": "数学 第5题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-m5-01.png",
+          "page": 23,
+          "box": [
+            88.7,
+            279.9,
+            608.3,
+            807.6
+          ],
+          "width": 1040,
+          "height": 1057,
+          "label": "数学 第5题（PDF 第23页）",
+          "sha256": "ed5c8c4e99d8e241788a0bd437349908134fbbefeb67e0e62451d9eb80b2abe8"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-a1",
+      "number": "电气回路 第1题",
+      "title": "互感回路输入阻抗",
+      "titleKind": "editorial",
+      "topics": [
+        "电气回路",
+        "互感回路输入阻抗"
+      ],
+      "summary": "电气回路 第1题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-a1-01.png",
+          "page": 24,
+          "box": [
+            15.0,
+            50.7,
+            599.0,
+            239.6
+          ],
+          "width": 1168,
+          "height": 379,
+          "label": "电气回路 第1题（PDF 第24页）",
+          "sha256": "7e10d2e9633f931b847056a1f1fb084fa691f53492a65a5e03d4b6c7463c762a"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-a2",
+      "number": "电气回路 第2题",
+      "title": "多源正弦网络与功率",
+      "titleKind": "editorial",
+      "topics": [
+        "电气回路",
+        "多源正弦网络与功率"
+      ],
+      "summary": "电气回路 第2题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-a2-01.png",
+          "page": 24,
+          "box": [
+            62.2,
+            266.1,
+            587.5,
+            404.4
+          ],
+          "width": 1051,
+          "height": 277,
+          "label": "电气回路 第2题（PDF 第24页）",
+          "sha256": "b762a9af9622a1535b007e80f5c352294b70c6968cd3baebc046f6c7aac92654"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-a3",
+      "number": "电气回路 第3题",
+      "title": "二端口负载导纳",
+      "titleKind": "editorial",
+      "topics": [
+        "电气回路",
+        "二端口负载导纳"
+      ],
+      "summary": "电气回路 第3题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-a3-01.png",
+          "page": 24,
+          "box": [
+            12.7,
+            421.6,
+            584.1,
+            586.4
+          ],
+          "width": 1144,
+          "height": 330,
+          "label": "电气回路 第3题（PDF 第24页）",
+          "sha256": "c0b0520977887ac7f4d97299d31eb9c3f2d1fbd2415e3fcefeba4c98d7046937"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-a4",
+      "number": "电气回路 第4题",
+      "title": "有限时长正弦激励",
+      "titleKind": "editorial",
+      "topics": [
+        "电气回路",
+        "有限时长正弦激励"
+      ],
+      "summary": "电气回路 第4题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-a4-01.png",
+          "page": 24,
+          "box": [
+            55.3,
+            607.1,
+            585.2,
+            799.5
+          ],
+          "width": 1061,
+          "height": 385,
+          "label": "电气回路 第4题（PDF 第24页）",
+          "sha256": "cbaac0e0e522620e8253d6b878c3c5628d25a771340696f4c6c1075cc91fdb24"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-d1",
+      "number": "电磁气学 第1题",
+      "title": "直角接地板与线电荷",
+      "titleKind": "editorial",
+      "topics": [
+        "电磁气学",
+        "直角接地板与线电荷"
+      ],
+      "summary": "电磁气学 第1题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-d1-01.png",
+          "page": 6,
+          "box": [
+            13.8,
+            48.4,
+            571.4,
+            279.9
+          ],
+          "width": 1116,
+          "height": 464,
+          "label": "电磁气学 第1题（PDF 第6页）",
+          "sha256": "95f31843a44dd5cbd231da22d486a4335d7c4c31f416df16353c4f4b2247544f"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-d2",
+      "number": "电磁气学 第2题",
+      "title": "双介质同轴结构的泄漏与时间常数",
+      "titleKind": "editorial",
+      "topics": [
+        "电磁气学",
+        "双介质同轴结构的泄漏与时间常数"
+      ],
+      "summary": "电磁气学 第2题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-d2-01.png",
+          "page": 6,
+          "box": [
+            9.2,
+            366.3,
+            569.1,
+            587.5
+          ],
+          "width": 1121,
+          "height": 443,
+          "label": "电磁气学 第2题（PDF 第6页）",
+          "sha256": "374208452ec03f21151e3ecbc3b06f17ecae4bc1264605145d38c92a3894d4a4"
+        },
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-d2-02.png",
+          "page": 8,
+          "box": [
+            12.7,
+            91.0,
+            437.8,
+            799.5
+          ],
+          "width": 851,
+          "height": 1417,
+          "label": "电磁气学 第2题（PDF 第8页）",
+          "sha256": "12220cf9126dce9d6b710749d828c81cde674626bdf7b00fc5a95f5d0c0c1869"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-d3",
+      "number": "电磁气学 第3题",
+      "title": "环形线圈互感与负载",
+      "titleKind": "editorial",
+      "topics": [
+        "电磁气学",
+        "环形线圈互感与负载"
+      ],
+      "summary": "电磁气学 第3题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-d3-01.png",
+          "page": 7,
+          "box": [
+            50.7,
+            17.3,
+            609.4,
+            311.0
+          ],
+          "width": 1118,
+          "height": 588,
+          "label": "电磁气学 第3题（PDF 第7页）",
+          "sha256": "96cf188348ed55b79fac3a6565bc2addd67828454306a75044614c97b004a0c8"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-d4",
+      "number": "电磁气学 第4题",
+      "title": "螺线管旋转线圈与能流",
+      "titleKind": "editorial",
+      "topics": [
+        "电磁气学",
+        "螺线管旋转线圈与能流"
+      ],
+      "summary": "电磁气学 第4题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-d4-01.png",
+          "page": 7,
+          "box": [
+            49.5,
+            377.9,
+            609.4,
+            642.8
+          ],
+          "width": 1120,
+          "height": 531,
+          "label": "电磁气学 第4题（PDF 第7页）",
+          "sha256": "88051f11d175955bd7f4c2b6d01b2e9574cd00cf811c82ee38ee98c6c0384caf"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-f1",
+      "number": "计算机工学 第1题",
+      "title": "计数器的设置复位激励",
+      "titleKind": "editorial",
+      "topics": [
+        "计算机工学",
+        "计数器的设置复位激励"
+      ],
+      "summary": "计算机工学 第1题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-f1-01.png",
+          "page": 9,
+          "box": [
+            12.7,
+            5.8,
+            609.4,
+            791.4
+          ],
+          "width": 1194,
+          "height": 1572,
+          "label": "计算机工学 第1题（PDF 第9页）",
+          "sha256": "87395799629dd604984e3243ab08cf9434df43579ef3d458eb2469e5ca4b75f2"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-f2",
+      "number": "计算机工学 第2题",
+      "title": "互补逻辑与动态存储",
+      "titleKind": "editorial",
+      "topics": [
+        "计算机工学",
+        "互补逻辑与动态存储"
+      ],
+      "summary": "计算机工学 第2题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-f2-01.png",
+          "page": 10,
+          "box": [
+            11.5,
+            5.8,
+            544.9,
+            797.2
+          ],
+          "width": 1067,
+          "height": 1584,
+          "label": "计算机工学 第2题（PDF 第10页）",
+          "sha256": "faa35395f6b4ed88f144eb3ac976ec8ef210e945295ba6765aefb86e3e9cc319"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-f3",
+      "number": "计算机工学 第3题",
+      "title": "预测集合与表达式分析器",
+      "titleKind": "editorial",
+      "topics": [
+        "计算机工学",
+        "预测集合与表达式分析器"
+      ],
+      "summary": "计算机工学 第3题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-f3-01.png",
+          "page": 11,
+          "box": [
+            19.6,
+            4.6,
+            604.8,
+            793.7
+          ],
+          "width": 1171,
+          "height": 1579,
+          "label": "计算机工学 第3题（PDF 第11页）",
+          "sha256": "f87ec165fd7cba85e3330483d0ea7549a2cea5dbd8076bf80b0341ad21c51c6b"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-f4",
+      "number": "计算机工学 第4题",
+      "title": "分时调度与虚拟地址",
+      "titleKind": "editorial",
+      "topics": [
+        "计算机工学",
+        "分时调度与虚拟地址"
+      ],
+      "summary": "计算机工学 第4题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-f4-01.png",
+          "page": 12,
+          "box": [
+            12.7,
+            8.1,
+            581.8,
+            794.9
+          ],
+          "width": 1139,
+          "height": 1574,
+          "label": "计算机工学 第4题（PDF 第12页）",
+          "sha256": "9905e1a05c7fa712d8ed75df8e4de022e9f1e6ebf343425c96848749f11ff072"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-f5",
+      "number": "计算机工学 第5题",
+      "title": "关系代数与查询语句",
+      "titleKind": "editorial",
+      "topics": [
+        "计算机工学",
+        "关系代数与查询语句"
+      ],
+      "summary": "计算机工学 第5题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-f5-01.png",
+          "page": 13,
+          "box": [
+            77.2,
+            5.8,
+            612.9,
+            797.2
+          ],
+          "width": 1072,
+          "height": 1584,
+          "label": "计算机工学 第5题（PDF 第13页）",
+          "sha256": "7580061d4749ca18171b2a5af89a2df06f35959d27b0fc4fe7593566fa823f7e"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-f6",
+      "number": "计算机工学 第6题",
+      "title": "二叉树递归与有序插入",
+      "titleKind": "editorial",
+      "topics": [
+        "计算机工学",
+        "二叉树递归与有序插入"
+      ],
+      "summary": "计算机工学 第6题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-f6-01.png",
+          "page": 14,
+          "box": [
+            15.0,
+            4.6,
+            544.9,
+            794.9
+          ],
+          "width": 1060,
+          "height": 1581,
+          "label": "计算机工学 第6题（PDF 第14页）",
+          "sha256": "c4012fb4e19bc08bc3fccf82416da72475af57372656b50852d3921fa0e737f5"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-b1",
+      "number": "电子电路 第1题",
+      "title": "三点式振荡器的起振条件",
+      "titleKind": "editorial",
+      "topics": [
+        "电子电路",
+        "三点式振荡器的起振条件"
+      ],
+      "summary": "电子电路 第1题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-b1-01.png",
+          "page": 27,
+          "box": [
+            57.6,
+            41.5,
+            582.9,
+            470.0
+          ],
+          "width": 1051,
+          "height": 857,
+          "label": "电子电路 第1题（PDF 第27页）",
+          "sha256": "b54fec4f7d900a993e548802d68755973aa41965307010be0deb6d7ae0229c73"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-b2",
+      "number": "电子电路 第2题",
+      "title": "非反相运放频率响应",
+      "titleKind": "editorial",
+      "topics": [
+        "电子电路",
+        "非反相运放频率响应"
+      ],
+      "summary": "电子电路 第2题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-b2-01.png",
+          "page": 27,
+          "box": [
+            57.6,
+            470.0,
+            584.1,
+            665.9
+          ],
+          "width": 1054,
+          "height": 392,
+          "label": "电子电路 第2题（PDF 第27页）",
+          "sha256": "2046217b0384695a480ac5b2396b4fd8b8693361b5e6978e3012427b44a89772"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-b3",
+      "number": "电子电路 第3题",
+      "title": "卡诺图化简",
+      "titleKind": "editorial",
+      "topics": [
+        "电子电路",
+        "卡诺图化简"
+      ],
+      "summary": "电子电路 第3题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-b3-01.png",
+          "page": 27,
+          "box": [
+            58.8,
+            668.2,
+            373.2,
+            763.8
+          ],
+          "width": 630,
+          "height": 192,
+          "label": "电子电路 第3题（PDF 第27页）",
+          "sha256": "e851c9f0ea597b6f45e74d5504d58cc019e8dd96a723408afc713cf46bc6051f"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-c1",
+      "number": "控制工学 第1题",
+      "title": "重极点的拉普拉斯反演",
+      "titleKind": "editorial",
+      "topics": [
+        "控制工学",
+        "重极点的拉普拉斯反演"
+      ],
+      "summary": "控制工学 第1题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-c1-01.png",
+          "page": 28,
+          "box": [
+            97.9,
+            199.3,
+            459.6,
+            271.9
+          ],
+          "width": 725,
+          "height": 146,
+          "label": "控制工学 第1题（PDF 第28页）",
+          "sha256": "57f9393c9f22710b56b491b66fd163132f8a37f62aaf0b256ae795d5387365c6"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-c2",
+      "number": "控制工学 第2题",
+      "title": "反馈稳态误差",
+      "titleKind": "editorial",
+      "topics": [
+        "控制工学",
+        "反馈稳态误差"
+      ],
+      "summary": "控制工学 第2题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-c2-01.png",
+          "page": 28,
+          "box": [
+            97.9,
+            294.9,
+            496.5,
+            427.4
+          ],
+          "width": 798,
+          "height": 266,
+          "label": "控制工学 第2题（PDF 第28页）",
+          "sha256": "79f8aa98ab33726c55e74ec2b302f546ef712b2ce1ffd70e857f73ea31f03941"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-c3",
+      "number": "控制工学 第3题",
+      "title": "非齐次状态方程",
+      "titleKind": "editorial",
+      "topics": [
+        "控制工学",
+        "非齐次状态方程"
+      ],
+      "summary": "控制工学 第3题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-c3-01.png",
+          "page": 28,
+          "box": [
+            97.9,
+            435.5,
+            524.2,
+            508.0
+          ],
+          "width": 854,
+          "height": 145,
+          "label": "控制工学 第3题（PDF 第28页）",
+          "sha256": "dfca112ce54ee9bc1133ae1dca85b51783d4a6c16dd061dd44c51ded10691cea"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-c4",
+      "number": "控制工学 第4题",
+      "title": "能控性与能观性",
+      "titleKind": "editorial",
+      "topics": [
+        "控制工学",
+        "能控性与能观性"
+      ],
+      "summary": "控制工学 第4题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-c4-01.png",
+          "page": 28,
+          "box": [
+            97.9,
+            529.9,
+            520.7,
+            603.6
+          ],
+          "width": 847,
+          "height": 149,
+          "label": "控制工学 第4题（PDF 第28页）",
+          "sha256": "bb8d9750efb6e1254ccb493b7d407f7f8e1694f7ba7d7497a9103570799d3090"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-c5",
+      "number": "控制工学 第5题",
+      "title": "软计算方法",
+      "titleKind": "editorial",
+      "topics": [
+        "控制工学",
+        "软计算方法"
+      ],
+      "summary": "控制工学 第5题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-c5-01.png",
+          "page": 28,
+          "box": [
+            99.1,
+            625.5,
+            420.5,
+            715.4
+          ],
+          "width": 643,
+          "height": 180,
+          "label": "控制工学 第5题（PDF 第28页）",
+          "sha256": "6b929ff1227ab6c8319db36f0250f0c1ccde5a2493331badc2cb3fc3c94b02a0"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-g1",
+      "number": "电力工学 第1题",
+      "title": "输电功率解耦",
+      "titleKind": "editorial",
+      "topics": [
+        "电力工学",
+        "输电功率解耦"
+      ],
+      "summary": "电力工学 第1题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-g1-01.png",
+          "page": 29,
+          "box": [
+            73.7,
+            80.6,
+            556.4,
+            223.5
+          ],
+          "width": 966,
+          "height": 286,
+          "label": "电力工学 第1题（PDF 第29页）",
+          "sha256": "f39c2a74e35bfcdda58d60ebad180a0c73f971e31922afcfc4dd65dcf635882e"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-g2",
+      "number": "电力工学 第2题",
+      "title": "多级余热利用",
+      "titleKind": "editorial",
+      "topics": [
+        "电力工学",
+        "多级余热利用"
+      ],
+      "summary": "电力工学 第2题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-g2-01.png",
+          "page": 29,
+          "box": [
+            72.6,
+            224.6,
+            553.0,
+            320.3
+          ],
+          "width": 961,
+          "height": 192,
+          "label": "电力工学 第2题（PDF 第29页）",
+          "sha256": "d836b099268aa3123f457944b019ae4d75506d3a6abe897feaa693719c6c115a"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-g3",
+      "number": "电力工学 第3题",
+      "title": "火电经济调度",
+      "titleKind": "editorial",
+      "topics": [
+        "电力工学",
+        "火电经济调度"
+      ],
+      "summary": "电力工学 第3题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-g3-01.png",
+          "page": 29,
+          "box": [
+            72.6,
+            330.6,
+            547.2,
+            434.3
+          ],
+          "width": 950,
+          "height": 208,
+          "label": "电力工学 第3题（PDF 第29页）",
+          "sha256": "1bc56c18ce73a71b698b02fefd724cf659798556bcba67ea1b12a27f59c3f01a"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-g4",
+      "number": "电力工学 第4题",
+      "title": "电抗突变与暂态稳定",
+      "titleKind": "editorial",
+      "topics": [
+        "电力工学",
+        "电抗突变与暂态稳定"
+      ],
+      "summary": "电力工学 第4题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-g4-01.png",
+          "page": 29,
+          "box": [
+            72.6,
+            435.5,
+            556.4,
+            524.2
+          ],
+          "width": 968,
+          "height": 178,
+          "label": "电力工学 第4题（PDF 第29页）",
+          "sha256": "ddf59257f74206e50d1465ddf0de7b90b54a9035b4c77003ee92eadbeee7ccab"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-g5",
+      "number": "电力工学 第5题",
+      "title": "电网运行与核燃料",
+      "titleKind": "editorial",
+      "topics": [
+        "电力工学",
+        "电网运行与核燃料"
+      ],
+      "summary": "电力工学 第5题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-g5-01.png",
+          "page": 29,
+          "box": [
+            4.6,
+            525.3,
+            557.6,
+            807.6
+          ],
+          "width": 1107,
+          "height": 566,
+          "label": "电力工学 第5题（PDF 第29页）",
+          "sha256": "816a76d816c3969671b2f165290a471d3a6bf1f4c90b1e3457f45dc0a2501188"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-h1",
+      "number": "能量转换工学 第1题",
+      "title": "感应机两种调速的效率",
+      "titleKind": "editorial",
+      "topics": [
+        "能量转换工学",
+        "感应机两种调速的效率"
+      ],
+      "summary": "能量转换工学 第1题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-h1-01.png",
+          "page": 30,
+          "box": [
+            71.4,
+            15.0,
+            576.0,
+            480.4
+          ],
+          "width": 1010,
+          "height": 931,
+          "label": "能量转换工学 第1题（PDF 第30页）",
+          "sha256": "f42cf795e7c3a5578a237f99d45c13d46a09d9aaface572d77951f27c0da3389"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-h2",
+      "number": "能量转换工学 第2题",
+      "title": "单相可控桥与无功补偿",
+      "titleKind": "editorial",
+      "topics": [
+        "能量转换工学",
+        "单相可控桥与无功补偿"
+      ],
+      "summary": "能量转换工学 第2题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-h2-01.png",
+          "page": 30,
+          "box": [
+            74.9,
+            480.4,
+            567.9,
+            752.3
+          ],
+          "width": 987,
+          "height": 545,
+          "label": "能量转换工学 第2题（PDF 第30页）",
+          "sha256": "1578349e8557ace32c131f5e3431c814358adc0bf4e99df4ca093a043da1c06f"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-e1",
+      "number": "电子器件工学 第1题",
+      "title": "能带与直接跃迁",
+      "titleKind": "editorial",
+      "topics": [
+        "电子器件工学",
+        "能带与直接跃迁"
+      ],
+      "summary": "电子器件工学 第1题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-e1-01.png",
+          "page": 35,
+          "box": [
+            74.9,
+            47.2,
+            567.9,
+            345.6
+          ],
+          "width": 987,
+          "height": 598,
+          "label": "电子器件工学 第1题（PDF 第35页）",
+          "sha256": "875257a4e8b6fe4ec0b5e1f16102acb366b26651a0a757c54379d0217f0ea578"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-e2",
+      "number": "电子器件工学 第2题",
+      "title": "掺杂浓度与费米能级",
+      "titleKind": "editorial",
+      "topics": [
+        "电子器件工学",
+        "掺杂浓度与费米能级"
+      ],
+      "summary": "电子器件工学 第2题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-e2-01.png",
+          "page": 35,
+          "box": [
+            74.9,
+            367.5,
+            569.1,
+            751.1
+          ],
+          "width": 990,
+          "height": 768,
+          "label": "电子器件工学 第2题（PDF 第35页）",
+          "sha256": "836c9c6be0f90cecf387ff6b836b3d3db4912e7020fa64f23b8c656654db55c2"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-e3",
+      "number": "电子器件工学 第3题",
+      "title": "双极晶体管的开关速度",
+      "titleKind": "editorial",
+      "topics": [
+        "电子器件工学",
+        "双极晶体管的开关速度"
+      ],
+      "summary": "电子器件工学 第3题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-e3-01.png",
+          "page": 36,
+          "box": [
+            76.0,
+            46.1,
+            569.1,
+            319.1
+          ],
+          "width": 987,
+          "height": 547,
+          "label": "电子器件工学 第3题（PDF 第36页）",
+          "sha256": "ad07225669fb71a0cab62fb3aabd3d5bdf967cd94e09664b0f5d2f9f3a2b1b28"
+        }
+      ]
+    },
+    {
+      "id": "kyushu-isee-ee-2002-e4",
+      "number": "电子器件工学 第4题",
+      "title": "场效应管的电流与跨导",
+      "titleKind": "editorial",
+      "topics": [
+        "电子器件工学",
+        "场效应管的电流与跨导"
+      ],
+      "summary": "电子器件工学 第4题 · 中文题名用于导航，题意以原卷为准。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按原题核对题号、续页、图表和选答说明。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kyushu-isee-ee-2002/kyushu-isee-ee-2002-e4-01.png",
+          "page": 36,
+          "box": [
+            74.9,
+            319.1,
+            569.1,
+            731.5
+          ],
+          "width": 990,
+          "height": 825,
+          "label": "电子器件工学 第4题（PDF 第36页）",
+          "sha256": "da19d5fd7e381abe01108543694b518837b0c9228acc1bf6fd0dc0f7e0cb6535"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "questionIds": [],
+      "common": true,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "questionIds": [],
+      "common": false,
+      "excluded": "英语科目。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "questionIds": [],
+      "common": false,
+      "excluded": "英语科目。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "questionIds": [],
+      "common": false,
+      "excluded": "英语科目。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "questionIds": [],
+      "common": false,
+      "excluded": "英语科目。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "questionIds": [
+        "kyushu-isee-ee-2002-d1",
+        "kyushu-isee-ee-2002-d2"
+      ],
+      "common": false,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "questionIds": [
+        "kyushu-isee-ee-2002-d3",
+        "kyushu-isee-ee-2002-d4"
+      ],
+      "common": false,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "questionIds": [
+        "kyushu-isee-ee-2002-d2"
+      ],
+      "common": false,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "questionIds": [
+        "kyushu-isee-ee-2002-f1"
+      ],
+      "common": false,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "questionIds": [
+        "kyushu-isee-ee-2002-f2"
+      ],
+      "common": false,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "questionIds": [
+        "kyushu-isee-ee-2002-f3"
+      ],
+      "common": false,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "questionIds": [
+        "kyushu-isee-ee-2002-f4"
+      ],
+      "common": false,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "questionIds": [
+        "kyushu-isee-ee-2002-f5"
+      ],
+      "common": false,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "questionIds": [
+        "kyushu-isee-ee-2002-f6"
+      ],
+      "common": false,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "questionIds": [],
+      "common": false,
+      "excluded": "日文题的英译，不重复计题。",
+      "reviewed": true
+    },
+    {
+      "page": 16,
+      "questionIds": [],
+      "common": false,
+      "excluded": "日文题的英译，不重复计题。",
+      "reviewed": true
+    },
+    {
+      "page": 17,
+      "questionIds": [],
+      "common": false,
+      "excluded": "日文题的英译，不重复计题。",
+      "reviewed": true
+    },
+    {
+      "page": 18,
+      "questionIds": [],
+      "common": false,
+      "excluded": "日文题的英译，不重复计题。",
+      "reviewed": true
+    },
+    {
+      "page": 19,
+      "questionIds": [],
+      "common": false,
+      "excluded": "日文题的英译，不重复计题。",
+      "reviewed": true
+    },
+    {
+      "page": 20,
+      "questionIds": [],
+      "common": false,
+      "excluded": "日文题的英译，不重复计题。",
+      "reviewed": true
+    },
+    {
+      "page": 21,
+      "questionIds": [],
+      "common": true,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 22,
+      "questionIds": [
+        "kyushu-isee-ee-2002-m1",
+        "kyushu-isee-ee-2002-m2",
+        "kyushu-isee-ee-2002-m3"
+      ],
+      "common": false,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 23,
+      "questionIds": [
+        "kyushu-isee-ee-2002-m4",
+        "kyushu-isee-ee-2002-m5"
+      ],
+      "common": false,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 24,
+      "questionIds": [
+        "kyushu-isee-ee-2002-a1",
+        "kyushu-isee-ee-2002-a2",
+        "kyushu-isee-ee-2002-a3",
+        "kyushu-isee-ee-2002-a4"
+      ],
+      "common": false,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 25,
+      "questionIds": [],
+      "common": false,
+      "excluded": "日文题的英译，不重复计题。",
+      "reviewed": true
+    },
+    {
+      "page": 26,
+      "questionIds": [],
+      "common": true,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 27,
+      "questionIds": [
+        "kyushu-isee-ee-2002-b1",
+        "kyushu-isee-ee-2002-b2",
+        "kyushu-isee-ee-2002-b3"
+      ],
+      "common": false,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 28,
+      "questionIds": [
+        "kyushu-isee-ee-2002-c1",
+        "kyushu-isee-ee-2002-c2",
+        "kyushu-isee-ee-2002-c3",
+        "kyushu-isee-ee-2002-c4",
+        "kyushu-isee-ee-2002-c5"
+      ],
+      "common": true,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 29,
+      "questionIds": [
+        "kyushu-isee-ee-2002-g1",
+        "kyushu-isee-ee-2002-g2",
+        "kyushu-isee-ee-2002-g3",
+        "kyushu-isee-ee-2002-g4",
+        "kyushu-isee-ee-2002-g5"
+      ],
+      "common": false,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 30,
+      "questionIds": [
+        "kyushu-isee-ee-2002-h1",
+        "kyushu-isee-ee-2002-h2"
+      ],
+      "common": false,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 31,
+      "questionIds": [],
+      "common": false,
+      "excluded": "日文题的英译，不重复计题。",
+      "reviewed": true
+    },
+    {
+      "page": 32,
+      "questionIds": [],
+      "common": true,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 33,
+      "questionIds": [],
+      "common": false,
+      "excluded": "电子电路、控制工学重复。",
+      "reviewed": true
+    },
+    {
+      "page": 34,
+      "questionIds": [],
+      "common": false,
+      "excluded": "电子电路、控制工学重复。",
+      "reviewed": true
+    },
+    {
+      "page": 35,
+      "questionIds": [
+        "kyushu-isee-ee-2002-e1",
+        "kyushu-isee-ee-2002-e2"
+      ],
+      "common": false,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    },
+    {
+      "page": 36,
+      "questionIds": [
+        "kyushu-isee-ee-2002-e3",
+        "kyushu-isee-ee-2002-e4"
+      ],
+      "common": false,
+      "excluded": "非题干页边、考生栏等。",
+      "reviewed": true
+    }
+  ]
+}

@@ -79,3 +79,23 @@ test('东北大仅补录的两册外托，跨月按目录编号，2023 年 8 月
   assert.equal(stagePages(root, manifest).hostedImages, 3);
   assert.deepEqual(files.map(src => fs.existsSync(path.join(root, src))), [false, false, false, true, true]);
 });
+
+test('九大仅在 1999–2007 年度外托题图', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'kyushu-pages-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const inventory = { schemaVersion: 1, images: {} };
+  const files = [1999, 2003, 2007, 1998, 2008]
+    .map(session => 'assets/question-bank/kyushu-isee-ee-' + session + '/q1.png');
+  for (const src of files) {
+    const folder = path.join(root, path.dirname(src));
+    fs.mkdirSync(folder, { recursive: true });
+    fs.writeFileSync(path.join(root, src), src);
+    const sha256 = createHash('sha256').update(src).digest('hex');
+    inventory.images[src] = sha256;
+    fs.writeFileSync(path.join(folder, 'paper.json'), JSON.stringify({ questions: [{ parts: [{ src, sha256 }] }] }));
+  }
+  const manifest = path.join(root, 'inventory.json');
+  fs.writeFileSync(manifest, JSON.stringify(inventory));
+  assert.equal(stagePages(root, manifest).hostedImages, 3);
+  assert.deepEqual(files.map(src => fs.existsSync(path.join(root, src))), [false, false, false, true, true]);
+});
