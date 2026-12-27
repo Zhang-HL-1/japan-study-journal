@@ -1233,11 +1233,21 @@ test('Hokkaido JOELE 2005 and 2012 rate each booklet as its own session with the
   }
 });
 
+test('北大 2022 数学前两问共答，后两组只能整组选一', () => {
+  const paper = ratings['hokkaido-joele-2022-1'];
+  const math = paper.questions['hokkaido-joele-2022-1-q1'];
+  assert.deepEqual(math.parts.map(part => part[0]), ['1','2','3(1)','3(2)','4(1)','4(2)']);
+  assert.deepEqual(math.partSelection, { requiredPrefix: 2, sizes: [2,2], count: 1 });
+  assert.equal(difficulty.summarize(paper).subjects[0].score, (4 + 3.5) / 2);
+});
+
 test('Hokkaido JOELE 2016–2024 rate each specialised-subject booklet as its own choose-k session', () => {
   const sets = {
     'hokkaido-joele-2016-2': [2, /^平成27年8月20日 /, [7, 6, 9, 7, 6], ['3.6/10', '3.1/10', '2.3/10', '2.5/10', '2.4/10'], '2.8/10'],
     'hokkaido-joele-2019-1': [3, /^平成30年11月10日 /, [6, 9, 6, 6, 9], ['2.5/10', '2.1/10', '2.3/10', '2.3/10', '1.9/10'], '2.2/10'],
     'hokkaido-joele-2019-2': [2, /^平成30年11月10日 /, [4, 6, 8, 6, 7], ['3.9/10', '2/10', '1.7/10', '2.7/10', '2.6/10'], '2.6/10'],
+    'hokkaido-joele-2022-1': [3, /^令和3年8月19日 10:00–12:00$/, [6, 10, 6, 7, 9], ['3.8/10', '2.9/10', '2.8/10', '2.6/10', '2.2/10'], '2.9/10'],
+    'hokkaido-joele-2022-2': [2, /^令和3年8月19日 13:00–15:00$/, [9, 7, 6, 6, 6], ['3.9/10', '2.6/10', '3/10', '3.2/10', '3.6/10'], '3.3/10'],
     'hokkaido-joele-2023-1': [3, /^令和4年8月18日 /, [5, 6, 8, 5, 7], ['3.2/10', '2.4/10', '2.3/10', '2.8/10', '1.7/10'], '2.5/10'],
     'hokkaido-joele-2023-2': [2, /^令和4年8月18日 /, [10, 5, 8, 6, 6], ['2.4/10', '2.3/10', '2.4/10', '2.3/10', '1.8/10'], '2.2/10'],
     'hokkaido-joele-2024-1': [3, /^令和5年8月24日 /, [7, 8, 8, 6, 12], ['2/10', '2.1/10', '2.2/10', '2.5/10', '1.7/10'], '2.1/10'],

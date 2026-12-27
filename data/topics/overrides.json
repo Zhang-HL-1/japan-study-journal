@@ -2,6 +2,12 @@
   "schemaVersion": 1,
   "note": "逐题修正自动归类：add 增加、remove 去掉知识点或科目 id，note 写原因。只影响知识点索引，不改原题数据。",
   "questions": {
+    "hokkaido-joele-2022-1-q2": {"remove": ["electronic.amp"], "note": "从载流子统计和结势垒转到光照短路，再分析反型层与器件尺寸。"},
+    "hokkaido-joele-2022-1-q3": {"add": ["math.vector"], "remove": ["physics.mechanics"], "note": "从电势求场，反求球形介质分布，再分析圆环轴向场与外场力矩。"},
+    "hokkaido-joele-2022-1-q4": {"remove": ["math.linalg"], "note": "由单节开路、短路条件确定四个端口比值，再处理两节与三节级联。"},
+    "hokkaido-joele-2022-2-q2": {"remove": ["physics.mechanics"], "note": "先分析周期边界下的动量与位置分布，再以高斯试探波函数确定能量和位置二阶矩。"},
+    "hokkaido-joele-2022-2-q3": {"add": ["physics.quantum"], "remove": ["device.semiconductor"], "note": "在简单立方晶格中确定能量上限，再由态密度求零温内能。"},
+    "hokkaido-joele-2022-2-q4": {"add": ["control.time"], "note": "比较互联网与 OSI 分层，估计通信效率，再求反馈传输系统的冲激响应。"},
     "utokyo-ee-2009-q2": {"add": ["circuit.transient"], "remove": ["em.waves"], "note": "原卷第2問考查有损介质叠层与位移电流，依据漏电阻、电容器、安培环路定律、放电归类。"},
     "utokyo-ee-2009-q3": {"remove": ["em.waves"], "note": "原卷第3問考查螺线管的磁芯与趋肤深度，依据自感、LC谐振、磁场扩散、趋肤效应归类。"},
     "utokyo-ee-2009-q6": {"add": ["electronic.feedback"], "remove": ["electronic.amp"], "note": "原卷第6問考查双二极管反馈运放的分段特性，依据理想运算放大器、二极管、小信号等效归类。"},

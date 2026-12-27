@@ -52,7 +52,14 @@ function stagePages(directory, publishedInventory) {
   }
   for (const file of hostedImages.keys()) unlinkSync(path.join(root, file));
 
+  // Keep PR screenshots in Git, outside the public Pages payload.
+  const screenshots = path.join(root, 'docs', 'screenshots');
   const size = readdirSync(root, { recursive: true, withFileTypes: true })
+    .filter(entry => {
+      if (!entry.isFile() || entry.parentPath !== screenshots || !entry.name.endsWith('.png')) return true;
+      unlinkSync(path.join(screenshots, entry.name));
+      return false;
+    })
     .filter(entry => entry.isFile())
     .reduce((sum, entry) => sum + statSync(path.join(entry.parentPath, entry.name)).size, 0);
   if (size > sizeBudget) throw new Error(`Pages source is ${size} bytes, over the ${sizeBudget} byte budget.`);

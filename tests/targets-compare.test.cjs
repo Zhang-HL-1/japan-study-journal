@@ -88,7 +88,7 @@ test('选考按真实题位组合并排除异制、不完整和无规则样本',
     assert.equal(new Set(list.map(p=>p.id)).size,list.length);
     if (r.universityId==='hokkaido') {
       assert.match(P.warning(C.compare(index,[r],5).columns[0]),/2016 仅收录第二册/);
-      assert.ok(list.every(p=>p.rows.length===15 && p.rows.every(x=>x.session>=2019)));
+      assert.ok(list.every(p=>p.rows.length===20 && [2019,2022,2023,2024].every(year=>p.rows.filter(x=>Number(x.session)===year).length===5)));
     }
     if (r.universityId==='tohoku') assert.ok(list.every(p=>p.rows.length===12 && p.rows.every(x=>x.session>='2024-08')));
     if (r.universityId==='nagoya') {

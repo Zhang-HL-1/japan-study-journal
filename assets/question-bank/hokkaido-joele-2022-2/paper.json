@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "id": "hokkaido-joele-2022-2",
+  "title": "北海道大学 · 2022 入学年度 · 情報エレクトロニクスコース（専門科目2）",
+  "source": {
+    "kind": "exam",
+    "catalogId": "hokkaido-joele-2022",
+    "schoolId": "hokkaido",
+    "school": "北海道大学",
+    "graduate": "情報科学院",
+    "major": "情報科学専攻／情報エレクトロニクスコース",
+    "year": 2022,
+    "yearBasis": "academic",
+    "subject": "専門科目2",
+    "originalSubject": "専門科目2",
+    "originalName": "R4情報エレクトロニクス2.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-1/hokkaido/5d1c8cb669369be2dc9c0e18dd4ca0f5cfbff309425b1e70a44a2c5f61241120.pdf",
+    "sha256": "5d1c8cb669369be2dc9c0e18dd4ca0f5cfbff309425b1e70a44a2c5f61241120",
+    "pageCount": 6,
+    "note": "据封面令和3年8月19日 13:00–15:00，按目录归入 2022 入学年度。封面所述 7 枚含白纸，PDF 为封面及 [1]–[5] 各一页。五选2，未印配分。"
+  },
+  "commonParts": [
+    {
+      "src": "assets/question-bank/hokkaido-joele-2022-2/common-01.png",
+      "page": 1,
+      "box": [
+        100,
+        54,
+        476,
+        265
+      ],
+      "width": 940,
+      "height": 528,
+      "label": "考试名称、科目与日期",
+      "sha256": "06034d5292dcf40fb17bb004213e4024c062c6b27e83bdc16723245ec8e7b14c"
+    },
+    {
+      "src": "assets/question-bank/hokkaido-joele-2022-2/common-02.png",
+      "page": 1,
+      "box": [
+        62,
+        273,
+        545,
+        820
+      ],
+      "width": 1208,
+      "height": 1368,
+      "label": "受験上の注意",
+      "sha256": "4e774f22550aef675cc04ac75051bb568bc584d676668243ccfc66d9a8e48e84"
+    }
+  ],
+  "questions": [
+    {
+      "id": "hokkaido-joele-2022-2-q1",
+      "number": "[1]",
+      "title": "数字回路：异或门、传输门与 Moore 状态机",
+      "titleKind": "editorial",
+      "topics": [
+        "组合逻辑",
+        "CMOS",
+        "异或门",
+        "时序逻辑",
+        "D触发器"
+      ],
+      "summary": "在管数约束下构造逻辑网络，再由状态图导出触发器驱动和输出。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷逐张核对原题号、题内选答、小问、公式与图表边缘。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/hokkaido-joele-2022-2/hokkaido-joele-2022-2-q1-01.png",
+          "page": 2,
+          "box": [
+            66,
+            73,
+            531,
+            793
+          ],
+          "width": 1163,
+          "height": 1801,
+          "label": "[1] · PDF 第 2 页",
+          "sha256": "54946efb6033a80c40d5af28c86e786f743daece322e92755a208e36c1ed30a2"
+        }
+      ]
+    },
+    {
+      "id": "hokkaido-joele-2022-2-q2",
+      "number": "[2]",
+      "title": "量子力学：动量本征态与谐振子",
+      "titleKind": "editorial",
+      "topics": [
+        "量子力学",
+        "对易关系",
+        "周期边界",
+        "谐振子"
+      ],
+      "summary": "先分析周期边界下的动量与位置分布，再以高斯试探波函数确定能量和位置二阶矩。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷逐张核对原题号、题内选答、小问、公式与图表边缘。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/hokkaido-joele-2022-2/hokkaido-joele-2022-2-q2-01.png",
+          "page": 3,
+          "box": [
+            66,
+            72,
+            533,
+            694
+          ],
+          "width": 1168,
+          "height": 1555,
+          "label": "[2] · PDF 第 3 页",
+          "sha256": "907b03012d4519e15b9a77654ecb8fde3f43d95c57715ea9dabb1d3d53947ec8"
+        }
+      ]
+    },
+    {
+      "id": "hokkaido-joele-2022-2-q3",
+      "number": "[3]",
+      "title": "物性工学：第一布里渊区与零温电子气",
+      "titleKind": "editorial",
+      "topics": [
+        "倒格子",
+        "布里渊区",
+        "自由电子气",
+        "费米能"
+      ],
+      "summary": "在简单立方晶格中确定能量上限，再由态密度求零温内能。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷逐张核对原题号、题内选答、小问、公式与图表边缘。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/hokkaido-joele-2022-2/hokkaido-joele-2022-2-q3-01.png",
+          "page": 4,
+          "box": [
+            64,
+            70,
+            530,
+            758
+          ],
+          "width": 1165,
+          "height": 1720,
+          "label": "[3] · PDF 第 4 页",
+          "sha256": "3cf428d1299ba5fc0153ab617692e51236c07da1bc8a088c5a11f4c258f4da01"
+        }
+      ]
+    },
+    {
+      "id": "hokkaido-joele-2022-2-q4",
+      "number": "[4]",
+      "title": "信息通信：网络分层、分组开销与闭环响应",
+      "titleKind": "editorial",
+      "topics": [
+        "计算机网络",
+        "分组传输",
+        "传递函数",
+        "稳定性",
+        "拉普拉斯逆变换"
+      ],
+      "summary": "比较互联网与 OSI 分层，估计通信效率，再求反馈传输系统的冲激响应。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷逐张核对原题号、题内选答、小问、公式与图表边缘。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/hokkaido-joele-2022-2/hokkaido-joele-2022-2-q4-01.png",
+          "page": 5,
+          "box": [
+            66,
+            64,
+            523,
+            622
+          ],
+          "width": 1143,
+          "height": 1395,
+          "label": "[4] · PDF 第 5 页",
+          "sha256": "547debe10b74f316e7786d874c6a08c2003d9c678ab6a5c5b9e55bb0514482eb"
+        }
+      ]
+    },
+    {
+      "id": "hokkaido-joele-2022-2-q5",
+      "number": "[5]",
+      "title": "光电子学：双臂干涉与分束比",
+      "titleKind": "editorial",
+      "topics": [
+        "光学干涉",
+        "分束器",
+        "倏逝场",
+        "布儒斯特角"
+      ],
+      "summary": "从两臂复振幅求干涉极值并优化分束器，末两问要求分别用 100–200 字说明光学概念。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷逐张核对原题号、题内选答、小问、公式与图表边缘。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/hokkaido-joele-2022-2/hokkaido-joele-2022-2-q5-01.png",
+          "page": 6,
+          "box": [
+            66,
+            66,
+            527,
+            789
+          ],
+          "width": 1153,
+          "height": 1808,
+          "label": "[5] · PDF 第 6 页",
+          "sha256": "ff2fb6354089412920b6387b077b679ee101fd5ea3051299e86b3b3b8f54b8fb"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "common": true,
+      "questionIds": [],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "common": false,
+      "questionIds": [
+        "hokkaido-joele-2022-2-q1"
+      ],
+      "excluded": "页边空白与扫描杂点。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "common": false,
+      "questionIds": [
+        "hokkaido-joele-2022-2-q2"
+      ],
+      "excluded": "页边空白与扫描杂点。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "common": false,
+      "questionIds": [
+        "hokkaido-joele-2022-2-q3"
+      ],
+      "excluded": "页边空白与扫描杂点。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "common": false,
+      "questionIds": [
+        "hokkaido-joele-2022-2-q4"
+      ],
+      "excluded": "页边空白与扫描杂点。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "common": false,
+      "questionIds": [
+        "hokkaido-joele-2022-2-q5"
+      ],
+      "excluded": "页边空白与扫描杂点。",
+      "reviewed": true
+    }
+  ]
+}
