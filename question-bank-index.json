@@ -412,6 +412,8 @@
     {"id": "osaka-ee-2026-electrical", "title": "大阪大学 · 2026 入学年度 · 专门科目（电气工学课程）", "catalogId": "osaka-ee-electrical-2026", "questionCount": 7, "data": "assets/question-bank/osaka-ee-2026-electrical/paper.json"},
     {"id":"utokyo-ee-2007","title":"東京大学 · 2007 年实施 · 電気系工学専攻","catalogId":"utokyo-ee-2007-08-28","questionCount":12,"data":"assets/question-bank/utokyo-ee-2007/paper.json"},
     {"id":"utokyo-ee-2008","title":"東京大学 · 2008 年实施 · 電気系工学専攻","catalogId":"utokyo-ee-2008","questionCount":17,"data":"assets/question-bank/utokyo-ee-2008/paper.json"},
+    {"id":"utokyo-ee-2009","title":"东京大学 · 2009 年实施 · 物理・情報","catalogId":"utokyo-ee-2009","questionCount":12,"data":"assets/question-bank/utokyo-ee-2009/paper.json"},
+    {"id":"utokyo-ee-2010","title":"东京大学 · 2010 年实施 · 物理・情報","catalogId":"utokyo-ee-2010","questionCount":12,"data":"assets/question-bank/utokyo-ee-2010/paper.json"},
     {"id":"utokyo-ee-2011-math","title":"东京大学 · 2011 年实施 · 数学","catalogId":"utokyo-ee-2011","questionCount":6,"data":"assets/question-bank/utokyo-ee-2011-math/paper.json"},
     {"id":"utokyo-ee-2012","title":"东京大学 · 2012 年实施 · 综合试题","catalogId":"utokyo-ee-fy2012","questionCount":10,"data":"assets/question-bank/utokyo-ee-2012/paper.json"},
     {"id":"utokyo-ee-2013","title":"东京大学 · 2013 年实施 · 综合试题","catalogId":"utokyo-ee-fy2013","questionCount":10,"data":"assets/question-bank/utokyo-ee-2013/paper.json"},

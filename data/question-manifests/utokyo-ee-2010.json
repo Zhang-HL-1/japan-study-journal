@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 1,
+  "id": "utokyo-ee-2010",
+  "title": "东京大学 · 2010 年实施 · 物理・情報",
+  "source": {
+    "kind": "exam",
+    "catalogId": "utokyo-ee-2010",
+    "schoolId": "utokyo",
+    "school": "東京大学",
+    "graduate": "工学系研究科",
+    "major": "電気系工学専攻",
+    "year": 2010,
+    "yearBasis": "exam",
+    "subject": "物理・情報",
+    "originalSubject": "物理・情報",
+    "originalName": "過去問H23年度.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/utokyo/eb8efc2be9c2bcaa31c9c1f77f80a0f53ef902ba322960e84b92adb51689f665.pdf",
+    "sha256": "eb8efc2be9c2bcaa31c9c1f77f80a0f53ef902ba322960e84b92adb51689f665",
+    "pageCount": 18,
+    "note": "据日文卷封面按实施日 2010-08-30 收录，13:00–16:00，12 选 4。文件名采用入学年度。仅物理・情報。"
+  },
+  "renderScale": 2.5,
+  "commonRegions": [
+    {
+      "page": 1,
+      "box": [
+        54,
+        73,
+        541,
+        752
+      ],
+      "label": "考试日期、时长、选题与答卷说明"
+    }
+  ],
+  "questions": [
+    {
+      "id": "utokyo-ee-2010-q1",
+      "number": "第1問",
+      "title": "空心圆筒内的纯滚动与微振动",
+      "titleKind": "editorial",
+      "topics": [
+        "转动惯量",
+        "切向运动",
+        "小振动"
+      ],
+      "summary": "物理・情報 · 第1問，转动惯量、切向运动、小振动。卷内十二选四。",
+      "regions": [
+        {
+          "page": 2,
+          "box": [
+            75,
+            100,
+            520,
+            691
+          ],
+          "label": "第1問 · PDF 第 2 页"
+        },
+        {
+          "page": 3,
+          "box": [
+            169,
+            132,
+            425,
+            428
+          ],
+          "label": "第1問 · PDF 第 3 页"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      }
+    },
+    {
+      "id": "utokyo-ee-2010-q2",
+      "number": "第2問",
+      "title": "双层同轴电缆的耐压设计",
+      "titleKind": "editorial",
+      "topics": [
+        "高斯定律",
+        "同轴电容器",
+        "介质击穿"
+      ],
+      "summary": "物理・情報 · 第2問，高斯定律、同轴电容器、介质击穿。卷内十二选四。",
+      "regions": [
+        {
+          "page": 4,
+          "box": [
+            75,
+            100,
+            520,
+            492
+          ],
+          "label": "第2問 · PDF 第 4 页"
+        },
+        {
+          "page": 5,
+          "box": [
+            167,
+            95,
+            428,
+            518
+          ],
+          "label": "第2問 · PDF 第 5 页"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      }
+    },
+    {
+      "id": "utokyo-ee-2010-q3",
+      "number": "第3問",
+      "title": "方形线圈进入磁场的临界速度",
+      "titleKind": "editorial",
+      "topics": [
+        "电磁感应",
+        "安培力",
+        "焦耳热"
+      ],
+      "summary": "物理・情報 · 第3問，电磁感应、安培力、焦耳热。卷内十二选四。",
+      "regions": [
+        {
+          "page": 6,
+          "box": [
+            75,
+            100,
+            520,
+            561
+          ],
+          "label": "第3問 · PDF 第 6 页"
+        },
+        {
+          "page": 7,
+          "box": [
+            111,
+            97,
+            450,
+            464
+          ],
+          "label": "第3問 · PDF 第 7 页"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      }
+    },
+    {
+      "id": "utokyo-ee-2010-q4",
+      "number": "第4問",
+      "title": "迈克耳孙干涉测距与光谱测量",
+      "titleKind": "editorial",
+      "topics": [
+        "双光束干涉",
+        "偏振",
+        "傅里叶变换"
+      ],
+      "summary": "物理・情報 · 第4問，双光束干涉、偏振、傅里叶变换。卷内十二选四。",
+      "regions": [
+        {
+          "page": 8,
+          "box": [
+            75,
+            101,
+            520,
+            761
+          ],
+          "label": "第4問 · PDF 第 8 页"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      }
+    },
+    {
+      "id": "utokyo-ee-2010-q5",
+      "number": "第5問",
+      "title": "旁路开关断开后的串联谐振回路",
+      "titleKind": "editorial",
+      "topics": [
+        "RLC暂态",
+        "初始条件",
+        "二阶电路"
+      ],
+      "summary": "物理・情報 · 第5問，RLC暂态、初始条件、二阶电路。卷内十二选四。",
+      "regions": [
+        {
+          "page": 9,
+          "box": [
+            75,
+            100,
+            520,
+            706
+          ],
+          "label": "第5問 · PDF 第 9 页"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      }
+    },
+    {
+      "id": "utokyo-ee-2010-q6",
+      "number": "第6問",
+      "title": "共源级与源极跟随器的端口特性",
+      "titleKind": "editorial",
+      "topics": [
+        "MOSFET",
+        "小信号等效",
+        "电压增益",
+        "输出阻抗"
+      ],
+      "summary": "物理・情報 · 第6問，MOSFET、小信号等效、电压增益、输出阻抗。卷内十二选四。",
+      "regions": [
+        {
+          "page": 10,
+          "box": [
+            75,
+            98,
+            520,
+            763
+          ],
+          "label": "第6問 · PDF 第 10 页"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      }
+    },
+    {
+      "id": "utokyo-ee-2010-q7",
+      "number": "第7問",
+      "title": "定压回热与理想气体循环",
+      "titleKind": "editorial",
+      "topics": [
+        "绝热压缩",
+        "热效率",
+        "温熵图"
+      ],
+      "summary": "物理・情報 · 第7問，绝热压缩、热效率、温熵图。卷内十二选四。",
+      "regions": [
+        {
+          "page": 11,
+          "box": [
+            75,
+            100,
+            519,
+            453
+          ],
+          "label": "第7問 · PDF 第 11 页"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      }
+    },
+    {
+      "id": "utokyo-ee-2010-q8",
+      "number": "第8問",
+      "title": "一维余弦能带中的电子运动",
+      "titleKind": "editorial",
+      "topics": [
+        "布里渊区",
+        "群速度",
+        "有效质量",
+        "满带电流"
+      ],
+      "summary": "物理・情報 · 第8問，布里渊区、群速度、有效质量、满带电流。卷内十二选四。",
+      "regions": [
+        {
+          "page": 12,
+          "box": [
+            75,
+            100,
+            519,
+            609
+          ],
+          "label": "第8問 · PDF 第 12 页"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      }
+    },
+    {
+      "id": "utokyo-ee-2010-q9",
+      "number": "第9問",
+      "title": "对局特征与胜负的信息量",
+      "titleKind": "editorial",
+      "topics": [
+        "条件概率",
+        "互信息",
+        "信息熵"
+      ],
+      "summary": "物理・情報 · 第9問，条件概率、互信息、信息熵。卷内十二选四。",
+      "regions": [
+        {
+          "page": 13,
+          "box": [
+            75,
+            100,
+            520,
+            705
+          ],
+          "label": "第9問 · PDF 第 13 页"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      }
+    },
+    {
+      "id": "utokyo-ee-2010-q10",
+      "number": "第10問",
+      "title": "单位门延迟下的逻辑波形与冒险",
+      "titleKind": "editorial",
+      "topics": [
+        "组合逻辑",
+        "传播延迟",
+        "毛刺"
+      ],
+      "summary": "物理・情報 · 第10問，组合逻辑、传播延迟、毛刺。卷内十二选四。",
+      "regions": [
+        {
+          "page": 14,
+          "box": [
+            75,
+            93,
+            527,
+            762
+          ],
+          "label": "第10問 · PDF 第 14 页"
+        },
+        {
+          "page": 15,
+          "box": [
+            75,
+            94,
+            520,
+            741
+          ],
+          "label": "第10問 · PDF 第 15 页"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      }
+    },
+    {
+      "id": "utokyo-ee-2010-q11",
+      "number": "第11問",
+      "title": "双运算单元的指令调度",
+      "titleKind": "editorial",
+      "topics": [
+        "超标量处理器",
+        "数据依赖",
+        "移位加法"
+      ],
+      "summary": "物理・情報 · 第11問，超标量处理器、数据依赖、移位加法。卷内十二选四。",
+      "regions": [
+        {
+          "page": 16,
+          "box": [
+            76,
+            100,
+            529,
+            734
+          ],
+          "label": "第11問 · PDF 第 16 页"
+        },
+        {
+          "page": 17,
+          "box": [
+            63,
+            94,
+            532,
+            751
+          ],
+          "label": "第11問 · PDF 第 17 页"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      }
+    },
+    {
+      "id": "utokyo-ee-2010-q12",
+      "number": "第12問",
+      "title": "双径信道的逆滤波与稳定性",
+      "titleKind": "editorial",
+      "topics": [
+        "离散卷积",
+        "冲激响应",
+        "数字滤波器",
+        "稳定性"
+      ],
+      "summary": "物理・情報 · 第12問，离散卷积、冲激响应、数字滤波器、稳定性。卷内十二选四。",
+      "regions": [
+        {
+          "page": 18,
+          "box": [
+            76,
+            100,
+            523,
+            573
+          ],
+          "label": "第12問 · PDF 第 18 页"
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "对照原卷和预览图核对题号、小问、公式及附图，按物理页序保留正文和续页。"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "common": true,
+      "questionIds": [],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2010-q1"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 3,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2010-q1"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 4,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2010-q2"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 5,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2010-q2"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 6,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2010-q3"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 7,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2010-q3"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 8,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2010-q4"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 9,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2010-q5"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 10,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2010-q6"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 11,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2010-q7"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 12,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2010-q8"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 13,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2010-q9"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 14,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2010-q10"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 15,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2010-q10"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 16,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2010-q11"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 17,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2010-q11"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    },
+    {
+      "page": 18,
+      "common": false,
+      "questionIds": [
+        "utokyo-ee-2010-q12"
+      ],
+      "excluded": "页边空白。",
+      "reviewed": true
+    }
+  ]
+}

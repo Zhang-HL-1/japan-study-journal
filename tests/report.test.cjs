@@ -251,14 +251,14 @@ test('东大电气各时期与方向完整覆盖分科、十题与六题卷，�
   const run = (period, choice, span = 0) => analyze(index, ratings, {}, 'utokyo',
     program(index.papers['utokyo-ee-2025']), span, choice, period, ut.directions);
   const all = run();
-  assert.deepEqual([all.years.length, all.total.rated, ut.groups(all, ratings).length], [16, 145, 32]);
+  assert.deepEqual([all.years.length, all.total.rated, ut.groups(all, ratings).length], [18, 169, 44]);
   assert.equal(all.years.find(y => y.year === 2011).partial, true);
   assert.equal(run(null, 'math', 5).choice, undefined);
   for (const [i, period] of [undefined, ...ut.periods].entries()) {
     const data = run(period);
     const groups = ut.groups(data, ratings);
-    assert.equal(data.total.rows.length, [145, 30, 80, 35][i]);
-    assert.equal(groups.flatMap(g => g.questions.flatMap(q => q.parts)).length, [1061, 345, 540, 176][i]);
+    assert.equal(data.total.rows.length, [169, 30, 80, 59][i]);
+    assert.equal(groups.flatMap(g => g.questions.flatMap(q => q.parts)).length, [1187, 345, 540, 302][i]);
     assert.deepEqual(groups.flatMap(g => g.rows.map(r => r.q)).sort(), data.total.rows.map(r => r.q).sort());
     for (const opt of data.ut) {
       const filtered = run(period, opt.id);

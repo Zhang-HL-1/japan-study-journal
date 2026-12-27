@@ -301,7 +301,7 @@ for (const [year, counts] of [
 test('University of Tokyo electrical ratings cover all indexed question sets', () => {
   const index = require('../question-bank-index.json');
   const entries = index.papers.filter(entry => entry.id.startsWith('utokyo-ee-'));
-  assert.equal(entries.length, 16);
+  assert.equal(entries.length, 18);
   for (const { id } of entries) {
     const source = require(`../assets/question-bank/${id}/paper.json`);
     assert.deepEqual(Object.keys(ratings[id].questions), source.questions.map(question => question.id), id);
