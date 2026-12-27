@@ -1,0 +1,137 @@
+{
+ "schemaVersion": 1,
+ "id": "kobe-ee-2019-ronri",
+ "title": "神户大学 · 2019 入学年度 · 逻辑回路",
+ "source": {
+  "kind": "exam",
+  "catalogId": "kobe-ee-2019",
+  "schoolId": "kobe",
+  "school": "神戸大学",
+  "graduate": "工学研究科",
+  "major": "電気電子工学専攻",
+  "year": 2019,
+  "yearBasis": "academic",
+  "subject": "逻辑回路",
+  "originalSubject": "論理回路",
+  "originalName": "ronri-31.pdf",
+  "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/356e2692e81fa248cf7ac4f596482c50cd009192284cb69f9fa7e398325b7002.pdf",
+  "sha256": "356e2692e81fa248cf7ac4f596482c50cd009192284cb69f9fa7e398325b7002",
+  "pageCount": 2,
+  "note": "来自既有过去问目录。2019 为入学年度，原卷未标实际考试日期，不推断实施年份。"
+ },
+ "renderScale": 2.5,
+ "commonRegions": [],
+ "questions": [
+  {
+   "id": "kobe-ee-2019-ronri-q1",
+   "number": "問題 1",
+   "title": "卡诺图的两种标准形式",
+   "titleKind": "editorial",
+   "topics": [
+    "卡诺图",
+    "与或式",
+    "或与式"
+   ],
+   "summary": "分别化简为积之和与和之积，注意对应不同的圈组对象。",
+   "regions": [
+    {
+     "page": 1,
+     "box": [
+      36,
+      112,
+      559,
+      273
+     ],
+     "label": "問題 1 · 第 1 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  },
+  {
+   "id": "kobe-ee-2019-ronri-q2",
+   "number": "問題 2",
+   "title": "半加器构造全加器与乘法器",
+   "titleKind": "editorial",
+   "topics": [
+    "半加器",
+    "全加器",
+    "二进制乘法"
+   ],
+   "summary": "限定使用三只或六只半加器实现两种组合电路。",
+   "regions": [
+    {
+     "page": 1,
+     "box": [
+      36,
+      290,
+      559,
+      553
+     ],
+     "label": "問題 2 · 第 1 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  },
+  {
+   "id": "kobe-ee-2019-ronri-q3",
+   "number": "問題 3",
+   "title": "负边沿 JK 电路的时序与状态图",
+   "titleKind": "editorial",
+   "topics": [
+    "JK触发器",
+    "时序图",
+    "状态转移"
+   ],
+   "summary": "分别处理反馈时钟波形及四位寄存器全部初态。",
+   "regions": [
+    {
+     "page": 2,
+     "box": [
+      36,
+      53,
+      559,
+      511
+     ],
+     "label": "問題 3 · 第 2 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  }
+ ],
+ "coverage": [
+  {
+   "page": 1,
+   "common": false,
+   "questionIds": [
+    "kobe-ee-2019-ronri-q1",
+    "kobe-ee-2019-ronri-q2"
+   ],
+   "excluded": "页边留白、重复页眉和扫描杂点。",
+   "reviewed": true
+  },
+  {
+   "page": 2,
+   "common": false,
+   "questionIds": [
+    "kobe-ee-2019-ronri-q3"
+   ],
+   "excluded": "页边留白、重复页眉和扫描杂点。",
+   "reviewed": true
+  }
+ ]
+}

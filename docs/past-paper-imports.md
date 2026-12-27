@@ -97,7 +97,7 @@
 
 [来源仓库及版本](https://github.com/Natsume0129/jpCSEE_past_entrance_exam_paper/tree/84a9b04a8d5cf6220d673f049647ed3812e9a8d4) · [非商业学术使用说明](https://github.com/Natsume0129/jpCSEE_past_entrance_exam_paper/blob/84a9b04a8d5cf6220d673f049647ed3812e9a8d4/LICENSE) · [文件清单](../assets/past-papers/csee-ee-manifest.json)
 
-本批仅收录已有逐题方向的缺卷。50 个原始 PDF、872 页，对应 25 个新增整卷入口和 4 个已有年度。历史批次清单仍记录当时的收录状态。本批未生成新逐题、难度、预测或答案。过去问目录与逐题报告的覆盖年份可以不同。
+本批仅收录已有逐题方向的缺卷。50 个原始 PDF、872 页，对应 25 个新增整卷入口和 4 个已有年度。历史批次清单仍记录当时的收录状态。原卷导入后，五校逐题与评分分批接入。[逐卷核验与汇总](kobe-csee.md)。过去问目录与逐题报告的覆盖年份可以不同。
 
 | 原卷托管 | 专攻与年份 | PDF / 页 | 索引依据 |
 |---|---|---:|---|

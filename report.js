@@ -1701,7 +1701,7 @@
       }
       const circuits = groups.find(g => g.key === 'kairo');
       if (circuits) {
-        const rules = { 2009: '三选二', 2013: '三选二', 2014: '全答', 2019: '全答', 2021: '三选二',
+        const rules = { 2009: '三选二', 2013: '三选二', 2014: '全答', 2015: '全答', 2019: '全答', 2020: '三选二', 2021: '三选二',
           2022: '五选三', 2024: '三选二', 2025: '三选二', 2026: '全答' };
         const dates = circuits.rows.filter(r => r.q.endsWith('-q2'));
         section.append(el('p', '回路 B 的设问按卷内规则作答。' + dates.map(r => r.year + ' ' + rules[r.year]).join('，') +
@@ -2127,7 +2127,7 @@
 
   async function start() {
     const [index, ratings] = await Promise.all([
-      fetch(TopicIndex.INDEX_PATH + '?v=20261227-ho').then(r => {
+      fetch(TopicIndex.INDEX_PATH + '?v=20261227-kb').then(r => {
         if (!r.ok) throw new Error('index');
         return r.json();
       }), QuestionDifficulty.load()

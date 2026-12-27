@@ -1,0 +1,183 @@
+{
+ "schemaVersion": 1,
+ "id": "kobe-ee-2020-math",
+ "title": "神户大学 · 2020 入学年度 · 数学",
+ "source": {
+  "kind": "exam",
+  "catalogId": "kobe-ee-2020",
+  "schoolId": "kobe",
+  "school": "神戸大学",
+  "graduate": "工学研究科",
+  "major": "電気電子工学専攻",
+  "year": 2020,
+  "yearBasis": "academic",
+  "subject": "数学",
+  "originalSubject": "数学",
+  "originalName": "math-2020.pdf",
+  "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/c9110968c00c7539f8582a0f9706e0291aa77658bbadcd53596b852cf92be71d.pdf",
+  "sha256": "c9110968c00c7539f8582a0f9706e0291aa77658bbadcd53596b852cf92be71d",
+  "pageCount": 3,
+  "note": "来自既有过去问目录。2020 为入学年度，原卷未标实际考试日期，不推断实施年份。"
+ },
+ "renderScale": 2.5,
+ "commonRegions": [
+  {
+   "page": 1,
+   "box": [
+    36,
+    147,
+    560,
+    434
+   ],
+   "label": "卷首与答题说明"
+  }
+ ],
+ "questions": [
+  {
+   "id": "kobe-ee-2020-math-q1",
+   "number": "1.",
+   "title": "含参函数的偏微分方程与矩阵幂",
+   "titleKind": "editorial",
+   "topics": [
+    "偏微分方程",
+    "极限",
+    "对角化"
+   ],
+   "summary": "由边界条件定系数并求逐点极限，再对称分解求矩阵幂。",
+   "regions": [
+    {
+     "page": 2,
+     "box": [
+      36,
+      76,
+      560,
+      316
+     ],
+     "label": "1. · 第 2 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  },
+  {
+   "id": "kobe-ee-2020-math-q2",
+   "number": "2.",
+   "title": "实系数三次多项式与留数",
+   "titleKind": "editorial",
+   "topics": [
+    "复根",
+    "留数定理"
+   ],
+   "summary": "由给定根求其余根，分别算留数后筛选单位圆内贡献。",
+   "regions": [
+    {
+     "page": 2,
+     "box": [
+      36,
+      344,
+      560,
+      488
+     ],
+     "label": "2. · 第 2 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  },
+  {
+   "id": "kobe-ee-2020-math-q3",
+   "number": "3.",
+   "title": "由积分因子解全微分方程",
+   "titleKind": "editorial",
+   "topics": [
+    "常微分方程",
+    "积分因子"
+   ],
+   "summary": "求只依赖纵坐标的积分因子，再定过指定点的解曲线。",
+   "regions": [
+    {
+     "page": 2,
+     "box": [
+      36,
+      506,
+      560,
+      697
+     ],
+     "label": "3. · 第 2 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  },
+  {
+   "id": "kobe-ee-2020-math-q4",
+   "number": "4.",
+   "title": "周期矩形波与帕塞瓦尔等式",
+   "titleKind": "editorial",
+   "topics": [
+    "傅里叶级数",
+    "帕塞瓦尔等式"
+   ],
+   "summary": "由一般脉宽推平方和，再取特例筛出奇数项。",
+   "regions": [
+    {
+     "page": 3,
+     "box": [
+      36,
+      86,
+      560,
+      292
+     ],
+     "label": "4. · 第 3 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  }
+ ],
+ "coverage": [
+  {
+   "page": 1,
+   "common": true,
+   "questionIds": [],
+   "excluded": "页边留白、重复页眉和扫描杂点。",
+   "reviewed": true
+  },
+  {
+   "page": 2,
+   "common": false,
+   "questionIds": [
+    "kobe-ee-2020-math-q1",
+    "kobe-ee-2020-math-q2",
+    "kobe-ee-2020-math-q3"
+   ],
+   "excluded": "页边留白、重复页眉和扫描杂点。",
+   "reviewed": true
+  },
+  {
+   "page": 3,
+   "common": false,
+   "questionIds": [
+    "kobe-ee-2020-math-q4"
+   ],
+   "excluded": "页边留白、重复页眉和扫描杂点。",
+   "reviewed": true
+  }
+ ]
+}

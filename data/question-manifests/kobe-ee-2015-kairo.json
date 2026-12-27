@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "id": "kobe-ee-2015-kairo",
+ "title": "神户大学 · 2015 入学年度 · 电气回路与电子回路",
+ "source": {
+  "kind": "exam",
+  "catalogId": "kobe-ee-2015",
+  "schoolId": "kobe",
+  "school": "神戸大学",
+  "graduate": "工学研究科",
+  "major": "電気電子工学専攻",
+  "year": 2015,
+  "yearBasis": "academic",
+  "subject": "电气回路与电子回路",
+  "originalSubject": "電気回路・電子回路",
+  "originalName": "kairo-27.pdf",
+  "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/fd36eabaefc9ecd530999c6cf6a18ceb4abd549727a265fe996f972b83f91715.pdf",
+  "sha256": "fd36eabaefc9ecd530999c6cf6a18ceb4abd549727a265fe996f972b83f91715",
+  "pageCount": 2,
+  "note": "来自既有过去问目录。2015 为入学年度，原卷未标实际考试日期，不推断实施年份。"
+ },
+ "renderScale": 2.5,
+ "commonRegions": [
+  {
+   "page": 1,
+   "box": [
+    36,
+    16,
+    559,
+    133
+   ],
+   "label": "卷首与答题说明"
+  }
+ ],
+ "questions": [
+  {
+   "id": "kobe-ee-2015-kairo-q1",
+   "number": "問題 (A)",
+   "title": "交流电桥的端口等效与 RC 开关暂态",
+   "titleKind": "editorial",
+   "topics": [
+    "戴维南等效",
+    "最大功率",
+    "RC暂态"
+   ],
+   "summary": "按三位有效数字限制计算，再分别分析闭合与断开的初始状态。",
+   "regions": [
+    {
+     "page": 1,
+     "box": [
+      36,
+      145,
+      559,
+      780
+     ],
+     "label": "問題 (A) · 第 1 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  },
+  {
+   "id": "kobe-ee-2015-kairo-q2",
+   "number": "問題 (B)",
+   "title": "运放减法器与 CMOS 反相器",
+   "titleKind": "editorial",
+   "topics": [
+    "运算放大器",
+    "差动放大",
+    "CMOS",
+    "反相器"
+   ],
+   "summary": "先设计减法电路，再解释直流放大、器件特性和逻辑电平转移。",
+   "regions": [
+    {
+     "page": 2,
+     "box": [
+      36,
+      103,
+      559,
+      491
+     ],
+     "label": "問題 (B) · 第 2 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  }
+ ],
+ "coverage": [
+  {
+   "page": 1,
+   "common": true,
+   "questionIds": [
+    "kobe-ee-2015-kairo-q1"
+   ],
+   "excluded": "页边留白、重复页眉和扫描杂点。",
+   "reviewed": true
+  },
+  {
+   "page": 2,
+   "common": false,
+   "questionIds": [
+    "kobe-ee-2015-kairo-q2"
+   ],
+   "excluded": "页边留白、重复页眉和扫描杂点。",
+   "reviewed": true
+  }
+ ]
+}

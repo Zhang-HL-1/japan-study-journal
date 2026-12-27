@@ -1,0 +1,175 @@
+{
+ "schemaVersion": 1,
+ "id": "kobe-ee-2015-math",
+ "title": "神户大学 · 2015 入学年度 · 数学",
+ "source": {
+  "kind": "exam",
+  "catalogId": "kobe-ee-2015",
+  "schoolId": "kobe",
+  "school": "神戸大学",
+  "graduate": "工学研究科",
+  "major": "電気電子工学専攻",
+  "year": 2015,
+  "yearBasis": "academic",
+  "subject": "数学",
+  "originalSubject": "数学",
+  "originalName": "math-27.pdf",
+  "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/98c1f383343326380b65b846dbc6a77b7010aa7f9c3ef3e7052de365299815f7.pdf",
+  "sha256": "98c1f383343326380b65b846dbc6a77b7010aa7f9c3ef3e7052de365299815f7",
+  "pageCount": 2,
+  "note": "来自既有过去问目录。2015 为入学年度，原卷未标实际考试日期，不推断实施年份。"
+ },
+ "renderScale": 2.5,
+ "commonRegions": [
+  {
+   "page": 1,
+   "box": [
+    36,
+    160,
+    558,
+    422
+   ],
+   "label": "卷首与答题说明"
+  }
+ ],
+ "questions": [
+  {
+   "id": "kobe-ee-2015-math-q1",
+   "number": "1.",
+   "title": "调和函数与重根特征空间",
+   "titleKind": "editorial",
+   "topics": [
+    "偏导数",
+    "特征值",
+    "特征向量"
+   ],
+   "summary": "检验二阶偏导关系，并求实对称矩阵的特征空间。",
+   "regions": [
+    {
+     "page": 2,
+     "box": [
+      36,
+      83,
+      560,
+      219
+     ],
+     "label": "1. · 第 2 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  },
+  {
+   "id": "kobe-ee-2015-math-q2",
+   "number": "2.",
+   "title": "三次分母的极点与圆周积分",
+   "titleKind": "editorial",
+   "topics": [
+    "复积分",
+    "留数定理"
+   ],
+   "summary": "分解分母，判断圆内极点并求围道积分。",
+   "regions": [
+    {
+     "page": 2,
+     "box": [
+      36,
+      222,
+      560,
+      336
+     ],
+     "label": "2. · 第 2 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  },
+  {
+   "id": "kobe-ee-2015-math-q3",
+   "number": "3.",
+   "title": "绝对值正弦的傅里叶展开",
+   "titleKind": "editorial",
+   "topics": [
+    "傅里叶级数",
+    "三角级数求和"
+   ],
+   "summary": "求实系数后选择取值点计算交错级数。",
+   "regions": [
+    {
+     "page": 2,
+     "box": [
+      36,
+      339,
+      560,
+      494
+     ],
+     "label": "3. · 第 2 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  },
+  {
+   "id": "kobe-ee-2015-math-q4",
+   "number": "4.",
+   "title": "周期系数三角微分系统",
+   "titleKind": "editorial",
+   "topics": [
+    "常微分方程",
+    "基本解矩阵"
+   ],
+   "summary": "从初值解构造矩阵解，再考察一个周期后的右乘关系。",
+   "regions": [
+    {
+     "page": 2,
+     "box": [
+      36,
+      499,
+      560,
+      746
+     ],
+     "label": "4. · 第 2 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  }
+ ],
+ "coverage": [
+  {
+   "page": 1,
+   "common": true,
+   "questionIds": [],
+   "excluded": "页边留白、重复页眉和扫描杂点。",
+   "reviewed": true
+  },
+  {
+   "page": 2,
+   "common": false,
+   "questionIds": [
+    "kobe-ee-2015-math-q1",
+    "kobe-ee-2015-math-q2",
+    "kobe-ee-2015-math-q3",
+    "kobe-ee-2015-math-q4"
+   ],
+   "excluded": "页边留白、重复页眉和扫描杂点。",
+   "reviewed": true
+  }
+ ]
+}

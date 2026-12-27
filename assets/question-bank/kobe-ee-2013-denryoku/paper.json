@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "kobe-ee-2013-denryoku",
+  "title": "神户大学 · 2013 入学年度 · 电力工学",
+  "source": {
+    "kind": "exam",
+    "catalogId": "kobe-ee-2013",
+    "schoolId": "kobe",
+    "school": "神戸大学",
+    "graduate": "工学研究科",
+    "major": "電気電子工学専攻",
+    "year": 2013,
+    "yearBasis": "academic",
+    "subject": "电力工学",
+    "originalSubject": "電力工学",
+    "originalName": "denryoku-25.pdf",
+    "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/0f960d98c9de49d7b303537a002d571e78669db72b5ab90e337c9195f00d94e0.pdf",
+    "sha256": "0f960d98c9de49d7b303537a002d571e78669db72b5ab90e337c9195f00d94e0",
+    "pageCount": 2,
+    "note": "来自既有过去问目录。2013 为入学年度，原卷未标实际考试日期，不推断实施年份。"
+  },
+  "commonParts": [],
+  "questions": [
+    {
+      "id": "kobe-ee-2013-denryoku-q1",
+      "number": "問題 1",
+      "title": "燃气轮机的布雷顿循环",
+      "titleKind": "editorial",
+      "topics": [
+        "绝热过程",
+        "热效率",
+        "压力比"
+      ],
+      "summary": "由两段绝热过程推效率，再在固定高低温下优化净功。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kobe-ee-2013-denryoku/kobe-ee-2013-denryoku-q1-01.png",
+          "page": 1,
+          "box": [
+            36,
+            98,
+            559,
+            730
+          ],
+          "width": 1308,
+          "height": 1580,
+          "label": "問題 1 · 第 1 页",
+          "sha256": "bb5d5e2f8683b6f5817688f34aa494bddde4ef7a18c8114eb13e175e1e22bc97"
+        }
+      ]
+    },
+    {
+      "id": "kobe-ee-2013-denryoku-q2",
+      "number": "問題 2",
+      "title": "三相同步发电机的电枢反应",
+      "titleKind": "editorial",
+      "topics": [
+        "同步发电机",
+        "相量图",
+        "同步电抗"
+      ],
+      "summary": "按图中向量标号填空，再用相似三角形说明电抗性质。",
+      "review": {
+        "status": "verified",
+        "method": "AI visual review",
+        "date": "2026-12-27",
+        "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+      },
+      "parts": [
+        {
+          "src": "assets/question-bank/kobe-ee-2013-denryoku/kobe-ee-2013-denryoku-q2-01.png",
+          "page": 2,
+          "box": [
+            36,
+            53,
+            559,
+            801
+          ],
+          "width": 1308,
+          "height": 1871,
+          "label": "問題 2 · 第 2 页",
+          "sha256": "38ae2e3e9e127a21ed1d64e0da5ecc3e6612b62adf620c40345b4100bbc324fe"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "page": 1,
+      "common": false,
+      "questionIds": [
+        "kobe-ee-2013-denryoku-q1"
+      ],
+      "excluded": "页边留白、重复页眉和扫描杂点。",
+      "reviewed": true
+    },
+    {
+      "page": 2,
+      "common": false,
+      "questionIds": [
+        "kobe-ee-2013-denryoku-q2"
+      ],
+      "excluded": "页边留白、重复页眉和扫描杂点。",
+      "reviewed": true
+    }
+  ]
+}

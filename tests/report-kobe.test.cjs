@@ -8,8 +8,8 @@ const exams = Object.fromEntries(Object.entries(papers).filter(([id]) => id.star
   .flatMap(([id, p]) => p.paperIds.map(key => [key, p])));
 
 test('神户 17 个入学年度逐题分科，缺评分的电磁题保留在样本', () => {
-  assert.equal(rows.length, 265);
-  assert.equal(new Set(rows.map(r => r.p)).size, 107);
+  assert.equal(rows.length, 292);
+  assert.equal(new Set(rows.map(r => r.p)).size, 118);
   for (const r of rows) {
     const matching = periods.filter(p => p.years.includes(index.papers[r.p].year));
     assert.equal(matching.length, 1);
@@ -23,7 +23,7 @@ test('神户 17 个入学年度逐题分科，缺评分的电磁题保留在样�
     const selected = rows.filter(r => p.years.includes(index.papers[r.p].year));
     const parts = selected.flatMap(r => exams[r.p].questions[r.q]?.parts || []);
     return [selected.length, parts.length, parts.filter(x => x[1] >= 6).length];
-  }), [[41, 220, 16], [72, 272, 21], [95, 475, 21], [57, 175, 5]]);
+  }), [[41, 220, 16], [72, 272, 21], [122, 611, 24], [57, 175, 5]]);
 });
 
 test('神户共同必答与分野组合逐年核对原评分路线，电子物理去重', () => {
@@ -55,4 +55,22 @@ test('改革前后对比使用已收录的原题，入学年度与制度对应',
     assert.equal(index.papers[pair[0].p].year, 2024);
     assert.ok(index.papers[pair[1].p].year >= 2025);
   }
+});
+
+test('神户补录四个年度九科齐全，回路 B 按原卷分组计分', () => {
+  const difficulty = require('../question-difficulty.js');
+  for (const year of [2013, 2015, 2019, 2020]) {
+    const exam = papers['kobe-ee-' + year];
+    assert.equal(new Set(exam.subjects.map(s => s.id)).size, 9);
+    assert.equal(new Set(exam.paperIds).size, 9);
+    assert.match(exam.selection, /九科齐全/);
+    assert.ok(!Number.isFinite(difficulty.summarize(exam).score));
+  }
+  const b = difficulty.summarize(papers['kobe-ee-2020']).questions['kobe-ee-2020-kairo-q2'];
+  assert.deepEqual(b.partSelection, { sizes: [3, 4, 4], count: 2 });
+  const scores = ['(1)', '(2)', '(3)'].map(group => b.parts.filter(p => p[0].startsWith(group)).map(p => p[1]));
+  const mean = items => items.reduce((a, b) => a + b) / items.length;
+  assert.equal(b.score, mean([[0,1], [0,2], [1,2]].map(pair => mean(pair.flatMap(i => scores[i])))));
+  assert.equal(papers['kobe-ee-2015'].questions['kobe-ee-2015-kairo-q2'].partSelection, undefined);
+  assert.equal(papers['kobe-ee-2019'].questions['kobe-ee-2019-bussei-q1'].parts.length, 28);
 });

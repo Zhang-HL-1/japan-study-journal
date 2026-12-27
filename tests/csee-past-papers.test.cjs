@@ -69,3 +69,38 @@ test('神户大学只追加缺科，保留原文件顺序和旧链接', () => {
   assert.equal(crypto.createHash('sha256').update(JSON.stringify(old)).digest('hex'),
     '2610a03ee5d19ab3d884a1b52a13049d4fd660a6d37229053c225b8289bfbbd3');
 });
+
+test('CSEE 五校补录按原卷哈希唯一接入逐题，每题都有小问评分和知识点', () => {
+  const index = require('../question-bank-index.json');
+  const topics = new Map(require('../data/topics/topic-index.json').questions.map(q => [q.q, q]));
+  const exams = new Map();
+  for (const [id, exam] of Object.entries(require('../data/difficulty/ratings.json').papers)) {
+    for (const key of exam.paperIds || [id]) exams.set(key, exam);
+  }
+  const sources = new Set(files.map(f => f.sha256));
+  const seenSources = new Set();
+  const counts = {};
+  for (const entry of index.papers) {
+    const paper = require('../' + entry.data);
+    const { sha256, schoolId } = paper.source;
+    if (!sources.has(sha256)) continue;
+    const count = counts[schoolId] ??= [0, 0, 0];
+    count[0]++;
+    count[1] += paper.questions.length;
+    for (const { id } of paper.questions) {
+      const row = topics.get(id);
+      assert.equal(row.p, entry.id);
+      assert.ok(row.k.length, id);
+      const parts = exams.get(entry.id).questions[id].parts;
+      assert.ok(parts.length && parts.every(([, score, reason]) => Number.isFinite(score) && reason.trim()), id);
+      count[2] += parts.length;
+    }
+    assert.equal(seenSources.has(sha256), false, entry.id);
+    seenSources.add(sha256);
+  }
+  assert.deepEqual(seenSources, sources);
+  assert.deepEqual(counts, {
+    utokyo: [2, 24, 126], tohoku: [26, 156, 794], kyushu: [9, 331, 941],
+    hokkaido: [2, 10, 72], kobe: [11, 27, 136]
+  });
+});

@@ -1,0 +1,117 @@
+{
+ "schemaVersion": 1,
+ "id": "kobe-ee-2020-ryoushi",
+ "title": "神户大学 · 2020 入学年度 · 量子物理学",
+ "source": {
+  "kind": "exam",
+  "catalogId": "kobe-ee-2020",
+  "schoolId": "kobe",
+  "school": "神戸大学",
+  "graduate": "工学研究科",
+  "major": "電気電子工学専攻",
+  "year": 2020,
+  "yearBasis": "academic",
+  "subject": "量子物理学",
+  "originalSubject": "量子物理学",
+  "originalName": "ryoushi-2020.pdf",
+  "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/310c498f096b9a23bb96f814217c6617164e935b86b28861dfe15befa6c57cec.pdf",
+  "sha256": "310c498f096b9a23bb96f814217c6617164e935b86b28861dfe15befa6c57cec",
+  "pageCount": 2,
+  "note": "来自既有过去问目录。2020 为入学年度，原卷未标实际考试日期，不推断实施年份。"
+ },
+ "renderScale": 2.5,
+ "commonRegions": [
+  {
+   "page": 1,
+   "box": [
+    36,
+    44,
+    560,
+    168
+   ],
+   "label": "卷首与答题说明"
+  }
+ ],
+ "questions": [
+  {
+   "id": "kobe-ee-2020-ryoushi-q1",
+   "number": "問題 1",
+   "title": "谐振子基态与不确定性",
+   "titleKind": "editorial",
+   "topics": [
+    "薛定谔方程",
+    "谐振子",
+    "不确定性原理"
+   ],
+   "summary": "从高斯基态计算位置和动量的矩，验证不确定度乘积。",
+   "regions": [
+    {
+     "page": 1,
+     "box": [
+      36,
+      172,
+      560,
+      539
+     ],
+     "label": "問題 1 · 第 1 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  },
+  {
+   "id": "kobe-ee-2020-ryoushi-q2",
+   "number": "問題 2",
+   "title": "向下势阶的量子反射",
+   "titleKind": "editorial",
+   "topics": [
+    "势阶散射",
+    "波函数连续性",
+    "反射率"
+   ],
+   "summary": "由界面条件求反射率，再比较量子结果与经典预期。",
+   "regions": [
+    {
+     "page": 2,
+     "box": [
+      36,
+      71,
+      560,
+      487
+     ],
+     "label": "問題 2 · 第 2 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  }
+ ],
+ "coverage": [
+  {
+   "page": 1,
+   "common": true,
+   "questionIds": [
+    "kobe-ee-2020-ryoushi-q1"
+   ],
+   "excluded": "页边留白、重复页眉和扫描杂点。",
+   "reviewed": true
+  },
+  {
+   "page": 2,
+   "common": false,
+   "questionIds": [
+    "kobe-ee-2020-ryoushi-q2"
+   ],
+   "excluded": "页边留白、重复页眉和扫描杂点。",
+   "reviewed": true
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "schemaVersion": 1,
+ "id": "kobe-ee-2015-ryoushi",
+ "title": "神户大学 · 2015 入学年度 · 量子物理学",
+ "source": {
+  "kind": "exam",
+  "catalogId": "kobe-ee-2015",
+  "schoolId": "kobe",
+  "school": "神戸大学",
+  "graduate": "工学研究科",
+  "major": "電気電子工学専攻",
+  "year": 2015,
+  "yearBasis": "academic",
+  "subject": "量子物理学",
+  "originalSubject": "量子物理学",
+  "originalName": "ryoushi-27.pdf",
+  "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/a1c532e9e697bbd4f1c740c66bf696a8c42e4bccb853fc0c9c8d582af1048a84.pdf",
+  "sha256": "a1c532e9e697bbd4f1c740c66bf696a8c42e4bccb853fc0c9c8d582af1048a84",
+  "pageCount": 2,
+  "note": "来自既有过去问目录。2015 为入学年度，原卷未标实际考试日期，不推断实施年份。"
+ },
+ "renderScale": 2.5,
+ "commonRegions": [
+  {
+   "page": 1,
+   "box": [
+    36,
+    17,
+    559,
+    274
+   ],
+   "label": "共用说明与给定公式"
+  }
+ ],
+ "questions": [
+  {
+   "id": "kobe-ee-2015-ryoushi-q1",
+   "number": "問題",
+   "title": "谐振子的前两态与四次势微扰",
+   "titleKind": "editorial",
+   "topics": [
+    "谐振子",
+    "波函数归一化",
+    "方差",
+    "一阶微扰"
+   ],
+   "summary": "第 1 至 10 问连贯作答，含跨页的第一激发态、位置方差与能量修正。",
+   "regions": [
+    {
+     "page": 1,
+     "box": [
+      36,
+      281,
+      559,
+      774
+     ],
+     "label": "問題 · 第 1 页"
+    },
+    {
+     "page": 2,
+     "box": [
+      36,
+      53,
+      559,
+      753
+     ],
+     "label": "問題 · 第 2 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  }
+ ],
+ "coverage": [
+  {
+   "page": 1,
+   "common": true,
+   "questionIds": [
+    "kobe-ee-2015-ryoushi-q1"
+   ],
+   "excluded": "页边留白、重复页眉和扫描杂点。",
+   "reviewed": true
+  },
+  {
+   "page": 2,
+   "common": false,
+   "questionIds": [
+    "kobe-ee-2015-ryoushi-q1"
+   ],
+   "excluded": "页边留白、重复页眉和扫描杂点。",
+   "reviewed": true
+  }
+ ]
+}

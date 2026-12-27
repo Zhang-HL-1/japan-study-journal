@@ -1,0 +1,97 @@
+{
+ "schemaVersion": 1,
+ "id": "kobe-ee-2015-ronri",
+ "title": "神户大学 · 2015 入学年度 · 逻辑回路",
+ "source": {
+  "kind": "exam",
+  "catalogId": "kobe-ee-2015",
+  "schoolId": "kobe",
+  "school": "神戸大学",
+  "graduate": "工学研究科",
+  "major": "電気電子工学専攻",
+  "year": 2015,
+  "yearBasis": "academic",
+  "subject": "逻辑回路",
+  "originalSubject": "論理回路",
+  "originalName": "ronri-27.pdf",
+  "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/c1c46002b6fe63bfc826da9d95a86a855c1bed3799430a579f5fe653eeed3315.pdf",
+  "sha256": "c1c46002b6fe63bfc826da9d95a86a855c1bed3799430a579f5fe653eeed3315",
+  "pageCount": 1,
+  "note": "来自既有过去问目录。2015 为入学年度，原卷未标实际考试日期，不推断实施年份。"
+ },
+ "renderScale": 2.5,
+ "commonRegions": [],
+ "questions": [
+  {
+   "id": "kobe-ee-2015-ronri-q1",
+   "number": "問題 1",
+   "title": "五位整数的倍数判定",
+   "titleKind": "editorial",
+   "topics": [
+    "卡诺图",
+    "组合逻辑",
+    "积之和"
+   ],
+   "summary": "两组判定条件均包含零，要求分别用卡诺图化简。",
+   "regions": [
+    {
+     "page": 1,
+     "box": [
+      36,
+      103,
+      559,
+      245
+     ],
+     "label": "問題 1 · 第 1 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  },
+  {
+   "id": "kobe-ee-2015-ronri-q2",
+   "number": "問題 2",
+   "title": "复位优先的锁存电路",
+   "titleKind": "editorial",
+   "topics": [
+    "SR锁存器",
+    "时序逻辑"
+   ],
+   "summary": "分别实现共同保持和先到信号锁定，避免同时置位与复位。",
+   "regions": [
+    {
+     "page": 1,
+     "box": [
+      36,
+      248,
+      559,
+      683
+     ],
+     "label": "問題 2 · 第 1 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  }
+ ],
+ "coverage": [
+  {
+   "page": 1,
+   "common": false,
+   "questionIds": [
+    "kobe-ee-2015-ronri-q1",
+    "kobe-ee-2015-ronri-q2"
+   ],
+   "excluded": "页边留白、重复页眉和扫描杂点。",
+   "reviewed": true
+  }
+ ]
+}

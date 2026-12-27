@@ -1,0 +1,87 @@
+{
+ "schemaVersion": 1,
+ "id": "kobe-ee-2019-bussei",
+ "title": "神户大学 · 2019 入学年度 · 物性工学",
+ "source": {
+  "kind": "exam",
+  "catalogId": "kobe-ee-2019",
+  "schoolId": "kobe",
+  "school": "神戸大学",
+  "graduate": "工学研究科",
+  "major": "電気電子工学専攻",
+  "year": 2019,
+  "yearBasis": "academic",
+  "subject": "物性工学",
+  "originalSubject": "物性工学",
+  "originalName": "bussei-31.pdf",
+  "pdf": "https://zhang-hl-1.github.io/japan-study-journal-papers-2/kobe/e8dac2a843734a5462f38efe4710d0986816835d9d2c7939b08fd95d82ca5e6f.pdf",
+  "sha256": "e8dac2a843734a5462f38efe4710d0986816835d9d2c7939b08fd95d82ca5e6f",
+  "pageCount": 2,
+  "note": "来自既有过去问目录。2019 为入学年度，原卷未标实际考试日期，不推断实施年份。"
+ },
+ "renderScale": 2.5,
+ "commonRegions": [],
+ "questions": [
+  {
+   "id": "kobe-ee-2019-bussei-q1",
+   "number": "問題",
+   "title": "晶体结构因子与衍射消光",
+   "titleKind": "editorial",
+   "topics": [
+    "金刚石结构",
+    "倒格子",
+    "X射线衍射",
+    "结构因子"
+   ],
+   "summary": "第 (a) 至 (bb) 空连续考查配位、倒格矢和衍射峰顺序。",
+   "regions": [
+    {
+     "page": 1,
+     "box": [
+      36,
+      105,
+      559,
+      763
+     ],
+     "label": "問題 · 第 1 页"
+    },
+    {
+     "page": 2,
+     "box": [
+      36,
+      61,
+      559,
+      630
+     ],
+     "label": "問題 · 第 2 页"
+    }
+   ],
+   "review": {
+    "status": "verified",
+    "method": "AI visual review",
+    "date": "2026-12-27",
+    "notes": "按 PDF 全页核对题号、公式、小问、附图、续页与共用条件。"
+   }
+  }
+ ],
+ "coverage": [
+  {
+   "page": 1,
+   "common": false,
+   "questionIds": [
+    "kobe-ee-2019-bussei-q1"
+   ],
+   "excluded": "页边留白、重复页眉和扫描杂点。",
+   "reviewed": true
+  },
+  {
+   "page": 2,
+   "common": false,
+   "questionIds": [
+    "kobe-ee-2019-bussei-q1"
+   ],
+   "excluded": "页边留白、重复页眉和扫描杂点。",
+   "reviewed": true
+  }
+ ]
+}

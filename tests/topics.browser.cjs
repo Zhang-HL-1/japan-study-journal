@@ -391,7 +391,8 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     await m.getByRole('button', { name: '只看旧制' }).click();
     assert.equal(await m.locator('.kobe-era').count(), 3);
     await m.selectOption('#kobe-engineering-choice', 'kairo');
-    assert.match(await m.innerText('#kobe-engineering .kobe-count'), /4 年 · 4 册/);
+    assert.match(await m.innerText('#kobe-engineering .kobe-count'), /6 年 · 6 册 · 12 题/);
+    assert.match(await m.innerText('#kobe-engineering'), /2020 三选二.*2015 全答/);
     await m.getByRole('button', { name: '只看新制' }).click();
     assert.equal(await m.locator('.kobe-era').count(), 1);
     await m.selectOption('#kobe-modern-choice', 'math');
