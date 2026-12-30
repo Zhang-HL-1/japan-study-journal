@@ -106,3 +106,7 @@ test('profile-only schools are discoverable by alias and engineering field',()=>
   assert.equal(top('九工大 机器人',1)[0],'school:九州工業大学');
   assert.equal(top('关关同立',10).filter(t=>t.startsWith('school:')).length,4);
 });
+
+test('全站搜索可按高才与永驻别名进入名单', () => {
+  for (const term of ['高才', '永驻', 'SGU']) assert.ok(top(term).includes('page:高才加分校名单'));
+});

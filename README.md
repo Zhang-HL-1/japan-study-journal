@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | 确定报考方向 | [大学院地图](https://zhang-hl-1.github.io/japan-study-journal/campus-map.html) | 按地区、学校和研究科找校区及研究基地 |
 | 比较目标校 | [多校横向对比](https://zhang-hl-1.github.io/japan-study-journal/targets-compare.html) | 选择 2–4 校的专攻和选拔，核对考试要求，按真题年份覆盖率生成共同考点题单，比较[选考组合](https://zhang-hl-1.github.io/japan-study-journal/targets-compare.html?view=plans) |
+| 查询高才加分校 | [高才加分校名单](https://zhang-hl-1.github.io/japan-study-journal/hsp.html) | 日本境内参考名单，按中日文校名、简称、地区和办学类型筛选 |
 | 确认考哪些科目 | [考试科目与范围](https://zhang-hl-1.github.io/japan-study-journal/exam-scope.html) | 选拔方式、适用年度、官方日文原文及 PDF 出处 |
 | 看收录到哪一年 | [题库收录进度](https://zhang-hl-1.github.io/japan-study-journal/coverage.html) | 各校每年是已拆题、仅有原卷还是未收录 |
 | 找一份历年试卷 | [过去问题库](https://zhang-hl-1.github.io/japan-study-journal/past-papers.html) | 按院校、专攻和年份查看或下载原卷 |

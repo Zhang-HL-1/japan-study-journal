@@ -1,0 +1,53 @@
+.hsp { width: min(1056px, 92%); margin: 44px auto 100px; color: var(--ink-body); line-height: 1.65; font-variant-numeric: tabular-nums; }
+.hsp a, .hsp button { color: var(--clay-ink); }
+.hsp a { text-decoration: none; }
+.hsp a:hover { text-decoration: underline; }
+.hsp-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.hsp-top p { margin: 0; }
+.hsp-kicker, .hsp-note, .hsp-results, .hsp-back { font-size: .875rem; color: var(--muted); }
+.hsp h1 { margin: 12px 0 6px; font: 600 clamp(1.8rem, 4vw, 3rem)/1.25 var(--serif); color: var(--ink); }
+.hsp-stamp { flex: none; width: 110px; text-align: center; padding: 14px 0; border: 1px solid var(--clay); border-radius: 50%; color: var(--clay-ink); transform: rotate(-8deg); }
+.hsp-stamp strong { font: 2.3rem var(--serif); }
+.hsp-note { padding: 13px 18px; margin: 22px 0 30px; background: var(--panel); border-radius: var(--radius-sm); }
+.hsp-note summary { cursor: pointer; color: var(--ink); }
+.hsp-note summary span { margin-left: 14px; color: var(--clay-ink); }
+.hsp-note nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.hsp button { background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
+.hsp-types { display: flex; gap: clamp(10px, 3vw, 36px); border-bottom: 1px solid var(--line-strong); }
+.hsp-types button { padding: 0 0 12px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--ink-body); }
+.hsp-types span { margin-left: 7px; color: var(--muted); font-size: .88em; }
+.hsp-types [aria-pressed=true] { border-color: var(--clay); font-weight: 600; }
+.hsp-types [aria-pressed=true], .hsp-types [aria-pressed=true] span, .hsp-types button:hover { color: var(--clay-ink); }
+.hsp-controls { display: flex; align-items: center; gap: 16px; margin: 22px 0 12px; }
+.hsp-search, .hsp-controls select { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line-strong); background: var(--surface); height: 46px; border-radius: var(--radius-sm); padding: 0 14px; color: var(--ink-body); font: inherit; }
+.hsp-search { flex: 1; min-width: 0; color: var(--muted); }
+.hsp-search input { width: 100%; min-width: 0; background: transparent; color: var(--ink); font: inherit; border: 0; padding: 0; }
+.hsp-search:focus-within { outline: 2px solid var(--clay); }
+.hsp-search input:focus { outline: none; }
+.hsp-only { display: flex; gap: 7px; align-items: center; font-size: .9rem; cursor: pointer; }
+.hsp-only input { width: 17px; height: 17px; accent-color: var(--clay-ink); }
+.hsp-results { display: flex; justify-content: space-between; align-items: center; min-height: 40px; }
+#hsp-list { margin: 0 0 20px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+#hsp-list li { display: grid; align-items: center; grid-template-columns: 1fr 1.2fr .65fr 6rem; gap: 4px 16px; border-bottom: 1px solid var(--line); padding: 15px 6px; }
+#hsp-list strong { color: var(--ink); font-weight: 550; }
+#hsp-list span, #hsp-list small { color: var(--muted); font-size: .88rem; }
+#hsp-list a { font-size: .86rem; justify-self: end; }
+@media(max-width: 760px) {
+  .hsp { margin-top: 24px; }
+  .hsp-top { position: relative; }
+  .hsp-top p { font-size: .85rem; }
+  .hsp-stamp { position: absolute; right: 3px; top: 32px; width: 70px; padding: 4px 0; font-size: .8rem; }
+  .hsp-stamp strong { font-size: 1.5rem; }
+  .hsp h1 { margin: 14px 0; font-size: min(7.2vw, 2rem); }
+  .hsp-note { padding: 10px 13px; margin: 16px 0 22px; }
+  .hsp-note summary span { display: block; margin: 3px 0 0 16px; font-size: .8rem; }
+  .hsp-types { justify-content: space-between; gap: 4px; font-size: min(3.6vw, 1rem); }
+  .hsp-types span { margin-left: 4px; }
+  .hsp-controls { flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 15px 0 6px; }
+  .hsp-search { flex-basis: 100%; padding: 0 10px; }
+  .hsp-controls select { padding: 0 5px; height: 40px; max-width: 39%; font-size: .88rem; }
+  .hsp-only { font-size: .82rem; gap: 4px; }
+  #hsp-list li { grid-template-columns: 1fr auto; padding: 13px 0; gap: 4px 8px; }
+  #hsp-list span { grid-area: 2 / 1; font-size: .81rem; }
+  #hsp-list small { justify-self: end; font-size: .78rem; }
+}
