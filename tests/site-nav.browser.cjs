@@ -18,10 +18,11 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     page.on('pageerror', e => errors.push(String(e)));
     // 桌面：每页 4 个入口，所在分组高亮
-    const expected = { 'index.html': '首页', 'schools.html': '院校', 'exam-scope.html': '院校', 'campus-map.html': '院校', 'practice.html': '练习', 'topics.html': '练习', 'drill.html': '练习', 'past-papers.html': '练习', 'answers.html': '练习', 'desk.html': '我的书桌' };
+    const expected = { 'index.html': '首页', 'schools.html': '院校', 'hsp.html': '院校', 'exam-scope.html': '院校', 'campus-map.html': '院校', 'practice.html': '练习', 'topics.html': '练习', 'drill.html': '练习', 'past-papers.html': '练习', 'answers.html': '练习', 'desk.html': '我的书桌' };
     for (const [file, label] of Object.entries(expected)) {
       await page.goto(origin + '/' + file);
       for (const nav of ['#nav-schools','#mobile-nav']) assert.equal(await page.locator(nav+' a[href="targets-compare.html"]').count(),1,file);
+      for (const nav of ['#nav-schools','#mobile-nav']) assert.equal(await page.locator(nav+' a[href="hsp.html"]').count(),1,file);
       assert.equal(await page.locator('.main-nav > a, .main-nav > .nav-group').count(), 4, file);
       const active = label.length === 2 && label !== '首页'
         ? await page.locator('.nav-group.is-active .nav-group-button').textContent()
@@ -52,6 +53,32 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     // 手机：底部标签栏、当前分组、搜索按钮、菜单仍可用、逐题练习页不出现
     const m = await (await browser.newContext({ ...devices['iPhone 13'] })).newPage();
     m.on('pageerror', e => errors.push(String(e)));
+    for (const view of [page, m]) {
+      await view.goto(origin + '/hsp.html');
+      await view.waitForSelector('#hsp-list li');
+      const list = view.locator('#hsp-list li');
+      assert.equal(await list.count(), 124);
+      await view.click('.hsp-note summary');
+      assert.equal(await view.locator('.hsp-note a:visible').count(), 5);
+      assert.ok(await view.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await view.click('.hsp-types button[value="公立"]');
+      assert.equal(await list.count(), 14);
+      await view.check('#hsp-known');
+      assert.equal(await list.count(), 1);
+      await view.click('#hsp-reset');
+      await view.selectOption('#hsp-region', '关东');
+      await view.fill('#hsp-query', '东科');
+      await view.reload();
+      await view.waitForSelector('#hsp-list li');
+      assert.equal(await list.count(), 1);
+      assert.equal(await list.locator('a').getAttribute('href'), 'schools.html?school=science-tokyo');
+      await view.fill('#hsp-query', '早稲田');
+      assert.equal(await list.locator('strong').innerText(), '早稻田大学');
+      await view.fill('#hsp-query', '名工大');
+      assert.ok(await view.isVisible('#hsp-empty'));
+      await view.click('#hsp-reset');
+      assert.equal(await list.count(), 124);
+    }
     await m.goto(origin + '/exam-scope.html');
     assert.equal(await m.locator('.tab-bar').isVisible(), true);
     assert.equal(await m.locator('.tab-bar [aria-current="page"]').textContent(), '院校');
@@ -136,7 +163,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     }
 
     assert.deepEqual(errors, []);
-    console.log('Site nav checks passed: four grouped entries with active state on 10 pages, hover and keyboard dropdowns, mobile tab bar with search, hamburger menu, no tab bar on question practice.');
+    console.log('Site nav checks passed: four grouped entries with active state on 11 pages, hover and keyboard dropdowns, mobile tab bar with search, hamburger menu, no tab bar on question practice.');
   } finally {
     if (browser) await browser.close();
     await new Promise(r => server.close(r));
